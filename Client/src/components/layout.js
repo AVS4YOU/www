@@ -26,6 +26,14 @@ import bannerButton from '../images/pl/button_banner.svg'
 import banner from '../images/banner.png'
 import {XClose} from "../images/icons/xClose";
 import { Trans } from 'react-i18next';
+import AdventBannerGift from "../images/advent-calendar/2026/days/day-1.svg";
+import AdventBannerSanta from "../images/advent-calendar/2026/days/day-24.svg";
+
+// Advent Calendar 2026 banner on top of every page.
+const SHOW_ADVENT_BANNER = true;
+// Black Friday "Wheel of Luck" banner and wheel. Hidden until the next Black Friday:
+// set to true (and SHOW_ADVENT_BANNER to false) to bring them back.
+const SHOW_BLACK_FRIDAY = false;
 
 const halloweenBannerLinks = {
     en: "https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=Treat26&CLEAN_CART=ALL",
@@ -158,6 +166,120 @@ background: #000000;
 
   .PLnewAvs:hover .PL-button {
     background: linear-gradient(180deg, #CDD4DB 0%, #F2F6F9 47%, #DDE4EA 100%);
+  }
+`;
+
+const StyledAdventPL = styled.div`
+  position: relative;
+  text-align: center;
+  background: #012A5A;
+
+  a {
+    text-decoration: none;
+  }
+
+  .advent-pl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    padding: 8px 24px;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.5px, transparent 2px) 0 0 / 120px 40px,
+        radial-gradient(circle, rgba(244, 190, 48, 0.8) 1.5px, transparent 2px) 60px 20px / 120px 40px,
+        #012A5A;
+    font-family: "Open Sans", sans-serif;
+    color: #FFFFFF;
+
+    @media (max-width: 749px) {
+        gap: 12px;
+        padding: 8px 16px;
+    }
+  }
+
+  .advent-pl__img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s;
+
+    @media (max-width: 599px) {
+        display: none;
+    }
+  }
+
+  .advent-pl__img--left {
+    transform: rotate(-6deg);
+  }
+
+  .advent-pl__img--right {
+    transform: rotate(6deg);
+  }
+
+  a:hover .advent-pl__img--left {
+    transform: rotate(-12deg) scale(1.05);
+  }
+
+  a:hover .advent-pl__img--right {
+    transform: rotate(12deg) scale(1.05);
+  }
+
+  .advent-pl__text {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #FFFFFF;
+
+    @media (max-width: 1049px) {
+        font-size: 16px;
+    }
+
+    @media (max-width: 749px) {
+        font-size: 14px;
+    }
+  }
+
+  .advent-pl__accent {
+    font-weight: 700;
+    color: #F4BE30;
+  }
+
+  .advent-pl__nowrap {
+    white-space: nowrap;
+  }
+
+  /* Phones keep the call to action only, so the banner stays within two lines. */
+  .advent-pl__lead {
+    @media (max-width: 599px) {
+        display: none;
+    }
+  }
+
+  .advent-pl__button {
+    flex: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #FE9235;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+    color: #FEFEFE;
+    transition: background 0.2s;
+
+    @media (max-width: 749px) {
+        display: none;
+    }
+  }
+
+  a:hover .advent-pl__button {
+    background: #F07D1A;
   }
 `;
 
@@ -1004,7 +1126,21 @@ class Layout extends React.PureComponent {
                     <script src={withPrefix('impact-write-cookie.js')} type="text/javascript"/>
                 </Helmet>
 
-                {!this.props.headerIsDisabled && !this.props.plNewsIsDisabled ? <StyledPL>
+                {!this.props.headerIsDisabled && !this.props.plNewsIsDisabled && SHOW_ADVENT_BANNER ? <StyledAdventPL>
+                  <CustomLink id="advent-calendar_banner" to="/advent-calendar.aspx">
+                    <div className="advent-pl">
+                        <img className="advent-pl__img advent-pl__img--left" src={AdventBannerGift} alt="" width="48" height="48"/>
+                        <p className="advent-pl__text">
+                            <span className="advent-pl__lead">{this.props.t("beginningBannerSpanText1")}{" "}</span>
+                            <span className="advent-pl__accent">{this.props.t("beginningBannerSpanText2")}</span>{" "}
+                            {this.props.t("beginningBannerSpanText3")}{" "}
+                            <span className="advent-pl__accent advent-pl__nowrap">{this.props.t("beginningBannerSpanText4")}</span>
+                        </p>
+                        <span className="advent-pl__button">{this.props.t("adventBannerButton")}</span>
+                        <img className="advent-pl__img advent-pl__img--right" src={AdventBannerSanta} alt="" width="48" height="48"/>
+                    </div>
+                  </CustomLink>
+                </StyledAdventPL> : !this.props.headerIsDisabled && !this.props.plNewsIsDisabled && SHOW_BLACK_FRIDAY ? <StyledPL>
 
                   {/* <a href={halloweenBannerLinks[this.props.pageContext.locale] || halloweenBannerLinks.en} style={{textDecoration: 'none'}}> */}
                   <a onClick={this.onOpenBanner} onKeyDown={this.onBannerKeyDown} onMouseEnter={this.loadBlackFriday} role="button" tabIndex={0} style={{textDecoration: 'none'}}>
@@ -1028,7 +1164,7 @@ class Layout extends React.PureComponent {
                                                          locale={this.props.pageContext.locale} t={this.props.t}/>}
                 <StyledLayout className={this.props.className}>
                 {/* <main>{this.props.children}</main> */}
-                {this.state.showBlackFriday && !this.state.isMobile && BlackFriday ? <main><BlackFriday locale={this.props.pageContext.locale} t={this.props.t} onCloseBanner={this.onCloseBanner}/></main> : <main>{this.props.children}</main>}
+                {SHOW_BLACK_FRIDAY && this.state.showBlackFriday && !this.state.isMobile && BlackFriday ? <main><BlackFriday locale={this.props.pageContext.locale} t={this.props.t} onCloseBanner={this.onCloseBanner}/></main> : <main>{this.props.children}</main>}
 
                 </StyledLayout>
                 <CookieMessage onAcceptClick={this.onAcceptClick} />

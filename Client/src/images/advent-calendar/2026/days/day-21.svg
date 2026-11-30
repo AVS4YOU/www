@@ -1,0 +1,48 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Advent AVS4YOU 2026_1680">
+<g id="Calendar">
+<g id="4">
+<g id="Day 21">
+<rect width="160" height="160" rx="8" fill="#C9E8FF"/>
+<g id="21">
+<path id="21_2" d="M16.6387 47.464C19.7427 45.032 22.2867 42.936 24.2707 41.176C26.2547 39.416 27.9187 37.608 29.2627 35.752C30.6067 33.864 31.2787 32.072 31.2787 30.376C31.2787 29.352 31.0387 28.552 30.5587 27.976C30.1107 27.4 29.4387 27.112 28.5427 27.112C27.6147 27.112 26.8947 27.512 26.3827 28.312C25.8707 29.08 25.6307 30.216 25.6627 31.72H16.5427C16.6387 28.872 17.2627 26.52 18.4147 24.664C19.5667 22.776 21.0707 21.4 22.9267 20.536C24.7827 19.64 26.8467 19.192 29.1187 19.192C33.0547 19.192 35.9827 20.168 37.9027 22.12C39.8227 24.072 40.7827 26.6 40.7827 29.704C40.7827 33.032 39.6627 36.152 37.4227 39.064C35.2147 41.976 32.4467 44.584 29.1187 46.888H41.1187V54.52H16.6387V47.464ZM43.2468 28.744V19.912H58.0308V55H48.1908V28.744H43.2468Z" fill="#012A5A"/>
+</g>
+<g id="download6 1">
+<path id="Vector" d="M91 38.1889L103.244 70.0889L139.978 64.2889L112.267 92L137.4 116.167L102.922 111.011L91 145.811L79.0778 111.011L44.6 121.967L69.7333 92L42.0222 67.8333L78.7556 70.0889L91 38.1889Z" fill="url(#paint0_linear_43_6967)" stroke-width="1.91111" stroke-linejoin="round" stroke="#EE9D00"/>
+<path id="Vector_2" d="M91.0001 38.1889V92L78.7556 70.0889L91.0001 38.1889Z" fill="#FFD95B"/>
+<path id="Vector_3" d="M91 38.1889L103.244 70.0889L91 92V38.1889Z" fill="#FFB70A"/>
+<path id="Vector_4" d="M103.244 70.0889L139.978 64.2889L91 92.0001L103.244 70.0889Z" fill="#FFD04A"/>
+<path id="Vector_5" d="M139.978 64.2889L112.267 92.0001H91L139.978 64.2889Z" fill="#F5A000"/>
+<path id="Vector_6" d="M112.267 92L137.4 116.167L91 92H112.267Z" fill="#FFBF12"/>
+<path id="Vector_7" d="M137.4 116.167L102.922 111.011L91 92L137.4 116.167Z" fill="#EE9800"/>
+<path id="Vector_8" d="M102.922 111.011L91 145.811V92L102.922 111.011Z" fill="#FFC11A"/>
+<path id="Vector_9" d="M91 145.811L79.0778 111.011L91 92V145.811Z" fill="#F49E00"/>
+<path id="Vector_10" d="M79.0778 111.011L44.6 121.967L91 92L79.0778 111.011Z" fill="#FFCC38"/>
+<path id="Vector_11" d="M44.6 121.967L69.7333 92H91L44.6 121.967Z" fill="#F7A500"/>
+<path id="Vector_12" d="M69.7333 92L42.0222 67.8334L91 92H69.7333Z" fill="#FFD14B"/>
+<path id="Vector_13" d="M42.0222 67.8334L78.7556 70.0889L91 92L42.0222 67.8334Z" fill="#FFB109"/>
+<path id="Vector_14" opacity="0.72" d="M45.2444 68.8L78.4333 71.0556L89.0666 88.7778" stroke-width="2.38889" stroke-linecap="round" stroke="#FFE889"/>
+<path id="Vector_15" opacity="0.5" d="M46.8556 119.067L69.7334 92.6445L88.1 92.3223" stroke-width="1.91111" stroke-linecap="round" stroke="#FFDC61"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_43_6967" x="-368.9" y="-7.9" width="1095.8" height="195.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="9" dy="10"/>
+<feGaussianBlur stdDeviation="8.95"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.00392157 0 0 0 0 0.164706 0 0 0 0 0.352941 0 0 0 0.7 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_43_6967"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_43_6967" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_43_6967" x1="56.8444" y1="52.0445" x2="122.578" y2="131.956" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD85C"/>
+<stop offset="0.5" stop-color="#FFB70B"/>
+<stop offset="1" stop-color="#F09A00"/>
+</linearGradient>
+</defs>
+</svg>
