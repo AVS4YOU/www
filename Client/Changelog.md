@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.123 (30.11.2026)
+### Removed
+* Black Friday "Wheel of Luck" banner and wheel are hidden on all pages (`SHOW_BLACK_FRIDAY = false` in `layout.js`); the code stays for the next Black Friday
+
 ## 1.0.122 (24.11.2026)
 ### New
 * Site header stays on screen while the page scrolls (all pages)
