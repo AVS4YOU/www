@@ -244,8 +244,11 @@ const getDays = (t, locale) => {
       day: 24,
       image: Day24,
       text: text(24, "small"),
-      // TODO: the brief gives no link or coupon for this button yet; it stays hidden until one is set.
-      button: { text: t("advent26GetItNow"), href: null, id: "twenty-fourth-text_advent-calendar" },
+      // Same offer as day 23: 55% off Unlimited with the 26Christmas coupon.
+      button: {
+        ...shop("twenty-fourth-text_advent-calendar", PRODUCT.unlimited, "26Christmas"),
+        text: t("advent26GetItNow"),
+      },
       footer: <p className="ac-popup__greeting">{t("advent26Greeting")}</p>,
     },
   ].map((item) => ({
