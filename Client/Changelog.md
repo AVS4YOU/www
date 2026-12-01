@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.124 (01.12.2026)
+### New
+* `advent-calendar.aspx`: Advent Calendar 2026 in the new design (24 illustrated days, new pop-ups, background music); days open by the full date, so before December 1 all days stay closed; `?preview=1` opens every day for testing
+* `advent-calendar.aspx` is translated into all site languages (`advent26*` keys); store links carry the language and currency of the page locale, the ONLYOFFICE Desktop Editors link opens the localized download page where it exists
+* Gift files in `static/advent-calendar-2026/`: day 2 (Christmas wish list), day 5 (Christmas quiz), day 9 (AI plugins guide), day 10 (two Christmas invitations in a zip), day 21 (My 2026 Year in Review)
+* Day 8: ONLYOFFICE mobile apps instead of the Capterra review; the button opens the localized ONLYOFFICE download page for mobile
+* Top banner of the site leads to the Advent Calendar (`SHOW_ADVENT_BANNER` in `layout.js`), banner texts translated into DA, KO, NL, PL, PT, ZH
+
+### Removed
+* Videos and images of the 2025 calendar
+
 ## 1.0.123 (30.11.2026)
 ### Removed
 * Black Friday "Wheel of Luck" banner and wheel are hidden on all pages (`SHOW_BLACK_FRIDAY = false` in `layout.js`); the code stays for the next Black Friday
