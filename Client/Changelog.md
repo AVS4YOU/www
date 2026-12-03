@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.125 (03.12.2026)
+### New
+* `advent-calendar.aspx`: day 4 gift file (Christmas planner, `static/advent-calendar-2026/christmas-planner.pdf`)
+* `advent-calendar.aspx`: day 24 "Get it now" button (55% off AVS4YOU Unlimited, coupon 26Christmas), the greeting stays under it
+
+### Fixes
+* Advent Calendar top banner wording in DE, ES, IT and FR
+
 ## 1.0.124 (01.12.2026)
 ### New
 * `advent-calendar.aspx`: Advent Calendar 2026 in the new design (24 illustrated days, new pop-ups, background music); days open by the full date, so before December 1 all days stay closed; `?preview=1` opens every day for testing
