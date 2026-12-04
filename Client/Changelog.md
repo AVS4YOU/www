@@ -4,9 +4,7 @@
 ### New
 * `advent-calendar.aspx`: day 4 gift file (Christmas planner, `static/advent-calendar-2026/christmas-planner.pdf`)
 * `advent-calendar.aspx`: day 24 "Get it now" button (55% off AVS4YOU Unlimited, coupon 26Christmas), the greeting stays under it
-
-### Fixes
-* Advent Calendar top banner wording in DE, ES, IT and FR
+* `advent-calendar.aspx`: day 21 gift file updated (fillable My 2026 Year in Review)
 
 ## 1.0.124 (01.12.2026)
 ### New
