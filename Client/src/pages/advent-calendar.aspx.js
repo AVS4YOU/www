@@ -53,7 +53,7 @@ const FILES = {
   phoneWallpapers: "/advent-calendar-2026/avs-phone-wallpapers.zip",
   desktopWallpapers: "/advent-calendar-2026/avs-desktop-wallpapers.zip",
   calendar: "/advent-calendar-2026/avs-calendar-2027.pdf",
-  yearInReview: "/advent-calendar-2026/my-year-in-review-2026.pdf",
+  yearInReview: "/advent-calendar-2026/my-year-in-review-2026.zip",
 };
 
 const PRODUCT = {
