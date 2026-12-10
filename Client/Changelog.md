@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.126 (10.12.2026)
+### New
+* `advent-calendar.aspx`: day 13 gift file (phone wallpapers, `static/advent-calendar-2026/avs-phone-wallpapers.zip`: Christmas iPhone, Christmas Android, Holly Jolly and Green Christmas Mobile sets, JPG)
+* `advent-calendar.aspx`: day 17 gift file (desktop wallpapers, `static/advent-calendar-2026/avs-desktop-wallpapers.zip`: AVS4YOU Original and Green Christmas Desktop sets, PNG)
+* `advent-calendar.aspx`: day 21 gift file updated (new version of My 2026 Year in Review)
+
 ## 1.0.125 (03.12.2026)
 ### New
 * `advent-calendar.aspx`: day 4 gift file (Christmas planner, `static/advent-calendar-2026/christmas-planner.pdf`)
