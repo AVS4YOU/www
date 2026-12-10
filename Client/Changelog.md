@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.127 (10.12.2026)
+### New
+* `advent-calendar.aspx`: day 21 gift is a zip with two Year in Review templates (`static/advent-calendar-2026/my-year-in-review-2026.zip`: `My_Year_in_Review_2026.pdf` and `Review_2026.pdf`)
+
+### Removed
+* `static/advent-calendar-2026/my-year-in-review-2026.pdf` (it is now inside the day 21 zip)
+
 ## 1.0.126 (10.12.2026)
 ### New
 * `advent-calendar.aspx`: day 13 gift file (phone wallpapers, `static/advent-calendar-2026/avs-phone-wallpapers.zip`: Christmas iPhone, Christmas Android, Holly Jolly and Green Christmas Mobile sets, JPG)
