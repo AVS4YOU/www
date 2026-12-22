@@ -40,8 +40,10 @@ node .claude/skills/edit-text/scripts/locale-keys.js gaps --locale pt --section 
 `gaps` takes its data from `check-i18n.js --strict --json` and prints a values-file template:
 the missing and empty values of the locale (`--kind identical` for values identical to English,
 `--kind extra` for keys English lacks), in the order of `en`, under a `//` line per section
-marker, each key with its English value and an empty value to fill. On stderr it prints the
-counts and the number of keys per section.
+marker, each key with its English value and an empty value to fill. A glue key (English `" "`)
+comes pre-filled with the English value; an entry whose key has a number the English value lacks
+is commented out as `SKIPPED` (section 3). On stderr it prints the counts and the number of keys
+per section.
 
 - **Unreferenced keys are left out** (`--all` includes them): they show on no page. List them in
   the report for a separate cleanup (`warnings.unreferencedKeys` of
@@ -65,20 +67,32 @@ Per key, from the English value (`edit-text` section 4 for terms, product names,
   the files: `de` "Sie", `fr` "vous", `nl` "u", `pt` "você" (Brazilian), `es` "tú", `it` "tu",
   `da` "du", `pl` informal with capitalised "Twój"; `jp` polite です/ます, `zh` Simplified, `ko`
   the polite style of its neighbours.
-- **Values that stay as English**: URLs, a single space (`japanTextVideoeditor` is `" "` in `en`),
-  product and brand names, reviewers' names, numbers, format lists ("MP4, AVI, MOV"). Copy them.
-- **Prices, coupons and store links**: never copy the English price or a link with English store
-  parameters into another locale; ask (`edit-text` section 5).
+- **The key is only a name**: translate the `"en"` value of the template line, not the key; keys
+  are often an older text.
+- **Values that stay as English**: URLs, product and brand names, reviewers' names, numbers,
+  format lists ("MP4, AVI, MOV"). Copy them. Glue keys come pre-filled; leave them.
+- **Skipped in every locale and listed in the report** (decided once for all locales; never
+  translated, never copied from `en`):
+  - keys of seasonal or dead blocks: the Easter hunt (`src/components/easter`, rendered by no
+    page), the hidden Halloween side banner (`halloweenSide...` keys), the summer banner (only in a
+    commented-out block of `layout.js`: `Hot`, `Summer`, `Deal`, `OFF`, ...), and the 2022 hero of
+    `avs-special-offer.aspx` (`Special Offer`, `Grab`, `ff`, `on`, `Multimedia Suite`,
+    `The offer is valid till December 31, 2022`; the body of that page is translated);
+  - a key whose number disagrees with its English value (`150+ key formats` is "50+ key
+    formats"): `gaps` comments it out as `SKIPPED`;
+  - store links, prices and coupons (`edit-text` section 5).
 - **Split sentences**: keys that hold one part of a sentence (`beginningBannerSpanText1` to `4`,
   the top banner in `layout.js`) are translated together; a part may be empty on purpose where the
   language needs no word there (`ko` and `zh` `beginningBannerSpanText3`, the English "and"). An
   empty value is an error of the check, so ask the person before filling or keeping such a value.
-- **Identical to English** (`identical`): first `node scripts/check-i18n.js --list-identical
-  --locale pt` in `Client/` lists the candidates with their English values. Add the keys that
-  legitimately stay English (the cases above, and terms the same file leaves in English
-  elsewhere) to the `pt` list of `scripts/i18n-same-as-en.json` (`translations.md`, "The check and
-  the baseline"); then `gaps --locale pt --kind identical` is the template of the rest, to
-  translate. The list goes into the batch's commit.
+- **Identical to English** (`identical`): first
+  `gaps --locale pt --kind identical --plain list` prints the values that are plainly not text (file
+  names such as the screenshot names, URLs, numbers with units, names the same in every locale)
+  as the `pt` list of `scripts/i18n-same-as-en.json` with them added: read it and put it into the
+  file (`translations.md`, "The check and the baseline"). Then
+  `gaps --locale pt --kind identical --plain skip` is the template of the rest: translate, or, for
+  a value that legitimately stays English (the cases above, terms the same file leaves in English
+  elsewhere), delete its line and add its key to the list. The list goes into the batch's commit.
 - **Extra keys** (`extra`): `gaps --locale pt --kind extra > <scratchpad>/pt-extra.txt` is a list
   for `remove`; a key the code uses is commented out with its use: English lacks the key, that is
   a bug of `en`, ask. The rest: `locale-keys.js remove --list <scratchpad>/pt-extra.txt --locale
@@ -89,7 +103,9 @@ Per key, from the English value (`edit-text` section 4 for terms, product names,
 ## 4. Write, check, commit
 
 1. The filled template of the batch is its values file: delete the line of a key you leave for
-   later (an empty value stops the write) and leave `"en"` as it is. One call per batch,
+   later (an empty value stops the write) and leave `"en"` as it is. Never retype a key: fill the
+   template in place, or merge translations into it by key with a short script; a key with a
+   non-breaking space looks the same but does not match. One call per batch,
    `locale-keys.js write <file> --after auto --dry-run`, then without `--dry-run`: each missing
    key goes after the nearest preceding `en` key, empty and identical values are replaced in
    place, `en` is reported unchanged.
@@ -126,6 +142,8 @@ leaves the check passing. All lines go under one changelog version until it reac
 ## 6. Report
 
 In the person's language: a table per locale (filled missing, filled empty, translated identical,
-kept identical, skipped unreferenced, deliberate empties left, extra keys removed and left), the baseline
-size before and after, the commits, that the translations are yours (or who checks them), and what
-was not checked (pages not opened, locales not opened).
+kept identical, skipped unreferenced, deliberate empties left, extra keys removed and left), the
+keys skipped by the decisions of section 3 (seasonal or dead blocks, numbers that differ, store
+links, prices and coupons), the baseline size before and after, the commits, that the
+translations are yours (or who checks them), and what was not checked (pages not opened, locales
+not opened).
