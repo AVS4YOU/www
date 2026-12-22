@@ -73,6 +73,56 @@ and `Browserslist: caniuse-lite is outdated`.
 To check the result locally, run `yarn gatsby serve` after the build: it
 serves `public/` at http://localhost:9000/.
 
+## Check the translations
+
+```sh
+yarn check-i18n                       # on the pinned Node
+node scripts/check-i18n.js            # on any Node from 12 to 24, no install needed
+node scripts/check-i18n.js --locale de,fr
+node scripts/check-i18n.js --strict   # ignore the baseline, list every problem
+node scripts/check-i18n.js --json     # machine-readable, e.g. the list of missing keys per locale
+node scripts/check-i18n.js --update-baseline
+```
+
+The script compares `src/locales/<locale>/common.json` of every locale folder
+with `en`. It prints a table per locale, then the details, and exits with 1
+if something fails (`--help` lists all options).
+
+**Errors** (they fail the check):
+
+- a file that is not UTF-8, not valid JSON, not a flat object of strings, or
+  that has the same key twice (`JSON.parse` silently keeps the last one, so the
+  script reads the text itself). These are *structural* errors, they are never
+  baselined;
+- a key that is in `en` but missing in the locale, or in the locale but not in
+  `en`;
+- an empty value;
+- `{{placeholders}}` or HTML tags (`<b>`, `</b>`, `<br/>`, the numbered
+  `<0>`, `</0>` of `Trans`) that differ from the English text.
+
+**Warnings** (listed, never fail): a value identical to English, English keys
+that appear nowhere in `src/` or `static/` as a quoted string, and keys used as
+`t("...")` in the code that are missing from `en`. A value may stay identical
+to English when its English text has no word to translate: only numbers, URLs,
+tags, product names (`AVS Video Editor`), well-known brands and format names
+(`Windows`, `MP3`). Names of people, for example, are still reported.
+Section markers such as `"****COMMON****"` are comments in the files; every check
+ignores them (except duplicate keys).
+
+**Baseline.** The locales already have hundreds of known problems, so the check
+only fails on problems that are not listed in
+[`scripts/i18n-baseline.json`](scripts/i18n-baseline.json): that is what a
+pull request must not make worse. The file lists the keys per locale and
+problem type. When you fix problems (fill in translations, remove extra keys),
+run `node scripts/check-i18n.js --update-baseline` and commit the smaller file;
+the report tells you which baselined entries are already fixed. Do not add
+entries by hand. `--update-baseline --locale de` rewrites only that locale.
+`--strict` ignores the file.
+
+Structural errors are not in the baseline: the locale files currently contain
+duplicate keys (the same key twice, often with different texts), so the check
+fails until they are removed.
+
 ## Deploy
 
 Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and
