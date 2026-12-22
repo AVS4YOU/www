@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.129 (22.12.2026)
+### Fixes
+* Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
+
 ## 1.0.127 (10.12.2026)
 ### New
 * `advent-calendar.aspx`: day 21 gift is a zip with two Year in Review templates (`static/advent-calendar-2026/my-year-in-review-2026.zip`: `My_Year_in_Review_2026.pdf` and `Review_2026.pdf`)
