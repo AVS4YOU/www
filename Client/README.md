@@ -9,8 +9,10 @@ Every page in `src/pages` is generated once per locale: English at the root
 ## Requirements
 
 - **Node.js 14.21.3**, the version in [`.nvmrc`](.nvmrc). The `engines` field
-  of `package.json` allows Node 12.x, 14.x and 16.x, and yarn refuses to
-  install or run scripts on any other version. Node 18 and later cannot build
+  of `package.json` allows Node 14.15 and later 14.x, and 16.x, and yarn
+  refuses to install or run scripts on any other version. Node 12 is not
+  supported: `gatsby-source-filesystem` 4.x needs Node 14.15 or later, so
+  `yarn install` stops there. Node 18 and later cannot build
   the site as it is (webpack 4 in Gatsby 2 fails with
   `error:0308010C:digital envelope routines::unsupported`); for local work on
   them see [Local work on Node 18 and later](#local-work-on-node-18-and-later-not-for-deploy).
@@ -68,9 +70,9 @@ NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines build
 
 Limits:
 
-- Never set the flag with the pinned version. Node 12, 14 and 16 refuse to
+- Never set the flag with the pinned version. Node 14 and 16 refuse to
   start with it (`--openssl-legacy-provider is not allowed in NODE_OPTIONS`).
-- `engines` stays `12.x || 14.x || 16.x` on purpose, so that Jenkins stops at
+- `engines` stays `>=14.15.0 <15.0.0 || 16.x` on purpose, so that Jenkins stops at
   `yarn` with a clear error instead of failing later in the build when its
   Node is wrong.
 - Do not deploy a build made on Windows.
