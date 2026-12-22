@@ -10,8 +10,8 @@ Source of www.avs4you.com.
 
 ## Build the site
 
-You need **Node.js 14.21.3** (see [`Client/.nvmrc`](Client/.nvmrc); Node 16
-also works, Node 18 and later do not) and **Yarn 1**. All commands run in
+You need **Node.js 14.21.3** (see [`Client/.nvmrc`](Client/.nvmrc); Node 12
+and 16 also work, Node 18 and later do not) and **Yarn 1**. All commands run in
 `Client/`:
 
 ```sh

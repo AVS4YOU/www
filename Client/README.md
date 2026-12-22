@@ -9,9 +9,13 @@ Every page in `src/pages` is generated once per locale: English at the root
 ## Requirements
 
 - **Node.js 14.21.3**, the version in [`.nvmrc`](.nvmrc). The `engines` field
-  of `package.json` allows Node 14.x and 16.x, and yarn refuses to install on
-  any other version. Node 18 and later cannot build the site: webpack 4 in
-  Gatsby 2 fails with `error:0308010C:digital envelope routines::unsupported`.
+  of `package.json` allows Node 12.x, 14.x and 16.x, and yarn refuses to
+  install or run scripts on any other version. Node 18 and later cannot build
+  the site: webpack 4 in Gatsby 2 fails with
+  `error:0308010C:digital envelope routines::unsupported`.
+- On Linux, zlib 1.2.9 or later (Debian 10, Ubuntu 18.04 or newer). The
+  prebuilt `mozjpeg` binary needs it; on older systems `yarn install` tries
+  to compile mozjpeg from source and fails unless `nasm` is installed.
 - **Yarn 1** (classic, tested with 1.22.19). `yarn.lock` is the only lock file;
   do not use npm.
 - Git. Nothing else needs to be installed globally (no global `gatsby-cli`).

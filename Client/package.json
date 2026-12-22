@@ -9,7 +9,7 @@
     "build-storybook": "build-storybook"
   },
   "engines": {
-    "node": "14.x || 16.x"
+    "node": "12.x || 14.x || 16.x"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.1.0",
