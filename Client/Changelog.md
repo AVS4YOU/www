@@ -8,6 +8,9 @@
 * `avs-video-screen-recorder.aspx`: 45 PT texts that were shown in English are translated
 * Translations: 47 PT texts that were shown in English are translated on the landing and special offer pages (`video-editor.aspx`, `avs-special-offer.aspx`)
 * Translations: missing texts are added and texts that were shown in English are translated: DA 262, KO 256, NL 259, PL 244, ES 129, JP 110, ZH 963, IT 76, FR 47, DE 31 texts
+* Footer: the "Follow Us:" label above the social network icons is shown again in every language (it was empty)
+* `partners.aspx`: the heading above the form is shown again and the meta description is no longer cut at the colon
+* `upgrade-now.aspx`, `support.aspx`: the page title and three texts of `upgrade-now.aspx` are shown translated instead of in English
 
 ## 1.0.127 (10.12.2026)
 ### New
