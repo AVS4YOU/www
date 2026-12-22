@@ -153,7 +153,10 @@ if something fails (`--help` lists all options).
   baselined;
 - a key that is in `en` but missing in the locale, or in the locale but not in
   `en`;
-- an empty value;
+- an empty value (a value of only spaces counts as empty). Exception: where the
+  English value is blank too, the blank value is correct: such keys (`Just`,
+  `japanTextVideoeditor`) are glue between parts of a sentence. In `en` itself a
+  blank value is an error only for a key that no code uses;
 - `{{placeholders}}` or HTML tags (`<b>`, `</b>`, `<br/>`, the numbered
   `<0>`, `</0>` of `Trans`) that differ from the English text.
 
@@ -187,8 +190,8 @@ An entry that no longer fits (the key is gone, or the value is not identical
 any more) is a warning, a malformed file (unsorted, a key twice, an unknown
 locale) is a structural error. To review a locale, run
 `node scripts/check-i18n.js --list-identical --locale zh`: it prints, in the
-order of `en`, the identical values that are not yet listed, one
-`"key"  =  "value"` per line (`--json` for a machine-readable list).
+order of `en`, the identical values of keys the code uses that are not yet
+listed, one `key: "..."   en value: "..."` per line (`--json` for a machine-readable list).
 
 Structural errors are never in the baseline. The locale files have no
 duplicate keys now and the default mode exits 0; a key added twice to a file

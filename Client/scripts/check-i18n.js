@@ -42,8 +42,8 @@ Options:
   --strict           ignore the baseline: every problem fails the check
   --update-baseline  rewrite ${BASELINE_NAME} from the current problems
   --json             machine-readable report on stdout
-  --list-identical   with one --locale: print the values identical to en that are not yet in
-                     ${SAME_NAME}, in the order of en, for review (nothing is written)
+  --list-identical   with one --locale: print the keys the code uses whose value is identical to en and
+                     not yet in ${SAME_NAME}, in the order of en, for review (nothing is written)
   --verbose          also list baselined problems and every warning (default: the first ${WARN_LIMIT})
   --help             this text
 
@@ -336,7 +336,8 @@ function appearsAsLiteral(text, key) {
 // ------------------------------------------------------------------ comparison
 
 // Problems of one locale. `ref` is the Map of the reference locale.
-function compare(locale, entries, ref) {
+// `isUsed(key)` tells whether the code uses the key (needed for blank values of the reference locale).
+function compare(locale, entries, ref, isUsed) {
   const p = { missing: [], extra: [], empty: [], placeholders: [], tags: [], identical: [] };
   const detail = { placeholders: {}, tags: {} };
   ref.forEach((enValue, key) => {
@@ -350,7 +351,10 @@ function compare(locale, entries, ref) {
       return;
     }
     if (value.trim() === '') {
-      p.empty.push(key);
+      // A blank English value is glue between the parts of a sentence ("Just", "japanTextVideoeditor"): the
+      // locales keep it blank too. In en a blank value is an error only for a key that no code uses.
+      const glue = locale === REFERENCE ? isUsed(key) : ref.get(key).trim() === '';
+      if (!glue) p.empty.push(key);
       return;
     }
     if (locale === REFERENCE) return;
@@ -492,7 +496,7 @@ function buildReport(opts, locales, baseline, same) {
     });
     if (f.entries && ref) {
       r.checked = true;
-      const p = compare(locale, f.entries, ref);
+      const p = compare(locale, f.entries, ref, (key) => appearsAsLiteral(code.text, key));
       ERROR_TYPES.forEach((t) => {
         const known = useBaseline ? baselineSet(baseline, locale, t) : new Set();
         r.problems[t] = p[t];
@@ -732,14 +736,19 @@ function main() {
         return 1;
       }
       const wanted = new Set(r.identical);
+      const unused = new Set(report.warnings.unreferenced);
       const items = [];
+      let skipped = 0;
       refEntries.forEach((v, key) => {
-        if (wanted.has(key)) items.push({ key: key, value: v });
+        if (!wanted.has(key)) return;
+        if (unused.has(key)) skipped++;
+        else items.push({ key: key, enValue: v, value: v });
       });
       if (opts.json) console.log(JSON.stringify({ locale: r.locale, file: SAME_NAME, identical: items }, null, 2));
       else {
-        items.forEach((x) => console.log(JSON.stringify(x.key) + '  =  ' + JSON.stringify(x.value)));
+        items.forEach((x) => console.log('key: ' + JSON.stringify(x.key) + '   en value: ' + JSON.stringify(x.enValue)));
         console.error(items.length + ' value(s) of ' + r.locale + ' are identical to ' + REFERENCE + ' and not in ' + SAME_NAME + ' (shown in the order of ' + REFERENCE + ').');
+        if (skipped) console.error(skipped + ' more identical key(s) are not shown because no code uses them.');
         console.error('To accept the ones that should stay English, add their keys to the "' + r.locale + '" list in that file; the list must be sorted.');
       }
       return 0;
