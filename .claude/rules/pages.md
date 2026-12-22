@@ -79,11 +79,12 @@ export default withI18next({ ns: "common" })(PageComponent);
 - **Header and footer menus**: `src/components/header/index.js`, `src/components/footer/index.js`.
   Add the page only if it is meant to be in the menu; ask.
 - **robots.txt**: pages that must not be indexed are listed in `pageID` of
-  `Client/robots-txt.config.js` (landing and offer pages such as `summer-sale.aspx`). Note that its
-  `langID` list has no `zh`, so `/zh/` copies of those pages are not disallowed.
-- **Sitemap**: the build makes none, and the deploy keeps the `sitemap.xml` of the previous S3
-  bucket; `Client/sitemap.xml` and `Client/sitemap-xml.config.js` are not used. A new page does not
-  reach the live sitemap through this repository; tell the person.
+  `Client/robots-txt.config.js` (landing and offer pages such as `summer-sale.aspx`); its `langID`
+  list holds every locale, so the copies under `/<locale>/` are disallowed too.
+- **Sitemap**: nothing to do for a page that may be indexed: the build writes `sitemap-pages.xml`
+  from the pages it built, and a new page is in it by itself. A page listed in `pageID` of
+  `robots-txt.config.js` is left out. The `/guides/` addresses are in the hand-kept
+  `Client/static/sitemap-guides.xml` (`CLAUDE.md`, "Frequently edited data").
 - **Hard-coded page lists in `layout.js`**: `excludedPaths` and the `this.pageName === '...'`
   checks (exit pop-up, tiny footer). Check them for landing pages.
 - **Images and styles of a removed page**: they stay in `src/images/<page>/` and `src/styles/`;

@@ -65,10 +65,9 @@ and open those pages to check (`grep -rln "components/<name>" Client/src`).
 3. **Pictures**: `Client/src/images/<name>/` (`images-and-static.md`: names, `alt`, sizes).
 4. **Links and ids**: `pages.md` ("Links"); every button and link gets `id="<what>_<name>"`.
 5. **The places a new page must be listed**: go through `pages.md` ("When you add or remove a page,
-   also check") one by one and write in the report what you did for each: menus, robots.txt (and
-   its missing `zh`), the lists in `layout.js`, and the sitemap: tell the person that a new page
-   does not reach the live sitemap through this repository (the build makes none; the deploy
-   keeps the old `sitemap.xml`).
+   also check") one by one and write in the report what you did for each: menus, robots.txt, the
+   lists in `layout.js`, and the sitemap: the build puts a new page into `sitemap-pages.xml` by
+   itself unless `robots-txt.config.js` disallows it; say which of the two holds for the page.
 
 ## 4. A new block or a new program on an existing page
 

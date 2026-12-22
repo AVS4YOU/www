@@ -101,11 +101,14 @@ not see a changed `common.json` until it is restarted.
 Seasonal banners: switch them with a constant like `SHOW_BLACK_FRIDAY`, not with
 `display: none` (a hidden component still renders and its images still ship).
 
-`sitemap.xml` is written by the build, in `onPostBuild` of `gatsby-node.js`: every page in every
-locale with its hreflang links, without the 404 pages and the paths `robots-txt.config.js`
-disallows, so a new page reaches it by itself. The deploy copies the old bucket's `sitemap.xml`
-only when the build made none (`copy_sitemap` in `.jenkins/deploy.sh`). It covers the pages of this
-site only: the `/blog/` and `/guides/` addresses are not built here.
+`sitemap.xml` is a sitemap index written by the build (`onPostBuild` of `gatsby-node.js`). It
+lists `sitemap-pages.xml`, also written by the build: every page in every locale with its hreflang
+links, without the 404 pages and the paths `robots-txt.config.js` disallows, so a new page reaches
+it by itself; and `sitemap-guides.xml`, the list of the `/guides/` addresses, which are not built
+here: `Client/static/sitemap-guides.xml`, kept by hand (change `GUIDES_SITEMAP_LASTMOD` in
+`gatsby-node.js` with it). The blog has its own sitemap, `/blog/sitemap_index.xml`, named in
+`robots.txt` next to ours. The deploy uploads all of them and copies the old bucket's
+`sitemap.xml` only when the build made none (`copy_sitemap` in `.jenkins/deploy.sh`).
 
 Not used by the build, so editing them changes nothing on the site: `Client/robots.txt`,
 `Client/url-rewrite.js` (commented out).
