@@ -11,8 +11,9 @@ Every page in `src/pages` is generated once per locale: English at the root
 - **Node.js 14.21.3**, the version in [`.nvmrc`](.nvmrc). The `engines` field
   of `package.json` allows Node 12.x, 14.x and 16.x, and yarn refuses to
   install or run scripts on any other version. Node 18 and later cannot build
-  the site: webpack 4 in Gatsby 2 fails with
-  `error:0308010C:digital envelope routines::unsupported`.
+  the site as it is (webpack 4 in Gatsby 2 fails with
+  `error:0308010C:digital envelope routines::unsupported`); for local work on
+  them see [Local work on Node 18 and later](#local-work-on-node-18-and-later-not-for-deploy).
 - On Linux, zlib 1.2.9 or later (Debian 10, Ubuntu 18.04 or newer). The
   prebuilt `mozjpeg` binary needs it; on older systems `yarn install` tries
   to compile mozjpeg from source and fails unless `nasm` is installed.
@@ -31,6 +32,54 @@ fnm install && fnm use    # so does fnm
 With nvm-windows, which does not read `.nvmrc`, run
 `nvm install 14.21.3` and `nvm use 14.21.3`. If that Node has no `yarn`,
 install it for that version: `npm install -g yarn@1.22.19`.
+
+## Local work on Node 18 and later (not for deploy)
+
+If you only have a newer Node, you can still install, run and build the site
+locally with a workaround. Verified with Node 18.20.8, 20.20.2, 22.24.0 and
+24.24.0 on Linux (install and build) and with Node 24.22.1 on Windows
+(install, build and `yarn develop`).
+
+Webpack 4 in Gatsby 2 hashes with MD4, which OpenSSL 3 in Node 17+ disables
+unless Node runs with `--openssl-legacy-provider`; without that flag the build
+fails with `error:0308010C:digital envelope routines::unsupported`.
+`--ignore-engines` is needed because `engines` does not list these versions.
+
+PowerShell:
+
+```powershell
+cd Client
+yarn install --frozen-lockfile --ignore-engines
+$env:NODE_OPTIONS = "--openssl-legacy-provider"
+yarn --ignore-engines develop
+yarn --ignore-engines build
+Remove-Item Env:NODE_OPTIONS    # before switching back to the pinned Node
+```
+
+bash:
+
+```sh
+cd Client
+yarn install --frozen-lockfile --ignore-engines
+NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines develop
+NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines build
+```
+
+Limits:
+
+- Never set the flag with the pinned version. Node 12, 14 and 16 refuse to
+  start with it (`--openssl-legacy-provider is not allowed in NODE_OPTIONS`).
+- `engines` stays `12.x || 14.x || 16.x` on purpose, so that Jenkins stops at
+  `yarn` with a clear error instead of failing later in the build when its
+  Node is wrong.
+- Do not deploy a build made on Windows.
+  `src/images/avs-video-editing-software/ve.png` and
+  `src/images/avs-video-editor-final/VE.png` become one file on a
+  case-insensitive file system (4,952 files in `public/` instead of 4,953),
+  and S3 is case-sensitive, so one of the two URLs would return 404.
+- The translation check needs neither the flag nor `--ignore-engines` when you
+  run it as `node scripts/check-i18n.js` (see
+  [Check the translations](#check-the-translations)).
 
 ## Install
 
