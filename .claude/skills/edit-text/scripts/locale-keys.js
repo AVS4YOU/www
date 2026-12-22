@@ -6,7 +6,7 @@
 //   node locale-keys.js show <key> [<key> ...]      value of each key in every locale, and the code that uses it
 //   node locale-keys.js find "<text>" [--locale en]  keys whose value contains the text (case-insensitive)
 //   node locale-keys.js write <values.json> [--after <key>|auto] [--dry-run]
-//   node locale-keys.js gaps --locale <l> [--kind missing,empty|identical|extra] [--section "<words>"] [--all]
+//   node locale-keys.js gaps --locale <l> [--kind missing,empty|identical|extra] [--section "<words>"] [--all] [--plain skip|list]
 //   node locale-keys.js remove <key> [<key> ...] [--list <file>] [--locale <l>[,<l>]] [--force] [--dry-run]
 //
 // values.json (UTF-8) maps each key to its value per locale; whole lines starting with // are comments:
@@ -17,7 +17,9 @@
 // and exists there. With --after auto each missing key goes after the nearest preceding `en` key
 // that the locale has (or that was just inserted), so one file can fill a section with gaps; a key
 // that `en` does not have needs an explicit --after. A locale not named for a key is left alone.
-// An empty value is refused, so a `gaps` template cannot be written before it is filled.
+// An empty or blank value is refused, so a `gaps` template cannot be written before it is filled,
+// except for a glue key whose en value is blank too (" "): it gets the en value. A key that en
+// lacks but that matches an en key except for whitespace (U+00A0) is named: it was retyped.
 //
 // `gaps` prints a values-file template for one locale, in the order of `en`, grouped by section
 // marker, with the English value and an empty locale value; the data come from
@@ -25,6 +27,11 @@
 // missing and empty (the default), identical (values the same as en and not accepted in
 // scripts/i18n-same-as-en.json) and extra (keys en does not have: a list for `remove`). Only keys
 // the code uses, unless --all. --section keeps the sections whose marker contains every word.
+// Glue keys (en blank) come pre-filled with the en value; an entry whose key has a number that the
+// en value lacks ("150+ key formats" = "50+ key formats") is commented out as SKIPPED. With
+// --kind identical, --plain skip leaves out values that are plainly not text (a file name, a URL,
+// a number with a unit, a name the same in every locale) and --plain list prints only them, as the
+// locale's list of scripts/i18n-same-as-en.json with them added (it writes nothing).
 //
 // `remove` deletes the line of each key (and the comma of the line before it when the key was the
 // last one) in the locales named, or in all 12; it refuses section markers and keys the code uses
@@ -57,7 +64,7 @@ function parseArgs(argv) {
     if (a === "--dry-run") args.dryRun = true;
     else if (a === "--force") args.force = true;
     else if (a === "--all") args.all = true;
-    else if (["--after", "--locale", "--client", "--kind", "--section", "--list"].indexOf(a) >= 0) {
+    else if (["--after", "--locale", "--client", "--kind", "--section", "--list", "--plain"].indexOf(a) >= 0) {
       if (i + 1 >= argv.length) fail(a + " needs a value");
       args[a.slice(2)] = argv[++i];
     } else if (a.indexOf("--") === 0) fail("unknown option " + a);
@@ -281,6 +288,21 @@ function insertAfter(doc, at, key, value) {
   indexLines(doc);
 }
 
+// The en key that equals `key` when every run of whitespace (U+00A0 included) counts as one space.
+function whitespaceTwin(en, key) {
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  if (!en.loose) {
+    en.loose = {};
+    en.order.forEach((k) => (en.loose[norm(k)] = k));
+  }
+  const twin = en.loose[norm(key)];
+  if (twin === undefined || twin === key) return null;
+  let i = 0;
+  while (i < key.length && i < twin.length && key[i] === twin[i]) i++;
+  const code = (c) => (c === undefined ? "end" : "U+" + ("000" + c.charCodeAt(0).toString(16).toUpperCase()).slice(-4));
+  return { key: twin, diff: "character " + (i + 1) + ": en has " + code(twin[i]) + ", the values file " + code(key[i]) };
+}
+
 function write(dir, valuesFile, after, dryRun) {
   if (!valuesFile) fail("write needs a values file: write values.json --after <key>");
   let values;
@@ -294,14 +316,22 @@ function write(dir, valuesFile, after, dryRun) {
   const keys = Object.keys(values);
   if (!keys.length) fail(valuesFile + " has no keys");
   const locales = localesOf(dir);
+  const en = load(dir, "en");
   const empty = [];
+  const glue = [];
   keys.forEach((k) => {
     const per = values[k];
     if (!per || typeof per !== "object") fail(k + ": expected { \"en\": \"...\", ... }");
+    const enNow = valueAt(en, k);
     Object.keys(per).forEach((l) => {
       if (locales.indexOf(l) < 0) fail(k + ": unknown locale " + l + " (locales: " + locales.join(" ") + ")");
       if (typeof per[l] !== "string") fail(k + "." + l + ": the value must be a string");
-      if (!per[l].trim()) empty.push(l + " " + JSON.stringify(k));
+      if (per[l].trim()) return;
+      // Glue keys: en is " " or "" on purpose; an empty or blank value then gets the en value.
+      if (enNow !== undefined && !enNow.trim()) {
+        per[l] = enNow;
+        if (l !== "en") glue.push(l + " " + JSON.stringify(k));
+      } else empty.push(l + " " + JSON.stringify(k));
     });
   });
   if (empty.length) {
@@ -310,8 +340,18 @@ function write(dir, valuesFile, after, dryRun) {
   }
   const auto = after === "auto";
 
-  const en = load(dir, "en");
   const warnings = [];
+  const glueNote = glue.length ? glue.length + " blank value(s) take the blank en value (glue keys): " + names(glue) : "";
+  // A key that en lacks but that equals an en key once whitespace is compared loosely: retyped.
+  keys.forEach((k) => {
+    if (en.keys[k] !== undefined) return;
+    const twin = whitespaceTwin(en, k);
+    if (!twin) return;
+    const hint = JSON.stringify(k) + " is not in en, but " + JSON.stringify(twin.key) + " is: they differ only in whitespace (" +
+      twin.diff + "). Build the values file from the gaps template instead of retyping keys";
+    if (auto) fail(hint + "; nothing written");
+    warnings.push(hint);
+  });
   const report = [];
   const unchanged = [];
   const changed = [];
@@ -412,6 +452,7 @@ function write(dir, valuesFile, after, dryRun) {
   });
 
   report.forEach((r) => console.log(r));
+  if (glueNote) console.log(glueNote);
   unchanged.forEach((u) => console.log(u));
   warnings.forEach((w) => console.log("WARNING: " + w));
   // One line for the locales the file leaves out entirely, one line per locale it leaves out in part.
@@ -542,25 +583,63 @@ function gaps(dir, args) {
       skipped++;
     }
   });
-  const groups = bySection(en, (k) => pick[k] !== undefined, args.section);
+  // Empty values that equal a blank en value (glue keys): nothing to write; the check still counts them.
+  const doc = load(dir, l);
+  let blankLikeEn = 0;
+  Object.keys(pick).forEach((k) => {
+    const v = valueAt(en, k);
+    if (pick[k] === "empty" && v !== undefined && !v.trim() && valueAt(doc, k) === v) {
+      delete pick[k];
+      blankLikeEn++;
+    }
+  });
+  if (args.plain && (kinds.length !== 1 || kinds[0] !== "identical")) fail("--plain goes with --kind identical");
+  if (args.plain && args.plain !== "skip" && args.plain !== "list") fail("--plain skip or --plain list");
+  let groups = bySection(en, (k) => pick[k] !== undefined, args.section);
+
+  // Identical values that are plainly not text to translate.
+  const plain = {};
+  if (args.plain) {
+    const others = localesOf(dir).filter((x) => x !== "en").map((x) => (x === l ? doc : load(dir, x)));
+    groups.forEach((g) => g.keys.forEach((k) => {
+      const why = plainReason(valueAt(en, k), others.map((d) => valueAt(d, k)));
+      if (why) plain[k] = why;
+    }));
+    if (args.plain === "list") return printPlainList(dir, l, plain);
+    groups.forEach((g) => (g.keys = g.keys.filter((k) => !plain[k])));
+    groups = groups.filter((g) => g.keys.length);
+  }
+
   const entries = [];
+  const flagged = [];
+  let glue = 0;
   groups.forEach((g) => {
     entries.push({ comment: "  // " + g.marker + ": " + g.keys.length });
     g.keys.forEach((k) => {
       counts[pick[k]] = (counts[pick[k]] || 0) + 1;
+      const enValue = valueAt(en, k);
       const parts = unreferenced[k] ? builtFrom(dir, k) : [];
       if (parts.length) entries.push({ comment: "  // built from parts in " + parts[0] });
-      const v = {};
-      v.en = valueAt(en, k);
-      v[l] = "";
-      entries.push({ line: "  " + JSON.stringify(k) + ": { \"en\": " + JSON.stringify(v.en) + ", " + JSON.stringify(l) + ": \"\" }" });
+      const line = "  " + JSON.stringify(k) + ": { \"en\": " + JSON.stringify(enValue) + ", " + JSON.stringify(l) + ": ";
+      const differ = numbersDiffer(k, enValue);
+      if (!enValue.trim()) {
+        glue++;
+        entries.push({ comment: "  // glue key: en is " + JSON.stringify(enValue) + " on purpose, written as it is" });
+        entries.push({ line: line + JSON.stringify(enValue) + " }" });
+      } else if (differ) {
+        flagged.push(k);
+        entries.push({ comment: "  // SKIPPED, the numbers of the key and of en differ (" + differ + "); list it, do not translate:" });
+        entries.push({ comment: "  // " + line.trim() + " \"\" }" });
+      } else entries.push({ line: line + "\"\" }" });
     });
   });
   const lines = entries.filter((e) => e.line);
   const last = lines[lines.length - 1];
   const out = [
     "// " + l + ": " + kinds.join(", ") + " values" + (args.all ? "" : " of keys the code uses") + ", in the order of en (from check-i18n.js --strict).",
-    "// Fill every " + JSON.stringify(l) + " value and keep \"en\" as it is; delete the line of a key you leave for later.",
+    "// Each line is  \"<key>\": { \"en\": \"<English value>\", " + JSON.stringify(l) + ": \"\" }  The key is only a name, often an old",
+    "// text: translate the en value. Fill every " + JSON.stringify(l) + " value and keep \"en\" as it is; delete the line of a",
+    "// key you leave for later. Never retype a key: some contain a non-breaking space.",
   ];
   if (kinds.indexOf("identical") >= 0) out.push("// A value that stays English: delete its line and add the key to scripts/i18n-same-as-en.json.");
   out.push("// Then: node " + script + " write <this file> --after auto --dry-run");
@@ -568,13 +647,61 @@ function gaps(dir, args) {
   entries.forEach((e) => out.push(e.comment || e.line + (e === last ? "" : ",")));
   out.push("}");
   console.log(out.join("\n"));
-  const total = lines.length;
+  const total = lines.length + flagged.length;
   console.error(l + ": " + total + " key(s) in " + groups.length + " section(s) (" +
     Object.keys(counts).map((k) => k + " " + counts[k]).join(", ") + ")" +
+    (glue ? "; " + glue + " glue key(s) pre-filled with the blank en value" : "") +
+    (flagged.length ? "; " + flagged.length + " skipped, the numbers of key and en differ: " + names(flagged.map((k) => JSON.stringify(k)), 5) : "") +
+    (Object.keys(plain).length ? "; left out " + Object.keys(plain).length + " plainly not text (--plain list prints them)" : "") +
+    (blankLikeEn ? "; left out " + blankLikeEn + " blank value(s) equal to the blank en value" : "") +
     (skipped ? "; left out " + skipped + " key(s) the code does not use (--all includes them)" : "") + ".");
   if (!args.section && groups.length > 1) {
     groups.forEach((g) => console.error("  " + g.marker + ": " + g.keys.length));
   }
+}
+
+// "150+ key formats" with the en value "50+ key formats": the key is an older text. Only keys
+// that are text (with a space) and values without {{placeholders}}; "9.0c" counts as 90.
+function numbersDiffer(key, value) {
+  if (!/\s/.test(key.trim()) || /\{\{/.test(value)) return "";
+  const nums = (s) => s.replace(/(\d)[ .,\u00a0](?=\d)/g, "$1").match(/\d+/g) || [];
+  const inValue = nums(value);
+  const odd = nums(key).filter((n) => inValue.indexOf(n) < 0);
+  return odd.length ? "key: " + odd.join(", ") + "; en: " + (inValue.join(", ") || "none") : "";
+}
+
+// Why an English value needs no translation, or "": a file name, a URL, a number with a unit,
+// or a name (two to five capitalised words, or one with AVS) that is the same in every locale.
+function plainReason(value, others) {
+  const v = value.trim();
+  if (/^[\w\-.\/]+\.(jpe?g|png|webp|gif|svg|ico|bmp|tiff?|mp4|mp3|avi|mov|wav|exe|msi|zip|pdf|xml|txt|docx?|html?)$/i.test(v)) return "file name";
+  if (/^(https?:\/\/|www\.|mailto:)\S+$/i.test(v)) return "URL";
+  if (/^[~+\-]?\d[\d\s.,:\u00a0]*\s*(%|x|k|p|px|kb|mb|gb|tb|kbps|mbps|fps|hz|khz|ghz|bit|bits|min|sec|ms)?\+?$/i.test(v)) return "number";
+  const words = v.split(/\s+/);
+  const name = words.length <= 5 && words.every((w) => /^[A-Z0-9]/.test(w)) && (words.length >= 2 || /AVS/.test(v));
+  if (name && others.every((o) => o !== undefined && o.trim() === v)) return "name, the same in every locale";
+  return "";
+}
+
+// The locale's list of scripts/i18n-same-as-en.json with the plain keys added, sorted as the check wants.
+function printPlainList(dir, l, plain) {
+  const keys = Object.keys(plain);
+  let listed = [];
+  const file = path.join(dir, "scripts", "i18n-same-as-en.json");
+  if (fs.existsSync(file)) {
+    const all = JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+    listed = all[l] || [];
+  }
+  const merged = listed.concat(keys.filter((k) => listed.indexOf(k) < 0)).sort();
+  const why = {};
+  keys.forEach((k) => (why[plain[k]] = (why[plain[k]] || 0) + 1));
+  console.log("// " + l + ": " + keys.length + " identical value(s) that are plainly not text (" +
+    (Object.keys(why).map((w) => w + " " + why[w]).join(", ") || "none") + "), added to the " + listed.length + " key(s) already listed.");
+  console.log("// After a review, replace the \"" + l + "\" list of scripts/i18n-same-as-en.json with these lines:");
+  console.log("  " + JSON.stringify(l) + ": [");
+  merged.forEach((k, i) => console.log("    " + JSON.stringify(k) + (i < merged.length - 1 ? "," : "")));
+  console.log("  ],");
+  keys.forEach((k) => console.error("  " + plain[k] + ": " + JSON.stringify(k)));
 }
 
 // ------------------------------------------------------------------ remove
@@ -700,7 +827,7 @@ else if (command === "remove") remove(dir, args);
 else {
   console.log("Usage:\n  node locale-keys.js show <key> [<key> ...]\n  node locale-keys.js find \"<text>\" [--locale en]\n" +
     "  node locale-keys.js write <values.json> [--after <key>|auto] [--dry-run]\n" +
-    "  node locale-keys.js gaps --locale <l> [--kind missing,empty|identical|extra] [--section \"<words>\"] [--all]\n" +
+    "  node locale-keys.js gaps --locale <l> [--kind missing,empty|identical|extra] [--section \"<words>\"] [--all] [--plain skip|list]\n" +
     "  node locale-keys.js remove <key> [<key> ...] [--list <file>] [--locale <l>[,<l>]] [--force] [--dry-run]\n" +
     "Options: --client <path to Client>");
   process.exit(command ? 1 : 0);

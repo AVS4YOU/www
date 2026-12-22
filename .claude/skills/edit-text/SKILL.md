@@ -77,14 +77,18 @@ node .claude/skills/edit-text/scripts/locale-keys.js write <values.json> --after
 - `--after auto` places each missing key after the nearest preceding `en` key that the locale
   has (or that was just inserted), so one values file fills a section with gaps in one call; a key
   that `en` does not have yet still needs an explicit `--after`.
-- Whole lines starting with `//` in a values file are comments; an empty value is refused, so an
-  unfilled template is never written.
+- Whole lines starting with `//` in a values file are comments. An empty or blank value is
+  refused, so an unfilled template is never written; the exception is a glue key whose `en` value
+  is blank on purpose (`japanTextVideoeditor` is `" "`), which gets the `en` value.
+- Copy existing keys into a values file (from `show`, `find` or a `gaps` template), never retype
+  them: some contain a non-breaking space. A key that `en` lacks but that matches an `en` key
+  except for whitespace is named, with the character that differs.
 - A locale left out of the values file is not touched, and the script lists what it left out (one
   line for the locales left out entirely, one per locale left out in part): read the list
   (`fe260bf5` changed the link in 11 locales and left `zh` with the old one).
-- `gaps --locale <l> [--kind missing,empty|identical|extra] [--section "<words>"]` prints a
-  values-file template of one locale's gaps, taken from `check-i18n.js --strict --json`;
-  `translate-locales` section 2 uses it.
+- `gaps --locale <l> [--kind missing,empty|identical|extra] [--section "<words>"]
+  [--plain skip|list]` prints a values-file template of one locale's gaps, taken from
+  `check-i18n.js --strict --json`; `translate-locales` sections 2 and 3 use it.
 - `remove <key> ... [--list <file>] [--locale <l>[,<l>]] [--dry-run]` deletes key lines (all 12
   locales unless `--locale`); it refuses section markers and keys the code uses, unless `--force`.
   Then `--update-baseline` as `translations.md` says.
