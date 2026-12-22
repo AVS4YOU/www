@@ -134,12 +134,20 @@ copies `sitemap.xml` from the previous S3 bucket), `Client/url-rewrite.js` (comm
   * ...
   ```
 
-  Newest version on top; N is the previous number plus one; only the sections needed. A line
-  starts with the page file name in backticks or names the area ("Top banner of the site",
-  "products info"). Before picking N, read the top of the file on `test.teststatic` as well
-  (`git show origin/test.teststatic:Client/Changelog.md`): it can be ahead of `develop`. Build,
-  docs and repository changes a visitor cannot see get no entry. `version` in `package.json` is
-  unrelated and is not bumped.
+  Newest version on top; only the sections needed. A line starts with the page file name in
+  backticks or names the area ("Top banner of the site", "products info"). Build, docs and
+  repository changes a visitor cannot see get no entry. `version` in `package.json` is unrelated
+  and is not bumped.
+
+  **One version per production release.** A version collects every change until it is on
+  production; only then does the next change start a new one. To pick the version, after
+  `git fetch` compare the top `## 1.0.N` of `origin/test.teststatic` (it can be ahead of
+  `develop`) with the top of `origin/production.avs4you`
+  (`git show origin/<branch>:Client/Changelog.md`):
+  - the same number: that version is released, start `1.0.N+1` with today's date;
+  - `test.teststatic` is higher: that version is still open, add the lines under it and set its
+    date to today. If your branch does not have that heading yet, add it with the same number,
+    so the lines join it when the branch is merged.
 
 ## Before saying a change is done
 
