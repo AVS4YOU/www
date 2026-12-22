@@ -186,6 +186,104 @@ Structural errors are never in the baseline. The locale files have no
 duplicate keys now and the default mode exits 0; a key added twice to a file
 (the second text silently wins) or a broken file fails the check at once.
 
+## Pull request check
+
+[`.github/workflows/pull-request-check.yml`](../.github/workflows/pull-request-check.yml)
+runs on every pull request into `develop`, `test.teststatic`, `production.avs4you` and
+`master`, and again on every push to it. It shows as three checks on the pull request:
+
+| Check | What it runs | Fails when |
+| --- | --- | --- |
+| **Translations** | `node scripts/check-i18n.js` in `Client/` | the translation check above reports a new error |
+| **Branch review** | `node .claude/skills/review-branch/scripts/review-branch.js origin/<base branch>` | the review prints a **BLOCK**. Remarks and notes only inform |
+| **Build** | `yarn install --frozen-lockfile` and `yarn build` in `Client/` on the Node version of `.nvmrc`, then a count of the HTML files | the install or the build fails, or `public/` has fewer HTML files than 12 times the page files in `src/pages` (one per locale; adding or removing a page moves the floor) |
+
+The workflow only reads the repository: it has no secrets, never pushes, never uploads
+the site and does not touch `.jenkins/`. Deploy is still Jenkins, by push.
+
+### Read a red result
+
+- Click **Details** next to the failed check on the pull request.
+- **Translations**: the log is the table of `check-i18n.js` ("Check the translations"
+  above); fix the errors it lists under "new errors".
+- **Branch review**: the blocks are shown as red lines on the check, and the whole review is
+  on the **Summary** page of the run (left side, above the jobs): BLOCKS, REMARKS, NOTES, what
+  was not checked. How to fix each tag: `.claude/skills/review-branch/SKILL.md`, section 2.
+  The review looks at what the merge into the base branch would produce, so it counts the
+  merge as one extra "merge(s)" and names the head `HEAD`.
+- **Build**: the log of the step that failed (`Install`, `Build the site` or
+  `Check the result`); the Summary lists the times and the sizes.
+- A pull request that has merge conflicts gets no checks at all until the conflicts are
+  resolved: GitHub does not start the workflow without a merge to test.
+
+### Run the same checks before you push
+
+```sh
+cd Client
+node scripts/check-i18n.js                      # Translations
+cd ..
+git fetch
+node .claude/skills/review-branch/scripts/review-branch.js origin/test.teststatic   # Branch review: use the base of your pull request
+cd Client
+yarn install --frozen-lockfile && yarn build    # Build, on the pinned Node (see Requirements)
+```
+
+### A pull request whose point is a protected file
+
+The review blocks changes to files that are only changed on request (`Client/yarn.lock`,
+`Client/package.json` dependencies and `engines`, `Client/.nvmrc`, `.jenkins/`,
+`Server/Web.config`) and files over 10 MB. When that is what the pull request is for, a
+person with triage access or more (not the author of a fork) adds one of these **labels** to
+the pull request, and the check runs again by itself:
+
+| Label | Lets through (only these paths) | Typical pull request |
+| --- | --- | --- |
+| `allow-dependencies` | `Client/yarn.lock`, `Client/package.json` | a dependency update, including Dependabot's |
+| `allow-node-version` | `Client/.nvmrc`, `Client/package.json` | a Node upgrade |
+| `allow-deploy-pipeline` | `.jenkins/` | a change to the deploy pipeline |
+| `allow-server-config` | `Server/Web.config` | a change to the forms server config |
+| `allow-large-files` | files over 10 MB under `Client/static/` and `Client/src/images/` | a large video or image the owner agreed to |
+
+The finding turns from a block into a note on the Summary, with the label named. Nothing
+else is relaxed: secrets, build output, translations, the changelog and AI attribution in
+commits still block. The label is no review: someone still has to approve the pull request.
+Add the label first and push after; if you add it to a run that is already red, do not use
+"Re-run jobs" (it replays the old labels), push or remove and add the label again.
+
+### Pull requests between long-lived branches
+
+A pull request whose head is `develop`, `master`, `test.teststatic`, `test.new` or
+`production.avs4you` of this repository (`test.teststatic` into `production.avs4you`,
+`production.avs4you` into `develop`) carries commits that were reviewed when they entered
+the branch. Messages and changelog lines of old commits cannot be fixed, and the changelog
+rule is about one new version, not a promotion. So here the review runs with
+`--skip commits,changelog` and all labels at once: protected files are listed as notes, and
+everything that describes the tree (secrets, build output, file names, translations,
+large files) still blocks. The translations and the build run in full. A branch from a fork
+that is merely named like a long-lived branch gets no such treatment.
+
+### What it runs on
+
+Hosted `ubuntu-24.04` runners, Node and the Yarn download cache from `actions/setup-node`.
+The cache is keyed by `Client/yarn.lock` and, because the workflow runs only on pull
+requests, is shared only between the runs of one pull request.
+Measured for this repository in Docker (`node:14.21.3`, limited to 4 CPUs, the size of a runner
+of a public repository: 4 CPUs, 16 GB RAM, 14 GB disk): `yarn install` 2.4 minutes and
+`yarn build` 10.2 minutes, about 13 minutes for the whole Build check. It uses about 5.5 GB of
+disk (`public/` 2.0 GB, `node_modules/` 0.9 GB, `.cache/` 0.2 GB, the Yarn cache 0.65 GB, the
+sources the rest) and about 6 GB of memory at its peak. A private repository gets 2 CPUs and
+8 GB, where the build would take roughly twice as long. The job stops after 30 minutes. The
+Summary page of every run lists the real times and sizes.
+
+### Once, by people with admin rights on GitHub
+
+- Settings, Actions: Actions are enabled; "Require approval for first-time contributors" (or
+  for all outside collaborators) is on, because the build runs the code of the pull request.
+- Settings, Branches (or Rules): for `develop`, `test.teststatic`, `production.avs4you` and
+  `master` require the status checks `Translations`, `Branch review` and `Build` before merging,
+  and at least one approval.
+- Create the five labels of the table above.
+
 ## Deploy
 
 Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and

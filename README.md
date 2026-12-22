@@ -25,6 +25,9 @@ yarn build                        # static site into Client/public/, about 2.5 m
 [`Client/README.md`](Client/README.md) has the details: how to switch Node
 versions, what the build produces, the expected warnings and how deploy works.
 
+Every pull request is checked automatically (translations, branch review, build); see
+[Pull request check](Client/README.md#pull-request-check).
+
 ## License
 
 [GNU AGPL v3](LICENSE).
