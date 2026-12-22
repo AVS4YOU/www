@@ -32,7 +32,6 @@ module.exports = {
         configFile: 'robots-txt.config.js'
       }
     },
-    `gatsby-plugin-client-side-redirect`, 
     `gatsby-plugin-sharp`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-react-helmet`,

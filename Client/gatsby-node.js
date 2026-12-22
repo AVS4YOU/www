@@ -99,7 +99,7 @@ const defaultLocales = { value: "en", text: "English" };
 
 exports.onCreatePage = async props => {
 
-  const { page, actions: { createPage, deletePage, createRedirect } } = props;
+  const { page, actions: { createPage, deletePage } } = props;
 
   deletePage(page);
 
