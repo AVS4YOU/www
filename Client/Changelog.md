@@ -7,6 +7,7 @@
 * Translations: 35 missing PT texts of the AI plugins blocks (AVS Video Editor and AVS Video Converter pages)
 * `avs-video-screen-recorder.aspx`: 45 PT texts that were shown in English are translated
 * Translations: 47 PT texts that were shown in English are translated on the landing and special offer pages (`video-editor.aspx`, `avs-special-offer.aspx`)
+* Translations: missing texts are added and texts that were shown in English are translated: DA 262, KO 256, NL 259, PL 244, ES 129, JP 110, ZH 963, IT 76, FR 47, DE 31 texts
 
 ## 1.0.127 (10.12.2026)
 ### New
