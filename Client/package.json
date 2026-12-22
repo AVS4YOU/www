@@ -12,6 +12,17 @@
   "engines": {
     "node": ">=14.15.0 <15.0.0 || 16.x"
   },
+  "browserslist": [
+    "chrome >= 49",
+    "edge >= 18",
+    "firefox >= 77",
+    "ie >= 11",
+    "ios_saf >= 11.3",
+    "opera >= 68",
+    "safari >= 13",
+    "samsung >= 11.1",
+    "op_mini all"
+  ],
   "dependencies": {
     "@fontsource/montserrat": "^5.1.0",
     "babel-plugin-styled-components": "^1.10.6",
