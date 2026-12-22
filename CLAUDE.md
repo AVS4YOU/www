@@ -67,8 +67,9 @@ not see a changed `common.json` until it is restarted.
   message. Props: `title`, `metaDescription`, `metaKeywords`, `className`, `headerIsDisabled`,
   `footerIsDisabled`, `isTinyFooter`, `plNewsIsDisabled` (hides the top and side banners),
   `customBackgroundColor`, `isTransparentHeader`, `getDevice`, `installerAutoSelectIsDisabled`.
-  Many pages pass an empty `title` or `metaDescription`; a new or edited page must not
-  (`.claude/rules/pages.md`).
+  No page passes an empty `title` or `metaDescription` any more, and a new or edited page must not
+  (`.claude/rules/pages.md`). The texts added in December 2026 are the keys ending in `MetaTitle` and
+  `MetaDescription` in the block "PAGE META TITLES AND DESCRIPTIONS" at the end of each locale file.
 - **Links between pages** use `src/components/link` (`import Link from "../components/link"`),
   which adds the locale prefix: write `to="/downloads.aspx"`, never `/de/...`.
 - **Styles.** Two systems: LESS files in `src/styles/` imported by the page (31 pages), and
