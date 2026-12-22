@@ -90,7 +90,7 @@ not see a changed `common.json` until it is restarted.
 | Pads files (XML for download portals) | `Client/static/pads/`, listed on `padfiles.aspx`; updated with `products-info.js` on a release |
 | Top banner of every page | `layout.js`: `SHOW_ADVENT_BANNER` (on), `SHOW_BLACK_FRIDAY` (off; the wheel is `src/components/black-friday`) |
 | Halloween side banner | `src/components/halloween-side-banner`, rendered by `layout.js` on every page, hidden only by `display: none` in its style |
-| Store links and coupons | Hard-coded `store.avs4you.com/order/checkout.php?...&COUPON=...` URLs in pages, `layout.js` (`halloweenBannerLinks`), `black-friday/prizes.js`, and in locale values (14 in `en`) |
+| Store links and coupons | Hard-coded `store.avs4you.com/order/checkout.php?...&COUPON=...` URLs in pages, `layout.js` (`halloweenBannerLinks`), `black-friday/prizes.js`, and in locale values (14 store links in `en`, 10 of them with a coupon) |
 | Prices | Locale values, per locale (`register.aspx` shows the key `"$69/00"`, whose `en` value is `$149.00`) |
 | API address and public reCAPTCHA key of the forms | `Client/static/static-data.js` |
 | robots.txt | Generated from `Client/robots-txt.config.js` by `gatsby-plugin-robots-txt` |
