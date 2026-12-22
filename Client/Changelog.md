@@ -1,6 +1,9 @@
 # Changelog
 
 ## 1.0.129 (22.12.2026)
+### New
+* `sitemap.xml` is made when the site is built: every page in all 12 languages with its language alternates (hreflang), without the 404 pages and the pages that `robots.txt` disallows (624 URLs today); it replaces the file the deploy copied from the previous version of the site, which also listed `/blog/` and `/guides/` addresses that this site does not build
+
 ### Fixes
 * Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
 * Translations: 38 missing PT texts of the Affiliates, Privacy Policy and Installed pages
@@ -20,6 +23,9 @@
 * `robots.txt`: the Chinese (`/zh/`) copies of `advent-calendar.aspx`, `mov-video-editor.aspx`, `powerful-video-maker.aspx`, `precise-video-cutting-tools.aspx`, `installed.aspx` and `summer-sale.aspx` are disallowed like the copies in the other languages
 * `robots.txt`: the Disallow lines of the 11 non-English locales start with a slash (`/de/summer-sale.aspx` instead of `de/summer-sale.aspx`), the only form robots.txt allows
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `uninstall-offer.aspx` and the seven `installed*.aspx` pages: meta description in all 12 languages (it was empty)
+
+### Removed
+* `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
 
 ## 1.0.127 (10.12.2026)
 ### New

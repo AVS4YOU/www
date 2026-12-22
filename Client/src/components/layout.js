@@ -28,6 +28,7 @@ import {XClose} from "../images/icons/xClose";
 import { Trans } from 'react-i18next';
 import AdventBannerGift from "../images/advent-calendar/2026/days/day-1.svg";
 import AdventBannerSanta from "../images/advent-calendar/2026/days/day-24.svg";
+import { getPageUrl } from "../page-url";
 
 // Advent Calendar 2026 banner on top of every page.
 const SHOW_ADVENT_BANNER = true;
@@ -1052,7 +1053,7 @@ class Layout extends React.PureComponent {
 
     // Address of this page in a locale: the same one for the canonical link and the hreflang links
     getPageUrl(locale) {
-        return this.props.pageContext.siteUrl + "/" + (locale === "en" ? "" : locale + "/") + this.pageName;
+        return getPageUrl(this.props.pageContext.siteUrl, locale, this.props.pageContext.originalPath);
     }
 
     render() {

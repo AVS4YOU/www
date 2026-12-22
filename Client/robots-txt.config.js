@@ -1,3 +1,6 @@
+// The site address comes from siteMetadata.siteUrl of gatsby-config.js only
+const { siteUrl } = require('./gatsby-config').siteMetadata;
+
 const userAgentID = ['Googlebot', 'Yandex', '*'];
 const langID = ['en', 'da', 'de', 'es', 'fr', 'it', 'jp', 'ko', 'nl', 'pl', 'pt', 'zh'];
 const disFolderId = ['/*?', '/static', '/page-data'];
@@ -25,8 +28,8 @@ for(let i = 0; i < langID.length; i++){
 }
 
 module.exports = {
-    host: 'https://www.avs4you.com',
-    sitemap: 'https://www.avs4you.com/sitemap.xml',
+    host: siteUrl,
+    sitemap: `${siteUrl}/sitemap.xml`,
     policy: [{ userAgent: userAgentID[2], disallow: [...policeDisallow] }],
 };
 

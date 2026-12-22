@@ -100,9 +100,14 @@ not see a changed `common.json` until it is restarted.
 Seasonal banners: switch them with a constant like `SHOW_BLACK_FRIDAY`, not with
 `display: none` (a hidden component still renders and its images still ship).
 
+`sitemap.xml` is written by the build, in `onPostBuild` of `gatsby-node.js`: every page in every
+locale with its hreflang links, without the 404 pages and the paths `robots-txt.config.js`
+disallows, so a new page reaches it by itself. The deploy copies the old bucket's `sitemap.xml`
+only when the build made none (`copy_sitemap` in `.jenkins/deploy.sh`). It covers the pages of this
+site only: the `/blog/` and `/guides/` addresses are not built here.
+
 Not used by the build, so editing them changes nothing on the site: `Client/robots.txt`,
-`Client/sitemap.xml`, `Client/sitemap-xml.config.js` (no sitemap plugin is installed; the deploy
-copies `sitemap.xml` from the previous S3 bucket), `Client/url-rewrite.js` (commented out).
+`Client/url-rewrite.js` (commented out).
 
 ## Branches and deploy
 
