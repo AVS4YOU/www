@@ -27,7 +27,9 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 | `Server/` | A separate ASP.NET Web API (.NET Framework 4.8) for the site forms; not part of the site build |
 | `.jenkins/` | Deploy pipeline: builds `Client/` and publishes it to S3 + CloudFront |
 
-There are no tests, no lint script and no CI checks. `yarn develop` prints Gatsby's built-in
+There are no tests and no lint script; the only CI check is the pull request workflow
+`.github/workflows/pull-request-check.yml` (`Client/README.md`, "Pull request check").
+`yarn develop` prints Gatsby's built-in
 ESLint warnings; do not add new ones.
 
 ## Commands
