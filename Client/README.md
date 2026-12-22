@@ -168,6 +168,20 @@ the report tells you which baselined entries are already fixed. Do not add
 entries by hand. `--update-baseline --locale de` rewrites only that locale.
 `--strict` ignores the file.
 
+**Values that stay English on purpose.** The warning "identical to English"
+would repeat forever for product names, format lists or reviewers' names.
+[`scripts/i18n-same-as-en.json`](scripts/i18n-same-as-en.json) lists, per
+locale, the keys whose value was reviewed and is meant to equal English; a
+listed key is not reported as identical, and the table shows how many were
+accepted. The file is edited by hand, one sorted array per locale
+(`{"zh": ["AVS4YOU", "Windows 11/10"], ...}`); the script never writes it.
+An entry that no longer fits (the key is gone, or the value is not identical
+any more) is a warning, a malformed file (unsorted, a key twice, an unknown
+locale) is a structural error. To review a locale, run
+`node scripts/check-i18n.js --list-identical --locale zh`: it prints, in the
+order of `en`, the identical values that are not yet listed, one
+`"key"  =  "value"` per line (`--json` for a machine-readable list).
+
 Structural errors are never in the baseline. The locale files have no
 duplicate keys now and the default mode exits 0; a key added twice to a file
 (the second text silently wins) or a broken file fails the check at once.

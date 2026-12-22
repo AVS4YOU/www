@@ -16,6 +16,8 @@ const LOCALE_FILE = 'common.json';
 const REFERENCE = 'en';
 const BASELINE_FILE = path.join(__dirname, 'i18n-baseline.json');
 const BASELINE_NAME = 'scripts/i18n-baseline.json';
+const SAME_FILE = path.join(__dirname, 'i18n-same-as-en.json');
+const SAME_NAME = 'scripts/i18n-same-as-en.json';
 const CODE_DIRS = ['src', 'static'];
 const CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.html', '.htm', '.json']);
 const SKIP_DIRS = new Set(['node_modules', '.cache', 'public', '.git']);
@@ -40,6 +42,8 @@ Options:
   --strict           ignore the baseline: every problem fails the check
   --update-baseline  rewrite ${BASELINE_NAME} from the current problems
   --json             machine-readable report on stdout
+  --list-identical   with one --locale: print the values identical to en that are not yet in
+                     ${SAME_NAME}, in the order of en, for review (nothing is written)
   --verbose          also list baselined problems and every warning (default: the first ${WARN_LIMIT})
   --help             this text
 
@@ -49,13 +53,14 @@ baselined), 2 = bad usage or the script itself failed.`;
 // ---------------------------------------------------------------- command line
 
 function parseArgs(argv) {
-  const opts = { locales: null, strict: false, update: false, json: false, verbose: false, help: false };
+  const opts = { locales: null, strict: false, update: false, json: false, verbose: false, help: false, listIdentical: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--strict') opts.strict = true;
     else if (a === '--update-baseline') opts.update = true;
     else if (a === '--json') opts.json = true;
     else if (a === '--verbose') opts.verbose = true;
+    else if (a === '--list-identical') opts.listIdentical = true;
     else if (a === '--help' || a === '-h') opts.help = true;
     else if (a === '--locale' || a.indexOf('--locale=') === 0) {
       let v = a === '--locale' ? argv[++i] : a.slice('--locale='.length);
@@ -64,6 +69,9 @@ function parseArgs(argv) {
     } else throw new Error('unknown option: ' + a);
   }
   if (opts.strict && opts.update) throw new Error('--strict and --update-baseline cannot be combined');
+  if (opts.listIdentical && (opts.update || !opts.locales || opts.locales.length !== 1 || opts.locales[0] === REFERENCE)) {
+    throw new Error('--list-identical needs exactly one locale other than ' + REFERENCE + ', e.g. --list-identical --locale zh (and cannot be combined with --update-baseline)');
+  }
   return opts;
 }
 
@@ -366,6 +374,50 @@ function compare(locale, entries, ref) {
   return p;
 }
 
+// ------------------------------------------------------------------ reviewed "same as English" list
+
+// scripts/i18n-same-as-en.json: { "<locale>": ["key", ...], ... }, each list sorted. The keys are values
+// that were reviewed and are meant to stay identical to English. Edited by people, never written by this script.
+function loadSameAsEn(locales) {
+  const res = { exists: false, lists: {}, structural: [] };
+  const fail = (message, line) => res.structural.push({ locale: null, file: SAME_NAME, type: 'same-as-en', message: message, line: line });
+  if (!fs.existsSync(SAME_FILE)) return res;
+  res.exists = true;
+  let text;
+  try {
+    text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(fs.readFileSync(SAME_FILE));
+  } catch (e) {
+    fail('not valid UTF-8');
+    return res;
+  }
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    fail('invalid JSON: ' + e.message);
+    return res;
+  }
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+    fail('must be an object {"<locale>": ["key", ...]}');
+    return res;
+  }
+  findDuplicateKeys(text).forEach((d) => fail('locale ' + JSON.stringify(d.key) + ' is listed twice (lines ' + d.lines.join(', ') + ')'));
+  Object.keys(data).forEach((locale) => {
+    const list = data[locale];
+    if (locale === REFERENCE) return fail('"' + REFERENCE + '" is the reference and cannot have a list');
+    if (locales.indexOf(locale) === -1) return fail('unknown locale ' + JSON.stringify(locale) + ' (folders in src/locales: ' + locales.join(', ') + ')');
+    if (!Array.isArray(list) || list.some((k) => typeof k !== 'string')) return fail(locale + ': must be an array of strings');
+    const seen = new Set();
+    list.forEach((k, i) => {
+      if (seen.has(k)) fail(locale + ': key listed twice: ' + JSON.stringify(k));
+      seen.add(k);
+      if (i > 0 && !(list[i - 1] < k) && list[i - 1] !== k) fail(locale + ': list is not sorted at ' + JSON.stringify(k) + ' (after ' + JSON.stringify(list[i - 1]) + ')');
+    });
+    res.lists[locale] = list;
+  });
+  return res;
+}
+
 // ------------------------------------------------------------------ baseline
 
 function loadBaseline() {
@@ -414,7 +466,7 @@ function writeBaseline(report, previous) {
 
 // ------------------------------------------------------------------ report
 
-function buildReport(opts, locales, baseline) {
+function buildReport(opts, locales, baseline, same) {
   const files = locales.map(readLocale);
   const byLocale = new Map(files.map((f) => [f.locale, f]));
   const refFile = byLocale.get(REFERENCE);
@@ -427,11 +479,12 @@ function buildReport(opts, locales, baseline) {
   const useBaseline = !opts.strict;
   const code = scanCode();
   const ref = refFile && refFile.entries;
+  same.structural.forEach((s) => structural.push(s));
   const report = { locales: [], structural: structural, warnings: {}, code: { files: code.fileCount }, ok: true };
 
   selected.forEach((locale) => {
     const f = byLocale.get(locale);
-    const r = { locale: locale, file: f.file, checked: false, keys: f.entries ? f.entries.size : 0, structural: f.structural.length, problems: {}, baselined: {}, stale: {}, newCount: 0, baselinedCount: 0, identical: [], detail: {} };
+    const r = { locale: locale, file: f.file, checked: false, keys: f.entries ? f.entries.size : 0, structural: f.structural.length, problems: {}, baselined: {}, stale: {}, newCount: 0, baselinedCount: 0, identical: [], accepted: [], staleAccepted: [], detail: {} };
     ERROR_TYPES.forEach((t) => {
       r.problems[t] = [];
       r.baselined[t] = [];
@@ -449,7 +502,17 @@ function buildReport(opts, locales, baseline) {
         r.newCount += p[t].length - r.baselined[t].length;
         r.baselinedCount += r.baselined[t].length;
       });
-      r.identical = p.identical;
+      const listed = new Set(same.lists[locale] || []);
+      r.identical = p.identical.filter((k) => !listed.has(k));
+      r.accepted = p.identical.filter((k) => listed.has(k));
+      (same.lists[locale] || []).forEach((k) => {
+        let reason = null;
+        if (isMarker(k)) reason = 'section marker, not a translation';
+        else if (!ref.has(k)) reason = 'key is not in ' + REFERENCE + ' any more';
+        else if (!f.entries.has(k)) reason = 'key is not in ' + locale + ' any more';
+        else if (f.entries.get(k).trim() !== ref.get(k).trim()) reason = 'value is no longer identical to ' + REFERENCE;
+        if (reason) r.staleAccepted.push({ key: k, reason: reason });
+      });
       r.detail = p.detail;
     }
     report.locales.push(r);
@@ -511,17 +574,17 @@ function printHuman(report, opts, baseline) {
     out.push('');
   }
 
-  const rows = [['locale', 'keys', 'struct', 'missing', 'extra', 'empty', 'placeh.', 'tags', 'identical', 'new', 'baselined']];
+  const rows = [['locale', 'keys', 'struct', 'missing', 'extra', 'empty', 'placeh.', 'tags', 'identical', 'accepted', 'new', 'baselined']];
   report.locales.forEach((r) => {
     if (!r.checked) {
-      rows.push([r.locale, '-', r.structural, 'not checked', '', '', '', '', '', '', '']);
+      rows.push([r.locale, '-', r.structural, 'not checked', '', '', '', '', '', '', '', '']);
       return;
     }
-    rows.push([r.locale, r.keys, r.structural, r.problems.missing.length, r.problems.extra.length, r.problems.empty.length, r.problems.placeholders.length, r.problems.tags.length, r.identical.length, r.newCount, strict ? '-' : r.baselinedCount]);
+    rows.push([r.locale, r.keys, r.structural, r.problems.missing.length, r.problems.extra.length, r.problems.empty.length, r.problems.placeholders.length, r.problems.tags.length, r.identical.length, r.accepted.length, r.newCount, strict ? '-' : r.baselinedCount]);
   });
   out.push(table(rows));
   out.push('');
-  out.push('missing/extra/empty/placeh./tags are errors; "identical" (same text as en) is only a warning. "new" = errors not in the baseline.');
+  out.push('missing/extra/empty/placeh./tags are errors; "identical" (same text as en) is only a warning; "accepted" = identical values listed as intended in ' + SAME_NAME + ' (not counted in "identical"). "new" = errors not in the baseline.');
   out.push('');
 
   report.locales.forEach((r) => {
@@ -569,6 +632,9 @@ function printHuman(report, opts, baseline) {
   report.locales.forEach((r) => {
     if (r.checked && r.locale !== REFERENCE) list(r.locale + ': values identical to ' + REFERENCE, r.identical, (k) => JSON.stringify(trunc(k, 100)));
   });
+  report.locales.forEach((r) => {
+    if (r.staleAccepted.length) list(r.locale + ': stale entries in ' + SAME_NAME + ' (remove them)', r.staleAccepted, (x) => JSON.stringify(trunc(x.key, 100)) + '  [' + x.reason + ']');
+  });
   out.push('');
 
   const newTotal = report.locales.reduce((s, r) => s + r.newCount, 0);
@@ -578,7 +644,7 @@ function printHuman(report, opts, baseline) {
   console.log(out.join('\n'));
 }
 
-function jsonReport(report, opts, baseline, ref) {
+function jsonReport(report, opts, baseline, ref, same) {
   const out = {
     reference: REFERENCE,
     strict: opts.strict,
@@ -590,13 +656,16 @@ function jsonReport(report, opts, baseline, ref) {
     warnings: {
       unreferencedKeys: report.warnings.unreferenced,
       keysUsedInCodeMissingFromReference: report.warnings.missingFromEn,
+      staleSameAsEn: [],
     },
+    sameAsEnFile: same.exists ? SAME_NAME : null,
   };
   report.locales.forEach((r) => {
-    const counts = { checked: r.checked, keys: r.keys, structural: r.structural, identical: r.identical.length, new: r.newCount, baselined: r.baselinedCount };
+    const counts = { checked: r.checked, keys: r.keys, structural: r.structural, identical: r.identical.length, accepted: r.accepted.length, new: r.newCount, baselined: r.baselinedCount };
     ERROR_TYPES.forEach((t) => (counts[t] = r.problems[t].length));
     out.summary[r.locale] = counts;
-    const loc = { identical: r.identical };
+    const loc = { identical: r.identical, acceptedIdentical: r.accepted, staleSameAsEn: r.staleAccepted };
+    r.staleAccepted.forEach((x) => out.warnings.staleSameAsEn.push({ locale: r.locale, key: x.key, reason: x.reason }));
     ERROR_TYPES.forEach((t) => {
       const known = new Set(r.baselined[t]);
       loc[t] = r.problems[t].map((k) => {
@@ -637,7 +706,8 @@ function main() {
       if (unknown.length) throw new Error('unknown locale: ' + unknown.join(', ') + ' (available: ' + locales.join(', ') + ')');
     }
     const baseline = loadBaseline();
-    const report = buildReport(opts, locales, baseline);
+    const same = loadSameAsEn(locales);
+    const report = buildReport(opts, locales, baseline, same);
     const refEntries = readLocale(REFERENCE).entries;
 
     if (opts.update) {
@@ -654,7 +724,28 @@ function main() {
       return 0;
     }
 
-    if (opts.json) jsonReport(report, opts, baseline, refEntries);
+    if (opts.listIdentical) {
+      const r = report.locales[0];
+      if (!r.checked || same.structural.length) {
+        console.error('check-i18n: cannot list, there are structural errors:');
+        report.structural.forEach((x) => console.error('  ' + x.file + (x.line ? ':' + x.line : '') + ': ' + x.message));
+        return 1;
+      }
+      const wanted = new Set(r.identical);
+      const items = [];
+      refEntries.forEach((v, key) => {
+        if (wanted.has(key)) items.push({ key: key, value: v });
+      });
+      if (opts.json) console.log(JSON.stringify({ locale: r.locale, file: SAME_NAME, identical: items }, null, 2));
+      else {
+        items.forEach((x) => console.log(JSON.stringify(x.key) + '  =  ' + JSON.stringify(x.value)));
+        console.error(items.length + ' value(s) of ' + r.locale + ' are identical to ' + REFERENCE + ' and not in ' + SAME_NAME + ' (shown in the order of ' + REFERENCE + ').');
+        console.error('To accept the ones that should stay English, add their keys to the "' + r.locale + '" list in that file; the list must be sorted.');
+      }
+      return 0;
+    }
+
+    if (opts.json) jsonReport(report, opts, baseline, refEntries, same);
     else printHuman(report, opts, baseline);
     return report.ok ? 0 : 1;
   } catch (e) {
