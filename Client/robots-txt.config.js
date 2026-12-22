@@ -17,7 +17,7 @@ policeDisallow.push(...disFolderId);
 for(let i = 0; i < langID.length; i++){
     for(let j = 0; j < pageID.length; j++){
         if(i !== 0){
-            policeDisallow.push(langID[i] + pageID[j]);
+            policeDisallow.push('/' + langID[i] + pageID[j]);
         } else{
             policeDisallow.push(pageID[j]);
         }
