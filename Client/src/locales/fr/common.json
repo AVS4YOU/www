@@ -1857,5 +1857,14 @@
   "advent26Day23Text": "Déballez une surprise de Noël : <0>économisez 55%</0> sur l'abonnement illimité d'AVS4YOU ! Dépêchez-vous, cette offre n'est valable qu'aujourd'hui.",
   "advent26Day24Title": "À une <1>année 2027 créative !</1>",
   "advent26Day24Text": "AVS4YOU vous souhaite une année pleine d'idées brillantes, de vidéos époustouflantes, de son parfait et de découvertes créatives passionnantes. <0>Faites de 2027 l'année de vos expériences avec l'IA :</0> explorez de nouvelles possibilités, testez des idées inédites et laissez s'épanouir votre créativité ! <br/>Exclusif : <0>-55%</0> sur l'abonnement <0>illimité</0> d'AVS4YOU",
-  "advent26Greeting": "Joyeux Noël et bonne année !"
+  "advent26Greeting": "Joyeux Noël et bonne année !",
+  "*****************************PAGE META TITLES AND DESCRIPTIONS********************************": "*****************************PAGE META TITLES AND DESCRIPTIONS********************************",
+  "notFoundMetaTitle": "Page introuvable - AVS4YOU",
+  "notFoundMetaDescription": "La page que vous cherchez est introuvable sur AVS4YOU. Elle a peut-être été supprimée ou n'a jamais existé. Rendez-vous sur la page d'accueil pour découvrir nos logiciels multimédias.",
+  "moneybackMetaTitle": "Garantie de remboursement de 30 jours - AVS4YOU",
+  "moneybackMetaDescription": "Garantie de remboursement de 30 jours d'AVS4YOU : si vous n'êtes pas satisfait du logiciel acheté sur notre site, vous pouvez être remboursé dans un délai de 30 jours.",
+  "privacyMetaTitle": "Politique de confidentialité - AVS4YOU",
+  "privacyMetaDescription": "Lisez la Politique de confidentialité d'AVS4YOU : elle explique comment le site et les logiciels AVS4YOU collectent et traitent vos données personnelles, et sur quelle base.",
+  "supportMetaDescription": "Assistance AVS4YOU : trouvez des réponses sur les licences, les conditions d'utilisation, l'achat et la récupération d'une clé perdue, ou envoyez votre question à l'équipe d'assistance via le formulaire.",
+  "upgradeNowMetaDescription": "Passez à la version complète d'AVS4YOU et accédez à tous les programmes AVS4YOU, dont Video Converter, Video Editor et Audio Editor."
 }

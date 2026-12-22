@@ -663,8 +663,8 @@ render(){
         className="moneyback" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title=""
-        metaDescription=""
+        title={this.props.t("moneybackMetaTitle")}
+        metaDescription={this.props.t("moneybackMetaDescription")}
         metaKeywords=""
       >
         <div className="header">

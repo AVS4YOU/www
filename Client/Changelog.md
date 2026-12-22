@@ -11,6 +11,8 @@
 * Footer: the "Follow Us:" label above the social network icons is shown again in every language (it was empty)
 * `partners.aspx`: the heading above the form is shown again and the meta description is no longer cut at the colon
 * `upgrade-now.aspx`, `support.aspx`: the page title and three texts of `upgrade-now.aspx` are shown translated instead of in English
+* The 404 page, `moneyback.aspx` and `privacy.aspx` have a page title and a meta description in all 12 languages (both were empty, so the browser tab and search results showed no title)
+* `support.aspx`, `upgrade-now.aspx`: the meta description is added in all 12 languages (it was empty)
 
 ## 1.0.127 (10.12.2026)
 ### New

@@ -181,7 +181,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title={this.props.t("AVS4YOU is the home of ultimate multimedia editing family. Learn more about our company, its history, who we are and what we value.")}
-        metaDescription=""
+        metaDescription={this.props.t("upgradeNowMetaDescription")}
         metaKeywords=""
       >
         <div className="header">

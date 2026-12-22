@@ -14,8 +14,8 @@ render(){
         className="error-404-page" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title=""
-        metaDescription=""
+        title={this.props.t("notFoundMetaTitle")}
+        metaDescription={this.props.t("notFoundMetaDescription")}
         metaKeywords=""
       >
           <div className="bodyWrapper">

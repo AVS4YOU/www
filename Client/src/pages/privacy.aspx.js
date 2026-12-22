@@ -14,8 +14,8 @@ class Privacy extends React.PureComponent {
         className="privacy"
         pageContext={this.props.pageContext}
         t={this.props.t}
-        title=""
-        metaDescription=""
+        title={this.props.t("privacyMetaTitle")}
+        metaDescription={this.props.t("privacyMetaDescription")}
         metaKeywords=""
       >
 
