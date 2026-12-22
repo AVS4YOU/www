@@ -1,4 +1,6 @@
 const fs = require("fs");
+// The site address comes from siteMetadata.siteUrl of gatsby-config.js only
+const { siteUrl } = require("./gatsby-config").siteMetadata;
 const localesNSContent = {
   en: [
     {
@@ -77,18 +79,18 @@ nl: [
 
 
 const availableLocales = [
-  { value: "en", text: "English" },
-  { value: "de", text: "Deutsch" },
-  { value: "it", text: "Italiano" },
-  { value: "fr", text: "Français" },
-  { value: "es", text: "Español" },
-  { value: "jp", text: "日本語" },
-  { value: "pl", text: "Polski"},
-  { value: "ko", text: "한국어"},
-  { value: "da", text: "Dansk"},
-  { value: "nl", text: "Nederland"},
-  { value: "pt", text: "Português"},
-  { value: "zh", text: "中文"}
+  { value: "en", text: "English", hreflang: "en-US" },
+  { value: "de", text: "Deutsch", hreflang: "de-DE" },
+  { value: "it", text: "Italiano", hreflang: "it-IT" },
+  { value: "fr", text: "Français", hreflang: "fr-FR" },
+  { value: "es", text: "Español", hreflang: "es-ES" },
+  { value: "jp", text: "日本語", hreflang: "ja" },
+  { value: "pl", text: "Polski", hreflang: "pl-PL"},
+  { value: "ko", text: "한국어", hreflang: "ko-KR"},
+  { value: "da", text: "Dansk", hreflang: "da-DK"},
+  { value: "nl", text: "Nederland", hreflang: "nl-NL"},
+  { value: "pt", text: "Português", hreflang: "pt-BR"},
+  { value: "zh", text: "中文", hreflang: "zh"}
 ];
 
 
@@ -110,6 +112,7 @@ exports.onCreatePage = async props => {
         path: newPath,
         context: {
           availableLocales,
+          siteUrl,
           locale: value,
           routed: true,
           data: localesNSContent[value],
@@ -129,6 +132,7 @@ exports.onCreatePage = async props => {
         path: newPath,
         context: {
           availableLocales,
+          siteUrl,
           locale: value,
           routed: true,
           data: localesNSContent[value],

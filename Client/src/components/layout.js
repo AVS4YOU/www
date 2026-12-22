@@ -733,20 +733,6 @@ const SummerBannerButton = styled.img`
     }
 `
 
-const languageCodes = [
-    "en-US",
-    "de-DE",
-    "fr-FR",
-    "es-ES",
-    "it-IT",
-    "jp-JA",
-    "nl-NL",
-    "pl-PL",
-    "da-DK",
-    "pt-BR",
-    "ko-KR"
-];
-
 class Layout extends React.PureComponent {
 
     constructor(props) {
@@ -1064,6 +1050,11 @@ class Layout extends React.PureComponent {
         }
     }
 
+    // Address of this page in a locale: the same one for the canonical link and the hreflang links
+    getPageUrl(locale) {
+        return this.props.pageContext.siteUrl + "/" + (locale === "en" ? "" : locale + "/") + this.pageName;
+    }
+
     render() {
         const BlackFriday = this.state.BlackFriday;
         return (
@@ -1077,22 +1068,17 @@ class Layout extends React.PureComponent {
                     {this.props.metaDescription && <meta name="description" content={this.props.metaDescription}/>}
                     {this.props.metaKeywords && <meta name="keywords" content={this.props.metaKeywords}/>}
                     {this.props.pageContext.originalPath}
-                    <link rel="canonical"
-                          href={"https://www.avs4you.com/" + (this.props.pageContext.locale === "en" ? "" : "" + (this.props.pageContext.locale + "/")) + this.pageName}></link>
+                    <link rel="canonical" href={this.getPageUrl(this.props.pageContext.locale)}></link>
                     <link rel="preconnect" href="https://fonts.googleapis.com"></link>
                     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin></link>
 
                     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kumbh+Sans:wght@100..900&family=Montserrat:wght@100..900&family=Creepster&family=Sora:wght@700&family=Unbounded:wght@300;800&display=swap"></link>
                     <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kumbh+Sans:wght@100..900&family=Montserrat:wght@100..900&family=Creepster&family=Sora:wght@700&family=Unbounded:wght@300;800&display=swap" rel="stylesheet" media="all" onLoad="this.media='all'"></link>
                     <script src="https://secure.avangate.com/content/check_affiliate_v2.js"></script>
-                    {languageCodes.map((languageCode) => {
-                        let language = languageCode.split("-")[0];
-                        language = language === "en" ? "" : language + "/";
-                        return (
-                            <link rel="alternate" href={"https://www.avs4you.com/" + language + this.pageName}
-                                  hrefLang={languageCode}></link>
-                        )
-                    })}
+                    {this.props.pageContext.availableLocales.map(({ value, hreflang }) => (
+                        <link rel="alternate" key={hreflang} href={this.getPageUrl(value)} hrefLang={hreflang}></link>
+                    ))}
+                    <link rel="alternate" href={this.getPageUrl("en")} hrefLang="x-default"></link>
 
                     <script>
                         {`window.dataLayer = window.dataLayer || [];

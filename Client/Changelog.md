@@ -16,6 +16,7 @@
 * `mov-video-editor.aspx`, `powerful-video-maker.aspx`, `precise-video-cutting-tools.aspx`, `youtube-video-editor.aspx`, `youtube-video-editor-2.aspx`: page title and meta description in all 12 languages (the title was missing, the description empty)
 * `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-remaker-giveaway.aspx`, `video-editor.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`: meta description in all 12 languages (it was empty or missing)
 * `avs-video-screen-recorder.aspx`, `video-editing-software.aspx`: the page title is shown translated instead of in English
+* All pages: the language links in the page head (hreflang) use the valid code `ja` for Japanese instead of `jp-JA`, list the Chinese copy (`zh`) and add `x-default` (the English page); the canonical and hreflang links take the site address from one place
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `uninstall-offer.aspx` and the seven `installed*.aspx` pages: meta description in all 12 languages (it was empty)
 
 ## 1.0.127 (10.12.2026)
