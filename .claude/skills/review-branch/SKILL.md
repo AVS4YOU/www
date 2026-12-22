@@ -33,7 +33,8 @@ node .claude/skills/review-branch/scripts/review-branch.js --allow Client/yarn.l
 
 It reads git objects only (uncommitted changes are not reviewed; it says so), compares the head
 with its merge-base with the base, and prints `BLOCKS`, `REMARKS`, `NOTES`, `NOT CHECKED` and the
-checks that passed. Exit 1 when something blocks. About 5 seconds; plain Node 12 to 24.
+checks that passed. Exit 1 when something blocks. A few seconds, up to a minute on a branch of
+many commits; plain Node 12 to 24.
 
 Base: `origin/test.teststatic` for a branch that goes there (the usual way, `CLAUDE.md` "Branches
 and deploy"); `develop` when the branch will be merged into `develop` first. State the base, the

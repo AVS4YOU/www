@@ -265,6 +265,24 @@ function i18nCheck() {
         fs.writeFileSync(path.join(client, "scripts", "check-i18n.js"), script);
         const baseline = show(ref, "Client/scripts/i18n-baseline.json", true);
         if (baseline) fs.writeFileSync(path.join(client, "scripts", "i18n-baseline.json"), baseline);
+        const same = show(ref, "Client/scripts/i18n-same-as-en.json", true);
+        if (same) fs.writeFileSync(path.join(client, "scripts", "i18n-same-as-en.json"), same);
+        // The check decides by the code which keys are used (a blank English value is an error
+        // only when no code uses the key), so the code files of the ref go next to the locales.
+        const code = (tryGit(["ls-tree", "-r", "--name-only", ref, "--", "Client/src", "Client/static"]) || "")
+          .split("\n").filter((f) => /\.(jsx?|tsx?|mjs|html?)$/i.test(f) && !/^Client\/src\/locales\//.test(f));
+        if (code.length) {
+          const tar = tryGit(["archive", "--format=tar", ref, "--"].concat(code), true);
+          const x = tar ? cp.spawnSync("tar", ["-x", "-f", "-"], { cwd: path.join(tmp, side), input: tar, maxBuffer: 256 * MB }) : null;
+          if (!x || x.status !== 0) {
+            code.forEach((f) => {
+              const buf = show(ref, f, true);
+              if (!buf) return;
+              fs.mkdirSync(path.dirname(path.join(tmp, side, f)), { recursive: true });
+              fs.writeFileSync(path.join(tmp, side, f), buf);
+            });
+          }
+        }
         const list = tryGit(["ls-tree", "--name-only", ref + ":Client/src/locales"]) || "";
         list.split("\n").filter(Boolean).forEach((l) => {
           const buf = show(ref, "Client/src/locales/" + l + "/common.json", true);
