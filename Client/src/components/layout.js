@@ -8,21 +8,18 @@ import Footer from "./footer";
 import {TinyFooter} from "./footer/tinyFooter";
 import {PageContext} from '../context/page-context';
 import {Helmet} from "react-helmet";
-import {withPrefix, Link} from "gatsby";
+import {withPrefix} from "gatsby";
 import Cookies from 'universal-cookie';
 import CookieMessage from "../components/cookie-message";
 import CookieConsent, {getCookieConsentValue} from "react-cookie-consent";
 import CustomLink from '../components/link';
 import HalloweenSideBanner from "../components/halloween-side-banner";
-import Text from "../components/text";
 import {detectInstallerType, getInstallerLink} from "./download-links";
 
 import PlAVSbgLeft from "../images/pl/pl-bg-left.svg";
 import PlAVSbgRight from "../images/pl/pl-bg-right.svg";
 import PlAVSbg from "../images/pl/pl-bg_en.svg";
 import bannerAVSbg from "../images/pl/bg_banner.png";
-import bannerImg from '../images/pl/img_banner.png'
-import bannerButton from '../images/pl/button_banner.svg'
 import banner from '../images/banner.png'
 import {XClose} from "../images/icons/xClose";
 import { Trans } from 'react-i18next';
@@ -402,341 +399,6 @@ const BannerImg = styled.img`
     margin-bottom: -3px;
 `
 
-const SummerBannerWrapper = styled.div`
-  position: fixed;
-  z-index: 9;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  height: max-content;
-  top: 50%;
-  transform: translateY(-50%);
-
-  > div {
-    max-width: 231px;
-    max-height: 572px;
-    position: relative;
-  }
-
-  @media screen and (max-width: 1023px) {
-    > div {
-        display: none;
-    }
-}
-`
-
-const SummerBannerPaddingBox = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 13px 20px 40px 20px;
-  background-image: url(${bannerAVSbg});
-  max-width: 231px;
-  max-height: 572px;
-`
-
-const SummerBannerWrapperContent = styled.div`
-  background: #FFF;
-  box-shadow: 0 4px 9px 0 rgba(0, 0, 0, 0.25);
-  display: flex;
-  flex-direction: column;
-  max-width: 387px;
-  width: 100%;
-  font-family: "Open Sans", sans-serif;
-`
-
-const SummerBannerWrapperCloseButton = styled.button`
-  margin: 0 0 7px auto;
-  padding: 0;
-  display: flex;
-  width: max-content;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-`
-
-const SummerBannerWrapperToday = styled.p`
-  background-color: #ED3737;
-  padding: 16px;
-  margin: 0;
-
-  &.de {
-    padding: 16px 11px;
-  }
-
-  h1 {
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    text-align: center;
-    font-family: "Inter", sans-serif;
-
-    &.hot {
-        font-size: 53px;
-        line-height: 48px;
-        margin-top: 16px;
-    }
-        
-    &.summer {
-        font-size: 25px;
-    }
-
-    &.deal {
-        font-size: 35px;
-        line-height: 36px;
-    }
-}
-
-&.de h1 {
-    &.hot {
-        font-size: 44px;
-        margin: 24px 0 5px;
-    }
-
-    &.summer {
-        font-size: 20px;
-        margin-bottom: 16px;
-    }
-}
-
-&.fr h1 {
-    &.hot {
-        font-size: 40px;
-        margin-top: 20px;
-    }
-        
-    &.summer {
-        font-size: 30px;
-        margin-bottom: 20px;
-    }
-}
-
-&.es h1 {
-    &.hot {
-        margin-top: 30px;
-        font-size: 34px;
-    }
-        
-    &.summer {
-        font-size: 22px;
-        margin-bottom: 20px;
-    }
-}
-
-&.it h1 {
-  &.hot {
-    margin-top: 36px;
-    font-size: 34px;
-  }
-    
-  &.summer {
-    font-size: 29px;
-    margin-bottom: 10px;
-  }
-}
-
-&.jp h1 {
-    &.hot {
-        margin-top: 30px;
-        font-size: 41px;
-    }
-        
-    &.summer {
-        font-size: 25px;
-        margin-bottom: 20px;
-    }
-}
-`
-
-const SummerBannerWrapperLinkWrapper = styled.span`
-  display: flex;
-  justify-content: center;
-
-  a {
-    background: #ED3737;
-    color: #FFF;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 400;
-    text-decoration: none;
-    padding: 10px 11px;
-    border: 2px solid #FFFFFF;
-    font-family: "Kumbh Sans";
-    line-height: normal;
-  }
-
-  .image_link { 
-    color: #FFF;
-    text-align: center;
-    padding: 0;
-    border: none;
-    line-height: 0;
-  }
-`
-
-const SummerBannerWrapperBox = styled.div`
-  min-height: 134px;
-  max-width: 256px;
-  display: flex;
-  flex-direction: column;
-  color: #232730;
-  margin-bottom: 12px;
-
-  .sconti {
-    display: none;
-    font-weight: 700;
-    line-height: normal;
-    color: #FFFFFF;
-    text-align: center;
-    font-family: "Kumbh Sans", sans-serif;
-  }
-  
-  &.jp .sconti, &.it .sconti {
-    display: block;
-  }
-
-  &.jp .sconti {
-    font-family: "Inria Sans";
-    margin-top: 59px;
-    line-height: 10px;
-  }
-
-  &.it .sconti {
-    margin-top: 15px;
-  }
-`
-
-const SummerBannerWrapperSale = styled.h4`
-  text-align: center;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  justify-content: center;
-  margin-top: 40px;
-
-  &.de {
-    margin-top: 30px;
-  }
-
-  &.es {
-    margin-top: 35px;
-  }
-
-  &.fr {
-    margin-top: 24px;
-  }
-
-  &.jp, &.it {
-    margin-top: 0px;
-  }
-
-  &.it {
-    margin-top: -10px;
-  }
-
-  h1 {
-    font-weight: 700;
-    line-height: normal;
-    color: #FFFFFF;
-    font-family: "Kumbh Sans", sans-serif;
-    text-align: left;
-
-    &.off {
-        font-size: 25px;
-    }
-
-    &.percent {
-        font-size: 56px;
-        line-height: 48px;
-    }
-  }
-
-  &.de h1.off {
-    font-size: 17px;
-  }
-
-  &.it h1.percent {
-    margin-top: 30px;
-  }
-
-  &.fr h1, &.es h1 {
-    &.off {
-        font-size: 16px;
-        line-height: 17px;
-        text-align: left;
-    }
-
-    &.percent {
-        font-size: 56px;
-    }
-  }
-`
-
-const SummerBannerWrapperSaleDesc = styled.p`
-    margin: -10px 0 0;
-
-    h3, h5 {
-        font-family: "Inria Sans";
-        font-weight: 700;
-        text-align: center;
-        color: #FFFFFF;
-    }
-
-    h5 {
-        padding: 48px 0 20px;
-    }
-
-    &.fr h3, &.es h3, &.it h3 {
-        font-size: 22px;
-    }
-
-    &.de h5 {
-        padding: 18px 0 25px;
-    }
-
-    &.fr h5 {
-        padding: 30px 0 22px;
-    }
-
-    &.es h5 {
-        padding: 35px 0 20px;
-    }
-
-    &.it h5 {
-        padding: 34px 0 20px;
-    }
-
-    &.jp h5 {
-        padding: 25px 0 35px;
-    }
-`
-
-const SummerBannerImg = styled.img`
-    position: absolute;
-`
-
-const SummerBannerButton = styled.img`
-    background: #ED3737;
-    font-weight: 400;
-    padding: 12px 12px;
-    border-top: 2px solid #FFFFFF;
-    border-bottom: 2px solid #FFFFFF;
-    border-right: 2px solid #FFFFFF;
-
-    &.fr, &.de {
-        padding: 21px 12px;
-    }
-
-    &.jp {
-        padding: 14px 12px;
-    }
-`
-
 class Layout extends React.PureComponent {
 
     constructor(props) {
@@ -745,7 +407,6 @@ class Layout extends React.PureComponent {
             isTablet: false,
             isMobile: false,
             showBanner: false,
-            showSummerBanner: false,
             cookiesIsAccepted: false,
             showBlackFriday: false,
             BlackFriday: null,
@@ -878,11 +539,6 @@ class Layout extends React.PureComponent {
 
         document.body.addEventListener('resize', this.updateWindowDimensions);
 
-        const summerBannerClosed = sessionStorage.getItem('summer_banner_closed') === 'true';
-        this.setState({
-            showSummerBanner: !summerBannerClosed,
-        });
-
         document.body.addEventListener('mouseleave', this.onMouseLeave)
 
         const queryString = require('query-string');
@@ -982,9 +638,7 @@ class Layout extends React.PureComponent {
 
     onCloseBanner = (e) => {
         e.stopPropagation();
-        // sessionStorage.setItem('summer_banner_closed', 'true');
         this.setState({
-            // showSummerBanner: false,
             showBlackFriday: false
         });
     }
@@ -1188,41 +842,6 @@ class Layout extends React.PureComponent {
                     </BannerWrapper>
                 }
 
-                {/* {this.state.showSummerBanner && !this.props.headerIsDisabled &&
-                    <SummerBannerWrapper>
-                        <SummerBannerWrapperContent onClick={(event) => event.stopPropagation()}>
-                            <SummerBannerImg src={bannerImg}/>
-                            <SummerBannerPaddingBox>
-                                <SummerBannerWrapperCloseButton onClick={this.onCloseBanner}>
-                                    <XClose/>
-                                </SummerBannerWrapperCloseButton>
-                                <SummerBannerWrapperToday className={`${this.props.pageContext.locale}`}>
-                                    <Text as="h1" className="hot">{this.props.t("Hot")}</Text>
-                                    <Text as="h1" className="summer">{this.props.t("Summer")}</Text>
-                                    <Text as="h1" className="deal">{this.props.t("Deal")}</Text>
-                                </SummerBannerWrapperToday>
-                                <SummerBannerWrapperBox className={`${this.props.pageContext.locale}`}>
-                                    <Text as="h4" fontSize={21} className="sconti">{this.props.t("Sconti del")}</Text>
-                                    <SummerBannerWrapperSale className={`${this.props.pageContext.locale}`}>
-                                        <Text as="h1" fontSize={100}>{this.props.t("30")}</Text>
-                                        <div>
-                                            <Text as="h1" className="percent">{this.props.t("%")}</Text>
-                                            <Text as="h1" className="off">{this.props.t("OFF")}</Text>
-                                        </div>
-                                    </SummerBannerWrapperSale>
-                                    <SummerBannerWrapperSaleDesc className={`${this.props.pageContext.locale}`}>
-                                        <Text as="h3" fontSize={25}>{this.props.t("AVS4YOU tools")}</Text>
-                                        <Text as="h5" fontSize={17}>{this.props.t("Only in july")}</Text>
-                                    </SummerBannerWrapperSaleDesc>
-                                </SummerBannerWrapperBox>
-                                <SummerBannerWrapperLinkWrapper>
-                                    <CustomLink id="summer_banner" to="/summer-sale.aspx">{this.props.t("GRAB THE DEAL")}</CustomLink>
-                                    <Link className="image_link" to="/summer-sale.aspx"><SummerBannerButton className={`${this.props.pageContext.locale}`} src={bannerButton}/></Link>
-                                </SummerBannerWrapperLinkWrapper>
-                            </SummerBannerPaddingBox>
-                        </SummerBannerWrapperContent>
-                    </SummerBannerWrapper>
-                } */}
                 {!this.props.footerIsDisabled && (this.props.isTinyFooter ? <TinyFooter hideLine={this.pageName === 'avs-slideshow-maker.aspx'} t={this.props.t} /> :<Footer locale={this.props.pageContext.locale} t={this.props.t}/>)}
             </PageContext.Provider>
         )
