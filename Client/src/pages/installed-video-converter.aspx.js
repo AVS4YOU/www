@@ -53,7 +53,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title={this.props.t("AVS4YOU best software for processing video, audio, image")}
-        metaDescription=""
+        metaDescription={this.props.t("installedMetaDescription")}
         metaKeywords=""
       >
           {isSomeLang(this.props.locale)

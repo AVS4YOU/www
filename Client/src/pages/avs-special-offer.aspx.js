@@ -60,7 +60,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title="AVS4YOU Special offer"
-        metaDescription=""
+        metaDescription={this.props.t("specialOfferMetaDescription")}
         metaKeywords=""
       >
 
