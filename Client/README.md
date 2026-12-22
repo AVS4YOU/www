@@ -8,9 +8,13 @@ Every page in `src/pages` is generated once per locale: English at the root
 
 ## Requirements
 
-- **Node.js 14.21.3**, the version in [`.nvmrc`](.nvmrc). The `engines` field
+- **Node.js 16.20.2**, the version in [`.nvmrc`](.nvmrc): the last 16.x and the
+  newest Node that builds the site without a workaround. The `engines` field
   of `package.json` allows Node 14.15 and later 14.x, and 16.x, and yarn
-  refuses to install or run scripts on any other version. Node 12 is not
+  refuses to install or run scripts on any other version. It admits 14 as well
+  because the Node version of the Jenkins agent is not known (14 or 16), and an
+  `engines` with a single version would stop the deploy if the agent runs the
+  other one. Node 12 is not
   supported: `gatsby-source-filesystem` 4.x needs Node 14.15 or later, so
   `yarn install` stops there. Node 18 and later cannot build
   the site as it is (webpack 4 in Gatsby 2 fails with
@@ -32,7 +36,7 @@ fnm install && fnm use    # so does fnm
 ```
 
 With nvm-windows, which does not read `.nvmrc`, run
-`nvm install 14.21.3` and `nvm use 14.21.3`. If that Node has no `yarn`,
+`nvm install 16.20.2` and `nvm use 16.20.2`. If that Node has no `yarn`,
 install it for that version: `npm install -g yarn@1.22.19`.
 
 ## Local work on Node 18 and later (not for deploy)
@@ -271,7 +275,7 @@ that is merely named like a long-lived branch gets no such treatment.
 Hosted `ubuntu-24.04` runners, Node and the Yarn download cache from `actions/setup-node`.
 The cache is keyed by `Client/yarn.lock` and, because the workflow runs only on pull
 requests, is shared only between the runs of one pull request.
-Measured for this repository in Docker (`node:14.21.3`, limited to 4 CPUs, the size of a runner
+Measured for this repository in Docker (`node:14.21.3`, before the pin moved to 16.20.2; limited to 4 CPUs, the size of a runner
 of a public repository: 4 CPUs, 16 GB RAM, 14 GB disk): `yarn install` 2.4 minutes and
 `yarn build` 10.2 minutes, about 13 minutes for the whole Build check. It uses about 5.5 GB of
 disk (`public/` 2.0 GB, `node_modules/` 0.9 GB, `.cache/` 0.2 GB, the Yarn cache 0.65 GB, the
@@ -293,8 +297,9 @@ Summary page of every run lists the real times and sizes.
 Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and
 `yarn build` in this folder for the branches `test.new`, `test.teststatic` and
 `production.avs4you`, then uploads `public/` to S3 behind CloudFront. The
-Jenkins agent has to run a Node version that `engines` allows; 14.21.3 from
-`.nvmrc` is the one the build is tested with.
+Jenkins agent has to run a Node version that `engines` allows (14.15 or later 14.x, or 16.x);
+16.20.2 from `.nvmrc` is the one the build is tested with, 14.21.3 was the pin before and
+builds the same site.
 
 ## Storybook
 

@@ -10,8 +10,8 @@ Source of www.avs4you.com.
 
 ## Build the site
 
-You need **Node.js 14.21.3** (see [`Client/.nvmrc`](Client/.nvmrc); any 14.x
-from 14.15 and Node 16 also work, Node 12 does not) and **Yarn 1**. Node 18
+You need **Node.js 16.20.2** (see [`Client/.nvmrc`](Client/.nvmrc); any 14.x
+from 14.15 and any 16.x also work, Node 12 does not) and **Yarn 1**. Node 18
 and later work only locally, with a
 [workaround](Client/README.md#local-work-on-node-18-and-later-not-for-deploy),
 and not for deploy. All commands run in `Client/`:
