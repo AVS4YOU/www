@@ -22,6 +22,7 @@
 * All pages: the language links in the page head (hreflang) use the valid code `ja` for Japanese instead of `jp-JA`, list the Chinese copy (`zh`) and add `x-default` (the English page); the canonical and hreflang links take the site address from one place
 * `robots.txt`: the Chinese (`/zh/`) copies of `advent-calendar.aspx`, `mov-video-editor.aspx`, `powerful-video-maker.aspx`, `precise-video-cutting-tools.aspx`, `installed.aspx` and `summer-sale.aspx` are disallowed like the copies in the other languages
 * `robots.txt`: the Disallow lines of the 11 non-English locales start with a slash (`/de/summer-sale.aspx` instead of `de/summer-sale.aspx`), the only form robots.txt allows
+* `robots.txt` names the sitemap of the blog (`https://www.avs4you.com/blog/sitemap_index.xml`) as well as `sitemap.xml`
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `uninstall-offer.aspx` and the seven `installed*.aspx` pages: meta description in all 12 languages (it was empty)
 
 ### Removed

@@ -29,7 +29,8 @@ for(let i = 0; i < langID.length; i++){
 
 module.exports = {
     host: siteUrl,
-    sitemap: `${siteUrl}/sitemap.xml`,
+    // the pages and guides index of this site, and the blog (WordPress), which has its own
+    sitemap: [`${siteUrl}/sitemap.xml`, `${siteUrl}/blog/sitemap_index.xml`],
     policy: [{ userAgent: userAgentID[2], disallow: [...policeDisallow] }],
 };
 
