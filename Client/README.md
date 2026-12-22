@@ -168,9 +168,9 @@ the report tells you which baselined entries are already fixed. Do not add
 entries by hand. `--update-baseline --locale de` rewrites only that locale.
 `--strict` ignores the file.
 
-Structural errors are not in the baseline: the locale files currently contain
-duplicate keys (the same key twice, often with different texts), so the check
-fails until they are removed.
+Structural errors are never in the baseline. The locale files have no
+duplicate keys now and the default mode exits 0; a key added twice to a file
+(the second text silently wins) or a broken file fails the check at once.
 
 ## Deploy
 
