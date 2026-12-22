@@ -27,6 +27,7 @@
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
+* Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `layout.js` switches it, the code stays for the next Halloween
 
 ## 1.0.127 (10.12.2026)
 ### New

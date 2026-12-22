@@ -35,6 +35,9 @@ const SHOW_ADVENT_BANNER = true;
 // Black Friday "Wheel of Luck" banner and wheel. Hidden until the next Black Friday:
 // set to true (and SHOW_ADVENT_BANNER to false) to bring them back.
 const SHOW_BLACK_FRIDAY = false;
+// Halloween side banner (the tab on the right edge of every page). Hidden until the next Halloween:
+// set to true to bring it back (check the coupon in halloweenBannerLinks first).
+const SHOW_HALLOWEEN_SIDE_BANNER = false;
 
 const halloweenBannerLinks = {
     en: "https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=Treat26&CLEAN_CART=ALL",
@@ -1155,7 +1158,7 @@ class Layout extends React.PureComponent {
 
                 </StyledLayout>
                 <CookieMessage onAcceptClick={this.onAcceptClick} />
-                {!this.props.headerIsDisabled && !this.props.plNewsIsDisabled &&
+                {SHOW_HALLOWEEN_SIDE_BANNER && !this.props.headerIsDisabled && !this.props.plNewsIsDisabled &&
                     <HalloweenSideBanner
                         locale={this.props.pageContext.locale}
                         href={halloweenBannerLinks[this.props.pageContext.locale] || halloweenBannerLinks.en}
