@@ -12,8 +12,8 @@ Site texts live in `Client/src/locales/<locale>/common.json`, one flat file per 
 FR), `fe260bf5` and `0a7457ac` (store links of `uninstall-offer.aspx` in 11 locales), `fdd812d1`
 and `af463cef` (JP prices), `5efebac0` (a new key in 12 locales).
 
-`scripts/locale-keys.js` reads and writes keys without reformatting the files: only the lines of
-the changed keys change, every file is checked to parse before and after, a duplicated key is
+`scripts/locale-keys.js` reads, writes and removes keys without reformatting the files: only the
+lines of the changed keys change, every file is checked to parse before and after, a duplicated key is
 refused. Use it for every locale change, in this skill and in the others; never edit 12 files by
 search and replace and never run a formatter on them.
 
@@ -40,8 +40,8 @@ node .claude/skills/edit-text/scripts/locale-keys.js find "Kalender" --locale de
 node .claude/skills/edit-text/scripts/locale-keys.js show dwn_image_software        # one key in all 12, and its uses
 ```
 
-`show` prints the value in every locale (or `MISSING`) and every file and line of `Client/src` that
-names the key. Then:
+`show` prints the value in every locale (or `MISSING`) and every file and line of `Client/src` and
+`Client/static` that names the key. Then:
 
 - **The key is used on more than one page** (`"$69/00"` is the old price on `register.aspx`,
   `register-ac.aspx` and `register-vc.aspx`): a change for all of them edits the value; a change
@@ -52,8 +52,8 @@ names the key. Then:
   `summer-sale.aspx.js`), `src/screens/**/*.data.js`, product data in pages. An English literal is
   shown in English on all 12 locales; moving it into `t()` with keys in 12 files fixes that, but
   changes what 11 locales show: say so and ask before doing it.
-- **A key built from parts** (`` `advent26Day${day}Text` ``) shows no uses; find the template in the
-  page.
+- **A key built from parts** (`` `advent26Day${day}Text` ``) has no literal use; `show` names the
+  template it may come from ("may be built from parts in ..."): read it in the page.
 - **The key is `MISSING` in some locales**: those pages show the key itself today. Writing it
   fills the gap; then update the baseline as `translations.md` says ("The check and the baseline").
 
@@ -74,8 +74,20 @@ node .claude/skills/edit-text/scripts/locale-keys.js write <values.json> --after
   the keys of the file in their order. Pick as `--after` the last key of the same block (the keys
   of a page sit together under its section marker); where a locale lacks it, the script inserts
   after the nearest preceding `en` key that the locale has and says so.
-- A locale left out of the values file is not touched, and the script lists what it left out:
-  read the list (`fe260bf5` changed the link in 11 locales and left `zh` with the old one).
+- `--after auto` places each missing key after the nearest preceding `en` key that the locale
+  has (or that was just inserted), so one values file fills a section with gaps in one call; a key
+  that `en` does not have yet still needs an explicit `--after`.
+- Whole lines starting with `//` in a values file are comments; an empty value is refused, so an
+  unfilled template is never written.
+- A locale left out of the values file is not touched, and the script lists what it left out (one
+  line for the locales left out entirely, one per locale left out in part): read the list
+  (`fe260bf5` changed the link in 11 locales and left `zh` with the old one).
+- `gaps --locale <l> [--kind missing,empty|identical|extra] [--section "<words>"]` prints a
+  values-file template of one locale's gaps, taken from `check-i18n.js --strict --json`;
+  `translate-locales` section 2 uses it.
+- `remove <key> ... [--list <file>] [--locale <l>[,<l>]] [--dry-run]` deletes key lines (all 12
+  locales unless `--locale`); it refuses section markers and keys the code uses, unless `--force`.
+  Then `--update-baseline` as `translations.md` says.
 - A warning about tags or placeholders means a translation lost `<0>...</0>`, `<br/>` or
   `{{name}}`: fix the value, the check would fail.
 - Then `node scripts/check-i18n.js` in `Client/` must end with "OK: no new errors".
