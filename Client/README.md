@@ -130,6 +130,16 @@ and `` `isModuleDeclaration` has been deprecated, please migrate to
 To check the result locally, run `yarn gatsby serve` after the build: it
 serves `public/` at http://localhost:9000/.
 
+### Sitemap and robots.txt
+
+`public/sitemap.xml` is a sitemap index of two files. `sitemap-pages.xml` is written by the build
+(`onPostBuild` in `gatsby-node.js`): every page in every locale with its hreflang links, without
+the 404 pages and the paths that `robots-txt.config.js` disallows. `sitemap-guides.xml` is the list
+of the `/guides/` addresses, which this site does not build; it is kept by hand in
+`static/sitemap-guides.xml` (change `GUIDES_SITEMAP_LASTMOD` in `gatsby-node.js` when you change
+it). The blog is WordPress and keeps its own sitemap, `/blog/sitemap_index.xml`; `robots.txt`
+(generated from `robots-txt.config.js`) names both `sitemap.xml` and that one.
+
 ## Check the translations
 
 ```sh

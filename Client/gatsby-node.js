@@ -145,9 +145,14 @@ exports.onCreatePage = async props => {
   }
 };
 
-// sitemap.xml in the site root, written from the pages that were built: every locale of every page,
-// each with its hreflang alternates (the same ones layout.js writes into the page head). Left out:
-// the 404 pages and the paths that robots.txt disallows (robots-txt.config.js).
+// The sitemap is an index (sitemap.xml) of two files in the site root:
+//  - sitemap-pages.xml, written here from the pages that were built: every locale of every page, each
+//    with its hreflang alternates (the same ones layout.js writes into the page head). Left out: the
+//    404 pages and the paths that robots.txt disallows (robots-txt.config.js).
+//  - sitemap-guides.xml, the addresses of /guides/, which this site does not build: a list kept by hand
+//    in static/sitemap-guides.xml. Change GUIDES_SITEMAP_LASTMOD when that list changes.
+// The blog (/blog/) is WordPress and has its own sitemap, which robots.txt names.
+const GUIDES_SITEMAP_LASTMOD = "2026-12-22";
 const path = require("path");
 const { getPageUrl } = require("./src/page-url");
 const { policy } = require("./robots-txt.config");
@@ -182,6 +187,15 @@ exports.onPostBuild = async ({ store, reporter }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
     urls.join("") + `</urlset>\n`;
-  fs.writeFileSync(path.join(program.directory, "public", "sitemap.xml"), xml);
-  reporter.info(`sitemap.xml: ${urls.length} URLs`);
+  const publicDir = path.join(program.directory, "public");
+  fs.writeFileSync(path.join(publicDir, "sitemap-pages.xml"), xml);
+
+  const sitemapEntry = (file, lastmod) => `  <sitemap>\n    <loc>${escapeXml(siteUrl + "/" + file)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>\n`;
+  const index = `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    sitemapEntry("sitemap-pages.xml", new Date().toISOString().slice(0, 10)) +
+    sitemapEntry("sitemap-guides.xml", GUIDES_SITEMAP_LASTMOD) +
+    `</sitemapindex>\n`;
+  fs.writeFileSync(path.join(publicDir, "sitemap.xml"), index);
+  reporter.info(`sitemap-pages.xml: ${urls.length} URLs; sitemap.xml: index of 2 files`);
 };

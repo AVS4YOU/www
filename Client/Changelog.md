@@ -2,7 +2,7 @@
 
 ## 1.0.129 (22.12.2026)
 ### New
-* `sitemap.xml` is made when the site is built: every page in all 12 languages with its language alternates (hreflang), without the 404 pages and the pages that `robots.txt` disallows (624 URLs today); it replaces the file the deploy copied from the previous version of the site, which also listed `/blog/` and `/guides/` addresses that this site does not build
+* `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
 
 ### Fixes
 * Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
