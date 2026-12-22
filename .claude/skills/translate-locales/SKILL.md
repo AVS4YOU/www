@@ -29,26 +29,32 @@ legitimately English, the commit split and the changelog lines.
 
 ## 2. Inventory
 
-In `Client/`, one locale at a time; write the report into the scratchpad, not the repository:
+One locale at a time, from the repository root; the template goes into the scratchpad, not the
+repository:
 
 ```sh
-node scripts/check-i18n.js --strict --json --locale pt > <scratchpad>/pt.json
+node .claude/skills/edit-text/scripts/locale-keys.js gaps --locale pt > <scratchpad>/pt-gaps.jsonc
+node .claude/skills/edit-text/scripts/locale-keys.js gaps --locale pt --section "Video ReMaker" > <scratchpad>/pt-remaker.jsonc
 ```
 
-In it: `locales.pt.missing` (`key` and the English `en`, in the order of the English file),
-`locales.pt.empty`, `locales.pt.extra`, `locales.pt.identical` (keys only) and
-`warnings.unreferencedKeys` (English keys found nowhere in `src/` or `static/`).
+`gaps` takes its data from `check-i18n.js --strict --json` and prints a values-file template:
+the missing and empty values of the locale (`--kind identical` for values identical to English,
+`--kind extra` for keys English lacks), in the order of `en`, under a `//` line per section
+marker, each key with its English value and an empty value to fill. On stderr it prints the
+counts and the number of keys per section.
 
-- **Skip unreferenced keys**: they show on no page. List them in the report for a separate
-  cleanup. The exception is a key built from parts (`` `advent26Day${day}Text` ``), which the check
-  cannot find: `locale-keys.js show <key>` and a grep for its prefix tell.
+- **Unreferenced keys are left out** (`--all` includes them): they show on no page. List them in
+  the report for a separate cleanup (`warnings.unreferencedKeys` of
+  `node scripts/check-i18n.js --strict --json` in `Client/`). A key built from parts
+  (`` `advent26Day${day}Text` ``), which the check cannot find, stays in the template under a
+  `// built from parts in ...` line.
 - **Used does not mean shown in this locale**: some product pages render one block for
   `de en es fr it jp` and another for the rest (`const lang = [...]` in
   `src/pages/avs-video-editor.aspx.js`). Fill used keys anyway; it costs little and clears the
   check.
-- **Sections**: the section markers of `en` group the keys by page
-  (`grep -n '^\s*"\*\*\*' src/locales/en/common.json`); a batch is the keys of one marker, or
-  several small markers of related pages.
+- **Batches**: the section markers of `en` group the keys by page; a batch is one section
+  (`--section "<words of its marker>"`) or several small sections of related pages, within the
+  size the reviewer asked for (the stderr list gives the sizes).
 
 ## 3. Translate a batch
 
@@ -67,27 +73,32 @@ Per key, from the English value (`edit-text` section 4 for terms, product names,
   the top banner in `layout.js`) are translated together; a part may be empty on purpose where the
   language needs no word there (`ko` and `zh` `beginningBannerSpanText3`, the English "and"). An
   empty value is an error of the check, so ask the person before filling or keeping such a value.
-- **Identical to English** (`identical`): keep a value that is legitimately English (the cases
-  above, and terms the same file leaves in English elsewhere); translate the rest. List the kept
-  ones with a reason; the check keeps warning about them.
-- **Extra keys** (`extra`): `locale-keys.js show <key>`. Used in the code: English lacks the key;
-  that is a bug of `en`, ask. Unused: it can go, but `locale-keys.js` cannot remove keys yet; list
-  them, do not edit the file by hand.
+- **Identical to English** (`identical`): first `node scripts/check-i18n.js --list-identical
+  --locale pt` in `Client/` lists the candidates with their English values. Add the keys that
+  legitimately stay English (the cases above, and terms the same file leaves in English
+  elsewhere) to the `pt` list of `scripts/i18n-same-as-en.json` (`translations.md`, "The check and
+  the baseline"); then `gaps --locale pt --kind identical` is the template of the rest, to
+  translate. The list goes into the batch's commit.
+- **Extra keys** (`extra`): `gaps --locale pt --kind extra > <scratchpad>/pt-extra.txt` is a list
+  for `remove`; a key the code uses is commented out with its use: English lacks the key, that is
+  a bug of `en`, ask. The rest: `locale-keys.js remove --list <scratchpad>/pt-extra.txt --locale
+  pt --dry-run`, then without `--dry-run`, then section 4 from step 2. Never edit the file by hand.
 - **Never change a value that is a translation** (not empty, not identical to English) unless the
   person asked; note an obviously wrong one in the report.
 
 ## 4. Write, check, commit
 
-1. A values file per batch, only the locale being filled:
-   `{ "<key>": { "pt": "..." } }`. Missing keys go after the key that precedes them in `en`: one
-   `write` per run of consecutive missing keys, `--after <the en key just before the run>` (the
-   script falls back to the nearest key the locale has). `--dry-run` first, then without it.
-   Values of existing keys (empty, identical) need no `--after`.
+1. The filled template of the batch is its values file: delete the line of a key you leave for
+   later (an empty value stops the write) and leave `"en"` as it is. One call per batch,
+   `locale-keys.js write <file> --after auto --dry-run`, then without `--dry-run`: each missing
+   key goes after the nearest preceding `en` key, empty and identical values are replaced in
+   place, `en` is reported unchanged.
 2. `node scripts/check-i18n.js --locale pt` in `Client/` ends with "OK: no new errors"; then
    `node scripts/check-i18n.js --update-baseline --locale pt` and the full check again.
-3. `git diff --stat` shows `src/locales/pt/common.json` and `scripts/i18n-baseline.json` only;
-   the added lines of the locale file equal the values written, and the baseline lost as many
-   entries as missing and empty values were filled.
+3. `git diff --stat` shows `src/locales/pt/common.json` and `scripts/i18n-baseline.json` only
+   (and `scripts/i18n-same-as-en.json` for identical values); the added lines of the locale file
+   equal the values written, the removed lines the keys removed, and the baseline lost as many
+   entries as missing and empty values were filled and extra keys removed.
 4. Open one page of the batch in that locale (`/pt/<page>.aspx`, `yarn develop` restarted):
    CLAUDE.md "Before saying a change is done".
 5. Commit the batch (`git-commits.md`): the locale file, the baseline, the changelog line.
@@ -105,7 +116,8 @@ missing and empty values each):
    `es jp fr it de`). Each session ends with its locale at zero missing and empty used keys in
    `--strict`, except the deliberate empties the person decided to keep.
 2. Identical values, locale by locale; `zh` (984 used) is several sessions by section.
-3. Extra keys, once `locale-keys.js` can remove keys.
+3. Extra keys, locale by locale (`gaps --kind extra`, then `remove`); the used ones go to the
+   person.
 
 Sessions run one after another on the same branch (the baseline file is shared); every commit
 leaves the check passing. All lines go under one changelog version until it reaches production
@@ -114,6 +126,6 @@ leaves the check passing. All lines go under one changelog version until it reac
 ## 6. Report
 
 In the person's language: a table per locale (filled missing, filled empty, translated identical,
-kept identical, skipped unreferenced, deliberate empties left, extra keys listed), the baseline
+kept identical, skipped unreferenced, deliberate empties left, extra keys removed and left), the baseline
 size before and after, the commits, that the translations are yours (or who checks them), and what
 was not checked (pages not opened, locales not opened).
