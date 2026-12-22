@@ -79,11 +79,11 @@ Limits:
 - `engines` stays `>=14.15.0 <15.0.0 || 16.x` on purpose, so that Jenkins stops at
   `yarn` with a clear error instead of failing later in the build when its
   Node is wrong.
-- Do not deploy a build made on Windows.
-  `src/images/avs-video-editing-software/ve.png` and
-  `src/images/avs-video-editor-final/VE.png` become one file on a
-  case-insensitive file system (one file fewer in `public/` than on Linux),
-  and S3 is case-sensitive, so one of the two URLs would return 404.
+- Do not deploy a build made on Windows. A case-insensitive file system merges
+  two pictures of the same content whose names differ only in case (such a pair,
+  `ve.png` and `VE.png`, was removed in December 2026; none is left), and S3 is
+  case-sensitive, so a merged file would make one of the two URLs return 404.
+  Never add a picture whose name differs from another one only in case.
 - The translation check needs neither the flag nor `--ignore-engines` when you
   run it as `node scripts/check-i18n.js` (see
   [Check the translations](#check-the-translations)).
