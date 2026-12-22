@@ -1,0 +1,164 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository: the source of the AVS4YOU marketing site,
+www.avs4you.com. Many contributors are not developers, so explain what you do in plain words.
+
+**Reply in the language the person writes in** (many write in Russian). Everything committed
+(code, comments, commit messages, `Client/Changelog.md`, docs) stays in English.
+
+Rules for specific areas load from `.claude/rules/` when you touch their files: no duplicates
+(`no-duplicates.md`), translations (`translations.md`), pages (`pages.md`), images and static files
+(`images-and-static.md`), commits (`git-commits.md`), deploy and server (`deploy-and-server.md`).
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `Client/` | The site: Gatsby 2 + React 16, built into static files |
+| `Client/src/pages/` | One file per page (59 files); each becomes 12 pages, one per locale |
+| `Client/src/components/` | Shared components, one folder each (`index.js`); `layout.js` is the page frame |
+| `Client/src/containers/`, `Client/src/screens/` | Page parts used by some product pages |
+| `Client/src/locales/<locale>/common.json` | All site texts, one flat JSON file per locale |
+| `Client/src/styles/*.less` | Page styles, one file per page or group of pages, plus `common.less` |
+| `Client/src/images/` | Images imported by the code (bundled by webpack or resized by sharp) |
+| `Client/static/` | Copied to the site root as is: downloads, gift files, pads files, `products-info.js`, `static-data.js` |
+| `Client/scripts/check-i18n.js` | The translation check and its baseline `i18n-baseline.json` |
+| `Client/Changelog.md` | What changed on the site, by version |
+| `Server/` | A separate ASP.NET Web API (.NET Framework 4.8) for the site forms; not part of the site build |
+| `.jenkins/` | Deploy pipeline: builds `Client/` and publishes it to S3 + CloudFront |
+
+There are no tests, no lint script and no CI checks. `yarn develop` prints Gatsby's built-in
+ESLint warnings; do not add new ones.
+
+## Commands
+
+All in `Client/`. Node **14.21.3** (`Client/.nvmrc`; `engines` allows 12.x, 14.x, 16.x) and
+**Yarn 1**; `yarn.lock` is the only lock file, never use npm. How to switch Node, the Node 18+
+workaround for local work, build size and expected warnings: `Client/README.md`.
+
+```sh
+yarn install --frozen-lockfile    # not plain `yarn` / `yarn add` unless asked: they can rewrite yarn.lock
+yarn develop                      # http://localhost:8000/ ; restart it after editing a locale file
+yarn build                        # into Client/public/ (about 2.5 min, 2 GB); `yarn gatsby serve` serves it
+node scripts/check-i18n.js        # translation check, any Node 12-24, no install needed (= yarn check-i18n)
+```
+
+`gatsby-node.js` reads the locale files once when it starts, so a running `yarn develop` does
+not see a changed `common.json` until it is restarted.
+
+## How a page is built
+
+- **File and URL.** `src/pages/<name>.aspx.js` is served at `/<name>.aspx` (the `.aspx` keeps
+  the URLs of the old ASP.NET site); `index.js` is `/`, `404.js` the not-found page.
+  `gatsby-node.js` (`onCreatePage`) makes every page once per locale: `en` at the root, the
+  other 11 (`de it fr es jp pl ko da nl pt zh`) under `/<locale>/`, e.g. `/de/downloads.aspx`.
+  Japanese is `jp`, not `ja`.
+- **Texts.** `gatsby-node.js` puts the locale's `common.json` into the page context; the page is
+  exported as `withI18next({ ns: "common" })(Page)`, which gives it the props `t` and `locale`.
+  Text is `t("key")`; text with markup uses `<Trans i18nKey="key" components={[...]} />` with
+  numbered tags `<0>...</0>` in the value. Only the page's own locale file is loaded, so a key
+  missing from it shows the key itself, not the English text.
+- **Frame.** Every page renders `<Layout>` (`src/components/layout.js`) with
+  `pageContext={this.props.pageContext}` and `t`. Layout writes `<title>`, meta description and
+  keywords, the canonical and hreflang links (built from the page path), analytics (GTM, gtag,
+  Bing UET, Avangate and Impact affiliate scripts), header, footer, the top banner and the cookie
+  message. Props: `title`, `metaDescription`, `metaKeywords`, `className`, `headerIsDisabled`,
+  `footerIsDisabled`, `isTinyFooter`, `plNewsIsDisabled` (hides the top and side banners),
+  `customBackgroundColor`, `isTransparentHeader`, `getDevice`, `installerAutoSelectIsDisabled`.
+  Many pages pass an empty `title` or `metaDescription`; a new or edited page must not
+  (`.claude/rules/pages.md`).
+- **Links between pages** use `src/components/link` (`import Link from "../components/link"`),
+  which adds the locale prefix: write `to="/downloads.aspx"`, never `/de/...`.
+- **Styles.** Two systems: LESS files in `src/styles/` imported by the page (31 pages), and
+  styled-components inside components (and in 23 pages). New page styles go into the page's LESS
+  file, as the 2026 redesigns `downloads.aspx` and `advent-calendar.aspx` do; a component keeps
+  the system it already uses. There are no design tokens and no shared breakpoints: read the
+  neighbouring styles.
+- **Images.** `import pic from "../images/<page>/pic.png"` and `<img src={pic} alt="..." />`
+  (about 700 imports), or `<ImageGQL imageName="pic.png" />` (`src/components/image-gql`, about
+  100 uses), which picks a resized copy from `src/images` **by file name alone**. Details:
+  `.claude/rules/images-and-static.md`.
+- **Navigation** is in `src/components/header/index.js` and `src/components/footer/index.js`;
+  the other places a new page may need are in `.claude/rules/pages.md`.
+
+## Frequently edited data
+
+| What | Where |
+|---|---|
+| Product versions, release dates, installer sizes in MB | `Client/static/products-info.js` (its header comment explains the fields; `shortVersion()` gives "26.1") |
+| Installer download URLs and the x64 / x86 / XP choice | `Client/src/components/download-links/index.js` |
+| Pads files (XML for download portals) | `Client/static/pads/`, listed on `padfiles.aspx`; updated with `products-info.js` on a release |
+| Top banner of every page | `layout.js`: `SHOW_ADVENT_BANNER` (on), `SHOW_BLACK_FRIDAY` (off; the wheel is `src/components/black-friday`) |
+| Halloween side banner | `src/components/halloween-side-banner`, rendered by `layout.js` on every page, hidden only by `display: none` in its style |
+| Store links and coupons | Hard-coded `store.avs4you.com/order/checkout.php?...&COUPON=...` URLs in pages, `layout.js` (`halloweenBannerLinks`), `black-friday/prizes.js`, and in locale values (14 in `en`) |
+| Prices | Locale values, per locale (`register.aspx` shows the key `"$69/00"`, whose `en` value is `$149.00`) |
+| API address and public reCAPTCHA key of the forms | `Client/static/static-data.js` |
+| robots.txt | Generated from `Client/robots-txt.config.js` by `gatsby-plugin-robots-txt` |
+
+Seasonal banners: switch them with a constant like `SHOW_BLACK_FRIDAY`, not with
+`display: none` (a hidden component still renders and its images still ship).
+
+Not used by the build, so editing them changes nothing on the site: `Client/robots.txt`,
+`Client/sitemap.xml`, `Client/sitemap-xml.config.js` (no sitemap plugin is installed; the deploy
+copies `sitemap.xml` from the previous S3 bucket), `Client/url-rewrite.js` (commented out).
+
+## Branches and deploy
+
+- Work goes on a feature branch from `develop`. Changes reach the site through `test.teststatic`
+  (teststatic.avs4you.com) and then `production.avs4you` (www.avs4you.com), by pull request on
+  GitHub. `test.new` deploys new.avs4you.com. `master` and `develop` currently point at the same
+  commit as `production.avs4you`.
+- **A push to `test.new`, `test.teststatic` or `production.avs4you` deploys at once**
+  (`githubPush()` in `.jenkins/Jenkinsfile`): Jenkins builds `Client/` and switches CloudFront to
+  a new S3 bucket. Claude never pushes or merges into these branches, and never pushes anything
+  unless asked in this conversation.
+- Work in the branch that is checked out; do not create, switch, rename or delete a branch
+  without asking.
+
+## Commits and the changelog
+
+- Subject `type: summary` in English, one logical change per commit:
+  `.claude/rules/git-commits.md`.
+- **No AI attribution**: no `Co-Authored-By: Claude ...`, no "Generated with Claude Code", in
+  commits, pull requests or the changelog. The author is the person who commits.
+- **`Client/Changelog.md`**: a change a visitor can see adds its lines in the same commit. The
+  format, from the file's history:
+
+  ```
+  ## 1.0.N (DD.MM.YYYY)
+  ### New
+  * `downloads.aspx`: what changed, written for the person who checks the site
+  ### Fixes
+  * ...
+  ### Removed
+  * ...
+  ```
+
+  Newest version on top; N is the previous number plus one; only the sections needed. A line
+  starts with the page file name in backticks or names the area ("Top banner of the site",
+  "products info"). Before picking N, read the top of the file on `test.teststatic` as well
+  (`git show origin/test.teststatic:Client/Changelog.md`): it can be ahead of `develop`. Build,
+  docs and repository changes a visitor cannot see get no entry. `version` in `package.json` is
+  unrelated and is not bumped.
+
+## Before saying a change is done
+
+1. `node scripts/check-i18n.js` in `Client/` ends with "OK: no new errors" (exit 0) whenever a
+   locale file or a `t()` key changed.
+2. `yarn develop` (restarted if locales changed); the changed page opened at `/<page>.aspx` and
+   at least one prefixed locale (`/de/<page>.aspx`, and `/jp/` for long texts), wide and narrow;
+   no new errors in the browser console.
+3. `yarn build` when a page was added or removed, or `gatsby-*.js`, `layout.js`, dependencies or
+   `static/` changed.
+4. `git status` shows only the files of the change: no `public/`, `.cache/`, `node_modules/`.
+5. Say what you did not check and why (a form submit, a width, a locale).
+
+## Do not touch without an explicit request
+
+- `.jenkins/`, the deploy branches, `git push` of any kind.
+- `Server/Web.config` values: placeholders, and they must stay placeholders.
+- `Client/yarn.lock`, dependencies in `package.json`, `Client/.nvmrc` and `engines`.
+- `Client/scripts/i18n-baseline.json` by hand (only `--update-baseline`: `translations.md`).
+- Analytics and affiliate scripts in `layout.js` and `gatsby-ssr.js`, and existing `id`
+  attributes of links and buttons (`id="downloads_header"`): the GTM container is configured
+  outside this repository and may use them.
