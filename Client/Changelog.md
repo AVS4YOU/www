@@ -5,6 +5,7 @@
 * Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
 * Translations: 38 missing PT texts of the Affiliates, Privacy Policy and Installed pages
 * Translations: 35 missing PT texts of the AI plugins blocks (AVS Video Editor and AVS Video Converter pages)
+* `avs-video-screen-recorder.aspx`: 45 PT texts that were shown in English are translated
 
 ## 1.0.127 (10.12.2026)
 ### New
