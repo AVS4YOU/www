@@ -5,6 +5,7 @@
   "scripts": {
     "develop": "gatsby develop",
     "build": "gatsby build",
+    "check-i18n": "node scripts/check-i18n.js",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook"
   },
