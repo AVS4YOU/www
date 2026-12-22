@@ -11,15 +11,11 @@ import {Helmet} from "react-helmet";
 import {withPrefix} from "gatsby";
 import Cookies from 'universal-cookie';
 import CookieMessage from "../components/cookie-message";
-import CookieConsent, {getCookieConsentValue} from "react-cookie-consent";
+import {getCookieConsentValue} from "react-cookie-consent";
 import CustomLink from '../components/link';
 import HalloweenSideBanner from "../components/halloween-side-banner";
 import {detectInstallerType, getInstallerLink} from "./download-links";
 
-import PlAVSbgLeft from "../images/pl/pl-bg-left.svg";
-import PlAVSbgRight from "../images/pl/pl-bg-right.svg";
-import PlAVSbg from "../images/pl/pl-bg_en.svg";
-import bannerAVSbg from "../images/pl/bg_banner.png";
 import banner from '../images/banner.png'
 import {XClose} from "../images/icons/xClose";
 import { Trans } from 'react-i18next';
