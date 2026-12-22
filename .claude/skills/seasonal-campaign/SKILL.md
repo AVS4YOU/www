@@ -23,9 +23,9 @@ sizes) and `translations.md`.
 |---|---|---|---|
 | Top banner "Advent Calendar" | `layout.js`, `StyledAdventPL`, links to `/advent-calendar.aspx` | `beginningBannerSpanText1`-`4`, `adventBannerButton` | `SHOW_ADVENT_BANNER` |
 | Top banner "Black Friday Wheel of Luck" and the wheel | `layout.js`, `StyledPL`; `src/components/black-friday/` (`prizes.js`: prizes, coupons, store links; `index.js`: `RESULT_COOKIE = "bfWheel2026"`) | `Black Friday`, `Wheel of Luck`, `bfBannerText`, `Spin the wheel`, `bf*` | `SHOW_BLACK_FRIDAY`; the wheel opens only from this banner, on desktop |
-| Halloween side banner | `src/components/halloween-side-banner/`, links `halloweenBannerLinks` in `layout.js` (coupon `Treat26`) | `halloweenSide*` | exception: no constant yet, hidden by `display: none` in `StyledSideBanner` (section 2) |
+| Halloween side banner | `src/components/halloween-side-banner/`, links `halloweenBannerLinks` in `layout.js` (coupon `Treat26`) | `halloweenSide*` | `SHOW_HALLOWEEN_SIDE_BANNER` (off); when it is `false` the banner is not rendered |
 | Advent Calendar page | `src/pages/advent-calendar.aspx.js` (`YEAR`, `FILES`, `PRODUCT`, `STORE_LOCALE`, the list of days), `src/components/calendar-item/` | `advent26*` | the page; days open by date, `?preview=1` opens all |
-| Summer sale banner | commented-out JSX at the end of `layout.js`; landing page `summer-sale.aspx.js` | `Hot`, `Summer`, ... | commented out |
+| Summer sale page | landing page `summer-sale.aspx.js` (its banner in `layout.js` was removed in December 2026) | | no banner |
 
 The top banner shows one campaign at a time: `render()` checks `SHOW_ADVENT_BANNER`, then
 `SHOW_BLACK_FRIDAY`, then shows nothing, and never on pages with `headerIsDisabled` or
@@ -53,13 +53,11 @@ Change the constant only, never `display: none` (`CLAUDE.md`, "Frequently edited
   banner wins otherwise). Before switching on for a new year: the prizes and coupons in
   `prizes.js` from the person (the wheel shows each sector as a picture, so a changed prize also
   needs its two sector images), and the texts (`edit-text`).
-- **Halloween side banner: the exception.** It has no constant yet; a planned task gives it one
-  like `SHOW_BLACK_FRIDAY`. Until then it is hidden by the first `display: none;` of
-  `StyledSideBanner` in `src/components/halloween-side-banner/index.js` (the one inside
-  `@media (max-width: 1023px)` hides it on narrow screens and stays). If it must be switched
-  before that task lands, that line is the only switch: do not add a second mechanism, and say
-  in the report that the banner still renders on every page while hidden. Before switching on,
-  check the coupon in `halloweenBannerLinks` (section 4).
+- **Halloween side banner**: `SHOW_HALLOWEEN_SIDE_BANNER = true / false` in `layout.js`,
+  independent of the two top-banner constants. When it is `false` the banner is not rendered at
+  all. The `display: none` inside `@media (max-width: 1023px)` of `StyledSideBanner`
+  (`src/components/halloween-side-banner/index.js`) hides it on narrow screens and stays. Before
+  switching on, check the coupon in `halloweenBannerLinks` (section 4).
 - **Switching off at the end** of any campaign, also check:
   - its store links and coupons, which stop working in the store after the end date
     (`grep -rn "COUPON=<code>" Client/src`); a link with an expired coupon on a page that stays

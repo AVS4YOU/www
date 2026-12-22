@@ -73,9 +73,8 @@ Per key, from the English value (`edit-text` section 4 for terms, product names,
   format lists ("MP4, AVI, MOV"). Copy them. Glue keys come pre-filled; leave them.
 - **Skipped in every locale and listed in the report** (decided once for all locales; never
   translated, never copied from `en`):
-  - keys of seasonal or dead blocks: the Easter hunt (`src/components/easter`, rendered by no
-    page), the hidden Halloween side banner (`halloweenSide...` keys), the summer banner (only in a
-    commented-out block of `layout.js`: `Hot`, `Summer`, `Deal`, `OFF`, ...), and the 2022 hero of
+  - keys of seasonal or dead blocks: the switched-off Halloween side banner (`halloweenSide...`
+    keys) and the 2022 hero of
     `avs-special-offer.aspx` (`Special Offer`, `Grab`, `ff`, `on`, `Multimedia Suite`,
     `The offer is valid till December 31, 2022`; the body of that page is translated);
   - a key whose number disagrees with its English value (`150+ key formats` is "50+ key

@@ -25,14 +25,14 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
 - **Lower case, words joined by `-`, no spaces, ASCII only.** S3, which serves the site, is
   case-sensitive, while Windows and macOS file systems usually are not. Never add a file whose
   name differs only in case from another one anywhere in `src/images` or `static`, and never rely
-  on case to tell files apart. A real case: `src/images/avs-video-editing-software/ve.png` and
-  `src/images/avs-video-editor-final/VE.png` have the same content, so the build writes them into
-  one folder as `ve-<hash>.png` and `VE-<hash>.png`; a build made on Windows keeps only one, and
-  the other URL returns 404 on S3.
+  on case to tell files apart. A real case, removed in December 2026: `ve.png` and `VE.png` in two
+  folders of `src/images` had the same content, so the build wrote them into one folder as
+  `ve-<hash>.png` and `VE-<hash>.png`; a build made on Windows kept only one, and the other URL
+  would return 404 on S3.
 - **A name the code refers to must match the file exactly, case included**: `Hero.png` in the
   import and `hero.png` on disk works on Windows and fails on the Linux build server.
 - **Unique within `src/images` for anything used by `ImageGQL`**: it finds the picture by
-  `originalName`, the file name without the folder, and takes the first match. 28 file names
+  `originalName`, the file name without the folder, and takes the first match. 46 file names
   already occur twice (`header-image.png`, `video-editor.png`, ...); none of those is requested
   through `ImageGQL` today. Before adding a file for `ImageGQL`, check the name:
   `find Client/src/images -iname "<name>"`.
@@ -47,13 +47,13 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
 
 ## Size
 
-- `src/images` is 692 MB and `static` 140 MB; every file is uploaded to S3 on every deploy, and an
+- `src/images` is 437 MB and `static` 140 MB; every file is uploaded to S3 on every deploy, and an
   imported picture is downloaded by every visitor of the page. Compress before adding: a photo as
   JPG or WebP, a flat picture as PNG or SVG, and no wider than twice its largest display width.
 - Large downloads (ZIP, PDF, video over a few MB) go to `static/` only when they must be on the
-  site domain; say the size in the report. The biggest files today are hero videos of
-  `images/avs-video-maker/` (30-61 MB each) and `static/advent-calendar-2026/avs-desktop-wallpapers.zip`
-  (69 MB). Ask before adding anything over 10 MB.
+  site domain; say the size in the report. The biggest files today are
+  `static/advent-calendar-2026/avs-desktop-wallpapers.zip` (69 MB) and
+  `images/advent-calendar/christmas.wav` (23 MB). Ask before adding anything over 10 MB.
 - Do not commit a file that is already in the repository under another name: search first
   (`no-duplicates.md`).
 - A replaced file is removed in the same commit if nothing else uses it (`grep -rn "<name>"
