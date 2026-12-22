@@ -197,6 +197,7 @@ class avsVideoRemakerGiveaway extends React.PureComponent {
         pageContext={this.props.pageContext}
         t={this.props.t}
         title={this.props.t("AVS Video ReMaker - cut out the scenes without reconverting video files")}
+        metaDescription={this.props.t("AVS Video ReMaker Cut out the scenes and remove commercials without reconverting video files")}
        >
         <StyledVideo>
           <ProductPagesWrapper>

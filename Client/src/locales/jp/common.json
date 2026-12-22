@@ -1854,5 +1854,20 @@
   "privacyMetaTitle": "プライバシーポリシー - AVS4YOU",
   "privacyMetaDescription": "AVS4YOU のプライバシーポリシーをご覧ください。AVS4YOU のウェブサイトとソフトウェアが個人データをどのように収集・処理するか、その根拠について説明しています。",
   "supportMetaDescription": "AVS4YOU サポート：ライセンス、利用規約、購入、紛失したキーの復旧などに関する回答をご覧いただくか、フォームからサポートチームにお問い合わせください。",
-  "upgradeNowMetaDescription": "AVS4YOU のフルバージョンにアップグレードして、Video Converter、Video Editor、Audio Editor を含むすべての AVS4YOU プログラムをご利用ください。"
+  "upgradeNowMetaDescription": "AVS4YOU のフルバージョンにアップグレードして、Video Converter、Video Editor、Audio Editor を含むすべての AVS4YOU プログラムをご利用ください。",
+  "movEditorMetaTitle": "AVS Video Editor - Windows 用 MOV・MP4 ムービー編集ソフト",
+  "movEditorMetaDescription": "AVS Video Editor でプロ並みのムービーを素早く簡単に作成し、DVD、MPEG、MP4、AVI、MOV、WMV などの一般的な形式で保存できます。",
+  "powerfulMakerMetaTitle": "AVS Video Editor - Windows 用の高機能動画作成ソフト",
+  "powerfulMakerMetaDescription": "AVS Video Editor は Windows 用の高機能な動画作成ソフトです。カラー調整、テキストなどのシネマティックなツールで、プロ並みのムービーを簡単に作成できます。",
+  "preciseCuttingMetaTitle": "AVS Video Editor - 正確な動画カットツール",
+  "preciseCuttingMetaDescription": "動画のトリム、マルチトリム、カット、分割、クロップを正確に行えます。Windows 用の動画カットソフト AVS Video Editor を今すぐダウンロード。",
+  "youtubeEditorMetaTitle": "AVS Video Editor - Windows 用 YouTube 動画編集ソフト",
+  "youtubeEditorMetaDescription": "AVS Video Editor で、YouTube 向けのプロ並みのクリップや Vlog を簡単に作成できます。動画のカット、トリム、結合、エフェクトやトランジションの適用が可能です。",
+  "videoCutterMetaDescription": "AVS Video Editor で動画をカット：ファイルをタイムラインにドラッグし、開始時間と終了時間を指定して、MP4、AVI、MOV、WMV、WEBM ファイルを GPU アクセラレーションで高速にカットできます。",
+  "imovieAlternativeMetaDescription": "PC 向けの iMovie の代替をお探しですか？AVS Video Editor には、豊富なエフェクトライブラリ、手ぶれ補正、テキストとキャプション、画面録画機能があります。",
+  "screenRecorderMetaTitle": "AVS Video Editor - 画面録画と動画編集ソフト",
+  "screenRecorderMetaDescription": "PC の画面を録画して魅力的な動画を作成：AVS Video Editor は、300 以上の最新ビデオエフェクトを備えたオールインワンの動画編集・画面録画ソフトです。",
+  "veUnlimitedMetaDescription": "AVS Video Editor 無期限サブスクリプションを購入：使いやすいタイムライン、300 以上のビデオエフェクト、画面録画で、印象的な動画を作成できます。",
+  "veYearMetaDescription": "AVS Video Editor 1 年サブスクリプションを購入：使いやすいタイムライン、300 以上のビデオエフェクト、画面録画で、印象的な動画を作成できます。",
+  "videoMakerMetaDescription": "AVS Video Editor は Windows 用の使いやすい動画ソフトです。エフェクト、フィルター、色補正、手ぶれ補正で、魅力的な動画を数クリックで作成できます。"
 }

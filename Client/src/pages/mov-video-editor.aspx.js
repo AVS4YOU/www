@@ -33,7 +33,8 @@ render(){
         className="mov-video-editor" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        metaDescription=""
+        metaDescription={this.props.t("movEditorMetaDescription")}
+        title={this.props.t("movEditorMetaTitle")}
         metaKeywords=""
       >
         <div className="vel_header">

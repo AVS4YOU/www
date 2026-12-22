@@ -19,7 +19,7 @@ const AvsVideoCutter = (props) => {
             pageContext={props.pageContext}
             t={props.t}
             title="AVS Video Cutter"
-            metaDescription=""
+            metaDescription={props.t("videoCutterMetaDescription")}
             metaKeywords=""
             isTinyFooter
             headerIsDisabled

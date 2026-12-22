@@ -153,8 +153,8 @@ render(){
         getDevice={this.getDevice} 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title={this.props.t("AVS Video Editor - easy video editing software for Windows.")}
-        metaDescription=""
+        title={this.props.t("AVS Video Editor - easy video editing software for Windows")}
+        metaDescription={this.props.t("AVS Video Editor is an easy video editing program Create, edit video, capture video make a video slideshow cut, merge, trim video files save to any format")}
         metaKeywords=""
         headerIsDisabled
       >    

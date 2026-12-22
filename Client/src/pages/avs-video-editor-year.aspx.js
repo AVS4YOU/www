@@ -169,7 +169,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title="AVS Video Editor 1 Year Subscription"
-        metaDescription=""
+        metaDescription={this.props.t("veYearMetaDescription")}
         metaKeywords=""
       >
     

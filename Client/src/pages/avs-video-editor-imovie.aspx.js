@@ -11,7 +11,7 @@ const AvsVideoEditorImovie = ({pageContext, t}) => {
             pageContext={pageContext}
             t={t}
             title="AVS Video Editor"
-            metaDescription=""
+            metaDescription={t("imovieAlternativeMetaDescription")}
             metaKeywords=""
             isTinyFooter
             showBanner={false}

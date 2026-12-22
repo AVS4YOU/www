@@ -36,7 +36,7 @@ const AvsVideoMaker = (props) => {
             pageContext={props.pageContext}
             t={props.t}
             title="AVS Video Editor"
-            metaDescription=""
+            metaDescription={props.t("videoMakerMetaDescription")}
             metaKeywords=""
             isTinyFooter
             headerIsDisabled={isActive}

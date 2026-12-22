@@ -548,8 +548,8 @@ render(){
         getDevice={this.getDevice} 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title={this.props.t("AVS Video-Editor Screen Recorder")}
-        metaDescription=""
+        title={this.props.t("screenRecorderMetaTitle")}
+        metaDescription={this.props.t("screenRecorderMetaDescription")}
         metaKeywords=""
       >    
         <ProductPagesWrapper>  

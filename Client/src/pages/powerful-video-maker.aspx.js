@@ -36,7 +36,8 @@ render(){
         className="powerful-video-maker" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        metaDescription=""
+        metaDescription={this.props.t("powerfulMakerMetaDescription")}
+        title={this.props.t("powerfulMakerMetaTitle")}
         metaKeywords=""
       > 
             <div className="vel_header_powerful">

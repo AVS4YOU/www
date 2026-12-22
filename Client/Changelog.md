@@ -13,6 +13,9 @@
 * `upgrade-now.aspx`, `support.aspx`: the page title and three texts of `upgrade-now.aspx` are shown translated instead of in English
 * The 404 page, `moneyback.aspx` and `privacy.aspx` have a page title and a meta description in all 12 languages (both were empty, so the browser tab and search results showed no title)
 * `support.aspx`, `upgrade-now.aspx`: the meta description is added in all 12 languages (it was empty)
+* `mov-video-editor.aspx`, `powerful-video-maker.aspx`, `precise-video-cutting-tools.aspx`, `youtube-video-editor.aspx`, `youtube-video-editor-2.aspx`: page title and meta description in all 12 languages (the title was missing, the description empty)
+* `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-remaker-giveaway.aspx`, `video-editor.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`: meta description in all 12 languages (it was empty or missing)
+* `avs-video-screen-recorder.aspx`, `video-editing-software.aspx`: the page title is shown translated instead of in English
 
 ## 1.0.127 (10.12.2026)
 ### New

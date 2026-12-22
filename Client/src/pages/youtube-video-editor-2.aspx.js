@@ -33,7 +33,8 @@ class avsYoutubeVideoEditor extends React.PureComponent {
       className="youtube-video-editor2" 
       pageContext={this.props.pageContext} 
       t={this.props.t}
-      metaDescription=""
+      metaDescription={this.props.t("youtubeEditorMetaDescription")}
+      title={this.props.t("youtubeEditorMetaTitle")}
       metaKeywords=""
     > 
         <div className="overv ve offset-top">

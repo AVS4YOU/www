@@ -84,7 +84,8 @@ render(){
       className="youtube-video-editor" 
       pageContext={this.props.pageContext} 
       t={this.props.t}
-      metaDescription=""
+      metaDescription={this.props.t("youtubeEditorMetaDescription")}
+      title={this.props.t("youtubeEditorMetaTitle")}
       metaKeywords=""
     > 
           <header className="Youtubeheader">
