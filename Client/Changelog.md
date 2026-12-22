@@ -3,6 +3,7 @@
 ## 1.0.129 (22.12.2026)
 ### Fixes
 * Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
+* Translations: 38 missing PT texts of the Affiliates, Privacy Policy and Installed pages
 
 ## 1.0.127 (10.12.2026)
 ### New
