@@ -43,6 +43,11 @@ merge-base and the head in the report: the review is relative to them.
 update changes `yarn.lock`; a Node change touches `.nvmrc` and `engines`). Pass it only when the
 branch's request says so, and name it in the report.
 
+`--skip commits,changelog` leaves those two checks out and lists them under `NOT CHECKED`. It is for
+a branch that only carries commits that were reviewed when they entered a long-lived branch (the
+pull request check of GitHub uses it for `test.teststatic` into `production.avs4you`, see
+`Client/README.md`, "Pull request check"); not for a branch of your own.
+
 ## 2. What the script checks, and what to do with a finding
 
 | Tag | Blocks when | Remark when | Fix |

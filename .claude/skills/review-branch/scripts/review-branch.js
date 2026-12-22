@@ -11,6 +11,10 @@
 //   --allow <list>       comma-separated paths or path prefixes that are the point of the branch
 //                        (e.g. --allow Client/yarn.lock,.jenkins/): their protected-file and
 //                        large-file findings become notes
+//   --skip <list>        comma-separated checks not to run: commits, changelog (the two that read the
+//                        history of the branch; for a branch that only carries commits already
+//                        reviewed, such as test.teststatic into production.avs4you). Skipped checks
+//                        are listed under NOT CHECKED. The other checks cannot be skipped.
 //   --repo <path>        the repository (default: the current folder)
 //
 // Exit code: 0 = nothing blocks, 1 = something blocks, 2 = bad usage or the script failed.
@@ -70,19 +74,26 @@ const ANALYTICS = /googletagmanager|gtag\(|GTM-|bat\.bing|uetq|avangate|impact|u
 
 function usage(message) {
   if (message) console.error("review-branch: " + message);
-  console.error("Usage: node review-branch.js [<base>] [--head <ref>] [--production <ref>] [--allow <paths>] [--repo <path>]");
+  console.error("Usage: node review-branch.js [<base>] [--head <ref>] [--production <ref>] [--allow <paths>] [--skip <checks>] [--repo <path>]");
   process.exit(2);
 }
 
+const SKIPPABLE = ["commits", "changelog"];
+
 function parseArgs(argv) {
-  const o = { base: null, head: "HEAD", production: "origin/production.avs4you", allow: [], repo: process.cwd() };
+  const o = { base: null, head: "HEAD", production: "origin/production.avs4you", allow: [], skip: [], repo: process.cwd() };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "--head" || a === "--production" || a === "--allow" || a === "--repo") {
+    if (a === "--head" || a === "--production" || a === "--allow" || a === "--skip" || a === "--repo") {
       if (i + 1 >= argv.length) usage(a + " needs a value");
       const v = argv[++i];
       if (a === "--allow") o.allow = o.allow.concat(v.split(",").map((s) => s.trim()).filter(Boolean));
-      else o[a.slice(2)] = v;
+      else if (a === "--skip") {
+        v.split(",").map((s) => s.trim()).filter(Boolean).forEach((s) => {
+          if (SKIPPABLE.indexOf(s) < 0) usage("--skip takes " + SKIPPABLE.join(" or ") + ", not " + JSON.stringify(s));
+          o.skip.push(s);
+        });
+      } else o[a.slice(2)] = v;
     } else if (a === "--help" || a === "-h") usage();
     else if (a.indexOf("--") === 0) usage("unknown option " + a);
     else if (!o.base) o.base = a;
@@ -190,7 +201,11 @@ function short(s) {
   return s.slice(0, 8);
 }
 
-function run(name, fn) {
+function run(name, fn, id) {
+  if (id && opts.skip.indexOf(id) >= 0) {
+    notChecked.push("[" + name + "] skipped by --skip " + id);
+    return;
+  }
   const before = blocks.length + remarks.length + passed.length + notChecked.length;
   try {
     fn();
@@ -651,8 +666,8 @@ run("translations", i18nCheck);
 run("pages", pagesCheck);
 run("file names", namesCheck);
 run("build output, secrets, large files", contentCheck);
-run("commits", commitsCheck);
-run("changelog", changelogCheck);
+run("commits", commitsCheck, "commits");
+run("changelog", changelogCheck, "changelog");
 run("protected files", protectedCheck);
 
 const dirty = opts.head === "HEAD" && (tryGit(["status", "--porcelain", "--untracked-files=no"]) || "").trim();
