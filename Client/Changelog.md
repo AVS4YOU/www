@@ -6,6 +6,7 @@
 * Translations: 38 missing PT texts of the Affiliates, Privacy Policy and Installed pages
 * Translations: 35 missing PT texts of the AI plugins blocks (AVS Video Editor and AVS Video Converter pages)
 * `avs-video-screen-recorder.aspx`: 45 PT texts that were shown in English are translated
+* Translations: 47 PT texts that were shown in English are translated on the landing and special offer pages (`video-editor.aspx`, `avs-special-offer.aspx`)
 
 ## 1.0.127 (10.12.2026)
 ### New
