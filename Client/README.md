@@ -36,8 +36,9 @@ install it for that version: `npm install -g yarn@1.22.19`.
 ## Local work on Node 18 and later (not for deploy)
 
 If you only have a newer Node, you can still install, run and build the site
-locally with a workaround. Verified with Node 18.20.8, 20.20.2, 22.24.0 and
-24.24.0 on Linux (install and build) and with Node 24.22.1 on Windows
+locally with a workaround. Verified (install and build) with Node 18.20.8 on
+Linux after the dependency refresh of `yarn.lock`; before it, also with Node
+20.20.2, 22.24.0 and 24.24.0 on Linux and with Node 24.22.1 on Windows
 (install, build and `yarn develop`).
 
 Webpack 4 in Gatsby 2 hashes with MD4, which OpenSSL 3 in Node 17+ disables
@@ -75,7 +76,7 @@ Limits:
 - Do not deploy a build made on Windows.
   `src/images/avs-video-editing-software/ve.png` and
   `src/images/avs-video-editor-final/VE.png` become one file on a
-  case-insensitive file system (4,952 files in `public/` instead of 4,953),
+  case-insensitive file system (one file fewer in `public/` than on Linux),
   and S3 is case-sensitive, so one of the two URLs would return 404.
 - The translation check needs neither the flag nor `--ignore-engines` when you
   run it as `node scripts/check-i18n.js` (see
@@ -117,7 +118,8 @@ A clean build took about 2.5 minutes on a 24-core machine. Most of that time
 goes to generating 2,887 image thumbnails with sharp, so expect it to take
 longer on fewer cores. Two warnings are expected and do not fail the build:
 `Plugin gatsby-source-filesystem is not compatible with your gatsby version`
-and `Browserslist: caniuse-lite is outdated`.
+and `` `isModuleDeclaration` has been deprecated, please migrate to
+`isImportOrExportDeclaration` `` (a Babel notice from a build plugin).
 
 To check the result locally, run `yarn gatsby serve` after the build: it
 serves `public/` at http://localhost:9000/.
