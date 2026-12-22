@@ -3,6 +3,7 @@ paths:
   - "Client/src/locales/**"
   - "Client/scripts/check-i18n.js"
   - "Client/scripts/i18n-baseline.json"
+  - "Client/scripts/i18n-same-as-en.json"
 ---
 
 # Translations: `Client/src/locales/<locale>/common.json`
@@ -64,6 +65,11 @@ in place; a new page may get its own marker in all 12 files.
 - Warnings never fail the check (a value identical to English, an English key not found in the
   code, a `t()` key missing from `en`), but a `t()` key missing from `en` that your change added
   is a bug: add the key.
+- A value that stays identical to English on purpose (a product or brand name, a number, a list
+  of formats, a URL) is recorded, after a review, in `scripts/i18n-same-as-en.json`: the sorted
+  list of such keys of that locale. The check then counts it as accepted instead of warning.
+  `node scripts/check-i18n.js --list-identical --locale <l>` prints the candidates; never add a
+  key to the list only to make a warning go away.
 
 ## After editing
 
