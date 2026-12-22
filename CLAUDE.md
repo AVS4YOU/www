@@ -106,8 +106,8 @@ copies `sitemap.xml` from the previous S3 bucket), `Client/url-rewrite.js` (comm
 
 - Work goes on a feature branch from `develop`. Changes reach the site through `test.teststatic`
   (teststatic.avs4you.com) and then `production.avs4you` (www.avs4you.com), by pull request on
-  GitHub. `test.new` deploys new.avs4you.com. `master` and `develop` currently point at the same
-  commit as `production.avs4you`.
+  GitHub. `test.new` deploys new.avs4you.com. `master` and `develop` follow `production.avs4you` but
+  can lag behind it: `git log --oneline develop..origin/production.avs4you` shows by how much.
 - **A push to `test.new`, `test.teststatic` or `production.avs4you` deploys at once**
   (`githubPush()` in `.jenkins/Jenkinsfile`): Jenkins builds `Client/` and switches CloudFront to
   a new S3 bucket. Claude never pushes or merges into these branches, and never pushes anything

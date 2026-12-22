@@ -10,7 +10,7 @@ The owner's firm rule for this repository: no duplicated code, components, style
 site already shows what copying costs: the language helpers `isSomeLang`, `isEngLang`,
 `isAiLang`, `isDeLang` are written out separately in 12 files of `src/pages`, `src/containers`
 and `src/components`; the locale files held 379 duplicate
-keys, 193 of them with different texts, until they were removed (`887d310d`). A fix made in one
+keys, 193 of them with different texts, until they were removed in December 2026. A fix made in one
 copy never reaches the others.
 
 ## Search before you create

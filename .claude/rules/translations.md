@@ -23,7 +23,7 @@ explains its output.
 - **Name**: new keys are short ids with a page or feature prefix, as the newest code does
   (`advent26PageTitle`, `halloweenSideTitle`, `dwn_meta_title`), not the English phrase. A phrase
   key changes when the wording changes, and the same phrase on two pages becomes one key with one
-  translation (the 193 duplicate keys with different texts that `887d310d` removed). Use the
+  translation (the 193 duplicate keys with different texts removed in December 2026). Use the
   prefix and casing the page already uses (`dwn_` on `downloads.aspx`, `advent26` on
   `advent-calendar.aspx`); for a new page, camelCase with a prefix named after the page.
   Existing phrase keys stay as they are: renaming a key means changing every file that uses it.
