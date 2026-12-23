@@ -57,7 +57,8 @@ not see a changed `common.json` until it is restarted.
   the URLs of the old ASP.NET site); `index.js` is `/`, `404.js` the not-found page.
   `gatsby-node.js` (`onCreatePage`) makes every page once per locale: `en` at the root, the
   other 11 (`de it fr es jp pl ko da nl pt zh`) under `/<locale>/`, e.g. `/de/downloads.aspx`.
-  Japanese is `jp`, not `ja`.
+  Japanese is `jp`, not `ja`. The list of locales is `src/locale-list.js`; `gatsby-node.js` and
+  `robots-txt.config.js` read it, and page code takes it from `pageContext.availableLocales`.
 - **Texts.** `gatsby-node.js` puts the locale's `common.json` into the page context; the page is
   exported as `withI18next({ ns: "common" })(Page)`, which gives it the props `t` and `locale`.
   Text is `t("key")`; text with markup uses `<Trans i18nKey="key" components={[...]} />` with

@@ -83,8 +83,8 @@ key to its uses (`node .claude/skills/edit-text/scripts/locale-keys.js show <key
 Check, and cite the rule for each finding:
 
 - **Duplicates** (`no-duplicates.md`): a new component, style block, helper, key or image that
-  already exists; a copied file edited for one page; a third copy of a pair (`review-screen` and
-  `review-screen-new`). Run the searches of its table yourself; this is the owner's firmest rule.
+  already exists; a copied file edited for one page; a second copy of a component that could
+  take a prop. Run the searches of its table yourself; this is the owner's firmest rule.
 - **Texts** (`translations.md`): new keys in all 12 files, next to their page's keys, named with the
   page prefix; a shared value changed for one page ("Same English, different translation"); English
   literals in JSX; translations that are plainly English or machine-like in a locale.

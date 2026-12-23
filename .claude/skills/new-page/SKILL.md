@@ -42,7 +42,7 @@ create"); in particular:
 | Download link of a program | `getDownloadLinks("AVSVideoEditor").x64` from `src/components/download-links`; `layout.js` turns every `_x64.exe` link into the `_x86` or XP installer for the visitor's Windows by itself (not on pages with `installerAutoSelectIsDisabled`); sizes and versions from `static/products-info.js`; download buttons of product pages: `header-download-buttons` |
 | A block with a picture and text, list of features | `content-row-item`, `content-card`, `featuresSection`, `heroSection` |
 | AI plugins block of product pages | `ai-plugins-block` |
-| Reviews | `review-screen-new`, `reviews-slider-new` (the older pairs exist too: `no-duplicates.md`) |
+| Reviews | product page: `review-screen` (prop `reviews`, or `widgets` for Gartner); landing: `reviewsSection` (`look="dark"`, `"light"` or `"card"`); shared written reviews: `review-screen/reviews.js` |
 | Program box with a "Free" badge | `free-flag`; the product cards of `downloads.aspx` |
 | FAQ | `FaqItem` in `downloads.aspx.js` is local to that page: to reuse it, move it to `src/components/` first, in its own `refactor:` commit |
 | Scroll-to-top | `scroll-up-button` |
