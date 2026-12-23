@@ -1,14 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Net;
 using System.Net.Mail;
 using System.Net.Mime;
-using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Configuration;
 using avs4youAPI.Models;
-using Newtonsoft.Json;
 using Nustache.Core;
 using avs4youAPI.Classes;
 
@@ -16,7 +13,6 @@ namespace avs4youAPI.Controllers
 {
     public class SmtpSender
     {
-        private const string DefaultEmailLogName = "default-email-log.txt";
         private string SmtpServerName;
         private string SmtpPort;
         private string Login;
