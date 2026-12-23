@@ -18,7 +18,6 @@ import {detectInstallerType, getInstallerLink} from "./download-links";
 
 import banner from '../images/banner.png'
 import {XClose} from "../images/icons/xClose";
-import { Trans } from 'react-i18next';
 import tokens from "../styles/tokens";
 import {
     SHOW_ADVENT_BANNER,
@@ -26,126 +25,8 @@ import {
     SHOW_HALLOWEEN_SIDE_BANNER,
     halloweenBannerLinks,
 } from "./promo-banners/campaigns";
+import BlackFridayBanner from "./promo-banners/black-friday-banner";
 import AdventBanner from "./promo-banners/advent-banner";
-
-const StyledPL = styled.div`
-position: relative;
-text-align: center;
-background: #000000;
-
-  @media (max-width: ${tokens.bp750}) {
-    display: none;
-  }
-
-  .PLnewAvs {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    box-sizing: border-box;
-    width: 100%;
-    height: 64px;
-    padding: 0 24px;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    background:
-        linear-gradient(90deg, rgba(191, 199, 207, 0) 0%, rgba(191, 199, 207, 0.35) 50%, rgba(191, 199, 207, 0) 100%) bottom / 100% 1px no-repeat,
-        #000000;
-    white-space: nowrap;
-
-    @media (max-width: 1249px) {
-        gap: 12px;
-    }
-
-    @media (max-width: ${tokens.bpTablet}) {
-        gap: 10px;
-        padding: 0 16px;
-    }
-  }
-
-  .PL-title {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4em;
-    margin: 0;
-    font-family: "Unbounded", "Open Sans", sans-serif;
-    font-size: ${tokens.fontSize24};
-    line-height: normal;
-    text-transform: uppercase;
-
-    @media (max-width: 1249px) {
-        font-size: ${tokens.fontSize20};
-    }
-
-    @media (max-width: ${tokens.bpTablet}) {
-        font-size: ${tokens.fontSize16};
-    }
-  }
-
-  .PL-accent {
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    color: #F1F341;
-  }
-
-  .PL-light {
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    color: #F7F8F7;
-
-    /* Narrow screens keep the offer and the button only. */
-    @media (max-width: 959px) {
-        display: none;
-    }
-  }
-
-  .PL-text {
-    margin: 0;
-    font-family: ${tokens.fontSans};
-    font-size: ${tokens.fontSize18};
-    font-weight: ${tokens.fontWeightRegular};
-    line-height: normal;
-    letter-spacing: -0.01em;
-    color: ${tokens.greyLight};
-
-    b {
-        font-weight: ${tokens.fontWeightBold};
-        color: #F1F341;
-    }
-
-    @media (max-width: 1249px) {
-        font-size: ${tokens.fontSize16};
-    }
-
-    @media (max-width: ${tokens.bpTablet}) {
-        font-size: ${tokens.fontSize14};
-    }
-  }
-
-  .PL-button {
-    flex: none;
-    padding: 8px 16px;
-    border-radius: ${tokens.radiusSm};
-    background: linear-gradient(180deg, #BFC7CF 0%, #E5EBF0 47%, #D0D8DF 100%);
-    font-family: ${tokens.fontSans};
-    font-size: ${tokens.fontSize14};
-    font-weight: ${tokens.fontWeightSemibold};
-    line-height: normal;
-    text-transform: uppercase;
-    color: #172027;
-    transition: background 0.2s;
-
-    @media (max-width: ${tokens.bpTablet}) {
-        padding: 6px 12px;
-        font-size: ${tokens.fontSize12};
-    }
-  }
-
-  .PLnewAvs:hover .PL-button {
-    background: linear-gradient(180deg, #CDD4DB 0%, #F2F6F9 47%, #DDE4EA 100%);
-  }
-`;
 
 const StyledLayout = styled.div`
   min-width: 300px;
@@ -281,7 +162,6 @@ class Layout extends React.PureComponent {
         this.pageName = OriginalPath ? this.props.pageContext.originalPath.replace(/\//g, '') : "";
         this.updateWindowDimensions = this.updateWindowDimensions.bind(this);
         this.onMouseLeave = this.onMouseLeave.bind(this)
-        this.onOpenBanner = this.onOpenBanner.bind(this)
         this.onCloseBanner = this.onCloseBanner.bind(this)
         this.onClosePopup = this.onClosePopup.bind(this)
         this.setItemToSessionStorage = this.setItemToSessionStorage.bind(this)
@@ -479,24 +359,11 @@ class Layout extends React.PureComponent {
         this.setItemToSessionStorage({label: 'pages', value: 'visited'})
     }
 
-    // The Black Friday wheel is loaded on demand: its images are too heavy for the bundle of every page.
-    loadBlackFriday = () => import("../components/black-friday")
-
-    onOpenBanner = (e) => {
-      e.stopPropagation();
-      this.loadBlackFriday().then(({BlackFriday}) => {
+    onWheelLoaded = (BlackFriday) => {
         this.setState({
-          BlackFriday,
-          showBlackFriday: true
+            BlackFriday,
+            showBlackFriday: true
         })
-      })
-    }
-
-    onBannerKeyDown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        this.onOpenBanner(e);
-      }
     }
 
     onCloseBanner = (e) => {
@@ -573,6 +440,7 @@ class Layout extends React.PureComponent {
 
     render() {
         const BlackFriday = this.state.BlackFriday;
+        const bannersAreAllowed = !this.props.headerIsDisabled && !this.props.plNewsIsDisabled;
         return (
             <PageContext.Provider value={this.props.pageContext}>
                 <PageHead
@@ -583,25 +451,9 @@ class Layout extends React.PureComponent {
                 />
                 <AnalyticsScripts/>
 
-                {!this.props.headerIsDisabled && !this.props.plNewsIsDisabled && SHOW_ADVENT_BANNER ? <AdventBanner t={this.props.t}/> : !this.props.headerIsDisabled && !this.props.plNewsIsDisabled && SHOW_BLACK_FRIDAY ? <StyledPL>
-
-                  {/* <a href={halloweenBannerLinks[this.props.pageContext.locale] || halloweenBannerLinks.en} style={{textDecoration: 'none'}}> */}
-                  <a onClick={this.onOpenBanner} onKeyDown={this.onBannerKeyDown} onMouseEnter={this.loadBlackFriday} role="button" tabIndex={0} style={{textDecoration: 'none'}}>
-                  {/* <a href={this.getPurchaseLink()} target="_blank" style={{textDecoration: 'none'}}> */}
-                    <div className={`PLnewAvs ${this.props.pageContext.locale}`}>
-                        <p className="PL-title">
-                            <span className="PL-accent">{this.props.t("Black Friday")}</span>
-                            <span className="PL-light">{this.props.t("Wheel of Luck")}</span>
-                        </p>
-                        <p className="PL-text">
-                            <Trans i18nKey="bfBannerText" components={[<b />]} />
-                        </p>
-                        <span className="PL-button">{this.props.t("Spin the wheel")}</span>
-                    </div>
-                  </a>
-                </StyledPL> : <div></div>}
-
-
+                {bannersAreAllowed && SHOW_ADVENT_BANNER ? <AdventBanner t={this.props.t}/>
+                    : bannersAreAllowed && SHOW_BLACK_FRIDAY ? <BlackFridayBanner locale={this.props.pageContext.locale} t={this.props.t} onWheelLoaded={this.onWheelLoaded}/>
+                    : <div></div>}
 
                 {!this.props.headerIsDisabled && <Header customBackgroundColor={this.props.customBackgroundColor} isTransparentHeader={this.props.isTransparentHeader} availableLocales={this.props.pageContext.availableLocales}
                                                          locale={this.props.pageContext.locale} t={this.props.t}/>}
@@ -611,7 +463,7 @@ class Layout extends React.PureComponent {
 
                 </StyledLayout>
                 <CookieMessage onAcceptClick={this.onAcceptClick} />
-                {SHOW_HALLOWEEN_SIDE_BANNER && !this.props.headerIsDisabled && !this.props.plNewsIsDisabled &&
+                {bannersAreAllowed && SHOW_HALLOWEEN_SIDE_BANNER &&
                     <HalloweenSideBanner
                         locale={this.props.pageContext.locale}
                         href={halloweenBannerLinks[this.props.pageContext.locale] || halloweenBannerLinks.en}
