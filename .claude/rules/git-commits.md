@@ -52,8 +52,8 @@ Numbers and words like "all", "every", "never" in a message must be true: count 
 ## 5. What never goes into a commit
 
 - Build output and caches: `Client/public/`, `Client/.cache/`, `node_modules/`, `Server/bin/`,
-  `Server/obj/`, `.vs/`. They are in `.gitignore`; never force-add them (some old ones were
-  force-added in the past; do not add more).
+  `Server/obj/`, `Server/Release/`, `Server/packages/`, `.vs/`. They are in `.gitignore`; never
+  force-add them (the server's build output and packages were tracked until December 2026).
 - Secrets: passwords, API keys, tokens, SMTP credentials, the reCAPTCHA private key, AWS keys.
   The values in `Server/Web.config` are placeholders and stay placeholders
   (`deploy-and-server.md`). If you see a real secret in a diff, stop and tell the person.

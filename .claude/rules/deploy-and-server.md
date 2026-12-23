@@ -40,8 +40,16 @@ Neither is changed without an explicit request. Both act on live systems the mom
   `SmtpPort`, `SmtpLogin`, `SmtpPassword`, `SmtpSender`, and `recaptcha.private-key` (Google's
   public test key). The real values live only on the server. Never put a real value into the
   file, and never "fix" a placeholder by guessing one.
-- `Server/bin/` (82 files), `*.suo`, `*.user` and `default-email-log.txt` are tracked from the
-  past; do not add more build output or logs, and do not delete the tracked ones unless asked.
+- `Server/README.md` describes the endpoints, the build, the local run and the settings. NuGet
+  packages are restored by `msbuild avs4youAPI.sln -restore`; `Server/packages/`, `bin/`, `obj/`,
+  `Release/`, `App_Data/File/`, `App_Data/Logs/`, `*.suo` and `*.user` are ignored: never commit
+  them.
+- Published site builds call `api/email` and `api/file`: do not change their routes, fields,
+  answers or CORS headers. `GET /api/health` shows that the service is up.
+- `Web.config` and `bin/` go to the server together: the libraries do not start with an older
+  `Web.config`.
+- The service has no database and reads no connection string, so `Web.config` has no
+  `connectionStrings` section; do not add one.
 
 ## `Client/static/static-data.js`
 
