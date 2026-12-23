@@ -150,7 +150,7 @@ background-color: ${tokens.surfaceWhite};
                 position: absolute;
                 top: 0;
                 left: 0;
-                border-radius: 4px;
+                border-radius: ${tokens.radiusMd};
             }
         }
 }

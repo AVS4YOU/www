@@ -89,7 +89,7 @@ export const StepsSectionStepsControl = styled.ol`
     left: 0;
     width: 4px;
     height: 100%;
-    border-radius: 2px;
+    border-radius: ${tokens.radiusSm};
     background-color: #E2E2E2;
   }
   

@@ -102,14 +102,14 @@ const StyledTable = styled.div`
       }
 
       .red {
-        border-radius: 4px;
+        border-radius: ${tokens.radiusSm};
         background: rgba(238, 0, 0, 0.10);
         padding: 4px 12px;
         font-size: ${tokens.fontSize16};
       }
 
       .blue {
-        border-radius: 4px;
+        border-radius: ${tokens.radiusSm};
         background: #EAF8FF;
         padding: 4px 12px;
         font-size: ${tokens.fontSize16};
@@ -151,7 +151,7 @@ const StyledTable = styled.div`
     }
 
     .mainButton {
-        border-radius: 8px;
+        border-radius: ${tokens.radius10};
         background: var(--button, linear-gradient(0deg, #0084D0 -0.81%, #00CDD0 105.65%));
 
         p {
@@ -169,7 +169,7 @@ const StyledTable = styled.div`
         }
 
         &:hover {
-          border-radius: 8px;
+          border-radius: ${tokens.radius10};
           background: linear-gradient(0deg, #0093E7 -0.81%, #02E9ED 105.65%);
           transition: background 2s;
       }
@@ -266,7 +266,7 @@ const StyledTable = styled.div`
 
 const BuyButton = styled(Button) `
       color: ${tokens.textOnDark};
-      border-radius: 8px;
+      border-radius: ${tokens.radius10};
       background: var(--button, linear-gradient(0deg, #0084D0 -0.81%, #00CDD0 105.65%));
       padding: 13px 72px;
 
@@ -285,7 +285,7 @@ const BuyButton = styled(Button) `
         }
 
         &:hover {
-          border-radius: 8px;
+          border-radius: ${tokens.radius10};
           background: linear-gradient(0deg, #0093E7 -0.81%, #02E9ED 105.65%);
           transition: background 2s;
     }

@@ -104,7 +104,7 @@
 .ac-day__card {
   width: 160px;
   height: 160px;
-  border-radius: 8px;
+  border-radius: @radius-10;
   overflow: hidden;
   box-shadow: 9px 10px 17.9px rgba(1, 42, 90, 0.7);
   transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
@@ -196,7 +196,7 @@
   // The text starts under the decorated top: 167px of the 500px popup width.
   padding: ~"calc(min(500px, 100vw - 32px) * 0.334)" 30px 32px;
   box-sizing: border-box;
-  border-radius: 16px;
+  border-radius: @radius-15;
   background-color: #eaf5ff;
   background-image: url(../images/advent-calendar/2026/popup-bg.svg);
   background-repeat: no-repeat;
@@ -313,7 +313,7 @@
   height: 44px;
   padding: 8px 24px;
   box-sizing: border-box;
-  border-radius: 8px;
+  border-radius: @radius-10;
   background: @orange;
   font-size: @font-size-16;
   font-weight: @font-weight-semibold;

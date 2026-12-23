@@ -297,7 +297,7 @@ const MoneybackStyled = styled.div`
       max-width: 944px;
       margin: auto;
       margin-top: 90px;
-      box-shadow: 3px 3px 24px rgb(240, 240, 240);
+      box-shadow: ${tokens.shadowPanel};
 
       .panelName{
           padding: 30px 70px;

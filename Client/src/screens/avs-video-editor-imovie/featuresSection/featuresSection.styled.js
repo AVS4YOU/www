@@ -106,9 +106,9 @@ export const FeaturesSectionItemImg = styled.img`
 `
 
 export const FeaturesSectionItemCard = styled.div`
-  border-radius: 16px;
+  border-radius: ${tokens.radius15};
   background: rgba(255, 255, 255, 0.56);
-  box-shadow: 0px 0px 8px 0px #FFF inset, 0px 8px 24px 0px rgba(0, 0, 0, 0.08);
+  box-shadow: ${tokens.shadowGlass};
   backdrop-filter: blur(4px);
 
   padding: 48px;

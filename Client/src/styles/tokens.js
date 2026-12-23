@@ -138,6 +138,7 @@ const tokens = {
   shadowPanel: "3px 3px 24px #9a9a9a29",
   shadowTable: "0 5px 7px rgba(0, 0, 0, 0.2)",
   shadowCard: "0 5px 15px rgba(0, 0, 0, 0.08)",
+  shadowGlass: "0 0 8px 0 #ffffff inset, 0 8px 24px 0 rgba(0, 0, 0, 0.08)",
 
   // Spacing (for new blocks; the paddings and margins of the old pages are not on this scale)
   space5: "5px",

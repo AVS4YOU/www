@@ -74,7 +74,7 @@ const StepsSectionCardsList = styled.ul`
 
 const StepsSectionCard = styled.li`
   flex-grow: 1;
-  border-radius: 16px;
+  border-radius: ${tokens.radius15};
   background: #FEF3ED;
   padding: 32px;
   

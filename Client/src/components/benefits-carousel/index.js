@@ -38,7 +38,7 @@ const StyledCarouselButton = styled.div`
     display:inline-block;
     width: 8px;
     height: 8px;
-    border-radius: 4px;
+    border-radius: ${tokens.radiusRound};
     background-color: ${props => !props.active ? "#808080" : tokens.blueCyan};
     margin: 6px;
     cursor: pointer;

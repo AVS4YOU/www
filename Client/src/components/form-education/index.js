@@ -13,7 +13,7 @@ import {RecaptchaKeys, AjaxUrls} from '../../../static/static-data';
 import tokens from "../../styles/tokens";
 
 const StyledForm = styled.div`
-    box-shadow: 3px 3px 24px #00000014;
+    box-shadow: ${tokens.shadowPanel};
     padding: 40px;
     background-color: ${tokens.surfaceCream};
     width: 100%;

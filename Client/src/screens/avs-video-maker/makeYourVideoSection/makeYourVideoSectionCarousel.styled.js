@@ -64,9 +64,9 @@ export const MakeYourVideoSectionLgCarouselItemBox = styled.div`
 export const MakeYourVideoSectionLgCarouselItemCard = styled.div`
   position: absolute;
 
-  border-radius: 16px;
+  border-radius: ${tokens.radius15};
   background: rgba(255, 255, 255, 0.56);
-  box-shadow: 0px 0px 8px 0px #FFF inset, 0px 8px 24px 0px rgba(0, 0, 0, 0.08);
+  box-shadow: ${tokens.shadowGlass};
   backdrop-filter: blur(4px);
 
   display: flex;
@@ -99,7 +99,7 @@ export const MakeYourVideoSectionLgCarouselItemCard = styled.div`
 export const MakeYourVideoSectionLgCarouselItemImg = styled.img`
   margin-left: auto;
   width: 688px;
-  border-radius: 8px;
+  border-radius: ${tokens.radius10};
   
   @media screen and (max-width: ${tokens.bp800}) {
     margin: 0 auto;
