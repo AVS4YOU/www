@@ -13,7 +13,6 @@ import desc2 from '../../images/avs-special-offer-autumn/multimediaSuite.png'
 import leaf3 from "../../images/avs-special-offer-autumn/leaf3.png";
 import leaf4 from "../../images/avs-special-offer-autumn/leaf4.png";
 import leaf5 from "../../images/avs-special-offer-autumn/leaf5.png";
-import leaf6 from "../../images/avs-special-offer-autumn/leaf6.png";
 import leaf7 from "../../images/avs-special-offer-autumn/leaf7.png";
 import leaf8 from "../../images/avs-special-offer-autumn/leaf8.png";
 import leaf9 from "../../images/avs-special-offer-autumn/leaf9.png";
@@ -312,7 +311,7 @@ export const HeroSection = () => {
             <SpecialOfferLeaf className="leaf3" src={leaf3}/>
             <SpecialOfferLeaf className="leaf4" src={leaf4}/>
             <SpecialOfferLeaf className="leaf5" src={leaf5}/>
-            <SpecialOfferLeaf className="leaf6" src={leaf6}/>
+            <SpecialOfferLeaf className="leaf6" src={leaf3}/>
             <SpecialOfferLeaf className="leaf7" src={leaf7}/>
             <SpecialOfferLeaf className="leaf8" src={leaf8}/>
             <SpecialOfferLeaf className="leaf9" src={leaf9}/>

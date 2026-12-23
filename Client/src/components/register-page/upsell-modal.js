@@ -1,8 +1,8 @@
 import React from "react";
 import tokens from "../../styles/tokens";
-import ModalLogoBtn from '../../images/moneyback/logo.svg';
+import ModalLogoBtn from '../../images/common/logo.svg';
 import ModalCloseBtn from '../../images/moneyback/close.svg';
-import ModalIndicatorCheck from '../../images/moneyback/indicator-check.svg';
+import ModalIndicatorCheck from '../../images/upgrade-now/indicator-check.svg';
 
 // The styles go into the page head. `phoneTop`: distance from the top on a phone, where it differs from the wide one.
 export const upsellModalStyles = (phoneTop) => `

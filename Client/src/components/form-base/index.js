@@ -3,7 +3,7 @@ import { css } from "styled-components";
 import ReCAPTCHA from "react-google-recaptcha";
 import Text from '../text';
 import Input from '../input';
-import iconNotice from '../../images/giveaway/notice.svg'
+import iconNotice from '../../images/common/icons/alert-icon.svg'
 import {RecaptchaKeys, AjaxUrls} from '../../../static/static-data';
 import tokens from "../../styles/tokens";
 

@@ -10,8 +10,8 @@ import Sliders from '../components/slider-screen-recorder';
 import styled from 'styled-components';
 import Button from '../components/button';
 
-import BackGroundImage from '../images/avs-video-editing-software/fon_image.png';
-import HeaderBackgroundImage from '../images/avs-video-editing-software/back_ground_image_final.jpg';
+import BackGroundImage from '../images/avs-video-editor-final/fonImage.png';
+import HeaderBackgroundImage from '../images/avs-video-editor-final/backGroundImageFinal.jpg';
 import Marker from '../images/avs-video-editor-final/file-02 2.svg';
 
 import EffectSnapshots from '../images/editor-screen-recorder/svg/effect_i_snapshots.svg';
