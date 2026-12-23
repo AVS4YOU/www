@@ -207,6 +207,41 @@ Structural errors are never in the baseline. The locale files have no
 duplicate keys now and the default mode exits 0; a key added twice to a file
 (the second text silently wins) or a broken file fails the check at once.
 
+## Design tokens
+
+The colours, fonts, font sizes, breakpoints, radii, shadows and widths the site
+shares are written once, in `src/styles/tokens.less`, each with a note on where
+it is used. LESS files import that file; styled-components and inline styles use
+`src/styles/tokens.js`, which a script generates from it:
+
+```sh
+node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.less
+node scripts/design-tokens.js --check   # fails if tokens.js is stale or the code uses an unknown token
+```
+
+In a LESS file of `src/styles/` (`reference` adds no CSS of its own):
+
+```less
+@import (reference) "tokens.less";
+.page { color: @text-body; @media (max-width: @bp-phone-l) { font-size: @font-size-16; } }
+```
+
+In a component (`text-body` is `textBody`, `font-size-16` is `fontSize16`):
+
+```js
+import tokens from "../../styles/tokens";
+const Title = styled.p`color: ${tokens.textBody}; @media (max-width: ${tokens.bpPhoneL}) { font-size: ${tokens.fontSize16}; }`;
+```
+
+- Commit `tokens.less` and `tokens.js` together; never edit `tokens.js` by hand.
+- Choose a token by its role, not only by its value: `text-on-dark` and
+  `surface-white` are both white, but one is a text colour and the other a
+  background.
+- A value that is used once stays a literal. A value that several pages share
+  becomes a token.
+- The size props of `Text` and `Button` (`fontSize={18}`) are numbers and take
+  no token.
+
 ## Pull request check
 
 [`.github/workflows/pull-request-check.yml`](../.github/workflows/pull-request-check.yml)

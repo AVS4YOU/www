@@ -1,0 +1,158 @@
+// Generated from tokens.less by scripts/design-tokens.js. Do not edit: change tokens.less and run the script.
+const tokens = {
+  // Brand and accents
+  brandBlue: "#1373e2",
+  brandBlueHover: "#428fe8",
+  brandBlueLink: "#1e72d2",
+  brandBlueAccent: "#157bf2",
+  blueSky: "#009fff",
+  blueFocus: "#2a9ee5",
+  blueLabel: "#1296e6",
+  blueCyan: "#38add8",
+  brandOrange: "#fe9235",
+  orangeSoft: "#fda050",
+  orangeDeep: "#fb8a29",
+  orangeHover: "#f7a966",
+  orangeCheck: "#f59541",
+  orangeRed: "#fc4b15",
+  navyPromo: "#012a5a",
+  goldPromo: "#f4be30",
+  iconSky: "#299bef",
+  greyLight: "#bbbbbb",
+  controlNeutral: "#676767",
+  controlDot: "#9a9997",
+
+  // Status
+  danger: "#ff0c3e",
+  redStrong: "#cc0000",
+  redBright: "#ee0000",
+  success: "#83b92e",
+  successMark: "#21ce71",
+
+  // Backgrounds
+  surfaceWhite: "#ffffff",
+  surfaceHeader: "#32393e",
+  surfaceCream: "#fff9f1",
+  surfaceSky: "#eef8ff",
+  surfaceGreen: "#f4fbe9",
+  surfaceGreyXs: "#f9f9f9",
+  surfaceGreyS: "#eeeeee",
+  surfaceGreyTable: "#e8e8e8",
+  overlayHero: "rgba(0, 0, 0, 0.4)",
+  overlayHeaderFrom: "#000000cc",
+  overlayHeaderVia: "#131313ab",
+  overlayHeaderTo: "#54545400",
+
+  // Text
+  textBlack: "#000000",
+  textInk: "#333333",
+  textBody: "#555555",
+  textMuted: "#666666",
+  textGraphite: "#393939",
+  textSlate: "#32393e",
+  textNavy: "#130d3d",
+  textGreyS: "#888f95",
+  textReviews: "#505b63",
+  textOnDark: "#ffffff",
+  textOnDarkSoft: "#dbdbdb",
+  textOnDarkMuted: "#8e999f",
+
+  // Borders
+  borderCard: "#eceff5",
+  borderControl: "#c2c2c2",
+  borderOnDark: "#898d90",
+
+  // Font families
+  fontSans: "'Open Sans', sans-serif, Arial",
+  fontLanding: "'Montserrat', sans-serif",
+
+  // Font sizes
+  fontSize11: "11px",
+  fontSize12: "12px",
+  fontSize13: "13px",
+  fontSize14: "14px",
+  fontSize15: "15px",
+  fontSize16: "16px",
+  fontSize17: "17px",
+  fontSize18: "18px",
+  fontSize20: "20px",
+  fontSize22: "22px",
+  fontSize24: "24px",
+  fontSize26: "26px",
+  fontSize28: "28px",
+  fontSize30: "30px",
+  fontSize32: "32px",
+  fontSize34: "34px",
+  fontSize36: "36px",
+  fontSize38: "38px",
+  fontSize40: "40px",
+  fontSize42: "42px",
+  fontSize46: "46px",
+  fontSize48: "48px",
+  fontSize55: "55px",
+
+  // Font weights
+  fontWeightRegular: "400",
+  fontWeightMedium: "500",
+  fontWeightSemibold: "600",
+  fontWeightBold: "700",
+
+  // Breakpoints
+  bp400: "400px",
+  bpPhone: "470px",
+  bp500: "500px",
+  bpPhoneL: "600px",
+  bp650: "650px",
+  bpTabletS: "700px",
+  bp750: "750px",
+  bp768: "768px",
+  bp800: "800px",
+  bp1024: "1024px",
+  bpTablet: "1050px",
+  bp1100: "1100px",
+  bpLaptop: "1200px",
+  bpDesktop: "1400px",
+  bp1500: "1500px",
+
+  // Content widths
+  containerHeroCopy: "750px",
+  containerContent: "1180px",
+  containerFooter: "1210px",
+  containerMenu: "1550px",
+
+  // Corner radii
+  radiusXs: "1px",
+  radiusSm: "3px",
+  radiusMd: "5px",
+  radiusLg: "6px",
+  radius10: "10px",
+  radius15: "15px",
+  radius20: "20px",
+  radius50: "50px",
+  radiusPill: "60px",
+  radiusRound: "50%",
+
+  // Shadows
+  shadowDropdown: "0px 3px 12px #00000029",
+  shadowPanel: "3px 3px 24px #9a9a9a29",
+  shadowTable: "0 5px 7px rgba(0, 0, 0, 0.2)",
+  shadowCard: "0 5px 15px rgba(0, 0, 0, 0.08)",
+
+  // Spacing (for new blocks; the paddings and margins of the old pages are not on this scale)
+  space5: "5px",
+  space10: "10px",
+  space15: "15px",
+  space16: "16px",
+  space20: "20px",
+  space25: "25px",
+  space30: "30px",
+  space40: "40px",
+  space50: "50px",
+  space60: "60px",
+  space80: "80px",
+  space100: "100px",
+  space112: "112px",
+  space180: "180px",
+};
+
+export default tokens;
