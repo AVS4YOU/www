@@ -129,10 +129,12 @@ class FormSupport extends FormBase {
         this.state.file = {};
         this.state.fileInputsId = ["file0"];
         this.state.showAddFile = true;
+        // While files are uploaded, another click on the button is ignored
+        this.isUploading = false;
     }
 
     request = () => {
-        if (!this.verifyData()) return;
+        if (this.isUploading || !this.verifyData()) return;
 
         const data = {
             UserEmail: this.state.email.value,
@@ -144,28 +146,39 @@ class FormSupport extends FormBase {
             MailType: "support"
         };
 
-        if (Object.keys(this.state.file).length === 0) {
+        // A file dialog closed without a choice leaves an empty value
+        const files = Object.values(this.state.file).filter((file) => file && !file.deleted);
+
+        if (files.length === 0) {
             this.sendForm(data);
             return;
         }
 
-        let formData = new FormData();
-        let fileNames = [];
+        this.sendFormWithFiles(data, files);
+    };
 
-        for (let fileId in this.state.file) {
-            let file = this.state.file[fileId];
+    // The server attaches the uploaded files to the letter, so the letter goes only after the upload
+    sendFormWithFiles = async (data, files) => {
+        const formData = new FormData();
 
-            if (!file.deleted) {
-                formData.append(file.name, file);
-                fileNames.push(file.name);
-            }
+        files.forEach((file) => formData.append(file.name, file));
+
+        this.isUploading = true;
+        this.setState({
+            sendError: false
+        });
+
+        try {
+            await this.sendFile(formData);
+        } catch (error) {
+            console.log(error);
+            this.onSendError();
+            return;
+        } finally {
+            this.isUploading = false;
         }
 
-        this.sendFile(formData).then(
-            this.sendForm({ ...data, FileNames: fileNames })
-        ).catch(
-            console.log()
-        );
+        this.sendForm({ ...data, FileNames: files.map((file) => file.name) });
     };
 
     onChangeFileUpload = (e) => {
@@ -217,7 +230,7 @@ class FormSupport extends FormBase {
 
             let responseTest = await response.text();
 
-            if (responseTest.indexOf("error") > -1) {
+            if (!response.ok || responseTest.indexOf("error") > -1) {
                 throw new Error("Send file error");
             } else {
                 return true;
