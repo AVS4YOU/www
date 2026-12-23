@@ -25,7 +25,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 | `Client/static/` | Copied to the site root as is: downloads, gift files, pads files, `products-info.js`, `static-data.js` |
 | `Client/scripts/check-i18n.js` | The translation check and its baseline `i18n-baseline.json` |
 | `Client/Changelog.md` | What changed on the site, by version |
-| `Server/` | A separate ASP.NET Web API (.NET Framework 4.8) for the site forms; not part of the site build. How to build and run it: `Server/README.md` |
+| `Server/` | A separate ASP.NET Web API (.NET Framework 4.8) for the site forms; not part of the site build. How to build and run it: `Server/README.md`; how to deploy it by hand: `Server/DEPLOY.md` |
 | `.jenkins/` | Deploy pipeline: builds `Client/` and publishes it to S3 + CloudFront |
 
 There are no tests and no lint script; the only CI check is the pull request workflow
@@ -192,7 +192,8 @@ Not used by the build, so editing it changes nothing on the site: `Client/url-re
 ## Do not touch without an explicit request
 
 - `.jenkins/`, the deploy branches, `git push` of any kind.
-- `Server/Web.config` values: placeholders, and they must stay placeholders.
+- `Server/ServerSettings.config` values: placeholders, and they must stay placeholders.
+  `Server/Web.config`: it goes to the server as it is.
 - `Client/yarn.lock`, dependencies in `package.json`, `Client/.nvmrc` and `engines`.
 - `Client/scripts/i18n-baseline.json` by hand (only `--update-baseline`: `translations.md`).
 - Analytics and affiliate scripts in `src/components/analytics-scripts/index.js` and

@@ -64,7 +64,8 @@ const JUNK = [
 ];
 const PROTECTED = [
   [/^\.jenkins\//, "deploy pipeline (.jenkins/): deploy-and-server.md"],
-  [/^Server\/Web\.config$/, "Server/Web.config: its values are placeholders and stay placeholders"],
+  [/^Server\/Web\.config$/, "Server/Web.config: goes to the forms server as it is (deploy-and-server.md)"],
+  [/^Server\/ServerSettings\.config$/, "Server/ServerSettings.config: its values are placeholders and stay placeholders"],
   [/^Client\/yarn\.lock$/, "Client/yarn.lock: changed only on request"],
   [/^Client\/\.nvmrc$/, "Client/.nvmrc: the pinned Node, changed only on request"],
 ];

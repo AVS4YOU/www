@@ -292,7 +292,7 @@ yarn install --frozen-lockfile && yarn build    # Build, on the pinned Node (see
 
 The review blocks changes to files that are only changed on request (`Client/yarn.lock`,
 `Client/package.json` dependencies and `engines`, `Client/.nvmrc`, `.jenkins/`,
-`Server/Web.config`) and files over 10 MB. When that is what the pull request is for, a
+`Server/Web.config`, `Server/ServerSettings.config`) and files over 10 MB. When that is what the pull request is for, a
 person with triage access or more (not the author of a fork) adds one of these **labels** to
 the pull request, and the check runs again by itself:
 
@@ -301,7 +301,7 @@ the pull request, and the check runs again by itself:
 | `allow-dependencies` | `Client/yarn.lock`, `Client/package.json` | a dependency update, including Dependabot's |
 | `allow-node-version` | `Client/.nvmrc`, `Client/package.json` | a Node upgrade |
 | `allow-deploy-pipeline` | `.jenkins/` | a change to the deploy pipeline |
-| `allow-server-config` | `Server/Web.config` | a change to the forms server config |
+| `allow-server-config` | `Server/Web.config`, `Server/ServerSettings.config` | a change to the forms server config |
 | `allow-large-files` | files over 10 MB under `Client/static/` and `Client/src/images/` | a large video or image the owner agreed to |
 
 The finding turns from a block into a note on the Summary, with the label named. Nothing
