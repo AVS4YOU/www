@@ -368,7 +368,7 @@ color: ${tokens.textOnDark};
     }
 }
 
-@media (max-width: 1049px) {
+@media (max-width: ${tokens.bpTablet}) {
     height: auto;
 
     .bf-container {

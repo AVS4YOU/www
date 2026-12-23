@@ -332,7 +332,7 @@ const MoneybackStyled = styled.div`
         max-width:285px;
     }
   }
-  @media (max-width: 850px) {
+  @media (max-width: ${tokens.bp800}) {
  
         .screen-wrapper.choose-program{
             padding: 70px 30px;
@@ -454,7 +454,7 @@ const MoneybackStyled = styled.div`
             padding-top:0;
         }
     }
-    @media (max-width: 620px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
     
       .questions-wrapper{
           display: none;
@@ -567,7 +567,7 @@ const MoneybackStyled = styled.div`
   
 }
 
-@media (max-width: 460px) {
+@media (max-width: ${tokens.bpPhone}) {
  
       .header .header__background-gradient{
           background: rgb(0,0,0);

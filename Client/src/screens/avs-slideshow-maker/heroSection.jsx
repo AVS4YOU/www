@@ -79,7 +79,7 @@ const HeroSectionTitle = styled.h1`
   font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   
-  @media screen and (max-width: 850px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: ${tokens.fontSize48};
   }
   
@@ -96,7 +96,7 @@ const HeroSectionSubtitle = styled.p`
   font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
 
-  @media screen and (max-width: 850px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: ${tokens.fontSize18};
     font-weight: ${tokens.fontWeightRegular};
     margin-bottom: 32px;
@@ -126,7 +126,7 @@ const HeroSectionButton = styled.a`
     text-decoration: none;
   }
   
-  @media screen and (max-width: 850px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: ${tokens.fontSize20};
     padding: 20px 43px;
     width: max-content;

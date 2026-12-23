@@ -221,7 +221,7 @@ const StyledForm = styled.div`
         }
     }
 
-    @media (max-width: 460px) {
+    @media (max-width: ${tokens.bpPhone}) {
         padding: 20px;
 
         .formHeader{

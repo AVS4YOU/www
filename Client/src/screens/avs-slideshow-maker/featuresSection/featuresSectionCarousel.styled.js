@@ -14,7 +14,7 @@ export const FeaturesSectionLgCarouselWrapper = styled.div`
   width: 100%;
   position: relative;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slick-list {
       overflow: visible;
     }
@@ -52,7 +52,7 @@ export const FeaturesSectionLgCarouselItemBox = styled.div`
   display: flex;
   align-items: center;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     flex-direction: column;
     padding-bottom: 40px;
   }
@@ -77,7 +77,7 @@ export const FeaturesSectionLgCarouselItemCard = styled.div`
     left: 20px;
   }
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     position: static;
     margin-top: -130px;
   }
@@ -92,7 +92,7 @@ export const FeaturesSectionLgCarouselItemImg = styled.img`
   margin-left: auto;
   width: 688px;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     margin: 0 auto;
     width: calc(100% - 80px);
   }
@@ -132,7 +132,7 @@ export const FeaturesSectionLgCarouselControl = styled.div`
   gap: 5px;
   display: none;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     display: flex;
   }
   }
@@ -208,7 +208,7 @@ export const FeaturesSectionSmCarouselWrapper = styled.div`
 export const FeaturesSectionSmCarouselItem = styled.div`
   height: 123px;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     height: 135px;
   }
 `

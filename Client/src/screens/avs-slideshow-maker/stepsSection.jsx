@@ -36,7 +36,7 @@ const StepsSectionStyled = styled.section`
     gap: 40px;
   }
 
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 48px 16px;
   }
 `
@@ -52,7 +52,7 @@ const StepsSectionTitle = styled.h2`
   font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     font-size: ${tokens.fontSize24};
   }
 `
@@ -83,7 +83,7 @@ const StepsSectionCard = styled.li`
   align-items: center;
   gap: 48px;
 
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 24px;
     gap: 24px;
   }
@@ -98,7 +98,7 @@ const StepsSectionCardTitle = styled.h3`
   font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     font-size: ${tokens.fontSize16};
   }
 `

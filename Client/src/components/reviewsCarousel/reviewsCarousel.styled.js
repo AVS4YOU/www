@@ -21,7 +21,7 @@ export const ReviewsCarouselWrapper = styled.div`
     transform: rotateZ(180deg);
   }
   
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 34px 18px;
     .quotes {
       width: 62px;

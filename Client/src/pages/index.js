@@ -131,7 +131,7 @@ const StyledMainContentWrapper = styled.div`
         }
     }
 
-    @media (max-width: 450px) {
+    @media (max-width: ${tokens.bpPhone}) {
         .top-selector-buttons-wrapper{
             .top-button {
                 .selectorText:before {
@@ -357,7 +357,7 @@ const MainPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 450px) {
+  @media (max-width: ${tokens.bpPhone}) {
 
     .headerContentWrapper{
       padding-bottom: 100px;

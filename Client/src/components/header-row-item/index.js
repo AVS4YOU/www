@@ -491,7 +491,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: ${tokens.bp800}) {
         .headerButtonsWrapper{
             padding-top: 30px;
         }

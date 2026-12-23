@@ -109,7 +109,7 @@ const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 460px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     max-width: 300px;
     iframe {
       height: 230px;

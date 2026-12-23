@@ -252,7 +252,7 @@ const StyledBlock = styled.div`
         }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: ${tokens.bp800}) {
         padding-top: 50px;
 
         &:first-child {

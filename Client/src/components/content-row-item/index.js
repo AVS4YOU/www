@@ -339,7 +339,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: ${tokens.bp800}) {
 
         .HeaderListItem-wrapper {
             display: none;

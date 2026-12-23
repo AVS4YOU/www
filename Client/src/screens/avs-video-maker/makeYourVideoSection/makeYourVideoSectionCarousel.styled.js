@@ -17,7 +17,7 @@ export const MakeYourVideoSectionLgCarouselWrapper = styled.div`
   width: 100%;
   position: relative;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slick-list {
       overflow: visible;
     }
@@ -55,7 +55,7 @@ export const MakeYourVideoSectionLgCarouselItemBox = styled.div`
   display: flex;
   align-items: center;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     flex-direction: column;
     padding-bottom: 40px;
   }
@@ -80,7 +80,7 @@ export const MakeYourVideoSectionLgCarouselItemCard = styled.div`
     left: 20px;
   }
 
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     position: static;
     margin-top: -130px;
     padding: 30px 32px 20px 33px;
@@ -101,7 +101,7 @@ export const MakeYourVideoSectionLgCarouselItemImg = styled.img`
   width: 688px;
   border-radius: 8px;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     margin: 0 auto;
     width: calc(100% - 80px);
   }
@@ -155,7 +155,7 @@ export const MakeYourVideoSectionLgCarouselControl = styled.div`
   gap: 5px;
   display: none;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     display: flex;
   }
 `
@@ -223,7 +223,7 @@ export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 850px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slick-slide .box {
       margin: 0 16px;
     }
@@ -238,7 +238,7 @@ export const MakeYourVideoSectionSmCarouselItem = styled.div`
   height: 123px;
   cursor: pointer;
   
-  @media screen and (max-width: 830px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     height: 142px;
   }
   

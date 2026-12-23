@@ -181,7 +181,7 @@ class MenuWrapper extends React.PureComponent {
     updateWindowDimensions() {
 
         this.setState({
-            isTablet: window.innerWidth < 1050,
+            isTablet: window.innerWidth <= 1050,
         })
     }
 

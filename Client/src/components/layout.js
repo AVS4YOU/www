@@ -63,7 +63,7 @@ position: relative;
 text-align: center;
 background: #000000;
 
-  @media (max-width: 749px) {
+  @media (max-width: ${tokens.bp750}) {
     display: none;
   }
 
@@ -88,7 +88,7 @@ background: #000000;
         gap: 12px;
     }
 
-    @media (max-width: 1049px) {
+    @media (max-width: ${tokens.bpTablet}) {
         gap: 10px;
         padding: 0 16px;
     }
@@ -108,7 +108,7 @@ background: #000000;
         font-size: ${tokens.fontSize20};
     }
 
-    @media (max-width: 1049px) {
+    @media (max-width: ${tokens.bpTablet}) {
         font-size: ${tokens.fontSize16};
     }
   }
@@ -148,7 +148,7 @@ background: #000000;
         font-size: ${tokens.fontSize16};
     }
 
-    @media (max-width: 1049px) {
+    @media (max-width: ${tokens.bpTablet}) {
         font-size: ${tokens.fontSize14};
     }
   }
@@ -166,7 +166,7 @@ background: #000000;
     color: #172027;
     transition: background 0.2s;
 
-    @media (max-width: 1049px) {
+    @media (max-width: ${tokens.bpTablet}) {
         padding: 6px 12px;
         font-size: ${tokens.fontSize12};
     }
@@ -202,7 +202,7 @@ const StyledAdventPL = styled.div`
     font-family: "Open Sans", sans-serif;
     color: ${tokens.textOnDark};
 
-    @media (max-width: 749px) {
+    @media (max-width: ${tokens.bp750}) {
         gap: 12px;
         padding: 8px 16px;
     }
@@ -216,7 +216,7 @@ const StyledAdventPL = styled.div`
     box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s;
 
-    @media (max-width: 599px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
         display: none;
     }
   }
@@ -244,11 +244,11 @@ const StyledAdventPL = styled.div`
     line-height: 1.3;
     color: ${tokens.textOnDark};
 
-    @media (max-width: 1049px) {
+    @media (max-width: ${tokens.bpTablet}) {
         font-size: ${tokens.fontSize16};
     }
 
-    @media (max-width: 749px) {
+    @media (max-width: ${tokens.bp750}) {
         font-size: ${tokens.fontSize14};
     }
   }
@@ -264,7 +264,7 @@ const StyledAdventPL = styled.div`
 
   /* Phones keep the call to action only, so the banner stays within two lines. */
   .advent-pl__lead {
-    @media (max-width: 599px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
         display: none;
     }
   }
@@ -281,7 +281,7 @@ const StyledAdventPL = styled.div`
     color: #FEFEFE;
     transition: background 0.2s;
 
-    @media (max-width: 749px) {
+    @media (max-width: ${tokens.bp750}) {
         display: none;
     }
   }
@@ -323,7 +323,7 @@ const BannerWrapperContent = styled.div`
   max-width: 387px;
   width: 100%;
   font-family: "Open Sans", sans-serif;
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     width: calc(100% - 40px);
   }
 `
@@ -579,8 +579,8 @@ class Layout extends React.PureComponent {
 
     updateWindowDimensions() {
         this.setState({
-            isTablet: window.innerWidth < 1050,
-            isMobile: window.innerWidth < 750
+            isTablet: window.innerWidth <= 1050,
+            isMobile: window.innerWidth <= 750
         })
     }
 

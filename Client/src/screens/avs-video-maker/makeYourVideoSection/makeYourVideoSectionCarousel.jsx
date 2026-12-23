@@ -45,7 +45,7 @@ export const MakeYourVideoSectionCarousel = ({t}) => {
         },
         responsive: [
             {
-                breakpoint: 830,
+                breakpoint: 800,
                 settings: {
                     arrows: true,
                 }

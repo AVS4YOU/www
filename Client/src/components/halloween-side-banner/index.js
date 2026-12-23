@@ -37,7 +37,7 @@ height: 350px;
 transform: translateY(-50%);
 pointer-events: none;
 
-@media (max-width: 1023px) {
+@media (max-width: ${tokens.bp1024}) {
     display: none;
 }
 
