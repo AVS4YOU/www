@@ -11,10 +11,10 @@ Every page in `src/pages` is generated once per locale: English at the root
 - **Node.js 16.20.2**, the version in [`.nvmrc`](.nvmrc): the last 16.x and the
   newest Node that builds the site without a workaround. The `engines` field
   of `package.json` allows Node 14.15 and later 14.x, and 16.x, and yarn
-  refuses to install or run scripts on any other version. It admits 14 as well
-  because the Node version of the Jenkins agent is not known (14 or 16), and an
-  `engines` with a single version would stop the deploy if the agent runs the
-  other one. Node 12 is not
+  refuses to install or run scripts on any other version. The build machine
+  of the deploy runs 16.20.2 by default (`node -v` there, checked on
+  23.12.2026); `engines` still admits 14 from the time when that was not
+  known. Node 12 is not
   supported: `gatsby-source-filesystem` 4.x needs Node 14.15 or later, so
   `yarn install` stops there. Node 18 and later cannot build
   the site as it is (webpack 4 in Gatsby 2 fails with
@@ -352,8 +352,8 @@ Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and
 `yarn build` in this folder for the branches `test.new`, `test.teststatic` and
 `production.avs4you`, then uploads `public/` to S3 behind CloudFront. The
 Jenkins agent has to run a Node version that `engines` allows (14.15 or later 14.x, or 16.x);
-16.20.2 from `.nvmrc` is the one the build is tested with, 14.21.3 was the pin before and
-builds the same site.
+its default Node is 16.20.2 (checked on 23.12.2026), the version of `.nvmrc` and the one the
+build is tested with. `deploy.sh` prints `node -v` at the start of the build log.
 
 ## Storybook
 

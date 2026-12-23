@@ -21,8 +21,9 @@ Neither is changed without an explicit request. Both act on live systems the mom
   posts to Telegram.
 - AWS keys and the Telegram token come from Jenkins credentials (`aws-s3`,
   `token_bot_jenkins_notifier`), never from the repository; keep it that way.
-- The build runs on the Jenkins agent's Node, which must satisfy `engines` in
-  `Client/package.json`, or `yarn` stops the deploy.
+- The build runs on the Jenkins agent's Node (16.20.2 by default, checked on 23.12.2026; the
+  build log starts with `node -v`), which must satisfy `engines` in `Client/package.json`, or
+  `yarn` stops the deploy.
 - Why hands off: a mistake here takes down or overwrites the live site, deletes a bucket, or
   leaks credentials into the build log. Changes are reviewed by the people who run Jenkins.
 
