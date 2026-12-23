@@ -53,6 +53,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Classes\ErrorLog.cs" />
     <Compile Include="Classes\FileHelper.cs" />
     <Compile Include="Classes\LocalFileManager.cs" />
     <Compile Include="Controllers\EmailController.cs" />

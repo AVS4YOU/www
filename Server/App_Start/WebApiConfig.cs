@@ -1,5 +1,7 @@
 ﻿using System.Web.Http;
 using System.Web.Http.Cors;
+using System.Web.Http.ExceptionHandling;
+using avs4youAPI.Classes;
 
 namespace avs4youAPI
 {
@@ -10,6 +12,7 @@ namespace avs4youAPI
 
             EnableCrossSiteRequests(config);
             AddRoutes(config);
+            config.Services.Add(typeof(IExceptionLogger), new UnhandledErrorLogger());
         }
 
         private static void AddRoutes(HttpConfiguration config)

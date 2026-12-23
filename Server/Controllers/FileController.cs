@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Cors;
@@ -41,8 +42,9 @@ namespace avs4youAPI.Controllers
 
                 return "file uploaded";
             }
-            catch
+            catch (Exception ex)
             {
+                ErrorLog.Write("api/file", ex);
                 return "file uploaded error";
             }
         }

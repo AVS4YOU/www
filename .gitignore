@@ -5,6 +5,7 @@
 /Server/.vs
 /Server/bin
 /Server/obj
+/Server/App_Data/Logs
 
 /Server/[Dd]ebug/
 /Server/[Dd]ebugPublic/

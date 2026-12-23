@@ -2,6 +2,7 @@
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Cors;
+using avs4youAPI.Classes;
 using avs4youAPI.Models;
 
 namespace avs4youAPI.Controllers
@@ -22,7 +23,7 @@ namespace avs4youAPI.Controllers
                 ip = HttpContext.Current.Request.ServerVariables["REMOTE_ADDR"];
             } catch(Exception ex)
             {
-                Console.WriteLine(ex);
+                ErrorLog.Write("api/email, visitor address", ex);
             }
 
             if(!recaptchaController.ValidateRecaptcha(emailData.RecaptchaValue, ip))

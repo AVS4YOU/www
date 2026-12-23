@@ -54,7 +54,7 @@ namespace avs4youAPI.Controllers
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                ErrorLog.Write("Coupon letter", ex);
                 return false;
             }
         }
@@ -78,7 +78,7 @@ namespace avs4youAPI.Controllers
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                ErrorLog.Write("Reseller letter", ex);
                 return false;
             }
         }
@@ -111,7 +111,7 @@ namespace avs4youAPI.Controllers
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                ErrorLog.Write("Education letter", ex);
                 return false;
             }
         }
@@ -141,7 +141,7 @@ namespace avs4youAPI.Controllers
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                ErrorLog.Write("Support letter", ex);
                 return false;
             }
         }
@@ -153,6 +153,7 @@ namespace avs4youAPI.Controllers
                 String.IsNullOrEmpty(SmtpServerName) || String.IsNullOrEmpty(SmtpPort) || String.IsNullOrEmpty(Login) ||
                 String.IsNullOrEmpty(Password) || !int.TryParse(SmtpPort, out Port))
             {
+                ErrorLog.Write("SMTP, " + subject, "not sent: SmtpServer, SmtpPort, SmtpLogin or SmtpPassword is missing or wrong in Web.config");
                 return false;
             }
 
@@ -200,9 +201,9 @@ namespace avs4youAPI.Controllers
             }
             catch (Exception ex)
             {
+                ErrorLog.Write("SMTP, " + subject, ex);
                 DeleteTempFiles(fileNames);
 
-                Console.WriteLine(ex.Message);
                 return false;
             }
         }
