@@ -66,7 +66,7 @@ const InfoPopup = (props) =>{
             <div onClick={undefined} className="infoPopup" aria-hidden="true">
                 <div onClick={props.closePopupFunction} className="closeButton" aria-hidden="true"></div>
                 <Text 
-                    color="#000000"
+                    color={tokens.textBlack}
                     fontSize={20}
                     align="center"
                     fontWeight={600}

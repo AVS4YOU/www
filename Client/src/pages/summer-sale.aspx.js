@@ -640,11 +640,11 @@ render(){
                         <div className="blockList oneBlock">
                           <Text className="blue dark" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Make stunning videos with music and effects</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Record video or capture screen</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Turn your photos into vivid slideshows</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Enhance the quality of your video</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Create engaging video projects, tutorials and demos</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Make stunning videos with music and effects</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Record video or capture screen</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Turn your photos into vivid slideshows</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Enhance the quality of your video</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Create engaging video projects, tutorials and demos</Text>
                           <div className="priceList">
                             <Text className="new" color="#005BD0">$55.30</Text>
                             <Text className="old" color="#646161">$ 79.00</Text>
@@ -664,10 +664,10 @@ render(){
                           <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Most popular</Text>
                           <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Video Editor </Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>All-in-one video editing and recording software! Craft stunning videos with precision and style without special skills. Record, capture screen, trim, merge, apply effects, add audio and text overlays.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={700}>AVS Audio Editor</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>A complete audio toolkit for clear, polished sound! Cut, merge, and enhance audio with ease. Apply filters, remove noise, and fine-tune tracks for podcasts, music, or voiceovers.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Editor </Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>All-in-one video editing and recording software! Craft stunning videos with precision and style without special skills. Record, capture screen, trim, merge, apply effects, add audio and text overlays.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700}>AVS Audio Editor</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>A complete audio toolkit for clear, polished sound! Cut, merge, and enhance audio with ease. Apply filters, remove noise, and fine-tune tracks for podcasts, music, or voiceovers.</Text>
                           <div className="priceList">
                             <Text className="new" color="#005BD0">$59.00</Text>
                             <Text className="old" color="#646161">$ 179.00</Text>
@@ -686,10 +686,10 @@ render(){
                           <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Video Suite</Text>
                           <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Video Converter</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Convert, compress, resize, basic editing, over 100 formats, including 5K/6K/8K videos. Fast batch processing.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Video Editor</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Edit, enhance, create video! Trim, merge, add 300+ visual effects, smooth transitions, text, and green screen. Enjoy 4K/HD support and ultra-fast rendering.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Converter</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Convert, compress, resize, basic editing, over 100 formats, including 5K/6K/8K videos. Fast batch processing.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Editor</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Edit, enhance, create video! Trim, merge, add 300+ visual effects, smooth transitions, text, and green screen. Enjoy 4K/HD support and ultra-fast rendering.</Text>
                           <div className="priceList">
                             <Text className="new" color="#005BD0">$59.00</Text>
                             <Text className="old" color="#646161">$ 179.00</Text>
@@ -708,10 +708,10 @@ render(){
                           <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Audio Suite</Text>
                           <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Audio Editor</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Record audio from any input source, create audio mixes, remove noise, polish your recordings with special effects and filters, and more.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Audio Converter</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Convert, compress, edit audio tags, create your audio books. Batch processing.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Audio Editor</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Record audio from any input source, create audio mixes, remove noise, polish your recordings with special effects and filters, and more.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Audio Converter</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Convert, compress, edit audio tags, create your audio books. Batch processing.</Text>
                         <div className="priceList">
                           <Text className="new" color="#005BD0">$55.30</Text>
                           <Text className="old" color="#646161">$ 79.00</Text>
@@ -730,7 +730,7 @@ render(){
                           <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Ultimate converter bundle</Text>
                           <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                        <Text color="#555555" fontWeight={400} fontSize={22}>All you need to make your audio and video files compatible with mobile devices, gadgets, popular video platforms and social media.</Text>
+                        <Text color={tokens.textBody} fontWeight={400} fontSize={22}>All you need to make your audio and video files compatible with mobile devices, gadgets, popular video platforms and social media.</Text>
                         <div className="priceList">
                           <Text className="new" color="#005BD0">$55.30</Text>
                           <Text className="old" color="#646161">$ 79.00</Text>

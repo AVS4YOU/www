@@ -88,11 +88,11 @@ const ReviewCarouselItem = (props) => {
         <StyledItem id={props.id} className="rewWrapper" {...props}>
             <div className="quote">
                 <div className="avatar"></div>
-                <Text className="name" color="#888F95" fontSize={16}>{props.name}</Text>
+                <Text className="name" color={tokens.textGreyS} fontSize={16}>{props.name}</Text>
             </div>
             <div className="rewTextWrapper">
-                <Text fontWeight={600} fontSize={30} color="#000000" className="reviewHeader">{props.revHeader}</Text>
-                <Text className="reviewText" color="#505B63">{props.revText}</Text>
+                <Text fontWeight={600} fontSize={30} color={tokens.textBlack} className="reviewHeader">{props.revHeader}</Text>
+                <Text className="reviewText" color={tokens.textReviews}>{props.revText}</Text>
             </div>
         </StyledItem>
     )

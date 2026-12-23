@@ -273,7 +273,7 @@ class LanguageSelector extends React.PureComponent {
                     <StyledLanguageSelector {...this.props}>
                         <div className="mobileBlock">
                             <LanguageSelectorWrapperMobile onClick={this.toggleSubmenu}>
-                                <Text className="languageSelector" arrow arrowColor="#333" fontSize={14}
+                                <Text className="languageSelector" arrow arrowColor={tokens.textInk} fontSize={14}
                                       fontWeight={600} textTransform="uppercase">{this.props.menuItemText}</Text>
                             </LanguageSelectorWrapperMobile>
                             <MenuDropdown submenuOpen={this.state.open}>

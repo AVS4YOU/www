@@ -193,7 +193,7 @@ class MenuItem extends React.PureComponent  {
                         <Text className={this.props.isDropdown ? "arrowStyle textStyles" : "textStyles"} 
                             arrow={this.props.isDropdown ? true : false}
                             arrowDeg={this.props.isDropdown && 225}
-                            color="#ffffff"
+                            color={tokens.textOnDark}
                             fontSize={12} 
                             fontWeight={600} 
                             textTransform="uppercase">
@@ -205,7 +205,7 @@ class MenuItem extends React.PureComponent  {
                     <Text className={this.props.isDropdown ? "arrowStyle textStyles" : "textStyles"} 
                         arrow={this.props.isDropdown ? true : false}
                         arrowDeg={this.props.isDropdown && 225}
-                        color="#ffffff"
+                        color={tokens.textOnDark}
                         fontSize={12} 
                         fontWeight={600} 
                         textTransform="uppercase">

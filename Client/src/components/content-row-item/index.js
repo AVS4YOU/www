@@ -431,7 +431,7 @@ const HeaderMobile = (props) =>
 {
     const { t } = useTranslation('common');
     return(
-        <Text className="HeaderListItem mobile" as="h3" color="#000000" fontSize={28}>
+        <Text className="HeaderListItem mobile" as="h3" color={tokens.textBlack} fontSize={28}>
             <div className="HeaderListItem-wrapper mobile">
                 {props.newText && <Text className="newText mobile" fontSize={18}>{props.newText}</Text>}
                 {props.aiPluginText && <Text className="aiPluginText mobile" fontSize={18}>{props.aiPluginText}</Text>}
@@ -453,7 +453,7 @@ const TextContent = (props, touchDevice) =>
                         {props.aiPluginText && <Text className="aiPluginText" fontSize={18}>{props.aiPluginText}</Text>}
                     </div>
                 )}
-                <Text className="HeaderListItem" as={props.asType} color="#000000" fontSize={28}>
+                <Text className="HeaderListItem" as={props.asType} color={tokens.textBlack} fontSize={28}>
                     {props.headerText}
                     {props.free && <FreeFlag>{t("Free")}</FreeFlag>}
                 </Text>
@@ -463,7 +463,7 @@ const TextContent = (props, touchDevice) =>
 
                 {props.secondHeaderText && (
                     <div className="secondBlockWrapper">
-                        <Text className="HeaderListItem" as={props.secondAsType || props.asType} color="#000000" fontSize={28}>
+                        <Text className="HeaderListItem" as={props.secondAsType || props.asType} color={tokens.textBlack} fontSize={28}>
                             {props.secondHeaderText}
                         </Text>
                         <div className="secondBlockContent">
@@ -494,7 +494,7 @@ const TextContent = (props, touchDevice) =>
                             {props.buyButtonLink && <Button id={props.buyButtonLinkId} className="mainButton" fontSize={18} padding="13px 44px" href={props.buyButtonLink}>Buy now</Button>}
                             {props.getButtonLink && <Button id={props.getButtonLinkId} className="mainButton" fontSize={18} padding="18px 72px" href={props.getButtonLink}>Get It Now</Button>}
                             {props.translateButtonLink && <Button id={props.translateButtonLinkId} className="mainButton" fontSize={18} padding="9px 35px" href={props.translateButtonLink}>Download now</Button>}
-                            {props.smallButtonLink && <Button id={props.smallButtonLinkId} className="secondaryButton" color="#333333" background={false}><LinkProducts to={props.smallButtonLink}>{t("Learn more")}</LinkProducts></Button>}
+                            {props.smallButtonLink && <Button id={props.smallButtonLinkId} className="secondaryButton" color={tokens.textInk} background={false}><LinkProducts to={props.smallButtonLink}>{t("Learn more")}</LinkProducts></Button>}
                         </div>  
                 }
   

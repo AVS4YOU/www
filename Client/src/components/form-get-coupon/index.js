@@ -375,7 +375,7 @@ class FormGetCoupon extends React.Component {
                     <Text
                         fontSize={12}
                         fontWeight={300}
-                        color="#ffffff" >
+                        color={tokens.textOnDark} >
                         {this.props.t("I agree that my personal data may be collected, used and processed in accordance with the privacy policy")}
                     </Text>
                     {this.state.infoIsShown && <InfoPopup closePopupFunction={this.closePopupFunction}></InfoPopup>}

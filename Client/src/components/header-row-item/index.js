@@ -598,7 +598,7 @@ const RowContent = styled.div`
 const HeaderMobile = (props) =>
 {
     return(
-        <Text className="HeaderListItem mobile" as="h3" color="#000000" fontSize={28}>
+        <Text className="HeaderListItem mobile" as="h3" color={tokens.textBlack} fontSize={28}>
             <Text className="mobileFreeInfo" as="span">{props.free && "Free"} </Text> {props.headerText} 
         </Text>
     )
@@ -610,7 +610,7 @@ const TextContent = (props, touchDevice) =>
         <div className="flexWrapper">
             <div className={`${props.imgLeft ? 'leftTableWrapper':'rightTableWrapper'}`}>
             <div className="tableWrapper">
-                <Text className="HeaderListItem35" as="h3" color="#000000" fontSize={28}>
+                <Text className="HeaderListItem35" as="h3" color={tokens.textBlack} fontSize={28}>
                     {props.headerText} 
                     {props.free && <Text as="span" className="flagBackground">Free</Text>}
                 </Text>
@@ -625,13 +625,13 @@ const TextContent = (props, touchDevice) =>
                                 </Link>
                             }
                             {props.smallButtonLink && !formSended 
-                                ? <Button className="secondaryButton" href={props.smallButtonLink} color="#333333" background={false}>Download now</Button>
+                                ? <Button className="secondaryButton" href={props.smallButtonLink} color={tokens.textInk} background={false}>Download now</Button>
                                 : ''}
                         </div>  
                     :
                         <div className="buttonsWrapper">
                             {props.blueButtonLink && <Button className="mainButton" fontSize={18} padding="9px 35px" href={props.blueButtonLink}>Download now</Button>}
-                            {props.smallButtonLink && <Button className="secondaryButton" href={props.smallButtonLink} color="#333333" background={false}>Download now</Button>}
+                            {props.smallButtonLink && <Button className="secondaryButton" href={props.smallButtonLink} color={tokens.textInk} background={false}>Download now</Button>}
                         </div>  
                 }
                 </div>

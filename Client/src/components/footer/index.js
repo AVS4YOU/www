@@ -155,7 +155,7 @@ class Footer extends React.Component{
                             <img src={Logo} className="footerLogo" alt="avs4you logo"/>
                         </Link>
                         <div>
-                            <Text fontSize={14} color="#8e999f">{this.props.t("Follow Us:")}</Text>
+                            <Text fontSize={14} color={tokens.textOnDarkMuted}>{this.props.t("Follow Us:")}</Text>
 
                             <a className="footerSocial" href="https://www.facebook.com/people/Avs4you-Software/61567521382681/" id="facebook_footer">
                                 <img src={facebook} className="footerSocialIcon" alt="facebook"/>

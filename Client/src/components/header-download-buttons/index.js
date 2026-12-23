@@ -183,7 +183,7 @@ class HeaderDownloadButtons extends React.PureComponent {
                         <Button className="mainButton"
                             id={this.props.id}
                             href={this.props.mainHref}
-                            color="#fff" 
+                            color={tokens.textOnDark} 
                             padding={this.props.mainPadding && this.props.mainPadding} 
                             backgroundColor={this.props.backgroundColor && this.props.backgroundColor}
                             secondaryText={this.props.secondaryText && this.props.secondaryText} 
@@ -193,7 +193,7 @@ class HeaderDownloadButtons extends React.PureComponent {
                         {this.props.secondaryHref && <Button className="secondaryButton" href={this.props.secondaryHref} textTransform="uppercase" background={false}>{this.props.t("learn more")}</Button>}
                         {this.props.scrollTo && 
                             <Link id={this.props.secondButtonId} to={this.props.scrollTo} spy={true} smooth={true} offset={20} duration={500} className="secondaryButton">
-                                <Text textTransform="uppercase" color="#ffffff">{this.props.t("learn more")}</Text>
+                                <Text textTransform="uppercase" color={tokens.textOnDark}>{this.props.t("learn more")}</Text>
                             </Link>
                         }
                     </div>

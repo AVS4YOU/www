@@ -313,7 +313,7 @@ export class ScreenRecorderSlider extends Component {
  
 return (
   <div className="main-screen-slider">
-  <Text align="center" className="screen-recorder-header-slider" as="h5" color="#32393e" fontWeight={700} fontSize={32} >{this.props.headerDescription}</Text>
+  <Text align="center" className="screen-recorder-header-slider" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={32} >{this.props.headerDescription}</Text>
   <SliderStyle>
 
 

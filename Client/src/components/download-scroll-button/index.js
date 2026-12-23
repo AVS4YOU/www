@@ -40,11 +40,11 @@ const DownloadScrollButton = (props) => {
             ?
                 !formSended &&
                     <Link className="scrollLink" to={props.to} spy={true} smooth={true} offset={0} duration={500} id={props.id}>
-                        <Button as="div" className="mainButton" color="#fff" textTransform={props.textTransform} backgroundColor="blue">{props.textGetCoupon}</Button>
+                        <Button as="div" className="mainButton" color={tokens.textOnDark} textTransform={props.textTransform} backgroundColor="blue">{props.textGetCoupon}</Button>
                     </Link>
             :
                 <div>
-                    <Button id={props.id} className="desktopButton" href={props.href} color="#fff" textTransform={props.textTransform} backgroundColor="blue">{props.textDownload}</Button>
+                    <Button id={props.id} className="desktopButton" href={props.href} color={tokens.textOnDark} textTransform={props.textTransform} backgroundColor="blue">{props.textDownload}</Button>
                     {props.idLink && props.toLink &&
                     <div className="licenseText">
                         <Text align="center" color="#110C0C" fontSize={13}>{props.textClicking} <AvsLink id={props.idLink} to={props.toLink}>{props.textLink}</AvsLink></Text>

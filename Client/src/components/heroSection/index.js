@@ -258,7 +258,7 @@ export const HeroSection = () => {
                             fontSize={64}
                             fontWeight={600}
                             lineHeight="normal"
-                            color="#fff"
+                            color={tokens.textOnDark}
                             className="hero-section__title"
                         >
                             AVS Video Editor
@@ -267,7 +267,7 @@ export const HeroSection = () => {
                             fontSize={24}
                             fontWeight={600}
                             lineHeight="normal"
-                            color="#fff"
+                            color={tokens.textOnDark}
                             className="hero-section__desc"
                         >
                             Easy Video Software for Windows. Create compelling video content in a few clicks.
@@ -282,7 +282,7 @@ export const HeroSection = () => {
                                         fontSize={16}
                                         lineHeight="24px"
                                         fontWeight={400}
-                                        color="#fff"
+                                        color={tokens.textOnDark}
                                         className="hero-section__item-label"
                                     >
                                         {label}

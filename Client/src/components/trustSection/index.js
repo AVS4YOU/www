@@ -103,21 +103,21 @@ export const TrustSection = () => {
                             display="inline"
                             fontSize={24}
                             fontWeight={700}
-                            color="#FFF"
+                            color={tokens.textOnDark}
                             className="trust-section__title"
                         >Trusted by </Text>
                         <Text
                             display="inline"
                             fontSize={24}
                             fontWeight={700}
-                            color="#FE9235"
+                            color={tokens.brandOrange}
                             className="trust-section__title"
                         >20,000,000 </Text>
                         <Text
                             display="inline"
                             fontSize={24}
                             fontWeight={700}
-                            color="#FFF"
+                            color={tokens.textOnDark}
                             className="trust-section__title"
                         >happy users</Text>
                     </div>
@@ -126,7 +126,7 @@ export const TrustSection = () => {
                 <Text
                     fontSize={18}
                     fontWeight={600}
-                    color="#666666"
+                    color={tokens.textMuted}
                     className="trust-section__reviews"
                 >421937 Reviews</Text>
                 <TrustSectionCarousel />

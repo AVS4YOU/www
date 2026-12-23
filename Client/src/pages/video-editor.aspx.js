@@ -423,14 +423,14 @@ class avsVideoEditor extends React.PureComponent {
                   <div className="textLanding">
                   <div className="headerBlock">
                   <GatsbyLink id="home_video-editor" className="avs-logo" to="/"></GatsbyLink>
-                  <Text color="#000000" align="left" className="headerText" id="IdheaderText" lineHeight="76px" fontSize={68} fontWeight={600} as="h1">{this.props.t("AVS Video Editor")}</Text>
-                  <Text color="#000000" align="left" className="headerDescription" lineHeight="32px" fontSize={24} fontWeight={400} as="h5">{this.props.t("Simple Video Editor for Windows")}</Text>
+                  <Text color={tokens.textBlack} align="left" className="headerText" id="IdheaderText" lineHeight="76px" fontSize={68} fontWeight={600} as="h1">{this.props.t("AVS Video Editor")}</Text>
+                  <Text color={tokens.textBlack} align="left" className="headerDescription" lineHeight="32px" fontSize={24} fontWeight={400} as="h5">{this.props.t("Simple Video Editor for Windows")}</Text>
 
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("Cut, trim, crop, merge, rotate video files")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("Capture screen, record video from webcams")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("Super fast with GPU acceleration")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("150+ Supported formats")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("300+ Effects and transitions")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("Cut, trim, crop, merge, rotate video files")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("Capture screen, record video from webcams")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("Super fast with GPU acceleration")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("150+ Supported formats")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("300+ Effects and transitions")}</Text>
                       </div>
                       <div>
                         <StyledButton>
@@ -448,7 +448,7 @@ class avsVideoEditor extends React.PureComponent {
                         </StyledButton>
                     </div>
 
-                    <Text color="#000000" align="left" className="titleDescription" lineHeight="32px" fontSize={18} fontWeight={700} as="h5">{this.props.t("Trusted by 10 000 000 users worldwide")}</Text>
+                    <Text color={tokens.textBlack} align="left" className="titleDescription" lineHeight="32px" fontSize={18} fontWeight={700} as="h5">{this.props.t("Trusted by 10 000 000 users worldwide")}</Text>
                     <div className="tableUsers">
                       <div className="tableName">
                         <div className="imgWrapper">
@@ -457,7 +457,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Mike W.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I like AVS Video Editor because of the simplicity of making seamless videos from a variety of formats into one cohesive video")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I like AVS Video Editor because of the simplicity of making seamless videos from a variety of formats into one cohesive video")}.</Text>
                       </div>
                       </div>
 
@@ -469,7 +469,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Dean S.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I enjoy how easy it is to manipulate the video to fit the screen by rotating-zooming-trimming and changing the speed")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I enjoy how easy it is to manipulate the video to fit the screen by rotating-zooming-trimming and changing the speed")}.</Text>
                       </div>
                       </div>
 
@@ -481,7 +481,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Dann H.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("AVS4You is the easiest and fastest way that will provide a more professional presentation of what I want")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("AVS4You is the easiest and fastest way that will provide a more professional presentation of what I want")}.</Text>
                       </div>
                       </div>
 
@@ -493,7 +493,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Devon R.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I will recommend AVS to everyone I know because it's reliable and easy to understand and get the work done")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I will recommend AVS to everyone I know because it's reliable and easy to understand and get the work done")}.</Text>
                       </div>
                     </div>
                     

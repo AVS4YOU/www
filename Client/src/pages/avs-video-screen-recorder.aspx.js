@@ -563,8 +563,8 @@ render(){
               <div className="headerAVSVScrRec">
               <div className="tableWrapperHeader">
                 <div className="headerTextInfo">
-                <Text align="left" className="headerDescription" as="h5" color="#32393e" fontSize={28} fontWeight={700}>AVS Video Editor</Text>
-                  <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="43px" color="#32393e" fontSize={42} fontWeight={600} as="h1">{this.props.t("Record your PC screen")}<br/> {this.props.t("and create engaging videos like clockwork")}</Text>
+                <Text align="left" className="headerDescription" as="h5" color={tokens.textSlate} fontSize={28} fontWeight={700}>AVS Video Editor</Text>
+                  <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="43px" color={tokens.textSlate} fontSize={42} fontWeight={600} as="h1">{this.props.t("Record your PC screen")}<br/> {this.props.t("and create engaging videos like clockwork")}</Text>
                   <div className="HeaderListItemTable" style={{paddingLeft:"15px", paddingBottom:"10px"}}>
                     <div className="HeaderListItem35">
                       <Text className="ListItem">{this.props.t("All-in-one editor and recorder")}</Text>
@@ -734,7 +734,7 @@ render(){
         </div> 
           <PageContentWrapper>
             <div id="headerCoupon" className="headerContentWrapper">   
-              <Text align="left" color="#32393e" fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}</Text>
+              <Text align="left" color={tokens.textSlate} fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}</Text>
               <div className="buttonsWrapper">
                   <Button
                     className="mainButton" 

@@ -304,8 +304,8 @@ const StyledBlock = styled.div`
 
 const Feature = ({ title, text, as }) => (
     <div className="aiFeature">
-        <Text className="aiFeatureTitle" as={as} fontSize={28} fontWeight={700} color="#000000">{title}</Text>
-        <Text className="aiFeatureText" fontSize={18} fontWeight={400} color="#555555">{text}</Text>
+        <Text className="aiFeatureTitle" as={as} fontSize={28} fontWeight={700} color={tokens.textBlack}>{title}</Text>
+        <Text className="aiFeatureText" fontSize={18} fontWeight={400} color={tokens.textBody}>{text}</Text>
     </div>
 );
 
@@ -324,7 +324,7 @@ const AiPluginsBlock = (props) => {
             <div className="aiHeadBlock">
                 <div className="aiHead inline">
                     {newBadge}
-                    <Text className="aiIntro aiIntroInline" fontSize={18} fontWeight={700} color="#555555">{intro}</Text>
+                    <Text className="aiIntro aiIntroInline" fontSize={18} fontWeight={700} color={tokens.textBody}>{intro}</Text>
                 </div>
             </div>
         )
@@ -332,13 +332,13 @@ const AiPluginsBlock = (props) => {
             <div className={solo ? 'aiHeadBlock solo' : 'aiHeadBlock'}>
                 <div className="aiHead">
                     {newBadge}
-                    {title && <Text className="aiTitle" as={titleAs} fontSize={28} fontWeight={700} color="#000000">{title}</Text>}
+                    {title && <Text className="aiTitle" as={titleAs} fontSize={28} fontWeight={700} color={tokens.textBlack}>{title}</Text>}
                 </div>
-                {intro && <Text className="aiIntro" fontSize={18} fontWeight={400} color="#555555">{intro}</Text>}
+                {intro && <Text className="aiIntro" fontSize={18} fontWeight={400} color={tokens.textBody}>{intro}</Text>}
             </div>
         );
 
-    const noteNode = note && <Text className="aiNote" fontSize={14} fontWeight={400} color="#666666">{note}</Text>;
+    const noteNode = note && <Text className="aiNote" fontSize={14} fontWeight={400} color={tokens.textMuted}>{note}</Text>;
 
     const action = marketplaceText && marketplaceHref && (
         <div className="aiAction">

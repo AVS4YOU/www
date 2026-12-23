@@ -56,10 +56,10 @@ class avsFreeDocumentConverter extends React.PureComponent {
                                 <Text as="span" className="flagBackground header">{this.props.t("Free")}
                                     <div></div>
                                 </Text>
-                                <Text color="#ffffff" align="center" className="headerText" lineHeight="65px"
+                                <Text color={tokens.textOnDark} align="center" className="headerText" lineHeight="65px"
                                       fontSize={68} fontWeight={600}
                                       as="h1">{this.props.t("AVS Document Converter")}</Text>
-                                <Text color="#ffffff" align="center" className="headerDescription" as="h5"
+                                <Text color={tokens.textOnDark} align="center" className="headerDescription" as="h5"
                                       fontSize={24}>{this.props.t("Free PDF, DOCX, DOC, TXT, ODT, ePub, MOBI document converter Convert PDF to Word documents and image files for free")}</Text>
                                 <HeaderDownloadButtons
                                     t={this.props.t}
@@ -81,19 +81,19 @@ class avsFreeDocumentConverter extends React.PureComponent {
                     <div className="scrollLinksWrapper">
                         <ScrollLink id="scroll-to-overview_avs-free-document-converter" to="overview" spy={true} smooth={true} offset={-70} duration={500}
                                     className="scrollToButton overview">
-                            <Text color="#666666" align="center">{this.props.t("Overview")}</Text>
+                            <Text color={tokens.textMuted} align="center">{this.props.t("Overview")}</Text>
                         </ScrollLink>
                         <ScrollLink id="scroll-to-reviews_avs-free-document-converter" to="reviews" spy={true} smooth={true} offset={0} duration={600}
                                     className="scrollToButton reviews">
-                            <Text color="#666666" align="center">{this.props.t("Reviews")}</Text>
+                            <Text color={tokens.textMuted} align="center">{this.props.t("Reviews")}</Text>
                         </ScrollLink>
                         <ScrollLink id="scroll-to-screenshots-carousel_avs-free-document-converter" to="screenshotsCarousel" spy={true} smooth={true} offset={0} duration={700}
                                     className="scrollToButton screentour">
-                            <Text color="#666666" align="center">{this.props.t("Screentour")}</Text>
+                            <Text color={tokens.textMuted} align="center">{this.props.t("Screentour")}</Text>
                         </ScrollLink>
                         <ScrollLink id="scroll-to-download-button_avs-free-document-converter" to="downloadButton" spy={true} smooth={true} offset={0} duration={700}
                                     className="scrollToButton download">
-                            <Text color="#666666" align="center">{this.props.t("Download")}</Text>
+                            <Text color={tokens.textMuted} align="center">{this.props.t("Download")}</Text>
                         </ScrollLink>
                     </div>
 
@@ -175,7 +175,7 @@ class avsFreeDocumentConverter extends React.PureComponent {
                         <Button className="trustButton" style={{margin: "auto", display: "table"}}
                                 href="https://www.trustpilot.com/review/www.avs4you.com"
                                 id="review_avs-free-document-converter"
-                                color="#fff">
+                                color={tokens.textOnDark}>
                             {this.props.t("Review us on")} <img src={Star} alt="star"
                                                                 style={{filter: "brightness(5)"}}/> Trustpilot
                         </Button>
@@ -190,23 +190,23 @@ class avsFreeDocumentConverter extends React.PureComponent {
                     <PageContentWrapper>
                         <div className="downloadInfoWrapper">
                             <div className="downloadInfoRow">
-                                <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
+                                <Text className="downloadInfoParam" color={tokens.textBlack} fontSize={16} fontWeight={700}
                                       align="right">{this.props.t("File Size")}</Text>
-                                <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
+                                <Text className="downloadInfoText" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                       align="left">30.07 MB</Text>
                             </div>
 
                             <div className="downloadInfoRow">
-                                <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
+                                <Text className="downloadInfoParam" color={tokens.textBlack} fontSize={16} fontWeight={700}
                                       align="right">{this.props.t("Current Version")}</Text>
-                                <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
+                                <Text className="downloadInfoText" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                       align="left">4.3.2.273</Text>
                             </div>
 
                             <div className="downloadInfoRow">
-                                <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
+                                <Text className="downloadInfoParam" color={tokens.textBlack} fontSize={16} fontWeight={700}
                                       align="right">{this.props.t("Platforms")}</Text>
-                                <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
+                                <Text className="downloadInfoText" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                       align="left">Windows 11, 10, 8.1, 8, 7, Vista,
                                     XP {this.props.t("(no Mac OS/ Linux support)")}</Text>
                             </div>
@@ -226,107 +226,107 @@ class avsFreeDocumentConverter extends React.PureComponent {
                     </PageContentWrapper>
                     <div className="technicalSpecificationWrapper">
                         <PageContentWrapper>
-                            <Text className="headerSpecification" color="#000000" fontSize={32} align="center"
+                            <Text className="headerSpecification" color={tokens.textBlack} fontSize={32} align="center"
                                   fontWeight={600}>{this.props.t("Technical specification")}</Text>
                             <div className="specificationGrid">
                                 <div>
-                                    <Text className="requirementsHeader" fontSize={18} color="#000000"
+                                    <Text className="requirementsHeader" fontSize={18} color={tokens.textBlack}
                                           fontWeight={600}>{this.props.t("MINIMUM SYSTEM REQUIREMENTS")}</Text>
 
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("Processor")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("AMD Intel Core 2 Quad compatible at 24 GHz or higher")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("RAM")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("2 GB or higher")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("Sound")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("Windows compatible sound card")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("Display")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("32-bit color depth")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("CD recorder")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("32-bit color depth")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("DVD recorder")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("for importing from DVD and creating Video DVD")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700}
                                               align="right">{this.props.t("Video capture device")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("required for capturing")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700}
                                               align="right">{this.props.t("Windows Media Player")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("11 or higher for WMV video playback")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("DirectX")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("Microsoft DirectX 90c or later")}</Text>
                                     </div>
                                 </div>
                                 <div>
-                                    <Text className="requirementsHeader" fontSize={18} color="#000000"
+                                    <Text className="requirementsHeader" fontSize={18} color={tokens.textBlack}
                                           fontWeight={600}>{this.props.t("RECOMMENDED SYSTEM REQUIREMENTS")}</Text>
 
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("Operating system")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("Windows 11/Windows 10/Windows 8.x/Windows 7")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("Processor")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("AMD Intel Core 2 Quad compatible at 24 GHz or higher")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("RAM")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("2 GB or higher")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("Video")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("Windows 10/Windows 8x/Windows 7 compatible video card")}</Text>
                                     </div>
                                     <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
+                                        <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
                                               fontWeight={700} align="right">{this.props.t("Sound")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
+                                        <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
                                               align="left">{this.props.t("Windows 10/Windows 8x/Windows 7 compatible sound card")}</Text>
                                     </div>
                                 </div>
                             </div>
-                            <Text className="systemInfo" color="#000000" fontSize={16}
+                            <Text className="systemInfo" color={tokens.textBlack} fontSize={16}
                                   fontWeight={500}>*{this.props.t("Administrative permissions for program installation and Internet connection for activation")}</Text>
                             <div className="attentionBlock">
                                 <Text fontSize={16}

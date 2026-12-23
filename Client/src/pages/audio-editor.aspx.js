@@ -290,11 +290,11 @@ class avsAudioEditor extends React.PureComponent {
               <PageContentWrapper>
                 <div id="IDheaderContentWrapper" className="headerContentWrapper" >
                   <Text color="#64AAFD" align="left" className="headerText" id="IdheaderText" lineHeight="45px" fontSize={34} fontWeight={700} as="h1">{this.props.t("AVS Audio Editor")}</Text>
-                  <Text color="#ffffff" align="left" className="headerDescription" lineHeight="64px" fontSize={51} fontWeight={700} as="h5">{this.props.t("Easily manage your audio collection - just in minutes ")}</Text>
+                  <Text color={tokens.textOnDark} align="left" className="headerDescription" lineHeight="64px" fontSize={51} fontWeight={700} as="h5">{this.props.t("Easily manage your audio collection - just in minutes ")}</Text>
                   <div id="IdheaderContentWrapper" className="headerContentWrapper" >
                     <span>
-                      <pre><Text color="#ffffff" align="left" lineHeight="17px" fontSize={14} fontWeight={400}>In stock</Text></pre>
-                      <Text color="#ffffff" align="left" lineHeight="57px" fontSize={48} fontWeight={700}>$ 59.00</Text>
+                      <pre><Text color={tokens.textOnDark} align="left" lineHeight="17px" fontSize={14} fontWeight={400}>In stock</Text></pre>
+                      <Text color={tokens.textOnDark} align="left" lineHeight="57px" fontSize={48} fontWeight={700}>$ 59.00</Text>
                     </span>
                     <div>
                       <Button
@@ -317,18 +317,18 @@ class avsAudioEditor extends React.PureComponent {
                   </div>
                   <div id="sheaderContentWrapper" className="headerContentWrapper" >
                     <hr className="hrAudio" />
-                    <Text color="#ffffff" align="left" className="headerText" lineHeight="26px" fontSize={14} fontWeight={400} as="p">{this.props.t("For Windows 11, 10, 8.1, 8, 7")}</Text>
-                    <Text color="#ffffff" align="left" className="headerText" lineHeight="24px" fontSize={24} fontWeight={500} as="h4">{this.props.t("Easily manage your audio collection - just in minutes ")}</Text>
+                    <Text color={tokens.textOnDark} align="left" className="headerText" lineHeight="26px" fontSize={14} fontWeight={400} as="p">{this.props.t("For Windows 11, 10, 8.1, 8, 7")}</Text>
+                    <Text color={tokens.textOnDark} align="left" className="headerText" lineHeight="24px" fontSize={24} fontWeight={500} as="h4">{this.props.t("Easily manage your audio collection - just in minutes ")}</Text>
                     <div className="HeaderListItemTable">
                       <div className="HeaderListItem35">
-                        <Text className="ListItem" color="#ffffff" lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("All key audio formats supported")}</Text>
-                        <Text className="ListItem" color="#ffffff" lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Waveform & spectral view")}</Text>
-                        <Text className="ListItem" color="#ffffff" lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Trim, cut, split, merge, mix")}</Text>
+                        <Text className="ListItem" color={tokens.textOnDark} lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("All key audio formats supported")}</Text>
+                        <Text className="ListItem" color={tokens.textOnDark} lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Waveform & spectral view")}</Text>
+                        <Text className="ListItem" color={tokens.textOnDark} lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Trim, cut, split, merge, mix")}</Text>
                       </div>
                       <div className="HeaderListItem">
-                        <Text className="ListItem" color="#ffffff" lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Plenty of sound effects")}</Text>
-                        <Text className="ListItem" color="#ffffff" lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Record audio from various inputs")}</Text>
-                        <Text className="ListItem" color="#ffffff" lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Export or burn audio CD")}</Text>
+                        <Text className="ListItem" color={tokens.textOnDark} lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Plenty of sound effects")}</Text>
+                        <Text className="ListItem" color={tokens.textOnDark} lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Record audio from various inputs")}</Text>
+                        <Text className="ListItem" color={tokens.textOnDark} lineHeight="36px" fontSize={18} fontWeight={400}>{this.props.t("Export or burn audio CD")}</Text>
                       </div>
                     </div>
                   </div>
@@ -348,50 +348,50 @@ class avsAudioEditor extends React.PureComponent {
               </div>
               <div className="workFormatsItem" style={{ alignItems: "flex-start" }}>
                 <div className="workFormatsItem" id="workFormatsItemId">
-                  <Text color="#32393E" align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("All key audio and video formats")}</Text>
-                  <Text color="#32393E" align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >{this.props.t("Edit & save audio files in MP3, WMA, WAV, M4A, AMR, OGG, FLAC, MP2. Export audio from video files MP4, DVD, AVI, VOB, WMV, 3GP, MOV, MKV, HD, Full HD, 2K Quad HD, 4K Ultra HD and DCI 4K.")}</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("All key audio and video formats")}</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >{this.props.t("Edit & save audio files in MP3, WMA, WAV, M4A, AMR, OGG, FLAC, MP2. Export audio from video files MP4, DVD, AVI, VOB, WMV, 3GP, MOV, MKV, HD, Full HD, 2K Quad HD, 4K Ultra HD and DCI 4K.")}</Text>
                 </div>
                 <div className="workFormatsItem" id="workFormatsItemId">
-                  <Text color="#32393E" align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("Sound recording")}</Text>
-                  <Text color="#32393E" align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >Record voice and sound from any source: sound cards, microphone, Line In, Vinyl records, etc.</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("Sound recording")}</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >Record voice and sound from any source: sound cards, microphone, Line In, Vinyl records, etc.</Text>
                 </div>
                 <div className="workFormatsItem" id="workFormatsItemId">
-                  <Text color="#32393E" align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("Creating amazing mixes")}</Text>
-                  <Text color="#32393E" align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >{this.props.t("Mix as many audio tracks as you want. Adjust volume and balance to achieve a clearer sound.")}</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("Creating amazing mixes")}</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >{this.props.t("Mix as many audio tracks as you want. Adjust volume and balance to achieve a clearer sound.")}</Text>
                 </div>
                 <div className="workFormatsItem" id="workFormatsItemId">
-                  <Text color="#32393E" align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("Text-to-speech")}</Text>
-                  <Text color="#32393E" align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >{this.props.t("Turn written text into a natural sounding voice with a single click, save it in a popular audio format that can be played on any device.")}</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsTextH" lineHeight="23px" fontSize={19} fontWeight={700} >{this.props.t("Text-to-speech")}</Text>
+                  <Text color={tokens.textSlate} align="center" id="workFormatsText" lineHeight="27px" fontSize={16} fontWeight={400} >{this.props.t("Turn written text into a natural sounding voice with a single click, save it in a popular audio format that can be played on any device.")}</Text>
                 </div>
               </div>
             </div>
 
             <div className="workWithFormats">
               <Text color="#0943B4" align="center" className="headerText" id="IdheaderText" lineHeight="38px" fontSize={38} fontWeight={700} as="h1">{this.props.t("Cut, trim, split and merge audio files")}</Text>
-              <Text color="#32393E" align="center" className="headerText" id="IdheaderText" lineHeight="26px" fontSize={18} fontWeight={700} style={{ maxWidth: "1000px" }}>{this.props.t("Easily rearrange any audio track to fit any duration by cutting out unnecessary parts with Cut and Trim options. Split an audio file by setting markers automatically or manually. Use timeline for maximum precision.")}</Text>
+              <Text color={tokens.textSlate} align="center" className="headerText" id="IdheaderText" lineHeight="26px" fontSize={18} fontWeight={700} style={{ maxWidth: "1000px" }}>{this.props.t("Easily rearrange any audio track to fit any duration by cutting out unnecessary parts with Cut and Trim options. Split an audio file by setting markers automatically or manually. Use timeline for maximum precision.")}</Text>
               <div className="idworkFormats">
                 <div className="idworkFormatsImage">
                   <img src={CUT_3d} className="workFormatsImage" />
-                  <Text color="#32393E" align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Cut")}</Text>
+                  <Text color={tokens.textSlate} align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Cut")}</Text>
                 </div>
                 <div className="idworkFormatsImage">
                   <img src={TRIM_3d} className="workFormatsImage" />
-                  <Text color="#32393E" align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Trim ")}</Text>
+                  <Text color={tokens.textSlate} align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Trim ")}</Text>
                 </div>
                 <div className="idworkFormatsImage">
                   <img src={SPLIT_3d} className="workFormatsImage" />
-                  <Text color="#32393E" align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Split")}</Text>
+                  <Text color={tokens.textSlate} align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Split")}</Text>
                 </div>
                 <div className="idworkFormatsImage">
                   <img src={MERGE_3d} className="workFormatsImage" />
-                  <Text color="#32393E" align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Join")}</Text>
+                  <Text color={tokens.textSlate} align="center" lineHeight="45px" fontSize={16} fontWeight={700} as="h1">{this.props.t("Join")}</Text>
                 </div>
               </div>
             </div>
 
             <div className="carousel-section">
               <Text align="center" color="#0943B4" fontSize={38} fontWeight={700} lineHeight="38px" className="headerSlider">{this.props.t("Enhance sound quality of audio tracks")}</Text>
-              <Text align="center" color="#32393E" fontSize={18} fontWeight={700} className="textSlider">{this.props.t("Apply an array of audio effects to improve sound quality with ease.")}</Text>
+              <Text align="center" color={tokens.textSlate} fontSize={18} fontWeight={700} className="textSlider">{this.props.t("Apply an array of audio effects to improve sound quality with ease.")}</Text>
               <Carousel Slide={this.Slide} ItemButton={this.ItemButton} />
             </div>
 
@@ -403,7 +403,7 @@ class avsAudioEditor extends React.PureComponent {
                   <Text color="#0943B4" align="left" className="headerText" id="IdheaderText" lineHeight="45px" fontSize={34} fontWeight={700} as="h1">{this.props.t("Become an expert in Audio Editing right now")}</Text>
                   <div className="buyAudio3DFlexN">
                     <Button id="buy2_audio-editor" padding={"18px 72px"} href={this.props.t("defaultHrefUnlim")} fontSize={16} className="buttonBuy">BUY</Button>
-                    <Button id="download-now2_audio-editor" padding={"18px 25px"} href={"https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"} className="buttonDownload" backgroundColor={"#fff"} color={"#232C33"} border="1px solid #232C33" background="#ffffff" style={{ marginLeft: "60px" }} fontSize={16}>Download now</Button>
+                    <Button id="download-now2_audio-editor" padding={"18px 25px"} href={"https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"} className="buttonDownload" backgroundColor={tokens.surfaceWhite} color={"#232C33"} border="1px solid #232C33" background={tokens.surfaceWhite} style={{ marginLeft: "60px" }} fontSize={16}>Download now</Button>
                   </div>
                   <Text color="#232C33" align="left" className="headerText" id="IdheaderText" lineHeight="26px" fontSize={14} fontWeight={400} style={{ marginTop: "20px" }} >{this.props.t("For Windows 11, 10, 8.1, 8, 7")}</Text>
 

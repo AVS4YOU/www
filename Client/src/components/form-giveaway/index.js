@@ -500,9 +500,9 @@ class FormPartners extends React.Component {
                         Helpful resources
                     </Text>
                     <div className="list-help">
-              <div className="help-item"><div className="help-img"><img src={iconKnowledge}/></div><Text className="help-text" color="#000000" fontSize={15} fontWeight={400}><a href="https://onlinehelp.avs4you.com/avs-video-remaker/">Knowledge centre</a></Text></div>
-              <div className="help-item"><div className="help-img"><img src={iconTips}/></div><Text className="help-text" color="#000000" fontSize={15} fontWeight={400}><a href="https://www.avs4you.com/guides/video.aspx">Tips & tricks</a></Text></div>
-              <div className="help-item"><div className="help-img"><img src={iconQuestion}/></div><Text className="help-text" color="#000000" fontSize={15} fontWeight={400}>Got a question or an idea? <a href="https://support.avs4you.com/login.aspx">Contact us</a></Text></div>
+              <div className="help-item"><div className="help-img"><img src={iconKnowledge}/></div><Text className="help-text" color={tokens.textBlack} fontSize={15} fontWeight={400}><a href="https://onlinehelp.avs4you.com/avs-video-remaker/">Knowledge centre</a></Text></div>
+              <div className="help-item"><div className="help-img"><img src={iconTips}/></div><Text className="help-text" color={tokens.textBlack} fontSize={15} fontWeight={400}><a href="https://www.avs4you.com/guides/video.aspx">Tips & tricks</a></Text></div>
+              <div className="help-item"><div className="help-img"><img src={iconQuestion}/></div><Text className="help-text" color={tokens.textBlack} fontSize={15} fontWeight={400}>Got a question or an idea? <a href="https://support.avs4you.com/login.aspx">Contact us</a></Text></div>
             </div>
                 </div>
 

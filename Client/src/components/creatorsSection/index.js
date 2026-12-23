@@ -32,7 +32,7 @@ const CreatorsSectionStyled = styled.section`
 export const CreatorsSection = () => {
     return (
         <CreatorsSectionStyled>
-            <SectionTitle title="Video Maker for All Creators" color="#000" className="creators-section__header" />
+            <SectionTitle title="Video Maker for All Creators" color={tokens.textBlack} className="creators-section__header" />
             <CreatorsSectionCarousel />
         </CreatorsSectionStyled>
     )

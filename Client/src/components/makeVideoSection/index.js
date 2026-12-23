@@ -50,7 +50,7 @@ export const MakeVideoSection = () => {
                     desc="Add some flair to the footage with 3D captions, themed stickers, a rich library of effects and transitions."
                     className="make-video-section__header"
                     maxWidth="456px"
-                    color="#000000"
+                    color={tokens.textBlack}
                 />
                 <MakeVideSectionCarousel />
             </MakeVideoSectionContainer>

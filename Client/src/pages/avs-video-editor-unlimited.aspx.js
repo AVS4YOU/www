@@ -183,10 +183,10 @@ render(){
                imageName="ve.png"      
               >
                 <div className="tableWrapperHeader35">
-                <Text className="headerDescription" as="h5" color="#32393e" fontSize={45} fontWeight={700}>AVS Video Editor</Text>
-                <Text className="headerText" lineHeight="45px" color="#32393e" fontSize={14} fontWeight={600} as="h1">{this.props.t("License AVS Video Editor Unlimited Subscription")}</Text>
-                <Text className="headerText" lineHeight="25px" color="#32393e" fontSize={25} fontWeight={600} as="h1">{this.props.t("Create impressive videos - no experience required")}</Text>
-                <Text className="headerDescription" lineHeight="10px" color="#32393e"  style={{paddingBottom:"10px"}} fontSize={18} fontWeight={600} as="h5">{this.props.t("Key features")}</Text>
+                <Text className="headerDescription" as="h5" color={tokens.textSlate} fontSize={45} fontWeight={700}>AVS Video Editor</Text>
+                <Text className="headerText" lineHeight="45px" color={tokens.textSlate} fontSize={14} fontWeight={600} as="h1">{this.props.t("License AVS Video Editor Unlimited Subscription")}</Text>
+                <Text className="headerText" lineHeight="25px" color={tokens.textSlate} fontSize={25} fontWeight={600} as="h1">{this.props.t("Create impressive videos - no experience required")}</Text>
+                <Text className="headerDescription" lineHeight="10px" color={tokens.textSlate}  style={{paddingBottom:"10px"}} fontSize={18} fontWeight={600} as="h5">{this.props.t("Key features")}</Text>
                 <div className="HeaderListItemTable" style={{paddingLeft:"15px"}}>
                    <div className="HeaderListItem35">
                       <Text className="ListItem">{this.props.t("All key formats supported")}</Text>
@@ -199,9 +199,9 @@ render(){
                       <Text className="ListItem">{this.props.t("Exporting & publishing")}</Text>
                     </div>
                 </div>
-                <Text className="headerDescription" lineHeight="50px" color="#32393e" fontSize={14} fontWeight={600} as="h5">{this.props.t("Platforms Windows 10, 81, 8, 7, XP, 2003, Vista")}</Text>
-                <Text className="headerDescription" color="#32393e" fontSize={14} as="h5">{this.props.t("In stock")}</Text>
-                <Text className="headerDescription" as="h5" color="#32393e" fontSize={35} fontWeight={900}>{this.props.t("590")}</Text>
+                <Text className="headerDescription" lineHeight="50px" color={tokens.textSlate} fontSize={14} fontWeight={600} as="h5">{this.props.t("Platforms Windows 10, 81, 8, 7, XP, 2003, Vista")}</Text>
+                <Text className="headerDescription" color={tokens.textSlate} fontSize={14} as="h5">{this.props.t("In stock")}</Text>
+                <Text className="headerDescription" as="h5" color={tokens.textSlate} fontSize={35} fontWeight={900}>{this.props.t("590")}</Text>
                 <div className="buttonsWrapper" style={{display:"flex"}}>
                 <div className="HeaderListItem35">  
                 <Button
@@ -231,7 +231,7 @@ render(){
             <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain" />
 
             <GroupCard>
-            <GroupCard.Text align="center" className="headerDescription" as="h5" color="#32393e" fontWeight={700} fontSize={28}>{this.props.t("Work with all formats")}</GroupCard.Text>
+            <GroupCard.Text align="center" className="headerDescription" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={28}>{this.props.t("Work with all formats")}</GroupCard.Text>
               <GroupCard.GridRow>
                 <GroupCard.GridColumn sm='2' xl='2'>
                   <GroupCard.Card>
@@ -346,7 +346,7 @@ render(){
           />
           
           <GroupCard>
-            <GroupCard.Text align="center" className="headerDescription" as="h5" color="#32393e" fontWeight={700} fontSize={28}>{this.props.t("Save to computer or devices")},<br /> {this.props.t("burn discs or upload to social media networks")}</GroupCard.Text>
+            <GroupCard.Text align="center" className="headerDescription" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={28}>{this.props.t("Save to computer or devices")},<br /> {this.props.t("burn discs or upload to social media networks")}</GroupCard.Text>
               <GroupCard.GridRow>    
                 <GroupCard.GridColumn sm='2' lg='2'>
                   <GroupCard.CardCenter >
@@ -389,7 +389,7 @@ render(){
         </div> 
           <PageContentWrapper>
             <div id="headerCoupon" className="headerContentWrapper">   
-              <Text align="left" color="#32393e" fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}:</Text>
+              <Text align="left" color={tokens.textSlate} fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}:</Text>
               <div className="buttonsWrapper">
                   <Button
                     className="mainButton" 
@@ -405,7 +405,7 @@ render(){
           </PageContentWrapper>
         </div>
         <div className="footerInfoAVS35">
-        <Text align="center" color="#32393e" className="headerDescriptionTitleAVS" as="h5" fontSize={13} >{this.props.t("Purchasing AVS Video Editor unlimited subscription, you acquire full access to the program without any time limitations")} {this.props.t("There is no need to renew the subscription")}</Text>
+        <Text align="center" color={tokens.textSlate} className="headerDescriptionTitleAVS" as="h5" fontSize={13} >{this.props.t("Purchasing AVS Video Editor unlimited subscription, you acquire full access to the program without any time limitations")} {this.props.t("There is no need to renew the subscription")}</Text>
         </div>
         </MainPageWrapper>
         </ProductPagesWrapper>

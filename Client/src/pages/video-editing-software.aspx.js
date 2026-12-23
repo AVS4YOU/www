@@ -172,8 +172,8 @@ render(){
                 imageName="header-back-image-avs.png"    
                 >
                 <div className="tableWrapperHeader">
-                <Text align="left" className="headerDescription" as="h5" color="#32393e" fontSize={28} fontWeight={700}>AVS Video Editor</Text>
-                  <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="45px" color="#32393e" fontSize={45} fontWeight={600} as="h1">{this.props.t("Create impressive videos - no experience required")}</Text>
+                <Text align="left" className="headerDescription" as="h5" color={tokens.textSlate} fontSize={28} fontWeight={700}>AVS Video Editor</Text>
+                  <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="45px" color={tokens.textSlate} fontSize={45} fontWeight={600} as="h1">{this.props.t("Create impressive videos - no experience required")}</Text>
                   <div className="HeaderListItemTable" style={{paddingLeft:"15px", paddingBottom:"10px"}}>
                     <div className="HeaderListItem35">
                       <Text className="ListItem">{this.props.t("All key formats supported")}</Text>
@@ -204,7 +204,7 @@ render(){
           <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain" />
 
           <GroupCard>
-            <GroupCard.Text align="center" className="headerDescription" as="h5" color="#32393e" fontWeight={700} fontSize={28}>{this.props.t("Work with all formats")}</GroupCard.Text>
+            <GroupCard.Text align="center" className="headerDescription" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={28}>{this.props.t("Work with all formats")}</GroupCard.Text>
               <GroupCard.GridRow>
                 <GroupCard.GridColumn sm='2' xl='2'>
                   <GroupCard.Card>
@@ -319,7 +319,7 @@ render(){
           />
           
           <GroupCard>
-            <GroupCard.Text align="center" className="headerDescription" as="h5" color="#32393e" fontWeight={700} fontSize={28}>{this.props.t("Save to computer or devices")},<br /> {this.props.t("burn discs or upload to social media networks")}</GroupCard.Text>
+            <GroupCard.Text align="center" className="headerDescription" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={28}>{this.props.t("Save to computer or devices")},<br /> {this.props.t("burn discs or upload to social media networks")}</GroupCard.Text>
               <GroupCard.GridRow>    
                 <GroupCard.GridColumn sm='2' lg='2'>
                   <GroupCard.CardCenter >
@@ -361,7 +361,7 @@ render(){
         </div> 
           <PageContentWrapper>
             <div id="headerCoupon" className="headerContentWrapper">   
-              <Text align="left" color="#32393e" fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}:</Text>
+              <Text align="left" color={tokens.textSlate} fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}:</Text>
               <div className="buttonsWrapper">
                   <Button
                     className="mainButton" 

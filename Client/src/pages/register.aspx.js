@@ -365,7 +365,7 @@ render(){
               <LstDay  MText = {"till " + mounth[currentMounth] + " " + getLastDayOfMonth(currentYear, currentMounth) + ", " +  currentYear} />
               <Button
               backgroundColor="orange"
-              color="#ffffff"
+              color={tokens.textOnDark}
               href={this.state.hrefOneYear}
               className="buy-block-button"
               id="1year_button"
@@ -405,7 +405,7 @@ render(){
                 <Button                                
                   href={this.state.hrefUnlim}
                   backgroundColor="orange"
-                  color="#ffffff"
+                  color={tokens.textOnDark}
                   className="buy-block-button"
                   id="unlimited_button"
                 >

@@ -81,21 +81,21 @@ render(){
       </div>
       <div className="text-header text-header-summer">
       <div className="avs-logo logo-summer-offer"></div>
-        <Text fontSize={34} fontWeight={700} color="#fff" className="textSpecial">Special Offer</Text>
+        <Text fontSize={34} fontWeight={700} color={tokens.textOnDark} className="textSpecial">Special Offer</Text>
           <div className="text-grab">
-          <Text fontSize={64} fontWeight={700} color="#fff" className="bodyGrab">Grab</Text>
+          <Text fontSize={64} fontWeight={700} color={tokens.textOnDark} className="bodyGrab">Grab</Text>
             <SaleWrapper className="bodyOff">
-            <Text fontSize={130} fontWeight={700} fontFamily={'Montserrat'} color="#ffffff" className="precent-off">70</Text> 
+            <Text fontSize={130} fontWeight={700} fontFamily={'Montserrat'} color={tokens.textOnDark} className="precent-off">70</Text> 
               <SaleWrapper className="precent">
-                <Text fontSize={46} fontWeight={700} color="#ffffff" className="text-off">%</Text> 
-                <Text fontSize={46} fontWeight={700} color="#ffffff" className="letter-off">ff</Text>
+                <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="text-off">%</Text> 
+                <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="letter-off">ff</Text>
               </SaleWrapper>
             </SaleWrapper> 
             <div className="text-avs">
-              <Text fontSize={24} fontWeight={700} color="#fff" className="text-header-avs">on</Text>
+              <Text fontSize={24} fontWeight={700} color={tokens.textOnDark} className="text-header-avs">on</Text>
               <Text fontSize={46} fontWeight={700} className="textHeader-summer">AVS4YOU</Text>
             </div>
-            <Text fontSize={46} fontWeight={700} color="#fff" className="textMultiHeader-summer">Multimedia Suite</Text>
+            <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="textMultiHeader-summer">Multimedia Suite</Text>
             <div className="button-block">
               <div className="blockButton"></div>
               <RedButton className="headerButtonSummer" 
@@ -104,7 +104,7 @@ render(){
                       <Link id="buy-now1_special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
               </RedButton>
             </div>
-            <Text fontSize={16} fontWeight={400} color="#fff" className="mainHeaderComment">The offer is valid during 24 hours</Text>
+            <Text fontSize={16} fontWeight={400} color={tokens.textOnDark} className="mainHeaderComment">The offer is valid during 24 hours</Text>
       </div>
     </div>
     <div className="multimedia-header-summer-mobile"></div>
@@ -138,12 +138,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
                           translateButtonLinkId="download-now-ve_special-offer"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>Powerful video editing program for Windows with basic and pro editing tools.</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Make stunning videos with music and effects</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Record video or capture screen</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Turn your photos into vivid slideshows</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Enhance the quality of your video</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Create engaging video projects, tutorials and demos</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>Powerful video editing program for Windows with basic and pro editing tools.</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Make stunning videos with music and effects</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Record video or capture screen</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Turn your photos into vivid slideshows</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Enhance the quality of your video</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create engaging video projects, tutorials and demos</Text>
                       </ContentRowItem>
 
                       <ContentRowItem 
@@ -154,12 +154,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"
                           translateButtonLinkId="download-now-ae_special-offer"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>Professional level audio editing and recording software.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Record audio from microphone, Line In, Vinyl records</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Create an amazing audio mix</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Improve your sound quality</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Remove noise, apply 20+ special effects and filters</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Multitrack audio editing</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>Professional level audio editing and recording software.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Record audio from microphone, Line In, Vinyl records</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create an amazing audio mix</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Improve your sound quality</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Remove noise, apply 20+ special effects and filters</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Multitrack audio editing</Text>
                       </ContentRowItem>
 
                       <ContentRowItem 
@@ -170,12 +170,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
                           translateButtonLinkId="download-now-vc_special-offer"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>All-in-one video converter with basic editing features.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Convert and compress all key video formats</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Use ready conversion presets for modern gadgets</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Cut, trim, merge video files together</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Export audio from video in MP3/WAV</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Adjust aspect ratio, apply effects</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>All-in-one video converter with basic editing features.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Convert and compress all key video formats</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Use ready conversion presets for modern gadgets</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Cut, trim, merge video files together</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Export audio from video in MP3/WAV</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Adjust aspect ratio, apply effects</Text>
                       </ContentRowItem>
 
                       <ContentRowItem 
@@ -186,12 +186,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe"
                           translateButtonLinkId="download-now-ac_special-offer"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>Feature-rich audio conversion program for Windows.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Convert audio files to MP3, WAV, WMA, M4A, FLAC, OGG, etc.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Grab audio from CD disks to store soundtracks on your pc</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Edit audio tags to update metadata and enable tracks grouping</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Create your own audiobooks</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Make customized ringtones for iPhone</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>Feature-rich audio conversion program for Windows.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Convert audio files to MP3, WAV, WMA, M4A, FLAC, OGG, etc.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Grab audio from CD disks to store soundtracks on your pc</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Edit audio tags to update metadata and enable tracks grouping</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create your own audiobooks</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Make customized ringtones for iPhone</Text>
                       </ContentRowItem>
                   </PageContentWrapper>
 
@@ -199,11 +199,11 @@ render(){
                     <Text fontSize={46} fontWeight={800} className="bodyHeader" as="h1">Why Choose AVS4YOU</Text>
                     <div className="block-choose">
                       <div className="list-choose">
-                        <div className="choose-item"><img className="icon-mobile" src={secureIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>100% Secure</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={supportIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>Free support</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={updatesIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>Free updates</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={marketIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>15+ years on the market</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={customersIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>20M happy customers</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={secureIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>100% Secure</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={supportIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>Free support</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={updatesIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>Free updates</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={marketIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>15+ years on the market</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={customersIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>20M happy customers</Text></div>
                       </div>
                       </div>  
                   </div>
