@@ -57,6 +57,7 @@
     <Compile Include="Classes\LocalFileManager.cs" />
     <Compile Include="Controllers\EmailController.cs" />
     <Compile Include="Controllers\FileController.cs" />
+    <Compile Include="Controllers\HealthController.cs" />
     <Compile Include="Controllers\RecaptchaController.cs" />
     <Compile Include="Controllers\SmtpSender.cs" />
     <Compile Include="Global.asax.cs">
