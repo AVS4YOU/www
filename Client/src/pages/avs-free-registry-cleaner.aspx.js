@@ -1,7 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Link from '../components/link';
-import {Link as ScrollLink} from "react-scroll";
 import Text from '../components/text';
 import Layout from "../components/layout";
 import PageContentWrapper from "../components/page-content-wrapper";
@@ -10,14 +9,7 @@ import ReviewScreen from '../components/review-screen';
 import { freeProgramReviews } from '../components/review-screen/reviews';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
-import HeaderDownloadButtons from '../components/header-download-buttons';
-import DownloadScrollButton from '../components/download-scroll-button';
-import ImageGQL from '../components/image-gql';
-import ScrollUpButton from '../components/scroll-up-button';
-import Button from '../components/button';
-import Star from '../images/main-page/icons/star.svg';
-
-import tokens from "../styles/tokens";
+import { ProductHeader, ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 
 class avsFreeRegistryCleaner extends React.PureComponent {
 
@@ -45,54 +37,18 @@ class avsFreeRegistryCleaner extends React.PureComponent {
             metaKeywords={this.props.t("Registry Cleaner, free registry cleaner,best registry cleaner, AVS Registry Cleaner, optimize your computer, computer performance")}
         >
             <ProductPagesWrapper>
-                <div className="headerBackground">
-                    <ImageGQL className="headerBackgroundImage" imageName="aquamarine_background_main.jpg"
-                              style={{position: "absolute"}}/>
-                    <PageContentWrapper>
-                        <div id="headerContentWrapper" className="headerContentWrapper">
-                            <Text as="span" className="flagBackground header">{this.props.t("Free")}
-                                <div></div>
-                            </Text>
-                            <Text color={tokens.textOnDark} align="center" className="headerText" lineHeight="65px"
-                                  fontSize={68} fontWeight={600}
-                                  as="h1">{this.props.t("Free AVS Registry Cleaner")}</Text>
-                            <Text color={tokens.textOnDark} align="center" className="headerDescription" as="h5"
-                                  fontSize={24}>{this.props.t("Make your PC operate clean and fast with Free AVS Registry Cleaner")}</Text>
-                            <HeaderDownloadButtons
-                                t={this.props.t}
-                                mainHref="https://downloads.avs4you.com/distributives/AVSRegistryCleaner.exe"
-                                secondaryText="Windows 11/10/8/7/Vista/XP"
-                                backgroundColor="orange"
-                                mainPadding="12px 37px"
-                                margin="auto"
-                                id="download-now1_avs-free-registry-cleaner"
-                            />
-                        </div>
-                    </PageContentWrapper>
-                    <ImageGQL className="headerImage" imageName="registry_cleaner_header.png"
-                              style={{maxWidth: "1564px"}} alt="header-image"/>
-                    <ImageGQL className="headerImage mobile" imageName="registry_cleaner_header.png"
-                              style={{maxWidth: "1564px"}} alt="header-image-mobile"/>
-                </div>
-                <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain"/>
-                <div className="scrollLinksWrapper">
-                    <ScrollLink id="scroll-to-overview_avs-free-registry-cleaner" to="overview" spy={true} smooth={true} offset={-70} duration={500}
-                                className="scrollToButton overview">
-                        <Text color={tokens.textMuted} align="center">{this.props.t("Overview")}</Text>
-                    </ScrollLink>
-                    <ScrollLink id="scroll-to-reviews_avs-free-registry-cleaner" to="reviews" spy={true} smooth={true} offset={0} duration={600}
-                                className="scrollToButton reviews">
-                        <Text color={tokens.textMuted} align="center">{this.props.t("Reviews")}</Text>
-                    </ScrollLink>
-                    <ScrollLink id="scroll-to-screenshots-carousel_avs-free-registry-cleaner" to="screenshotsCarousel" spy={true} smooth={true} offset={0} duration={700}
-                                className="scrollToButton screentour">
-                        <Text color={tokens.textMuted} align="center">{this.props.t("Screentour")}</Text>
-                    </ScrollLink>
-                    <ScrollLink id="scroll-to-download-button_avs-free-registry-cleaner" to="downloadButton" spy={true} smooth={true} offset={0} duration={700}
-                                className="scrollToButton download">
-                        <Text color={tokens.textMuted} align="center">{this.props.t("Download")}</Text>
-                    </ScrollLink>
-                </div>
+                <ProductHeader
+                    t={this.props.t}
+                    flag={<Text as="span" className="flagBackground header">{this.props.t("Free")}<div></div></Text>}
+                    title={this.props.t("Free AVS Registry Cleaner")}
+                    description={this.props.t("Make your PC operate clean and fast with Free AVS Registry Cleaner")}
+                    backgroundImage="aquamarine_background_main.jpg"
+                    image="registry_cleaner_header.png"
+                    downloadHref="https://downloads.avs4you.com/distributives/AVSRegistryCleaner.exe"
+                    downloadId="download-now1_avs-free-registry-cleaner"
+                    windows="Windows 11/10/8/7/Vista/XP"
+                />
+                <ScrollLinks t={this.props.t} page="avs-free-registry-cleaner"/>
 
                 <PageContentWrapper>
                     <ContentRowItem
@@ -132,13 +88,7 @@ class avsFreeRegistryCleaner extends React.PureComponent {
                 </PageContentWrapper>
                 <div id="reviews" className="backgroundWrapper">
                     <ReviewScreen reviews={freeProgramReviews} />
-                    <Button className="trustButton" style={{margin: "auto", display: "table"}}
-                            id="review_avs-free-registry-cleaner"
-                            href="https://www.trustpilot.com/review/www.avs4you.com"
-                            color={tokens.textOnDark}>
-                        {this.props.t("Review us on")} <img src={Star} alt="star"
-                                                            style={{filter: "brightness(5)"}}/> Trustpilot
-                    </Button>
+                    <TrustpilotButton t={this.props.t} id="review_avs-free-registry-cleaner"/>
                 </div>
                 <Text id="screenshotsCarousel" className="carouselHeader"
                       as="h2">{this.props.t("Free AVS Registry Cleaner")}</Text>
@@ -149,152 +99,40 @@ class avsFreeRegistryCleaner extends React.PureComponent {
 
                 />
                 <PageContentWrapper>
-                    <div className="downloadInfoWrapper">
-                        <div className="downloadInfoRow">
-                            <Text className="downloadInfoParam" color={tokens.textBlack} fontSize={16} fontWeight={700}
-                                  align="right">{this.props.t("File Size")}</Text>
-                            <Text className="downloadInfoText" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                  align="left">9.22 MB</Text>
-                        </div>
-
-                        <div className="downloadInfoRow">
-                            <Text className="downloadInfoParam" color={tokens.textBlack} fontSize={16} fontWeight={700}
-                                  align="right">{this.props.t("Current Version")}</Text>
-                            <Text className="downloadInfoText" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                  align="left">4.2.2.295</Text>
-                        </div>
-
-                        <div className="downloadInfoRow">
-                            <Text className="downloadInfoParam" color={tokens.textBlack} fontSize={16} fontWeight={700}
-                                  align="right">{this.props.t("Platforms")}</Text>
-                            <Text className="downloadInfoText" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                  align="left">Windows 11, 10, 8.1, 8, 7, Vista,
-                                XP {this.props.t("(no Mac OS/ Linux support)")}</Text>
-                        </div>
-                    </div>
-                    <DownloadScrollButton 
-                        className="buttonWrapper"
+                    <DownloadInfo
+                        t={this.props.t}
+                        size="9.22 MB"
+                        version="4.2.2.295"
+                        platforms="Windows 11, 10, 8.1, 8, 7, Vista, XP"
+                    />
+                    <ProductDownloadButton
+                        t={this.props.t}
                         id="download-now2_avs-free-registry-cleaner"
                         href="https://downloads.avs4you.com/distributives/AVSRegistryCleaner.exe"
-                        to="headerContentWrapper"
-                        idLink="license-agreement_avs-free-registry-cleaner" 
-                        toLink="/license-agreement.aspx"
-                        textDownload={this.props.t("download now")}
-                        textGetCoupon={this.props.t("get 5 coupon code")}
-                        textClicking={this.props.t("By clicking the Download button you agree to")}
-                        textLink={this.props.t("our End User License Agreement")}
+                        licenseId="license-agreement_avs-free-registry-cleaner"
                     />
                 </PageContentWrapper>
-                <div className="technicalSpecificationWrapper">
-                    <PageContentWrapper>
-                        <Text className="headerSpecification" color={tokens.textBlack} fontSize={32} align="center"
-                              fontWeight={600}>{this.props.t("Technical specification")}</Text>
-                        <div className="specificationGrid">
-                            <div>
-                                <Text className="requirementsHeader" fontSize={18} color={tokens.textBlack}
-                                      fontWeight={600}>{this.props.t("MINIMUM SYSTEM REQUIREMENTS")}</Text>
-
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("Processor")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("AMD Intel Core 2 Duo compatible at 3 GHz or higher")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("RAM")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("2 GB or higher")} </Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("Sound")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("Windows compatible sound card")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("Display")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("32-bit color depth")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("CD recorder")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("32-bit color depth")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("DVD recorder")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("for importing from DVD and creating Video DVD")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700}
-                                          align="right">{this.props.t("Video capture device")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("required for capturing")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700}
-                                          align="right">{this.props.t("Windows Media Player")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("11 or higher for WMV video playback")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("DirectX")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("Microsoft DirectX 90c or later")}</Text>
-                                </div>
-                            </div>
-                            <div>
-                                <Text className="requirementsHeader" fontSize={18} color={tokens.textBlack}
-                                      fontWeight={600}>{this.props.t("RECOMMENDED SYSTEM REQUIREMENTS")}</Text>
-
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("Operating system")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("Windows 11/Windows 10/Windows 8.x/Windows 7")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("Processor")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("AMD Intel Core 2 Quad compatible at 24 GHz or higher")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("RAM")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("2 GB or higher")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("Video")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("Windows 10/Windows 8x/Windows 7 compatible video card")}</Text>
-                                </div>
-                                <div className="systemWrapper">
-                                    <Text className="pcComponents" as="span" color={tokens.textBlack} fontSize={16}
-                                          fontWeight={700} align="right">{this.props.t("Sound")}</Text>
-                                    <Text as="span" color={tokens.textBlack} fontSize={16} fontWeight={500}
-                                          align="left">{this.props.t("Windows 10/Windows 8x/Windows 7 compatible sound card")}</Text>
-                                </div>
-                            </div>
-                        </div>
-                        <Text className="systemInfo" color={tokens.textBlack} fontSize={16}
-                              fontWeight={500}>*{this.props.t("Administrative permissions for program installation and Internet connection for activation")}</Text>
-                        <div className="attentionBlock">
-                            <Text fontSize={16}
-                                  fontWeight={500}>{this.props.t("Please note that AVS4YOU programs do not allow you to copy protected material You may use this software in copying material in which you own the copyright or have obtained permission to copy from the copyright owner")}</Text>
-                        </div>
-                    </PageContentWrapper>
-                </div>
+                <TechnicalSpecification
+                    t={this.props.t}
+                    minimum={[
+                        [this.props.t("Processor"), this.props.t("AMD Intel Core 2 Duo compatible at 3 GHz or higher")],
+                        [this.props.t("RAM"), this.props.t("2 GB or higher")],
+                        [this.props.t("Sound"), this.props.t("Windows compatible sound card")],
+                        [this.props.t("Display"), this.props.t("32-bit color depth")],
+                        [this.props.t("CD recorder"), this.props.t("32-bit color depth")],
+                        [this.props.t("DVD recorder"), this.props.t("for importing from DVD and creating Video DVD")],
+                        [this.props.t("Video capture device"), this.props.t("required for capturing")],
+                        [this.props.t("Windows Media Player"), this.props.t("11 or higher for WMV video playback")],
+                        [this.props.t("DirectX"), this.props.t("Microsoft DirectX 90c or later")],
+                    ]}
+                    recommended={[
+                        [this.props.t("Operating system"), this.props.t("Windows 11/Windows 10/Windows 8.x/Windows 7")],
+                        [this.props.t("Processor"), this.props.t("AMD Intel Core 2 Quad compatible at 24 GHz or higher")],
+                        [this.props.t("RAM"), this.props.t("2 GB or higher")],
+                        [this.props.t("Video"), this.props.t("Windows 10/Windows 8x/Windows 7 compatible video card")],
+                        [this.props.t("Sound"), this.props.t("Windows 10/Windows 8x/Windows 7 compatible sound card")],
+                    ]}
+                />
             </ProductPagesWrapper>
         </Layout>);
     }
