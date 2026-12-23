@@ -34,6 +34,7 @@
 * `installed.aspx`, `installed-audio-converter.aspx`, `installed-video-converter.aspx`, `installed-audio-editor.aspx`, `installed-video-editor.aspx`, `installed-video-remaker.aspx`, `installed-pack.aspx`, `uninstall-offer.aspx`, `upgrade-now.aspx`, `avs-video-remaker-giveaway.aspx`, `summer-sale.aspx`: subtitles and prices written in 29px are 28px, about one pixel smaller
 * Corners of cards and buttons are 1-2px rounder or squarer on `video-editing.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-slideshow-maker.aspx`, `advent-calendar.aspx`, `summer-sale.aspx`, `installed-audio-converter.aspx` and `installed-video-converter.aspx`
 * The soft shadow is now the same around the forms of `education.aspx`, `partners.aspx` and `support.aspx`, the price blocks of the three register pages and the questions on `support.aspx`, `avs-editor.aspx`, `avs-video-editor.aspx` and `avs-free-video-converter.aspx`
+* `summer-sale.aspx` and the cookie message: when the web font cannot load, the text uses a sans-serif font instead of a serif one
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)

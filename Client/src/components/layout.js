@@ -132,7 +132,7 @@ background: #000000;
 
   .PL-text {
     margin: 0;
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     font-size: ${tokens.fontSize18};
     font-weight: ${tokens.fontWeightRegular};
     line-height: normal;
@@ -158,7 +158,7 @@ background: #000000;
     padding: 8px 16px;
     border-radius: ${tokens.radiusSm};
     background: linear-gradient(180deg, #BFC7CF 0%, #E5EBF0 47%, #D0D8DF 100%);
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     font-size: ${tokens.fontSize14};
     font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
@@ -199,7 +199,7 @@ const StyledAdventPL = styled.div`
         radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.5px, transparent 2px) 0 0 / 120px 40px,
         radial-gradient(circle, rgba(244, 190, 48, 0.8) 1.5px, transparent 2px) 60px 20px / 120px 40px,
         ${tokens.navyPromo};
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     color: ${tokens.textOnDark};
 
     @media (max-width: ${tokens.bp750}) {
@@ -322,7 +322,7 @@ const BannerWrapperContent = styled.div`
   flex-direction: column;
   max-width: 387px;
   width: 100%;
-  font-family: "Open Sans", sans-serif;
+  font-family: ${tokens.fontSans};
   @media screen and (max-width: ${tokens.bpPhone}) {
     width: calc(100% - 40px);
   }

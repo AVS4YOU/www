@@ -66,7 +66,7 @@ const StyledTable = styled.div`
 
     p {
         color: ${tokens.textBody};
-        font-family: "Open Sans";
+        font-family: ${tokens.fontSans};
         font-size: ${tokens.fontSize22};
     }
 
@@ -80,7 +80,7 @@ const StyledTable = styled.div`
 
         &.one {
           margin: 0px;
-          font-family: "Open Sans";
+          font-family: ${tokens.fontSans};
           font-size: ${tokens.fontSize22};
           font-weight: ${tokens.fontWeightRegular};
           padding-bottom: 16px;
@@ -160,7 +160,7 @@ const StyledTable = styled.div`
             font-weight: ${tokens.fontWeightMedium};
             font-size: ${tokens.fontSize18};
             text-align: center;
-            font-family: "Open Sans";
+            font-family: ${tokens.fontSans};
 
             a {
               padding: 13px 44px !important;
@@ -275,7 +275,7 @@ const BuyButton = styled(Button) `
             font-weight: ${tokens.fontWeightMedium};
             font-size: ${tokens.fontSize18};
             text-align: center;
-            font-family: "Open Sans";
+            font-family: ${tokens.fontSans};
 
             a {
               color: ${tokens.textOnDark};

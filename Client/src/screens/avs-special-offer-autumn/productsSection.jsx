@@ -202,7 +202,7 @@ const ProductsStyled = styled.section`
   position: relative;
 
   * {
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     box-sizing: border-box;
   }
   

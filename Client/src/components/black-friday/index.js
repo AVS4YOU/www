@@ -156,7 +156,7 @@ color: ${tokens.textOnDark};
 
 .bf-text {
     max-width: 708px;
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     font-size: ${tokens.fontSize32};
     font-weight: ${tokens.fontWeightRegular};
     line-height: 40px;
@@ -177,7 +177,7 @@ color: ${tokens.textOnDark};
     border-radius: ${tokens.radiusSm};
     background: linear-gradient(180deg, #BFC7CF 0%, #E5EBF0 47%, #D0D8DF 100%);
     filter: drop-shadow(0 0 10px rgba(191, 201, 210, 0.17));
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     font-size: ${tokens.fontSize18};
     font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
@@ -202,7 +202,7 @@ color: ${tokens.textOnDark};
 
 .bf-note {
     width: 100%;
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     font-size: ${tokens.fontSize16};
     font-weight: ${tokens.fontWeightRegular};
     line-height: 25px;
@@ -231,7 +231,7 @@ color: ${tokens.textOnDark};
 
 .bf-result-text {
     max-width: 700px;
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     font-size: ${tokens.fontSize28};
     font-weight: ${tokens.fontWeightRegular};
     line-height: 40px;

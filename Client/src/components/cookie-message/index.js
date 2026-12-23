@@ -13,7 +13,7 @@ const CookieStyle = styled.div`
         font-size: ${tokens.fontSize14};
     }
     .CookieText{
-        font-family: Open Sans;
+        font-family: ${tokens.fontSans};
         color: ${tokens.textOnDark};
         font-size: ${tokens.fontSize14};
     }

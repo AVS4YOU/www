@@ -212,7 +212,7 @@ export const StepsSectionStepsItemIndex = styled.span`
   display: none;
   color: ${tokens.textOnDark};
   text-align: center;
-  font-family: "Open Sans", sans-serif;
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize28};
   font-style: normal;
   font-weight: 800;

@@ -244,7 +244,7 @@ pointer-events: none;
 
 .hsb-text {
     margin: 0;
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     font-size: ${tokens.fontSize14};
     font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
