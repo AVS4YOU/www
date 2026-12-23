@@ -45,8 +45,7 @@ msbuild avs4youAPI.sln -restore
 ```
 
 It restores the NuGet packages (listed in `avs4youAPI.csproj`, not kept in git) and builds into `bin/`.
-A copy with the release settings (`Web.Release.config`: debug off, no error details for callers) goes to
-`Release/`:
+A copy with only the files IIS needs, without the sources, goes to `Release/`:
 
 ```powershell
 msbuild avs4youAPI.csproj -restore -p:Configuration=Release -p:DeployOnBuild=true -p:PublishProfile=Release
@@ -68,6 +67,9 @@ curl.exe http://localhost:8600/api/health
 
 With the placeholders of `Web.config` the captcha accepts any answer (it is Google's public test key) and
 no letter can be sent: `api/email` answers `"Error email sending"`.
+
+Debugging is off in `Web.config`. To debug, accept the offer of Visual Studio to turn it on, or set
+`debug="true"` in `<compilation>` for the session, and do not commit it.
 
 ## Settings (`appSettings` of `Web.config`)
 
