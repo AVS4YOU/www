@@ -117,8 +117,12 @@ const BannerImg = styled.img`
     margin-bottom: -3px;
 `
 
+// The pages where the visitor buys: the pop-up leads to the first of them, so after any of them it is not shown
+const REGISTER_PAGES = ['register.aspx', 'register-ac.aspx', 'register-vc.aspx'];
+
 // "70% OFF" pop-up: opens when the mouse leaves the page after the visitor has seen three pages, and not again in
-// this tab once it was closed or /register.aspx was visited. The visited pages are kept in sessionStorage ("pages").
+// this tab once it was closed or a register page was visited, in any language. The visited pages are kept in
+// sessionStorage ("pages").
 class ExitPopup extends React.PureComponent {
 
     constructor(props) {
@@ -134,7 +138,7 @@ class ExitPopup extends React.PureComponent {
 
     componentDidMount() {
         const pages = JSON.parse(sessionStorage.getItem('pages'))
-        if (window.location.pathname === '/register.aspx') {
+        if (REGISTER_PAGES.includes(this.props.pageName)) {
             this.setItemToSessionStorage({label: 'pages', value: 'visited'})
         } else if (pages && pages !== 'visited') {
             const paresPages = [...pages, window.location.pathname]
