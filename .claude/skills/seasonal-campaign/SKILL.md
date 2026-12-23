@@ -95,7 +95,7 @@ Change the constant only, never `display: none` (`CLAUDE.md`, "Frequently edited
    `advent-calendar.aspx.js`); do not add a fourth: reuse one, or ask whether to move one into a
    shared helper first, in its own `refactor:` commit. Give every new link an `id`
    (`<what>_banner`, as `advent-calendar_banner`).
-4. **Fonts**: a campaign font is added to `GOOGLE_FONTS_URL` in `layout.js` as an entry tied to the
+4. **Fonts**: a campaign font is added to `BANNER_FONTS` in `layout.js` as an entry tied to the
    campaign's switch (`SHOW_HALLOWEEN_SIDE_BANNER && "family=Creepster"`), so it loads only while
    the campaign is on.
 5. **Changelog** (version and format: `CLAUDE.md`, "Commits and the changelog"): `* Add banner

@@ -80,13 +80,15 @@ not see a changed `common.json` until it is restarted.
   styled-components inside components (and in 23 pages). New page styles go into the page's LESS
   file, as the 2026 redesigns `downloads.aspx` and `advent-calendar.aspx` do; a component keeps
   the system it already uses. **Values come from the design tokens** in `src/styles/tokens.less`
-  (130: colours, fonts, font sizes and weights, breakpoints, widths, radii, shadows, spacing), each
+  (129: colours, fonts, font sizes and weights, breakpoints, widths, radii, shadows, spacing), each
   with a note on its role. In LESS: `@import (reference) "tokens.less";` and `color: @text-body;`.
   In a styled block or a `style` attribute: `import tokens from "../../styles/tokens";` and
   `${tokens.textBody}`. Choose by role, not only by value (`text-on-dark` and `surface-white` are
   both white). A new literal is right only for a value used in one place; a near value
   (`#f5f5f5` next to a token `#f9f9f9`) is not replaced by the token without the owner's yes: it
-  changes the page. `src/styles/tokens.js` is generated: after changing `tokens.less` run
+  changes the page. A breakpoint in a script (`isTablet` and `isMobile` in `layout.js` and
+  `menu-wrapper`, the `breakpoint` of a slick carousel) must equal the token the CSS of the same
+  block uses. `src/styles/tokens.js` is generated: after changing `tokens.less` run
   `node scripts/design-tokens.js` and commit both files.
 - **Images.** `import pic from "../images/<page>/pic.png"` and `<img src={pic} alt="..." />`
   (about 700 imports), or `<ImageGQL imageName="pic.png" />` (`src/components/image-gql`, about
@@ -108,7 +110,7 @@ not see a changed `common.json` until it is restarted.
 | Prices | Locale values, per locale (`register.aspx` shows the key `"$69/00"`, whose `en` value is `$149.00`) |
 | API address and public reCAPTCHA key of the forms | `Client/static/static-data.js` |
 | robots.txt | Generated from `Client/robots-txt.config.js` by `gatsby-plugin-robots-txt` |
-| Fonts | `GOOGLE_FONTS_URL` in `layout.js` (Montserrat; a banner's font follows its `SHOW_` constant) and `gatsby-config.js` (Open Sans). Add a family or weight only when a style rule uses it; a page does not link its own copy (`advent-calendar.aspx` links Bad Script, which only it uses) |
+| Fonts | Open Sans, the font of every page: `gatsby-config.js` (weights 200-800). The fonts of the seasonal banners: `BANNER_FONTS` in `layout.js`, each loaded only while its `SHOW_` constant is on; with all of them off no second stylesheet is linked. Add a family or weight only when a style rule uses it; a page does not link its own copy (`advent-calendar.aspx` links Bad Script, which only it uses) |
 
 Seasonal banners: switch them with a constant like `SHOW_BLACK_FRIDAY`, not with
 `display: none` (a hidden component still renders and its images still ship).
