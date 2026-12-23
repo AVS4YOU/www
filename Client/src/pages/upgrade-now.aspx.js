@@ -17,12 +17,8 @@ import audioIcon from '../images/main-page/icons/audio_icon_grey.svg'
 import audioIconWhite from '../images/main-page/icons/audio_icon_white.svg'
 import allSoftIcon from '../images/upgrade-now/all-software.svg'
 import discountIcon from '../images/upgrade-now/icon-discount.svg'
-import { currentMonth } from "../components/last-day";
+import { currentMonth, lastDayText } from "../components/last-day";
 import tokens from "../styles/tokens";
-
-const date = new Date();
-const currentYear = date.getFullYear();
-const currentDay = date.getDay();
 
 const LogoWrapper = styled.div`
     width: 69px;
@@ -344,7 +340,7 @@ render(){
           <img  src={discountIcon} alt=""/>
         </div>
 
-            <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Buy now at the")} <span className="title-discover-orange">{this.props.t("best price")}!</span> <br />{this.props.t("In")} {currentMonth} {this.props.t("only")}!</Text></div>
+            <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Buy now at the")} <span className="title-discover-orange">{this.props.t("best price")}!</span> <br />{this.props.t("In")} {this.props.t(currentMonth)} {this.props.t("only")}!</Text></div>
                 <div className="landing-block"><div className="landing-one-offer-block">
                 <Text className="text-landing-box">{this.props.t("1 year")}</Text>
                 <Text className="text-landing-sub">{this.props.t("subscription")}</Text>
@@ -352,7 +348,7 @@ render(){
                 <Text className="text-landing-now-for">{this.props.t("Subscribe now for")}</Text>
                 <Text className="text-landing-old-price">$69.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>39.00</Text>
-                <Text className="text-landing-limited">{this.props.t("Time limited offer prices valid till ")}{currentMonth} {currentDay}, {currentYear}</Text>
+                <Text className="text-landing-limited">{this.props.t("Time limited offer")} {lastDayText(this.props.pageContext.locale)}</Text>
                 <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604110&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table>
                 </div>
                 <div className="landing-two-offer-block"><div className="landing-bestseller">
@@ -363,7 +359,7 @@ render(){
                 <Text className="text-landing-now-for">{this.props.t("Subscribe now for")}</Text>
                 <Text className="text-landing-old-price">$199.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>59.00</Text>
-                <Text className="text-landing-limited">{this.props.t("Time limited offer prices valid till")} {currentMonth} {currentDay}, {currentYear}</Text>
+                <Text className="text-landing-limited">{this.props.t("Time limited offer")} {lastDayText(this.props.pageContext.locale)}</Text>
                 <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now2_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.143321461.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table></div></div>
 
                 <div className="availableCarts">

@@ -39,6 +39,7 @@
 * All pages: the page no longer asks the outside service `ipapi.co` for the visitor's country on the first page of a visit; no page used the answer
 * The "70% OFF" pop-up shown when the mouse leaves the page is no longer shown after a visit to `register.aspx` in the 11 non-English languages, nor after `register-ac.aspx` and `register-vc.aspx` in any language (only the English `register.aspx` switched it off)
 * Forms of `education.aspx`, `partners.aspx`, `support.aspx`, `avs-video-remaker-giveaway.aspx` and the coupon form of the program pages (phones): when the request is not accepted (the server answers with an error or cannot be reached), a message under the button says that the request was not sent, in all 12 languages, and the form stays filled in. Before, `education.aspx`, `partners.aspx` and `avs-video-remaker-giveaway.aspx` said the request was sent whatever the server answered, and the other two forms showed nothing
+* `upgrade-now.aspx`: the line "Offer prices valid till ..." shows the last day of the current month in the language of the page, as the register pages do (it showed the number of the weekday instead of the day, with the month in English, and the first of the two lines was in English in every language); the month in the heading "In ... only!" is translated too
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)

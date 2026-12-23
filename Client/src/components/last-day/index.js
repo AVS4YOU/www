@@ -219,27 +219,32 @@ const zh_mounth = [
   let PT_MText = "válidos até " + getLastDayOfMonth(currentYear, currentMounth) + " de " + pt_mounth[currentMounth] + " de " + currentYear;
   let ZH_MText = "价格有效期至" + currentYear + "年" + zh_mounth[currentMounth] + getLastDayOfMonth(currentYear, currentMounth) + "日";
 
+const LAST_DAY_TEXT = {
+    en: EN_MText,
+    de: DE_MText,
+    fr: FR_MText,
+    it: IT_MText,
+    jp: JP_MText,
+    es: ES_MText,
+    pl: PL_MText,
+    ko: KR_MText,
+    da: DK_MText,
+    nl: NL_MText,
+    pt: PT_MText,
+    zh: ZH_MText,
+};
+
+// "till December 31, 2026" in the language of the page: the last day of the current month, with the
+// words that lead to it. The page writes t("Time limited offer") before it.
+export const lastDayText = (locale) => LAST_DAY_TEXT[locale] || "";
+
 function AvsLinkHref(props){
     return(
         <PageContext.Consumer>  
             {(pageContext) => (
                  
             <Text className="limited-offer-text last">
-                {
-                pageContext.locale === "en" ? EN_MText : 
-                pageContext.locale === "de" ? DE_MText: 
-                pageContext.locale === "fr" ? FR_MText : 
-                pageContext.locale === "it" ? IT_MText : 
-                pageContext.locale === "jp" ? JP_MText : 
-                pageContext.locale === "es" ? ES_MText :
-                pageContext.locale === "pl" ? PL_MText :
-                pageContext.locale === "ko" ? KR_MText :
-                pageContext.locale === "da" ? DK_MText :
-                pageContext.locale === "nl" ? NL_MText :
-                pageContext.locale === "pt" ? PT_MText :
-                pageContext.locale === "zh" ? ZH_MText :
-                ""
-                }
+                {lastDayText(pageContext.locale)}
                 {props.children}
             </Text>
 
