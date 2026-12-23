@@ -42,7 +42,13 @@ namespace avs4youAPI.Controllers
         {
             try
             {
-                var template = File.ReadAllText(System.Web.Hosting.HostingEnvironment.MapPath(EmailPatternsBaseDir + "/" + emailData.MailPatternName));
+                var template = ReadTemplate(emailData.MailPatternName);
+
+                if (template == null)
+                {
+                    return false;
+                }
+
                 var data = new Dictionary<string, string>();
                 var validUntil = DateTime.Today.AddMonths(1).ToString("MM/dd/yyyy");
 
@@ -63,7 +69,13 @@ namespace avs4youAPI.Controllers
         {
             try
             {
-                var template = File.ReadAllText(System.Web.Hosting.HostingEnvironment.MapPath(EmailPatternsBaseDir + "/" + emailData.MailPatternName));
+                var template = ReadTemplate(emailData.MailPatternName);
+
+                if (template == null)
+                {
+                    return false;
+                }
+
                 var data = new Dictionary<string, string>();
 
                 data.Add("UserEmail", emailData.UserEmail);
@@ -87,7 +99,13 @@ namespace avs4youAPI.Controllers
         {
             try
             {
-                var template = File.ReadAllText(System.Web.Hosting.HostingEnvironment.MapPath(EmailPatternsBaseDir + "/" + emailData.MailPatternName));
+                var template = ReadTemplate(emailData.MailPatternName);
+
+                if (template == null)
+                {
+                    return false;
+                }
+
                 var data = new Dictionary<string, string>();
 
                 data.Add("UserEmail", emailData.UserEmail);
@@ -120,7 +138,13 @@ namespace avs4youAPI.Controllers
         {
             try
             {
-                var template = File.ReadAllText(System.Web.Hosting.HostingEnvironment.MapPath(EmailPatternsBaseDir + "/" + emailData.MailPatternName));
+                var template = ReadTemplate(emailData.MailPatternName);
+
+                if (template == null)
+                {
+                    return false;
+                }
+
                 var data = new Dictionary<string, string>();
 
                 data.Add("UserEmail", emailData.UserEmail);
@@ -146,6 +170,20 @@ namespace avs4youAPI.Controllers
             }
         }
 
+        // The text of a letter template, or null when the name is not one of a template
+        private string ReadTemplate(string fileName)
+        {
+            var path = LocalFileManager.GetPathInFolder(System.Web.Hosting.HostingEnvironment.MapPath(EmailPatternsBaseDir), fileName);
+
+            if (path == null || !".html".Equals(Path.GetExtension(path), StringComparison.OrdinalIgnoreCase))
+            {
+                LocalFileManager.LogRefusedName("api/email, template", fileName);
+                return null;
+            }
+
+            return File.ReadAllText(path);
+        }
+
         private bool SendEmail(string to, string emailBody, string subject, params string[] fileNames)
         {
             int Port;
@@ -155,6 +193,18 @@ namespace avs4youAPI.Controllers
             {
                 ErrorLog.Write("SMTP, " + subject, "not sent: SmtpServer, SmtpPort, SmtpLogin or SmtpPassword is missing or wrong in Web.config");
                 return false;
+            }
+
+            var uploads = new LocalFileManager(FileHelper.SupportRequestFolder);
+
+            foreach (var fileName in fileNames)
+            {
+                if (uploads.GetFilePath(fileName) == null)
+                {
+                    LocalFileManager.LogRefusedName("api/email, attached file", fileName);
+                    DeleteTempFiles(fileNames);
+                    return false;
+                }
             }
 
             try
@@ -179,7 +229,7 @@ namespace avs4youAPI.Controllers
                     {
                         for (var i = 0; i < fileNames.Length; i++)
                         {
-                            string filePath = Path.Combine(HttpContext.Current.Server.MapPath("~"), "App_Data", "File", "temp", fileNames[i].Replace(' ', '_'));
+                            string filePath = uploads.GetFilePath(fileNames[i]);
                             Attachment attach = new Attachment(filePath, MediaTypeNames.Application.Octet);
 
                             ContentDisposition disposition = attach.ContentDisposition;
@@ -220,7 +270,7 @@ namespace avs4youAPI.Controllers
                 foreach (var file in fileNames)
                 {
                     LocalFileManager localFileManager = new LocalFileManager(FileHelper.SupportRequestFolder);
-                    localFileManager.DeleteFile(file.Replace(' ', '_'));
+                    localFileManager.DeleteFile(file);
                 }
             }
         }
