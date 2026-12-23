@@ -1,4 +1,5 @@
 @import (reference) "tokens.less";
+@import (reference) "installed-pages.less";
 
 .upgrade-now-page{
 
@@ -54,7 +55,7 @@
             text-align: center;
             text-transform: none;
         }
-    } 
+    }
 
         .title-version{
             font-size: @font-size-48;
@@ -75,7 +76,6 @@
             text-transform: none;
         }
     }
-
 
     .tableProgram{
         display: table;
@@ -185,7 +185,6 @@
     margin-bottom: 200px;
 }
 
-
     .next-button{
         display: none;
     }
@@ -228,103 +227,19 @@
             text-align: center;
             margin: auto;
             margin-bottom: 500px;
-    
 
-    .header__buy{
-        background: @orange-deep;
-        border-radius: @radius-md;
-        -moz-border-radius: @radius-md;
-        -webkit-border-radius: @radius-md;
-        color: @text-on-dark;
-        cursor: pointer;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        margin: 40px auto;
-        padding: 10px 0;
-        width: 210px;
+    .offer-orange-button();
 
-        .header__buy__now{
-            font-size: @font-size-20;
-            font-weight: @font-weight-semibold;
-            text-transform: uppercase;
+    .offer-old-price-badge();
 
-        a{
-            text-decoration: none;
-        }
-        } 
-    }
+    .offer-wide-orange-button(15px 50px 10px);
 
-.old_price_container {
-    background: @control-dot;
-    color: @text-on-dark;
-    font-weight: @font-weight-semibold;
-    text-align: center;
-    line-height: 32px;
-    position: absolute;
-    width: 120px;
-    height: 30px;
-    margin-left: 150px;
-    margin-top: -15px;
+    .offer-heading-with();
+
+    .offer-buy-now-text();
 }
 
-    .header__buy__orange{
-        background-color: @orange-deep;
-        color: @text-on-dark;
-        padding: 15px 50px 10px;
-        border-radius: @radius-md;
-        margin: auto;
-        margin-top: 20px;
-        margin-bottom: 100px;
-
-        .header__buy__orange__now{
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: @font-weight-semibold;
-            text-decoration: none;
-            font-size: @font-size-20;
-
-            a{
-                text-decoration: none;
-            }
-        }
-    }
-
-
-    .common__heading__with{
-        font-size: @font-size-36;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        margin: 0 auto;
-        padding: 80px 0;
-        text-align: center;
-    }
-
-    .header__buy__now{
-        text-transform: uppercase;
-        font-size: @font-size-20;
-        font-weight: @font-weight-semibold;
-        color: @text-on-dark;
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        user-select: none;
-
-        a{
-            text-decoration: none;
-        }
-    }
-}
-
-    .header__subtitle.installed {
-        padding: 17px;
-        font-size: @font-size-26;
-        letter-spacing: 1px;
-        font-weight: @font-weight-regular;
-        text-align: center;
-        margin: auto;
-        max-width: 100%;
-        margin-bottom: 30px;
-    }
+    .installed-subtitle();
 
     .landing-block{
         display: flex;
@@ -332,32 +247,14 @@
         margin: auto;
         margin-bottom: 100px;
 
-    .landing-one-offer-block{
-        text-align: center;
-        left: 0;
-        height: 590px;
-        width: 440px;
-        background-color: @surface-grey-xs;
-        border-radius: @radius-10;
-        -webkit-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        -moz-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        color: @control-dot;
-        overflow: hidden;
-    }
+    .offer-first-box(440px; 590px);
 
     .landing-two-offer-block{
-        text-align: center;
+        .offer-box(440px; 590px);
         margin-left: 50px;
-        height: 590px;
-        width: 440px;
-        background-color: @surface-grey-xs;
         border: 1px solid;
         border-color: @orange-deep;
         border-radius: 0 0 @radius-10 @radius-10;
-        -webkit-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        -moz-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
         color: @text-ink;
 
         .landing-bestseller{
@@ -381,13 +278,7 @@
     }
 }
     .text-landing-box{
-        font-size: @font-size-40;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        color: @text-ink;
-        margin: auto;
-        padding: 35px 0 0;
-        width: 350px;
+        .offer-box-title(@font-size-40; @text-ink);
     }
 
     .text-landing-sub{
@@ -433,74 +324,12 @@
     }
 
     .text-info-landing-box{
-        font-size: @font-size-15;
-        display: block;
-        padding: 0;
-        margin-bottom: 35px;
-        letter-spacing: 1px;
-        font-weight: @font-weight-bold;
-        padding-top: 25px;
+        .offer-box-text();
     }
 
-    .text-landing-box-gray{
-        font-size: @font-size-28;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        color: @control-dot;
-        margin: auto;
-        padding: 35px 0 0;
-        width: 350px;
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
+    .offer-grey-box-title();
 
-
-    .header__price{
-        font-size: @font-size-28;
-        color: #AA9494;
-        display: table-cell;
-        vertical-align: bottom;
-        padding: 7px 15px;
-        text-decoration: line-through;
-        text-align: center;
-    }
-
-    .header__new__price{
-        color: @orange-deep;;
-        font-size: @font-size-46;
-        font-weight: @font-weight-bold;
-        display: inline-block;
-        margin-top: 20px;
-        margin-bottom: 20px;
-    }
-
-    .header__old__price{
-        color: @control-dot;
-        font-size: @font-size-46;
-        font-weight: @font-weight-bold;
-        display: inline-block;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        text-decoration: line-through;
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
-
-    .header__price__block{
-        margin: auto;
-        margin-bottom: 20px;
-    }
-
-    .common__heading {
-        font-size: @font-size-42;
-        color: @text-ink;
-        text-align: center;
-        font-weight: @font-weight-semibold;
-    }
+    .offer-prices();
 
     .common__heading__table{
         font-size: @font-size-24;
@@ -510,151 +339,20 @@
         margin-top: 80px;
     }
 
-    .body-company{
-        background: @surface-white;
-        padding: 30px 0;
-        width: 100%;
-        margin: auto;
-        box-sizing: border-box;
-        height: 570px;
+    .installed-company();
 
-        .screenshotImage{
-            height: 526px;
-        } 
-        
-        .body-company__text{
-            color: @text-body;
-            font-size: @font-size-20;
-            padding-top: 40px;
-            max-width: 678px;
-            margin: auto;
-            line-height: 1.6;
-        }
-    }
+    .installed-info-headline();
 
-    .common-info-block__headline {
-        color: @text-black;
-        font-size: @font-size-28;
-        padding-bottom: 20px;
-        font-weight: @font-weight-semibold;
-    }
-
-    .ubc-benefits{
-        background-position-x: 50%;
-        color: @text-ink;
-        font-size: @font-size-20;
-        font-weight: @font-weight-semibold;
-        line-height: 1.5em;
-        padding-bottom: 50px;
-        vertical-align: top;
-        display: table;
-        max-width: 0px;
-        margin: auto;
-
-        .ubc-row{
-            display: flex;
-            color: @text-ink;
-            font-size: @font-size-20;
-            font-weight: @font-weight-semibold;
-            line-height: 1.5em;
-            padding-bottom: 50px;
-            vertical-align: top;
-            text-align: center;
-
-            .ub-box{
-                width: 206px;
-                margin: auto;
-                padding: 0 30px;
-        
-            .save-price{
-                background-image: url(../images/uninstall-offer/save_price.png);
-                background-size: 90px 90px;
-                background-repeat: no-repeat;
-                height: 100px;
-                margin: 0 auto;
-                width: 90px;
-            }
-
-            .prof-tools{
-                background-image: url(../images/uninstall-offer/prof_tools.png);
-                background-size: 90px 90px;
-                background-repeat: no-repeat;
-                height: 100px;
-                margin: 0 auto;
-                width: 90px;
-            }
-
-            .free-upgrades{
-                background-image: url(../images/uninstall-offer/free_upgrades.png);
-                background-size: 90px 90px;
-                background-repeat: no-repeat;
-                height: 100px;
-                margin: 0 auto;
-                width: 90px;
-            }
-
-                .tech-support{
-                    background-image: url(../images/uninstall-offer/tech_support.png);
-                    background-size: 90px 90px;
-                    background-repeat: no-repeat;
-                    height: 100px;
-                    margin: 0 auto;
-                    width: 90px;
-                }
-    
-                .secure-software{
-                    background-image: url(../images/uninstall-offer/secure_software.png);
-                    background-size: 90px 90px;
-                    background-repeat: no-repeat;
-                    height: 100px;
-                    margin: 0 auto;
-                    width: 90px;
-                }
-    
-                .money-back-guarant{
-                    background-image: url(../images/uninstall-offer/money_back_guarant.png);
-                    background-size: 90px 90px;
-                    background-repeat: no-repeat;
-                    height: 100px;
-                    margin: 0 auto;
-                    width: 90px;
-                }
-            }    
-        }
-    }
-
+    .offer-benefits();
 
     .contact-body{
         background-color:@surface-white;
 
-        .contact-body__wrapper{
-            display:flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            padding-top: 80px;
-        }
+        .installed-contact-wrapper();
 
-        .common-info-block__headline{
-            width: 100%;
-            padding-top: 200px;
-            text-align: center;
-        }
+        .installed-contact-headline();
 
-        .common-info-block__text{
-        text-align: center;
-        width: 100%;
-        }
-
-        .common__heading{
-        text-align: center;
-        font-size: @font-size-38;
-        letter-spacing: 1px;
-        line-height: 43px;
-        color: @text-ink;;
-        font-weight: @font-weight-semibold;
-        width: 700px;
-        margin: 0 auto 0px;
-        }
+        .installed-contact-texts(@text-ink; @font-weight-semibold);
     }
 }
 
@@ -679,8 +377,8 @@
         .full-for-free{
             display: table-cell;
             background-image: url(../images/upgrade-now/full-for-free.png);
-            background-repeat: no-repeat;   
-            width: 50%;        
+            background-repeat: no-repeat;
+            width: 50%;
         }
 
         li{
@@ -701,7 +399,7 @@
         .upgradeImageHeader{
             background-size: contain;
             margin-left: 400px;
-        } 
+        }
 
         .full-for-free{
             display: block;
@@ -717,6 +415,6 @@
             max-width: 75%;
             margin: auto;
         }
-    
+
     }
 }

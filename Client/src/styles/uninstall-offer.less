@@ -1,4 +1,5 @@
 @import (reference) "tokens.less";
+@import (reference) "installed-pages.less";
 
 .uninstall-offer-page{
 
@@ -38,64 +39,11 @@
         text-align: center;
         }
 
-    .header__buy{
-        background: @orange-deep;
-        border-radius: @radius-md;
-        -moz-border-radius: @radius-md;
-        -webkit-border-radius: @radius-md;
-        color: @text-on-dark;
-        cursor: pointer;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        margin: 40px auto;
-        padding: 10px 0;
-        width: 210px;
+    .offer-orange-button();
 
-        .header__buy__now{
-            font-size: @font-size-20;
-            font-weight: @font-weight-semibold;
-            text-transform: uppercase;
+    .offer-old-price-badge();
 
-        a{
-            text-decoration: none;
-        }
-        } 
-    }
-
-.old_price_container {
-    background: @control-dot;
-    color: @text-on-dark;
-    font-weight: @font-weight-semibold;
-    text-align: center;
-    line-height: 32px;
-    position: absolute;
-    width: 120px;
-    height: 30px;
-    margin-left: 150px;
-    margin-top: -15px;
-}
-
-    .header__buy__orange{
-        background-color: @orange-deep;
-        color: @text-on-dark;
-        padding: 12px 50px 12px;
-        border-radius: @radius-md;
-        margin: auto;
-        margin-top: 20px;
-        margin-bottom: 100px;
-
-        .header__buy__orange__now{
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: @font-weight-semibold;
-            text-decoration: none;
-            font-size: @font-size-20;
-
-            a{
-                text-decoration: none;
-            }
-        }
-    }
+    .offer-wide-orange-button(12px 50px 12px);
 
     .uninstall-you-can-container{
         display: table;
@@ -127,14 +75,7 @@
     }
 }
 
-    .common__heading__with{
-        font-size: @font-size-36;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        margin: 0 auto;
-        padding: 80px 0;
-        text-align: center;
-    }
+    .offer-heading-with();
 
     .header__buy__gray{
         background: @control-dot;
@@ -149,111 +90,37 @@
         padding: 10px 0;
         width: 210px;
 
-    .header__buy__now{
-        text-transform: uppercase;
-        font-size: @font-size-20;
-        font-weight: @font-weight-semibold;
-        color: @text-on-dark;
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        user-select: none;
-
-        a{
-            text-decoration: none;
-        }
-    }
+        .offer-buy-now-text();
 }
 
-    .header__subtitle.installed {
-        padding: 17px;
-        font-size: @font-size-26;
-        letter-spacing: 1px;
-        font-weight: @font-weight-regular;
-        text-align: center;
-        margin: auto;
-        max-width: 100%;
-        margin-bottom: 30px;
-    }
+    .installed-subtitle();
 
     .landing-block{
         display: flex;
     }
 
-    .landing-one-offer-block{
-        text-align: center;
-        left: 0;
-        height: 480px;
-        width: 420px;
-        background-color: @surface-grey-xs;
-        border-radius: @radius-10;
-        -webkit-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        -moz-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        color: @control-dot;
-        overflow: hidden;
-    }
+    .offer-first-box(420px; 480px);
 
     .landing-two-offer-block{
-        text-align: center;
+        .offer-box(420px; 480px);
         margin-left: 50px;
-        height: 480px;
-        width: 420px;
-        background-color: @surface-grey-xs;
-        border-radius: @radius-10;
-        -webkit-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        -moz-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
-        box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
         color: @text-ink;
     }
     .text-landing-box{
-        font-size: @font-size-28;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        color: @text-ink;
-        margin: auto;
-        padding: 35px 0 0;
-        width: 350px;
+        .offer-box-title(@font-size-28; @text-ink);
     }
 
     .text-info-landing-box{
-        font-size: @font-size-15;
-        display: block;
-        padding: 0;
-        margin-bottom: 35px;
-        letter-spacing: 1px;
-        font-weight: @font-weight-bold;
-        padding-top: 25px;
+        .offer-box-text();
     }
 
     .text-info-landing-box-gray{
-        font-size: @font-size-15;
-        display: block;
-        padding: 0;
-        letter-spacing: 1px;
-        font-weight: @font-weight-bold;
-        padding-top: 25px;
+        .offer-box-text();
         color: #6f6f6f;
-        margin-bottom: 35px;
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        user-select: none;
+        .unselectable();
     }
 
-    .text-landing-box-gray{
-        font-size: @font-size-28;
-        font-weight: @font-weight-semibold;
-        line-height: 1em;
-        color: @control-dot;
-        margin: auto;
-        padding: 35px 0 0;
-        width: 350px;
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
+    .offer-grey-box-title();
 
     .after-text-box{
         background-color: @border-control;
@@ -263,302 +130,29 @@
         margin-bottom: 20px;
     }
 
-    .header__price{
-        font-size: @font-size-28;
-        color: #AA9494;
-        display: table-cell;
-        vertical-align: bottom;
-        padding: 7px 15px;
-        text-decoration: line-through;
-        text-align: center;
+    .offer-prices();
+
+    .installed-company();
+
+    .installed-info-headline();
+
+    .offer-benefits();
+
+    .ubc-benefits .ubc-row .ub-box{
+        height: 200px;
     }
 
-    .header__new__price{
-        color: @orange-deep;;
-        font-size: @font-size-46;
-        font-weight: @font-weight-bold;
-        display: inline-block;
-        margin-top: 20px;
-        margin-bottom: 20px;
-    }
-
-    .header__old__price{
-        color: @control-dot;
-        font-size: @font-size-46;
-        font-weight: @font-weight-bold;
-        display: inline-block;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        text-decoration: line-through;
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
-
-    .header__price__block{
-        margin: auto;
-        margin-bottom: 20px;
-    }
-
-    .common__heading {
-        font-size: @font-size-42;
-        color: @text-ink;
-        text-align: center;
-        font-weight: @font-weight-semibold;
-    }
-
-    .body-company{
-        background: @surface-white;
-        padding: 30px 0;
-        width: 100%;
-        margin: auto;
-        box-sizing: border-box;
-        height: 570px;
-
-        .screenshotImage{
-            height: 526px;
-        } 
-        
-        .body-company__text{
-            color: @text-body;
-            font-size: @font-size-20;
-            padding-top: 40px;
-            max-width: 678px;
-            margin: auto;
-            line-height: 1.6;
-        }
-    }
-
-    .common-info-block__headline {
-        color: @text-black;
-        font-size: @font-size-28;
-        padding-bottom: 20px;
-        font-weight: @font-weight-semibold;
-    }
-
-    .ubc-benefits{
-        background-position-x: 50%;
-        color: @text-ink;
-        font-size: @font-size-20;
-        font-weight: @font-weight-semibold;
-        line-height: 1.5em;
-        padding-bottom: 50px;
-        vertical-align: top;
-        display: table;
-        max-width: 0px;
-        margin: auto;
-
-        .ubc-row{
-            display: flex;
-            color: @text-ink;
-            font-size: @font-size-20;
-            font-weight: @font-weight-semibold;
-            line-height: 1.5em;
-            padding-bottom: 50px;
-            vertical-align: top;
-            text-align: center;
-
-            .ub-box{
-                width: 206px;
-                margin: auto;
-                padding: 0 30px;
-                height: 200px;
-        
-            .save-price{
-                background-image: url(../images/uninstall-offer/save_price.png);
-                background-size: 90px 90px;
-                background-repeat: no-repeat;
-                height: 100px;
-                margin: 0 auto;
-                width: 90px;
-            }
-
-            .prof-tools{
-                background-image: url(../images/uninstall-offer/prof_tools.png);
-                background-size: 90px 90px;
-                background-repeat: no-repeat;
-                height: 100px;
-                margin: 0 auto;
-                width: 90px;
-            }
-
-            .free-upgrades{
-                background-image: url(../images/uninstall-offer/free_upgrades.png);
-                background-size: 90px 90px;
-                background-repeat: no-repeat;
-                height: 100px;
-                margin: 0 auto;
-                width: 90px;
-            }
-
-                .tech-support{
-                    background-image: url(../images/uninstall-offer/tech_support.png);
-                    background-size: 90px 90px;
-                    background-repeat: no-repeat;
-                    height: 100px;
-                    margin: 0 auto;
-                    width: 90px;
-                }
-    
-                .secure-software{
-                    background-image: url(../images/uninstall-offer/secure_software.png);
-                    background-size: 90px 90px;
-                    background-repeat: no-repeat;
-                    height: 100px;
-                    margin: 0 auto;
-                    width: 90px;
-                }
-    
-                .money-back-guarant{
-                    background-image: url(../images/uninstall-offer/money_back_guarant.png);
-                    background-size: 90px 90px;
-                    background-repeat: no-repeat;
-                    height: 100px;
-                    margin: 0 auto;
-                    width: 90px;
-                }
-            }    
-        }
-    }
-
-
-    .resourcesTable{
-        align-items: center;
-        justify-content: center;
-        padding: 45px 0 39px;
-        display: flex;
-        background: @surface-grey-xs;
-        margin: auto;
-        margin-bottom: 40px;
-}
-
-    .helpful{
-        width: 58%;
-        text-transform: uppercase;
-        font-size: @font-size-34;
-        font-weight: @font-weight-regular;
-        text-align: center;
-        color: @text-navy;
-        line-height: 43px;
-}
-
-    .knowledge{
-        width: 42%;
-        padding: 7px 0 0 52px;
-        border-left: 3px solid @border-control;
-        display: block;
-        font-size: @font-size-17;
-        line-height: 22px;
-        color: @text-ink;
-        font-weight: @font-weight-semibold;
-        a{
-            margin: 0 auto;
-            text-decoration: underline;
-        }  
-}
-
-    .knowledgeIcon{
-        background-image: url(../images/installed-video-editor/knowledge.png);
-        background-repeat: no-repeat;
-        display: flex;
-        align-items: center;
-        height: 32px;
-        padding-left: 65px;
-        margin-bottom: 29px;
-        a{
-            margin: 0;
-            text-decoration: underline;
-        }  
-}
-
-    .tipsIcon{
-        background-image: url(../images/installed-video-editor/tips-tricks.png);
-        background-repeat: no-repeat;
-        align-items: center;
-        height: 44px;
-        padding-left: 63px;
-        margin-bottom: 34px;
-        display: flex;
-        a{
-            margin: 0;
-            text-decoration: underline;
-        }  
-}
-
-    .questionIcon{
-        background-image: url(../images/installed-video-editor/question.png);
-        background-repeat: no-repeat;
-        align-items: center;
-        height: 40px;
-        padding-left: 65px;
-}
+    .installed-resources();
 
     .contact-body{
         background-color:@surface-white;
 
-        .contact-body__wrapper{
-            display:flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            padding-top: 80px;
-        }
+        .installed-contact-wrapper();
 
-        .common-info-block__headline{
-            width: 100%;
-            padding-top: 200px;
-            text-align: center;
-        }
+        .installed-contact-headline();
 
-        .common-info-block__text{
-        text-align: center;
-        width: 100%;
-        }
+        .installed-contact-texts(@text-ink; @font-weight-semibold);
 
-        .common__heading{
-        text-align: center;
-        font-size: @font-size-38;
-        letter-spacing: 1px;
-        line-height: 43px;
-        color: @text-ink;;
-        font-weight: @font-weight-semibold;
-        width: 700px;
-        margin: 0 auto 0px;
-        }
-        
-        .gift{
-            position: absolute;
-            top: 0;
-            right: 0;
-            padding: 7px 27px 5px;
-            background-color: #8db523;
-            color: @text-on-dark;
-            font-size: @font-size-16;
-            font-weight: @font-weight-regular;
-            text-transform: uppercase;
-            line-height: 1;
-        }
-
-        .download-product {
-            display: block;
-            font-size: @font-size-17;
-            color: @text-on-dark;
-            text-transform: uppercase;
-            background-color: @blue-cyan;
-            margin: 0 auto;
-            height: 48px;
-            width: 264px;
-            padding-top: 13px;
-            text-align: center;
-            align-items: center;
-            white-space: nowrap;
-            box-sizing: border-box;
-            margin-bottom: 20px;
-            margin-top: 80px;
-
-            a{
-                text-decoration: none;
-            }
-        }
+        .installed-gift-and-download(block; 80px);
     }
 }
