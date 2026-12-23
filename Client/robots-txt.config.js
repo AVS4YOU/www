@@ -1,8 +1,10 @@
 // The site address comes from siteMetadata.siteUrl of gatsby-config.js only
 const { siteUrl } = require('./gatsby-config').siteMetadata;
+const { availableLocales, defaultLocale } = require('./src/locale-list');
 
 const userAgentID = ['Googlebot', 'Yandex', '*'];
-const langID = ['en', 'da', 'de', 'es', 'fr', 'it', 'jp', 'ko', 'nl', 'pl', 'pt', 'zh'];
+// The default locale first (its pages are at the root), then the others by name
+const langID = [defaultLocale, ...availableLocales.map(({ value }) => value).filter(value => value !== defaultLocale).sort()];
 const disFolderId = ['/*?', '/static', '/page-data'];
 const pageID = [
     '/advent-calendar.aspx',
