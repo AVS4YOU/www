@@ -3,6 +3,7 @@ import styled from "styled-components";
 import ReviewsCarousel from "../../components/reviewsCarousel";
 import {Star} from "../../images/video-editing/icons";
 import users from "../../images/video-editing/users.png";
+import tokens from "../../styles/tokens";
 
 const reviews = [
     {
@@ -49,13 +50,13 @@ const reviews = [
 
 const ReviewsSectionStyled = styled.section`
   padding: 110px 0;
-  background: radial-gradient(116.94% 116.94% at 50% -52.7%, #A33B00 0%, #32393E 100%);
+  background: radial-gradient(116.94% 116.94% at 50% -52.7%, #A33B00 0%, ${tokens.surfaceHeader} 100%);
 
   * {
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 48px 0;
   }
 `
@@ -65,7 +66,7 @@ const ReviewsSectionContainer = styled.div`
   padding: 0 30px;
   margin: 0 auto;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 0 10px;
   }
 `
@@ -87,14 +88,14 @@ const ReviewsSectionBox = styled.div`
 
 const ReviewsSectionTitle = styled.h2`
   margin: 0;
-  color: #FFF;
-  font-size: 24px;
+  color: ${tokens.textOnDark};
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize16};
   }
 `
 
@@ -102,14 +103,14 @@ const ReviewsSectionUsers = styled.img``
 
 const ReviewsSectionReviews = styled.p`
   margin: 0;
-  color: #666;
-  font-size: 18px;
+  color: ${tokens.textMuted};
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize16};
   }
 `
 
@@ -119,7 +120,7 @@ const ReviewsSectionCarouselWrapper = styled.div`
     width: 100%;
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     max-width: 880px;
     margin: 0 auto;
   }
@@ -137,7 +138,7 @@ const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     max-width: 400px;
     margin: 0 auto;
 

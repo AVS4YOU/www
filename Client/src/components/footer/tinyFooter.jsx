@@ -7,9 +7,10 @@ import facebook from "../../images/common/social/facebook.svg";
 import youtube from "../../images/common/social/youtube.svg";
 import twitter from "../../images/common/social/twitter.svg";
 import pinterest from "../../images/common/social/pinterest.svg";
+import tokens from "../../styles/tokens";
 
 const FooterWrapper = styled.footer`
-  background: #32393E;
+  background: ${tokens.surfaceHeader};
   padding: 48px 0;
   border-top: ${props => props.hideLine ? 'none' : '1px solid #555'};
 `
@@ -35,11 +36,11 @@ const FooterNavList = styled.ul`
   padding: 0 32px;
 
   .footer-link-text {
-    color: #FFF;
+    color: ${tokens.textOnDark};
     padding: 0;
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     font-style: normal;
-    font-weight: 400;
+    font-weight: ${tokens.fontWeightRegular};
     line-height: normal;
   }
   
@@ -48,7 +49,7 @@ const FooterNavList = styled.ul`
     
     &:hover {
       text-decoration: underline;
-      color: #FFF;
+      color: ${tokens.textOnDark};
     }
   }
 `
@@ -68,13 +69,13 @@ const FooterSocialsItem = styled.li`
 `
 
 const FooterDesc = styled.p`
-  color: #666;
+  color: ${tokens.textMuted};
   text-align: center;
-  font-family: 'Open Sans',sans-serif,Arial;
+  font-family: ${tokens.fontSans};
   
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   margin: 64px 0 0 0;
   

@@ -12,6 +12,7 @@ import img3 from '../../images/avs-slideshow-maker/section-img3.png'
 import img32x from '../../images/avs-slideshow-maker/section-img3@2x.png'
 import img4 from '../../images/avs-slideshow-maker/section-img4.png'
 import img42x from '../../images/avs-slideshow-maker/section-img4@2x.png'
+import tokens from "../../styles/tokens";
 
 const HeroSectionStyled = styled.section`
   background-image: url("${bg}");
@@ -46,7 +47,7 @@ const HeroSectionContainer = styled.div`
     text-align: center;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 48px 0 53px 0;
     gap: 48px;
   }
@@ -65,58 +66,58 @@ const HeroSectionContent = styled.div`
     align-items: center;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 0 16px;
   }
 `
 
 const HeroSectionTitle = styled.h1`
   margin: 0 0 24px;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   font-size: 56px;
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   
   @media screen and (max-width: 850px) {
-    font-size: 48px;
+    font-size: ${tokens.fontSize48};
   }
   
-  @media screen and (max-width: 600px) {
-    font-size: 32px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    font-size: ${tokens.fontSize32};
   }
 `
 
 const HeroSectionSubtitle = styled.p`
   margin: 0 0 48px 0;
-  color: #FFF;
-  font-size: 24px;
+  color: ${tokens.textOnDark};
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
 
   @media screen and (max-width: 850px) {
-    font-size: 18px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize18};
+    font-weight: ${tokens.fontWeightRegular};
     margin-bottom: 32px;
   }
 
-  @media screen and (max-width: 600px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    font-size: ${tokens.fontSize16};
   }
 `
 
 const HeroSectionButton = styled.a`
   padding: 24px 43px;
-  border-radius: 5px;
-  background: #FE9235;
+  border-radius: ${tokens.radiusMd};
+  background: ${tokens.brandOrange};
   width: 454px;
   display: block;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   text-transform: uppercase;
   text-decoration: none;
@@ -126,7 +127,7 @@ const HeroSectionButton = styled.a`
   }
   
   @media screen and (max-width: 850px) {
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     padding: 20px 43px;
     width: max-content;
   }
@@ -184,13 +185,13 @@ const HeroSectionComposition = styled.div`
     margin-right: 0;
   }
   
-  @media screen and (max-width: 1050px) {
+  @media screen and (max-width: ${tokens.bpTablet}) {
     .img {
       border-width: 6px;
     }
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     .img {
       width: 180px;
     }
@@ -200,7 +201,7 @@ const HeroSectionComposition = styled.div`
     }
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     .img {
       width: 150px;
     }
@@ -210,7 +211,7 @@ const HeroSectionComposition = styled.div`
     }
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     .img {
       width: 130px;
     }
@@ -221,7 +222,7 @@ const HeroSectionComposition = styled.div`
   }
 
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     .img {
       border-width: 3px;
       width: 100px;
