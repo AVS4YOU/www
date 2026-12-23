@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Web;
+using System.Web.Hosting;
 
 namespace avs4youAPI.Classes
 {
@@ -17,6 +18,11 @@ namespace avs4youAPI.Classes
             this.folder = folder;
         }
 
+        public static string GetTempFolder(string folder)
+        {
+            return Path.Combine(HostingEnvironment.MapPath("~"), DataFolder, folder, TempData);
+        }
+
         public void SaveFile(HttpPostedFile file)
         {
             var fileName = Path.GetFileName(file.FileName).Replace(' ', '_');
@@ -24,7 +30,7 @@ namespace avs4youAPI.Classes
             if (fileName == null)
                 throw new Exception("File is null");
 
-            var folderPath = Path.Combine(HttpContext.Current.Server.MapPath("~"), DataFolder, folder, TempData);
+            var folderPath = GetTempFolder(folder);
 
             if (!Directory.Exists(folderPath))
             {
@@ -40,7 +46,7 @@ namespace avs4youAPI.Classes
             if (fileName == null)
                 throw new Exception("File is null");
 
-            var FilePath = Path.Combine(HttpContext.Current.Server.MapPath("~"), DataFolder, folder, TempData, fileName);
+            var FilePath = Path.Combine(GetTempFolder(folder), fileName);
 
             if (File.Exists(FilePath))
             {

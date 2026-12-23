@@ -56,6 +56,7 @@
     <Compile Include="Classes\ErrorLog.cs" />
     <Compile Include="Classes\FileHelper.cs" />
     <Compile Include="Classes\LocalFileManager.cs" />
+    <Compile Include="Classes\UploadCleanup.cs" />
     <Compile Include="Controllers\EmailController.cs" />
     <Compile Include="Controllers\FileController.cs" />
     <Compile Include="Controllers\HealthController.cs" />

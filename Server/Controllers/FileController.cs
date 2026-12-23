@@ -40,6 +40,8 @@ namespace avs4youAPI.Controllers
                     FileHelper.SaveFile(FileHelper.SupportRequestFolder, file);
                 }
 
+                UploadCleanup.Start();
+
                 return "file uploaded";
             }
             catch (Exception ex)
