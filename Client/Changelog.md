@@ -36,6 +36,7 @@
 * The soft shadow is now the same around the forms of `education.aspx`, `partners.aspx` and `support.aspx`, the price blocks of the three register pages and the questions on `support.aspx`, `avs-editor.aspx`, `avs-video-editor.aspx` and `avs-free-video-converter.aspx`
 * `summer-sale.aspx` and the cookie message: when the web font cannot load, the text uses a sans-serif font instead of a serif one
 * `summer-sale.aspx`, `special-offer.aspx`, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `avs-special-offer-autumn.aspx`, `avs-video-maker.aspx`, `avs-slideshow-maker.aspx`, `video-editing.aspx`: headings, buttons and texts written in Montserrat use Open Sans like the rest of the site. The letters are a little narrower, so some texts take one line less and buttons are a few pixels narrower. Montserrat is no longer loaded on any page
+* All pages: the page no longer asks the outside service `ipapi.co` for the visitor's country on the first page of a visit; no page used the answer
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)

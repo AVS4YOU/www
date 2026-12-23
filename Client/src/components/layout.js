@@ -38,7 +38,6 @@ class Layout extends React.PureComponent {
             cookiesIsAccepted: false,
             showBlackFriday: false,
             BlackFriday: null,
-            userCurrencyEnLocale: 'usd',
         }
 
         const OriginalPath = this.props.pageContext.originalPath;
@@ -49,8 +48,6 @@ class Layout extends React.PureComponent {
     }
 
     componentDidMount() {
-        this.detectUserCurrency();
-
         // Download buttons point to the x64 installers; 32-bit Windows gets x86, XP / Vista gets the classic installer.
         if (!this.props.installerAutoSelectIsDisabled) {
             detectInstallerType().then((type) => { this.installerType = type; });
@@ -205,43 +202,6 @@ class Layout extends React.PureComponent {
         this.setState({
             showBlackFriday: false
         });
-    }
-
-    detectUserCurrency = async () => {
-        const cachedCurrency = sessionStorage.getItem('userCurrencyEnLocale');
-        if (cachedCurrency) {
-            this.setState({ userCurrencyEnLocale: cachedCurrency });
-            return;
-        }
-
-        try {
-            const response = await fetch('https://ipapi.co/json/');
-            const data = await response.json();
-            const currency = data.country_code === 'GB' ? 'gbp' : 'usd';
-            // console.log('Detected country:', data.country_code, 'Currency:', currency);
-            sessionStorage.setItem('userCurrencyEnLocale', currency);
-
-            this.setState({ userCurrencyEnLocale: currency });
-        } catch (error) {
-            console.error('Error detecting currency:', error);
-            this.setState({ userCurrencyEnLocale: 'usd' });
-        }
-    }
-
-    getPurchaseLink = () => {
-        const locale = this.props.pageContext.locale;
-
-        if (locale === 'en') {
-            const currency = this.state.userCurrencyEnLocale || 'usd';
-
-            console.log('Purchase link currency:', currency);
-
-            return currency === 'gbp'
-                ? this.props.t("avs pl link gbp")
-                : this.props.t("avs pl link");
-        }
-
-        return this.props.t("avs pl link");
     }
 
     componentDidUpdate() {
