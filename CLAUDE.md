@@ -42,7 +42,7 @@ workaround for local work, build size and expected warnings: `Client/README.md`.
 ```sh
 yarn install --frozen-lockfile    # not plain `yarn` / `yarn add` unless asked: they can rewrite yarn.lock
 yarn develop                      # http://localhost:8000/ ; restart it after editing a locale file
-yarn build                        # into Client/public/ (about 2.5 min, 2 GB); `yarn gatsby serve` serves it
+yarn build                        # into Client/public/ (about 2.5 min, 1.5 GB); `yarn gatsby serve` serves it
 node scripts/check-i18n.js        # translation check, any Node 12-24, no install needed (= yarn check-i18n)
 node scripts/design-tokens.js     # writes src/styles/tokens.js from tokens.less; --check only checks
 node scripts/design-system-page.js  # writes design-system.html: every token and its uses (not committed)

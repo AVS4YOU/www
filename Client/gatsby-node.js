@@ -62,6 +62,33 @@ exports.onCreatePage = async props => {
   }
 };
 
+// Pictures, fonts and media files are always written as files of their own. Gatsby's default puts
+// every file under 10,000 bytes into the code as base64, and the whole CSS of the site is inlined into
+// every page, so each small background picture was repeated in the HTML of all pages: about 750 KB of
+// a 1 MB page. Gatsby 2 uses url-loader 1.1.2, where a limit of 0 means "inline everything", so the
+// limit is one byte.
+const INLINE_LIMIT_BYTES = 1;
+
+exports.onCreateWebpackConfig = ({ getConfig, actions, reporter }) => {
+  const config = getConfig();
+  let found = 0;
+  const setLimit = use => {
+    if (use && typeof use === "object" && /url-loader/.test(use.loader || "") && use.options) {
+      use.options.limit = INLINE_LIMIT_BYTES;
+      found++;
+    }
+  };
+  const visit = rule => {
+    if (!rule) return;
+    [].concat(rule.oneOf || [], rule.rules || []).forEach(visit);
+    [].concat(rule.use || []).forEach(setLimit);
+    setLimit(rule);
+  };
+  config.module.rules.forEach(visit);
+  if (!found) reporter.warn("gatsby-node.js: no url-loader rule found, small files are inlined again");
+  actions.replaceWebpackConfig(config);
+};
+
 // The sitemap is an index (sitemap.xml) of two files in the site root:
 //  - sitemap-pages.xml, written here from the pages that were built: every locale of every page, each
 //    with its hreflang alternates (the same ones layout.js writes into the page head). Left out: the

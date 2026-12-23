@@ -112,11 +112,17 @@ http://localhost:8000/___graphql). Pages rebuild when you save a file.
 yarn build
 ```
 
-The site is written to `Client/public/`: about 4,950 files, 2 GB, including
+The site is written to `Client/public/`: about 4,940 files, 1.5 GB, including
 734 HTML files (60 page files x 12 locales, the 404 pages, and the HTML files
 copied from `static/`). Files in `static/` are copied to `public/` as they
 are. `public/` and `.cache/` are not committed; delete both to build from
 scratch.
+
+Pictures are never put into the code as base64: `onCreateWebpackConfig` in
+`gatsby-node.js` sets the limit of Gatsby's `url-loader` to one byte. With
+Gatsby's default (10,000 bytes) every small background picture of the site was
+repeated in the HTML of every page, because the whole CSS is inlined there: a
+page was about 1 MB of HTML instead of about 300 KB.
 
 A clean build took about 2.5 minutes on a 24-core machine. Most of that time
 goes to generating 2,887 image thumbnails with sharp, so expect it to take
@@ -329,8 +335,8 @@ The cache is keyed by `Client/yarn.lock` and, because the workflow runs only on 
 requests, is shared only between the runs of one pull request.
 Measured for this repository in Docker (`node:14.21.3`, before the pin moved to 16.20.2; limited to 4 CPUs, the size of a runner
 of a public repository: 4 CPUs, 16 GB RAM, 14 GB disk): `yarn install` 2.4 minutes and
-`yarn build` 10.2 minutes, about 13 minutes for the whole Build check. It uses about 5.5 GB of
-disk (`public/` 2.0 GB, `node_modules/` 0.9 GB, `.cache/` 0.2 GB, the Yarn cache 0.65 GB, the
+`yarn build` 10.2 minutes, about 13 minutes for the whole Build check. It uses about 5 GB of
+disk (`public/` 1.5 GB, `node_modules/` 0.9 GB, `.cache/` 0.2 GB, the Yarn cache 0.65 GB, the
 sources the rest) and about 6 GB of memory at its peak. A private repository gets 2 CPUs and
 8 GB, where the build would take roughly twice as long. The job stops after 30 minutes. The
 Summary page of every run lists the real times and sizes.
