@@ -77,7 +77,7 @@ function sourceFiles() {
       const file = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         if (entry.name !== 'locales' && entry.name !== 'images') walk(file);
-      } else if (/\.(js|less)$/.test(entry.name) && file !== SOURCE && file !== GENERATED) {
+      } else if (/\.(jsx?|less)$/.test(entry.name) && file !== SOURCE && file !== GENERATED) {
         files.push([path.relative(ROOT, file).replace(/\\/g, '/'), fs.readFileSync(file, 'utf8')]);
       }
     });
@@ -98,7 +98,7 @@ function check(groups) {
   }
   const known = new Set();
   groups.forEach(({ tokens }) => tokens.forEach(token => known.add(token.jsName)));
-  sourceFiles().filter(([file]) => file.endsWith('.js')).forEach(([file, text]) => {
+  sourceFiles().filter(([file]) => !file.endsWith('.less')).forEach(([file, text]) => {
     [...new Set(tokensUsedIn(text))].filter(name => !known.has(name)).forEach(name => {
       problems.push(`${file}: tokens.${name} is not in src/styles/tokens.less`);
     });
