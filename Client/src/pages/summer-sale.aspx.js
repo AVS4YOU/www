@@ -369,7 +369,7 @@ const StyledHero = styled.div`
 
       .style-button {
         font-family: Montserrat;
-        font-size: 29px;
+        font-size: ${tokens.fontSize28};
         font-style: normal;
         font-weight: ${tokens.fontWeightSemibold};
         line-height: 38px;

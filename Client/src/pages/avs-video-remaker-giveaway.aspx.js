@@ -157,14 +157,14 @@ const StyledVideo = styled.div`
   }
 
   .headerText {
-    font-size: 29px;
+    font-size: ${tokens.fontSize28};
     padding-top: 90px;
     padding-left: 0px;
   }
 
   .headerTextLine {
     padding-bottom: 0px !important;
-    font-size: 29px;
+    font-size: ${tokens.fontSize28};
     background-position: 0px 17px;
     background-size: 140px;
     padding-left: 0px;

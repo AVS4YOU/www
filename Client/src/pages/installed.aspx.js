@@ -80,7 +80,7 @@ a:hover {
     margin: 0;
     }
         .landing-first-block-narrow h1 span {
-        font-size: 29px;
+        font-size: ${tokens.fontSize28};
         display: block;
         color: #1c1c1c;
         }
@@ -336,7 +336,7 @@ a:hover {
         font-size: ${tokens.fontSize40};
         }
     .lfbn-subheader {
-    font-size: 29px;
+    font-size: ${tokens.fontSize28};
     padding: 10px 0 50px;
     }
     .lfbn-overlay {
@@ -770,7 +770,7 @@ render(){
                 </div>
                 <div className="lfb-header-title">
                     <h1>{this.props.t("Thank you")} <span>{this.props.t("for installing")} <b>{this.props.t("AVS Video Editor!")}</b></span>
-                    <span style={{fontSize:"29px"}}>{this.props.t("JP for installing")}</span>
+                    <span style={{fontSize:tokens.fontSize28}}>{this.props.t("JP for installing")}</span>
                     <span style={{fontSize:tokens.fontSize55, color:"#0f5b59"}}>{this.props.t("JP Thank you")}</span>
                     </h1>
                 </div>
