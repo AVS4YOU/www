@@ -53,7 +53,7 @@ namespace avs4youAPI.Controllers
                 var validUntil = DateTime.Today.AddMonths(1).ToString("MM/dd/yyyy");
 
                 data.Add("validUntil", validUntil);
-                var emailBody = HttpUtility.HtmlDecode(ProcessTemplate(template, data));
+                var emailBody = ProcessTemplate(template, data);
 
                 return SendEmail(emailData.UserEmail, emailBody, "Get coupon email");
 
@@ -83,7 +83,7 @@ namespace avs4youAPI.Controllers
                 data.Add("NumOfSubs", emailData.NumOfSubs.ToString());
                 data.Add("Comment", emailData.Comment);
 
-                var emailBody = HttpUtility.HtmlDecode(ProcessTemplate(template, data));
+                var emailBody = ProcessTemplate(template, data);
 
                 return SendEmail(SalesEmail, emailBody, "Reseller email");
 
@@ -115,7 +115,7 @@ namespace avs4youAPI.Controllers
                 data.Add("Occupation", emailData.Occupation);
                 data.Add("Institution", emailData.Institution);
 
-                var emailBody = HttpUtility.HtmlDecode(ProcessTemplate(template, data));
+                var emailBody = ProcessTemplate(template, data);
 
                 if (emailData.FileNames == null)
                 {
@@ -152,7 +152,7 @@ namespace avs4youAPI.Controllers
                 data.Add("NumOfSubs", emailData.NumOfSubs.ToString());
                 data.Add("Comment", emailData.Comment);
 
-                var emailBody = HttpUtility.HtmlDecode(ProcessTemplate(template, data));
+                var emailBody = ProcessTemplate(template, data);
 
                 if (emailData.FileNames == null)
                 {
