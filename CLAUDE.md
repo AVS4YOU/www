@@ -16,7 +16,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 |---|---|
 | `Client/` | The site: Gatsby 2 + React 16, built into static files |
 | `Client/src/pages/` | One file per page (59 files); each becomes 12 pages, one per locale |
-| `Client/src/components/` | Shared components, one folder each (`index.js`); `layout.js` is the page frame |
+| `Client/src/components/` | Shared components, one folder each (`index.js`); `layout.js` is the page frame, its parts are `page-head/`, `analytics-scripts/`, `promo-banners/` and `exit-popup/` |
 | `Client/src/containers/`, `Client/src/screens/` | Page parts used by some product pages |
 | `Client/src/locales/<locale>/common.json` | All site texts, one flat JSON file per locale |
 | `Client/src/styles/*.less` | Page styles, one file per page or group of pages, plus `common.less` |
@@ -65,10 +65,12 @@ not see a changed `common.json` until it is restarted.
   numbered tags `<0>...</0>` in the value. Only the page's own locale file is loaded, so a key
   missing from it shows the key itself, not the English text.
 - **Frame.** Every page renders `<Layout>` (`src/components/layout.js`) with
-  `pageContext={this.props.pageContext}` and `t`. Layout writes `<title>`, meta description and
-  keywords, the canonical and hreflang links (built from the page path), analytics (GTM, gtag,
-  Bing UET, Avangate and Impact affiliate scripts), header, footer, the top banner and the cookie
-  message. Props: `title`, `metaDescription`, `metaKeywords`, `className`, `headerIsDisabled`,
+  `pageContext={this.props.pageContext}` and `t`. Layout puts the page together:
+  `page-head/index.js` (`<title>`, meta description and keywords, the canonical and hreflang links
+  built from the page path, the fonts of the seasonal banners), `analytics-scripts/index.js` (GTM,
+  gtag, Bing UET, Avangate and Impact affiliate scripts), the top banner and the side banner
+  (`promo-banners/`), header, footer, the cookie message and the exit pop-up "70% OFF"
+  (`exit-popup/index.js`). Props: `title`, `metaDescription`, `metaKeywords`, `className`, `headerIsDisabled`,
   `footerIsDisabled`, `isTinyFooter`, `plNewsIsDisabled` (hides the top and side banners),
   `customBackgroundColor`, `isTransparentHeader`, `getDevice`, `installerAutoSelectIsDisabled`.
   No page passes an empty `title` or `metaDescription` any more, and a new or edited page must not
@@ -104,13 +106,13 @@ not see a changed `common.json` until it is restarted.
 | Product versions, release dates, installer sizes in MB | `Client/static/products-info.js` (its header comment explains the fields; `shortVersion()` gives "26.1") |
 | Installer download URLs and the x64 / x86 / XP choice | `Client/src/components/download-links/index.js` |
 | Pads files (XML for download portals) | `Client/static/pads/`, listed on `padfiles.aspx`; updated with `products-info.js` on a release |
-| Top banner of every page | `layout.js`: `SHOW_ADVENT_BANNER` (on), `SHOW_BLACK_FRIDAY` (off; the wheel is `src/components/black-friday`) |
-| Halloween side banner | `layout.js`: `SHOW_HALLOWEEN_SIDE_BANNER` (off); the component is `src/components/halloween-side-banner` |
-| Store links and coupons | Hard-coded `store.avs4you.com/order/checkout.php?...&COUPON=...` URLs in pages, `layout.js` (`halloweenBannerLinks`), `black-friday/prizes.js`, and in locale values (14 store links in `en`, 10 of them with a coupon) |
+| Top banner of every page | `Client/src/components/promo-banners/campaigns.js`: `SHOW_ADVENT_BANNER` (on), `SHOW_BLACK_FRIDAY` (off). The banners are `advent-banner.js` and `black-friday-banner.js` in the same folder; the wheel is `src/components/black-friday` |
+| Halloween side banner | `promo-banners/campaigns.js`: `SHOW_HALLOWEEN_SIDE_BANNER` (off); the component is `src/components/halloween-side-banner` |
+| Store links and coupons | Hard-coded `store.avs4you.com/order/checkout.php?...&COUPON=...` URLs in pages, `promo-banners/campaigns.js` (`halloweenBannerLinks`), `black-friday/prizes.js`, and in locale values (14 store links in `en`, 10 of them with a coupon) |
 | Prices | Locale values, per locale (`register.aspx` shows the key `"$69/00"`, whose `en` value is `$149.00`) |
 | API address and public reCAPTCHA key of the forms | `Client/static/static-data.js` |
 | robots.txt | Generated from `Client/robots-txt.config.js` by `gatsby-plugin-robots-txt` |
-| Fonts | Open Sans, the font of every page: `gatsby-config.js` (weights 200-800). The fonts of the seasonal banners: `BANNER_FONTS` in `layout.js`, each loaded only while its `SHOW_` constant is on; with all of them off no second stylesheet is linked. Add a family or weight only when a style rule uses it; a page does not link its own copy (`advent-calendar.aspx` links Bad Script, which only it uses) |
+| Fonts | Open Sans, the font of every page: `gatsby-config.js` (weights 200-800). The fonts of the seasonal banners: `BANNER_FONTS` in `promo-banners/campaigns.js`, each loaded only while its `SHOW_` constant is on; with all of them off no second stylesheet is linked. Add a family or weight only when a style rule uses it; a page does not link its own copy (`advent-calendar.aspx` links Bad Script, which only it uses) |
 
 Seasonal banners: switch them with a constant like `SHOW_BLACK_FRIDAY`, not with
 `display: none` (a hidden component still renders and its images still ship).
@@ -182,7 +184,7 @@ Not used by the build, so editing it changes nothing on the site: `Client/url-re
 2. `yarn develop` (restarted if locales changed); the changed page opened at `/<page>.aspx` and
    at least one prefixed locale (`/de/<page>.aspx`, and `/jp/` for long texts), wide and narrow;
    no new errors in the browser console.
-3. `yarn build` when a page was added or removed, or `gatsby-*.js`, `layout.js`, dependencies or
+3. `yarn build` when a page was added or removed, or `gatsby-*.js`, `layout.js` or one of its parts, dependencies or
    `static/` changed.
 4. `git status` shows only the files of the change: no `public/`, `.cache/`, `node_modules/`.
 5. Say what you did not check and why (a form submit, a width, a locale).
@@ -193,6 +195,7 @@ Not used by the build, so editing it changes nothing on the site: `Client/url-re
 - `Server/Web.config` values: placeholders, and they must stay placeholders.
 - `Client/yarn.lock`, dependencies in `package.json`, `Client/.nvmrc` and `engines`.
 - `Client/scripts/i18n-baseline.json` by hand (only `--update-baseline`: `translations.md`).
-- Analytics and affiliate scripts in `layout.js` and `gatsby-ssr.js`, and existing `id`
+- Analytics and affiliate scripts in `src/components/analytics-scripts/index.js` and
+  `gatsby-ssr.js`, and existing `id`
   attributes of links and buttons (`id="downloads_header"`): the GTM container is configured
   outside this repository and may use them.

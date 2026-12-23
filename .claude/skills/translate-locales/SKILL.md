@@ -81,7 +81,7 @@ Per key, from the English value (`edit-text` section 4 for terms, product names,
     formats"): `gaps` comments it out as `SKIPPED`;
   - store links, prices and coupons (`edit-text` section 5).
 - **Split sentences**: keys that hold one part of a sentence (`beginningBannerSpanText1` to `4`,
-  the top banner in `layout.js`) are translated together; a part may be empty on purpose where the
+  the top banner in `promo-banners/`) are translated together; a part may be empty on purpose where the
   language needs no word there (`ko` and `zh` `beginningBannerSpanText3`, the English "and"). An
   empty value is an error of the check, so ask the person before filling or keeping such a value.
 - **Identical to English** (`identical`): first

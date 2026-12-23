@@ -118,7 +118,7 @@ English is the source of every translation; Russian is not a site language.
   The site only shows the price; the charge is set in the store. Say in the report that the store
   must have the same price.
 - **Coupons and store links** are in locale values (`find "COUPON="` lists them) and in code:
-  `layout.js` (`halloweenBannerLinks`), `src/components/black-friday/prizes.js`,
+  `src/components/promo-banners/campaigns.js` (`halloweenBannerLinks`), `src/components/black-friday/prizes.js`,
   `src/pages/advent-calendar.aspx.js`, `src/pages/summer-sale.aspx.js`. Before changing one, list
   every place of the old code: `grep -rn "COUPON=<old>" Client/src Client/static`, and change all
   places of that campaign in all locales. Keep the other parameters of each link as they are

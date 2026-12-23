@@ -657,7 +657,7 @@ function protectedCheck() {
       blocks.push("[protected] " + pk + " is not valid JSON at the head");
     }
   }
-  ["Client/gatsby-ssr.js", "Client/src/components/layout.js"].forEach((p) => {
+  ["Client/gatsby-ssr.js", "Client/src/components/analytics-scripts/index.js", "Client/src/components/layout.js"].forEach((p) => {
     const d = lineDiff[p];
     if (!d) return;
     const hits = d.added.map((l) => l.text).concat(d.removed).filter((t) => ANALYTICS.test(t));

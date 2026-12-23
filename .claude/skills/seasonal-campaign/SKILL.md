@@ -6,8 +6,10 @@ argument-hint: "<campaign> on|off|new|gift <details>"
 
 # Seasonal banners and campaigns
 
-Every campaign of the last two years reused one of a few mechanisms in
-`Client/src/components/layout.js`, which renders the banners on every page. History: Halloween
+Every campaign of the last two years reused one of a few mechanisms. The switches, the banner
+fonts and the store links are in `Client/src/components/promo-banners/campaigns.js`; the top
+banners are files of the same folder; `Client/src/components/layout.js` renders them on every
+page. Commits up to December 2026 changed `layout.js` itself. History: Halloween
 `b8d4c4d7` (on), `ff3b0bd9` (coupon), `452d9334` (off); Black Friday `d1682af4` (on),
 `448e17c5` and `93bd2dac` (off); back to school `e49740e7` / `447b1bfe`; Valentine `dc33a93e` /
 `6e2003d1`; Easter `c643ef97` / `5b802bd8`; Advent Calendar `db5bce99` (on), `454d963b`,
@@ -21,13 +23,13 @@ sizes) and `translations.md`.
 
 | Campaign piece | Code | Texts (keys) | Switch |
 |---|---|---|---|
-| Top banner "Advent Calendar" | `layout.js`, `StyledAdventPL`, links to `/advent-calendar.aspx` | `beginningBannerSpanText1`-`4`, `adventBannerButton` | `SHOW_ADVENT_BANNER` |
-| Top banner "Black Friday Wheel of Luck" and the wheel | `layout.js`, `StyledPL`; `src/components/black-friday/` (`prizes.js`: prizes, coupons, store links; `index.js`: `RESULT_COOKIE = "bfWheel2026"`) | `Black Friday`, `Wheel of Luck`, `bfBannerText`, `Spin the wheel`, `bf*` | `SHOW_BLACK_FRIDAY`; the wheel opens only from this banner, on desktop |
-| Halloween side banner | `src/components/halloween-side-banner/`, links `halloweenBannerLinks` in `layout.js` (coupon `Treat26`) | `halloweenSide*` | `SHOW_HALLOWEEN_SIDE_BANNER` (off); when it is `false` the banner is not rendered |
+| Top banner "Advent Calendar" | `promo-banners/advent-banner.js`, links to `/advent-calendar.aspx` | `beginningBannerSpanText1`-`4`, `adventBannerButton` | `SHOW_ADVENT_BANNER` |
+| Top banner "Black Friday Wheel of Luck" and the wheel | `promo-banners/black-friday-banner.js`; `src/components/black-friday/` (`prizes.js`: prizes, coupons, store links; `index.js`: `RESULT_COOKIE = "bfWheel2026"`) | `Black Friday`, `Wheel of Luck`, `bfBannerText`, `Spin the wheel`, `bf*` | `SHOW_BLACK_FRIDAY`; the wheel opens only from this banner, on desktop |
+| Halloween side banner | `src/components/halloween-side-banner/`, links `halloweenBannerLinks` in `promo-banners/campaigns.js` (coupon `Treat26`) | `halloweenSide*` | `SHOW_HALLOWEEN_SIDE_BANNER` (off); when it is `false` the banner is not rendered |
 | Advent Calendar page | `src/pages/advent-calendar.aspx.js` (`YEAR`, `FILES`, `PRODUCT`, `STORE_LOCALE`, the list of days), `src/components/calendar-item/` | `advent26*` | the page; days open by date, `?preview=1` opens all |
 | Summer sale page | landing page `summer-sale.aspx.js` (its banner in `layout.js` was removed in December 2026) | | no banner |
 
-The top banner shows one campaign at a time: `render()` checks `SHOW_ADVENT_BANNER`, then
+The top banner shows one campaign at a time: `render()` of `layout.js` checks `SHOW_ADVENT_BANNER`, then
 `SHOW_BLACK_FRIDAY`, then shows nothing, and never on pages with `headerIsDisabled` or
 `plNewsIsDisabled`. Images of a campaign are in a folder with its year
 (`src/images/halloween-2026/`, `black-friday-2026/`, `advent-calendar/2026/`).
@@ -46,14 +48,14 @@ Decide alone: flag names, key names, the changelog lines, the commit split.
 
 ## 2. Switching an existing campaign on or off
 
-Change the constant only, never `display: none` (`CLAUDE.md`, "Frequently edited data").
+Change the constant in `promo-banners/campaigns.js` only, never `display: none` (`CLAUDE.md`, "Frequently edited data").
 
 - **Advent banner**: `SHOW_ADVENT_BANNER = true / false`.
 - **Black Friday**: `SHOW_BLACK_FRIDAY = true` **and** `SHOW_ADVENT_BANNER = false` (the advent
   banner wins otherwise). Before switching on for a new year: the prizes and coupons in
   `prizes.js` from the person (the wheel shows each sector as a picture, so a changed prize also
   needs its two sector images), and the texts (`edit-text`).
-- **Halloween side banner**: `SHOW_HALLOWEEN_SIDE_BANNER = true / false` in `layout.js`,
+- **Halloween side banner**: `SHOW_HALLOWEEN_SIDE_BANNER = true / false`,
   independent of the two top-banner constants. When it is `false` the banner is not rendered at
   all. The `display: none` inside `@media (max-width: 1023px)` of `StyledSideBanner`
   (`src/components/halloween-side-banner/index.js`) hides it on narrow screens and stays. Before
@@ -70,7 +72,7 @@ Change the constant only, never `display: none` (`CLAUDE.md`, "Frequently edited
 
   ```
   ### Removed
-  * Black Friday "Wheel of Luck" banner and wheel are hidden on all pages (`SHOW_BLACK_FRIDAY = false` in `layout.js`); the code stays for the next Black Friday
+  * Black Friday "Wheel of Luck" banner and wheel are hidden on all pages (`SHOW_BLACK_FRIDAY = false` in `promo-banners/campaigns.js`); the code stays for the next Black Friday
   ```
 
 ## 3. A new campaign or a new season of an old one
@@ -79,13 +81,13 @@ Change the constant only, never `display: none` (`CLAUDE.md`, "Frequently edited
    campaign changes its texts, images, coupons and year in place: new images go into a new
    `<campaign>-<year>` folder, the imports switch to it, last year's images are removed in the same
    commit when nothing else uses them (`images-and-static.md`, "Size"). A new campaign that is a
-   banner (top or side) is switched by its own `SHOW_<NAME>` constant next to the others; a top
-   banner adds one more branch to the chain in `render()` with that flag,
-   placed so that at most one flag is `true` at a time, and the same
-   `!this.props.headerIsDisabled && !this.props.plNewsIsDisabled` condition. Take the markup of
-   the nearest existing banner as the pattern (`StyledAdventPL`: pictures, text with accents,
-   button); a styled block holds only this campaign's look, and anything the two banners share is
-   reused, not copied. Ask before restructuring an existing banner.
+   banner (top or side) is switched by its own `SHOW_<NAME>` constant next to the others in
+   `campaigns.js`; a top banner is a new file `promo-banners/<name>-banner.js` and one more
+   branch of the chain in `render()` of `layout.js` with that flag, placed so that at most one
+   flag is `true` at a time, and with the same `bannersAreAllowed` condition. Take the nearest
+   existing banner as the pattern (`advent-banner.js`: pictures, text with accents, button); the
+   new file holds only this campaign's look, and anything the two banners share is reused, not
+   copied. Ask before restructuring an existing banner.
 2. **Texts**: new keys with a campaign prefix (`halloweenSideTitle`, `advent26Greeting`), in all 12
    locales, written with `edit-text` section 3 next to the keys of the previous campaign. Banner
    texts are short and must fit one line on wide screens in `de` and `jp`.
@@ -95,7 +97,7 @@ Change the constant only, never `display: none` (`CLAUDE.md`, "Frequently edited
    `advent-calendar.aspx.js`); do not add a fourth: reuse one, or ask whether to move one into a
    shared helper first, in its own `refactor:` commit. Give every new link an `id`
    (`<what>_banner`, as `advent-calendar_banner`).
-4. **Fonts**: a campaign font is added to `BANNER_FONTS` in `layout.js` as an entry tied to the
+4. **Fonts**: a campaign font is added to `BANNER_FONTS` in `promo-banners/campaigns.js` as an entry tied to the
    campaign's switch (`SHOW_HALLOWEEN_SIDE_BANNER && "family=Creepster"`), so it loads only while
    the campaign is on.
 5. **Changelog** (version and format: `CLAUDE.md`, "Commits and the changelog"): `* Add banner
@@ -129,7 +131,7 @@ added `christmas-planner.pdf` and nothing else).
 
 ## 6. Check, commit, report
 
-- Check per `CLAUDE.md` ("Before saying a change is done"; `layout.js` changed, so `yarn build`
+- Check per `CLAUDE.md` ("Before saying a change is done"; a part of the page frame changed, so `yarn build`
   too). Open `/`, `/downloads.aspx`, `/de/` and `/jp/` (long texts) at 1440, 1024, 768 and 375 px
   (the top banners change at 1250, 1050, 750 and 600 px, the side banner hides below 1024 px), a
   page with

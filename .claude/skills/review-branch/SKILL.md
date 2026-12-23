@@ -61,7 +61,7 @@ pull request check of GitHub uses it for `test.teststatic` into `production.avs4
 | `[attribution]` | a commit message or an added line carries AI attribution | | `git-commits.md` section 1; a pushed commit cannot be rewritten: tell the person |
 | `[commits]` | | a subject is not `type: summary`, is longer than 72 characters or ends with a period | `git-commits.md` section 2 |
 | `[changelog]` | a visitor-visible commit and no new line in `Client/Changelog.md`; a new line under the wrong version | the line is in another commit than the change; a line is not `* ...` or under no `###` | section 4 |
-| `[protected]` | `.jenkins/`, `Server/Web.config`, `Client/yarn.lock`, `Client/.nvmrc`, or dependencies or `engines` in `Client/package.json` changed | analytics lines of `layout.js` or `gatsby-ssr.js` changed; an `id` was removed from a page or component | `CLAUDE.md`, "Do not touch without an explicit request" |
+| `[protected]` | `.jenkins/`, `Server/Web.config`, `Client/yarn.lock`, `Client/.nvmrc`, or dependencies or `engines` in `Client/package.json` changed | analytics lines of `analytics-scripts/index.js` or `gatsby-ssr.js` changed; an `id` was removed from a page or component | `CLAUDE.md`, "Do not touch without an explicit request" |
 
 "Visitor-visible" means a commit of type `feat`, `fix` or without a type that changes
 `Client/src`, `Client/static`, `Client/gatsby-*.js` or `Client/robots-txt.config.js`. A locale

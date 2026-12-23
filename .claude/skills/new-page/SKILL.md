@@ -68,7 +68,7 @@ and open those pages to check (`grep -rln "components/<name>" Client/src`).
 4. **Links and ids**: `pages.md` ("Links"); every button and link gets `id="<what>_<name>"`.
 5. **The places a new page must be listed**: go through `pages.md` ("When you add or remove a page,
    also check") one by one and write in the report what you did for each: menus, robots.txt, the
-   lists in `layout.js`, and the sitemap: the build puts a new page into `sitemap-pages.xml` by
+   lists in `layout.js` and `exit-popup/index.js`, and the sitemap: the build puts a new page into `sitemap-pages.xml` by
    itself unless `robots-txt.config.js` disallows it; say which of the two holds for the page.
 
 ## 4. A new block or a new program on an existing page
@@ -95,7 +95,7 @@ and open those pages to check (`grep -rln "components/<name>" Client/src`).
 
 Delete `src/pages/<name>.aspx.js` only on request. Then: links to it
 (`grep -rn "<name>.aspx" Client/src Client/static`), menus, its line in `robots-txt.config.js`,
-the lists in `layout.js`. Its pictures, styles and keys stay and are reported as unused
+the lists in `layout.js` and `exit-popup/index.js`. Its pictures, styles and keys stay and are reported as unused
 (`pages.md`, `no-duplicates.md` "Removing"). Changelog `### Removed`. The URL will answer 404 in 12
 locales; say so.
 

@@ -2,6 +2,7 @@
 paths:
   - "Client/src/pages/**"
   - "Client/src/components/layout.js"
+  - "Client/src/components/page-head/**"
   - "Client/src/components/link/**"
   - "Client/src/components/header/**"
   - "Client/src/components/footer/**"
@@ -19,8 +20,8 @@ paths:
   existing page file (that changes its URL in 12 locales and breaks inbound links; there is no
   redirect mechanism in the code).
 - Lower case words joined by `-`, as all existing pages are.
-- Keep pages directly in `src/pages/`, no subfolders: `layout.js` builds the canonical and
-  hreflang URLs by removing every `/` from the page path, so `/a/b.aspx` would become `ab.aspx`.
+- Keep pages directly in `src/pages/`, no subfolders: `page-head` builds the canonical and
+  hreflang URLs (`src/page-url.js`) by removing every `/` from the page path, so `/a/b.aspx` would become `ab.aspx`.
 
 ## Required shape
 
@@ -73,7 +74,7 @@ export default withI18next({ ns: "common" })(PageComponent);
   and do not use `<a href="/...">` for a site page.
 - To store, downloads or other domains: `<a href="..." target="_blank" rel="noreferrer noopener">`
   where a new tab is wanted, as existing pages do. Store links carry the page's language and
-  currency where the page already does so (`halloweenBannerLinks` in `layout.js`, the advent
+  currency where the page already does so (`halloweenBannerLinks` in `promo-banners/campaigns.js`, the advent
   calendar).
 - Give a new link or button an `id` in the existing form `<what>_<page>`
   (`id="downloads_header"`, `id="home_privacy"`), unique on the page, and never rename an existing
@@ -90,8 +91,9 @@ export default withI18next({ ns: "common" })(PageComponent);
   from the pages it built, and a new page is in it by itself. A page listed in `pageID` of
   `robots-txt.config.js` is left out. The `/guides/` addresses are in the hand-kept
   `Client/static/sitemap-guides.xml` (`CLAUDE.md`, "Frequently edited data").
-- **Hard-coded page lists in `layout.js`**: `excludedPaths` and the `this.pageName === '...'`
-  checks (exit pop-up, tiny footer). Check them for landing pages.
+- **Hard-coded page lists**: `excludedPaths` (position of the scroll-to-top button) and
+  `this.pageName === '...'` (tiny footer) in `layout.js`, `pageName` in `exit-popup/index.js` (no
+  pop-up on the Advent Calendar). Check them for landing pages.
 - **Images and styles of a removed page**: they stay in `src/images/<page>/` and `src/styles/`;
   say so, delete only when asked.
 - Language selector, canonical and hreflang links are built from the path automatically.
