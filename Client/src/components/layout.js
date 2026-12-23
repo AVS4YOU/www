@@ -37,8 +37,8 @@ const SHOW_HALLOWEEN_SIDE_BANNER = false;
 const GOOGLE_FONTS_URL = "https://fonts.googleapis.com/css2?" + [
     "family=Montserrat:wght@100..900",
     SHOW_HALLOWEEN_SIDE_BANNER && "family=Creepster",
-    "family=Sora:wght@700",
-    "family=Unbounded:wght@300;800",
+    SHOW_BLACK_FRIDAY && "family=Sora:wght@700",
+    SHOW_BLACK_FRIDAY && "family=Unbounded:wght@300;800",
     "display=swap",
 ].filter(Boolean).join("&");
 
