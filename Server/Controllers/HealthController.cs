@@ -8,7 +8,7 @@ using System.Web.Http;
 namespace avs4youAPI.Controllers
 {
     // GET api/health: is the service up and can it build a letter. It only looks at the disk: no mail,
-    // no captcha request, no file written, and no value from Web.config in the answer.
+    // no captcha request, no file written, and no setting of the service in the answer.
     public class HealthController : ApiController
     {
         [HttpGet]

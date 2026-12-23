@@ -71,6 +71,8 @@
     <Content Include="App_Data\Emails\*.html" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
+    <!-- None, not Content: publishing must not produce a copy that would replace the real values of a server -->
+    <None Include="ServerSettings.config" />
     <None Include="Properties\PublishProfiles\Release.pubxml" />
   </ItemGroup>
   <PropertyGroup>
