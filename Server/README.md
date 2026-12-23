@@ -26,6 +26,9 @@ Fields of `api/email`:
 | `UserEmail`, `UserName`, `NumOfSubs`, `Comment`, `Occupation`, `Institution` | What the visitor filled in |
 | `FileNames` | Names of files sent to `api/file` before, attached to `support` and `education` letters |
 
+`MailPatternName` and `FileNames` are plain file names: a name with a path is refused with the answer of a
+missing file and one line in the error log.
+
 `api/health` needs no authentication and answers:
 
 ```json
@@ -52,7 +55,7 @@ msbuild avs4youAPI.csproj -restore -p:Configuration=Release -p:DeployOnBuild=tru
 ```
 
 `bin/`, `obj/` and `Release/` are not committed. `Release/` holds no `ServerSettings.config`: every server
-keeps its own.
+keeps its own. How to put the copy on a server: `DEPLOY.md`.
 
 ## Run locally
 
