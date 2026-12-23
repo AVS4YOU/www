@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import tokens from "../../../styles/tokens";
 
-export const FeaturesSectionCarouselWrapper = styled.div`
+export const CarouselWrapper = styled.div`
   width: 100%;
 
   display: flex;
@@ -10,7 +10,7 @@ export const FeaturesSectionCarouselWrapper = styled.div`
   gap: 48px;
 `
 
-export const FeaturesSectionLgCarouselWrapper = styled.div`
+export const LgCarouselWrapper = styled.div`
   width: 100%;
   position: relative;
   
@@ -39,11 +39,11 @@ export const FeaturesSectionLgCarouselWrapper = styled.div`
     right: calc(50% - 90px);
   }
 `
-export const FeaturesSectionLgCarouselItem = styled.div`
+export const LgCarouselItem = styled.div`
   width: 100%;
 `
 
-export const FeaturesSectionLgCarouselItemBox = styled.div`
+export const LgCarouselItemBox = styled.div`
   position: relative;
   max-width: 948px;
   width: 100%;
@@ -58,7 +58,7 @@ export const FeaturesSectionLgCarouselItemBox = styled.div`
   }
 `
 
-export const FeaturesSectionLgCarouselItemCard = styled.div`
+export const LgCarouselItemCard = styled.div`
   position: absolute;
   
   border-radius: ${tokens.radius15};
@@ -88,7 +88,7 @@ export const FeaturesSectionLgCarouselItemCard = styled.div`
   }
 `
 
-export const FeaturesSectionLgCarouselItemImg = styled.img`
+export const LgCarouselItemImg = styled.img`
   margin-left: auto;
   width: 688px;
   
@@ -102,7 +102,7 @@ export const FeaturesSectionLgCarouselItemImg = styled.img`
   }
 `
 
-export const FeaturesSectionLgCarouselItemTitle = styled.h3`
+export const LgCarouselItemTitle = styled.h3`
   margin: 0;
 
   color: ${tokens.textBlack};
@@ -112,7 +112,7 @@ export const FeaturesSectionLgCarouselItemTitle = styled.h3`
   line-height: normal;
 `
 
-export const FeaturesSectionLgCarouselItemDesc = styled.p`
+export const LgCarouselItemDesc = styled.p`
   margin: 0;
   
   color: ${tokens.textBlack};
@@ -122,7 +122,7 @@ export const FeaturesSectionLgCarouselItemDesc = styled.p`
   line-height: 24px; /* 150% */
 `
 
-export const FeaturesSectionLgCarouselControl = styled.div`
+export const LgCarouselControl = styled.div`
   position: absolute;
   bottom: -7px;
   color: ${tokens.textBody};
@@ -138,7 +138,7 @@ export const FeaturesSectionLgCarouselControl = styled.div`
   }
 `
 
-export const FeaturesSectionLgCarouselControlCount = styled.span`
+export const LgCarouselControlCount = styled.span`
   color: ${tokens.textBody};
   text-align: center;
   font-size: ${tokens.fontSize16};
@@ -147,7 +147,7 @@ export const FeaturesSectionLgCarouselControlCount = styled.span`
   line-height: 24px;
 `
 
-export const FeaturesSectionLgCarouselControlDesc = styled.p`
+export const LgCarouselControlDesc = styled.p`
   margin: 0;
   font-size: ${tokens.fontSize16};
   font-style: normal;
@@ -155,7 +155,7 @@ export const FeaturesSectionLgCarouselControlDesc = styled.p`
   line-height: 24px;
 `
 
-export const FeaturesSectionSmCarouselWrapper = styled.div`
+export const SmCarouselWrapper = styled.div`
   width: 100%;
   max-width: 1068px;
 
@@ -205,7 +205,7 @@ export const FeaturesSectionSmCarouselWrapper = styled.div`
   }
 `
 
-export const FeaturesSectionSmCarouselItem = styled.div`
+export const SmCarouselItem = styled.div`
   height: 123px;
   
   @media screen and (max-width: ${tokens.bp800}) {
@@ -213,7 +213,7 @@ export const FeaturesSectionSmCarouselItem = styled.div`
   }
 `
 
-export const FeaturesSectionSmCarouselItemBox = styled.div`
+export const SmCarouselItemBox = styled.div`
   height: 100%;
   padding: 16px;
   display: flex;
@@ -226,7 +226,7 @@ export const FeaturesSectionSmCarouselItemBox = styled.div`
   }
 `
 
-export const FeaturesSectionSmCarouselItemTitle = styled.h3`
+export const SmCarouselItemTitle = styled.h3`
   margin: 0;
   color: ${tokens.textBlack};
   text-align: center;

@@ -2,7 +2,8 @@ import React from "react";
 import Slider from "react-slick";
 import PropTypes from "prop-types";
 
-import {Quotes, SliderLeftArrow, SliderRightArrow} from "../../images/icons";
+import {Quotes} from "../../images/icons";
+import SliderArrow from "../slider-arrow";
 import GartnerSnippet from "../gartner-snippet";
 import {
     ReviewsCarouselWrapper,
@@ -18,20 +19,6 @@ const snippetIds = [
     "9cb56b45-a3ec-44d2-bfd3-be3da69390d3",
 ]
 
-const ReviewsCarouselArrow = (props) => {
-    const {dir, ...otherProps} = props;
-
-    if (dir === 'right') {
-        return (
-            <SliderRightArrow {...otherProps} isDisabled={props.className.includes('disabled')}/>
-        )
-    }
-
-    return (
-        <SliderLeftArrow {...otherProps} isDisabled={props.className.includes('disabled')}/>
-    )
-}
-
 const ReviewsCarousel = (props) => {
     const {framed, settings = {}} = props;
 
@@ -40,8 +27,8 @@ const ReviewsCarousel = (props) => {
         infinite: false,
         slidesToShow: 3,
         slidesToScroll: 1,
-        nextArrow: <ReviewsCarouselArrow dir="right"/>,
-        prevArrow: <ReviewsCarouselArrow dir="left"/>,
+        nextArrow: <SliderArrow dir="right"/>,
+        prevArrow: <SliderArrow dir="left"/>,
         ...settings,
     }
 

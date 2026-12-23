@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import tokens from "../../../styles/tokens";
 
-export const MakeYourVideoSectionCarouselWrapper = styled.div`
+export const CarouselWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -13,7 +13,7 @@ export const MakeYourVideoSectionCarouselWrapper = styled.div`
   }
 `
 
-export const MakeYourVideoSectionLgCarouselWrapper = styled.div`
+export const LgCarouselWrapper = styled.div`
   width: 100%;
   position: relative;
   
@@ -42,11 +42,11 @@ export const MakeYourVideoSectionLgCarouselWrapper = styled.div`
     right: calc(50% - 90px);
   }
 `
-export const MakeYourVideoSectionLgCarouselItem = styled.div`
+export const LgCarouselItem = styled.div`
   width: 100%;
 `
 
-export const MakeYourVideoSectionLgCarouselItemBox = styled.div`
+export const LgCarouselItemBox = styled.div`
   position: relative;
   max-width: 948px;
   width: 100%;
@@ -61,7 +61,7 @@ export const MakeYourVideoSectionLgCarouselItemBox = styled.div`
   }
 `
 
-export const MakeYourVideoSectionLgCarouselItemCard = styled.div`
+export const LgCarouselItemCard = styled.div`
   position: absolute;
 
   border-radius: ${tokens.radius15};
@@ -96,7 +96,7 @@ export const MakeYourVideoSectionLgCarouselItemCard = styled.div`
   }
 `
 
-export const MakeYourVideoSectionLgCarouselItemImg = styled.img`
+export const LgCarouselItemImg = styled.img`
   margin-left: auto;
   width: 688px;
   border-radius: ${tokens.radius10};
@@ -116,7 +116,7 @@ export const MakeYourVideoSectionLgCarouselItemImg = styled.img`
   }
 `
 
-export const MakeYourVideoSectionLgCarouselItemTitle = styled.h3`
+export const LgCarouselItemTitle = styled.h3`
   margin: 0;
 
   color: ${tokens.textBlack};
@@ -130,7 +130,7 @@ export const MakeYourVideoSectionLgCarouselItemTitle = styled.h3`
   }
 `
 
-export const MakeYourVideoSectionLgCarouselItemDesc = styled.p`
+export const LgCarouselItemDesc = styled.p`
   margin: 0;
   
   color: ${tokens.textBlack};
@@ -145,7 +145,7 @@ export const MakeYourVideoSectionLgCarouselItemDesc = styled.p`
   }
 `
 
-export const MakeYourVideoSectionLgCarouselControl = styled.div`
+export const LgCarouselControl = styled.div`
   position: absolute;
   bottom: -7px;
   color: ${tokens.textBody};
@@ -160,7 +160,7 @@ export const MakeYourVideoSectionLgCarouselControl = styled.div`
   }
 `
 
-export const MakeYourVideoSectionLgCarouselControlCount = styled.span`
+export const LgCarouselControlCount = styled.span`
   color: ${tokens.textBody};
   text-align: center;
   font-size: ${tokens.fontSize16};
@@ -169,7 +169,7 @@ export const MakeYourVideoSectionLgCarouselControlCount = styled.span`
   line-height: 24px;
 `
 
-export const MakeYourVideoSectionLgCarouselControlDesc = styled.p`
+export const LgCarouselControlDesc = styled.p`
   margin: 0;
   font-size: ${tokens.fontSize16};
   font-style: normal;
@@ -177,7 +177,7 @@ export const MakeYourVideoSectionLgCarouselControlDesc = styled.p`
   line-height: 24px;
 `
 
-export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
+export const SmCarouselWrapper = styled.div`
   width: 100%;
   max-width: 1124px;
   padding-bottom: 50px;
@@ -234,7 +234,7 @@ export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
   }
 `
 
-export const MakeYourVideoSectionSmCarouselItem = styled.div`
+export const SmCarouselItem = styled.div`
   height: 123px;
   cursor: pointer;
   
@@ -247,7 +247,7 @@ export const MakeYourVideoSectionSmCarouselItem = styled.div`
   }
 `
 
-export const MakeYourVideoSectionSmCarouselItemBox = styled.div`
+export const SmCarouselItemBox = styled.div`
   height: 100%;
   padding: 12px;
   display: flex;
@@ -276,7 +276,7 @@ export const MakeYourVideoSectionSmCarouselItemBox = styled.div`
   }
 `
 
-export const MakeYourVideoSectionSmCarouselItemTitle = styled.h3`
+export const SmCarouselItemTitle = styled.h3`
   margin: 0;
   color: ${tokens.textBlack};
   text-align: center;
