@@ -92,23 +92,21 @@ class RegisterPage extends React.PureComponent {
     super(props);
 
     this.state = {
-      hrefUnlim: affiliateHref(this.props.t("defaultHrefUnlim")),
-      hrefOneYear: affiliateHref(this.props.t("defaultHrefOneYear"), ONE_YEAR),
+      hrefUnlim: this.props.t("defaultHrefUnlim"),
+      hrefOneYear: this.props.t("defaultHrefOneYear"),
       documentLoaded: false,
     };
   }
 
   componentDidMount(){
+    // The cookies are read after the first render: the built page has the links for everybody, and React
+    // changes a link of the built page only when the state changes
     const SRCParam = new Cookies().get('SRC');
-
-    if(SRCParam){
-      this.setState({
-        hrefUnlim: this.state.hrefUnlim+"&SRC="+SRCParam,
-        hrefOneYear: this.state.hrefOneYear+"&SRC="+SRCParam,
-      })
-    }
+    const tail = SRCParam ? "&SRC="+SRCParam : "";
 
     this.setState({
+      hrefUnlim: affiliateHref(this.state.hrefUnlim) + tail,
+      hrefOneYear: affiliateHref(this.state.hrefOneYear, ONE_YEAR) + tail,
       documentLoaded: true
     })
   }

@@ -37,13 +37,16 @@ class uninstallOffer extends React.PureComponent {
     super(props);
 
     this.state = {
-        hrefGetIt: affiliateHref(this.props.t("getItHref") + `&SRC=Uninstall_${this.props.t("en")}`),
+        hrefGetIt: this.props.t("getItHref") + `&SRC=Uninstall_${this.props.t("en")}`,
         documentLoaded: false,
       };
   }
 
   componentDidMount(){  
+    // The cookies are read after the first render: the built page has the links for everybody, and React
+    // changes a link of the built page only when the state changes
     this.setState({
+     hrefGetIt: affiliateHref(this.state.hrefGetIt),
      documentLoaded: true
    })
   }

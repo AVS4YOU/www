@@ -676,13 +676,16 @@ class Installed extends React.PureComponent {
         this.pause = this.pause.bind(this);
 
         this.state = {
-            hrefUnlim: affiliateHref(this.props.t("defaultHrefUnlim") + `&SRC=ThanksInstallation_VE_${this.props.t("en")}`),
+            hrefUnlim: this.props.t("defaultHrefUnlim") + `&SRC=ThanksInstallation_VE_${this.props.t("en")}`,
             documentLoaded: false,
           };
       }
 
       componentDidMount(){  
+        // The cookies are read after the first render: the built page has the links for everybody, and React
+        // changes a link of the built page only when the state changes
         this.setState({
+         hrefUnlim: affiliateHref(this.state.hrefUnlim),
          documentLoaded: true
        })
       }
