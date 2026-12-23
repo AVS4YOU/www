@@ -98,7 +98,7 @@ render(){
        pageContext={this.props.pageContext} 
        t={this.props.t}
        title={this.props.t("AVS4YOU Get professionals multimedia tools")}
-       metaDescription="AVS4YOU: Professional Multimedia Tools"
+       metaDescription={this.props.t("registerMetaDescription")}
        metaKeywords=""
       >
         <Helmet>

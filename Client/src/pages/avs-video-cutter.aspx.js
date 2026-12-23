@@ -18,7 +18,7 @@ const AvsVideoCutter = (props) => {
             className="avs-video-maker"
             pageContext={props.pageContext}
             t={props.t}
-            title="AVS Video Cutter"
+            title={props.t("videoCutterMetaTitle")}
             metaDescription={props.t("videoCutterMetaDescription")}
             metaKeywords=""
             isTinyFooter

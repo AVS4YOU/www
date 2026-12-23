@@ -49,7 +49,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title={this.props.t("AVS4YOU special Offer for educational institutions")}
-        metaDescription="AVS4YOU: educational Software"
+        metaDescription={this.props.t("educationMetaDescription")}
         metaKeywords=""
       >
         <div id="headerContentWrapper" className="header">

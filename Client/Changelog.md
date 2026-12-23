@@ -1,10 +1,12 @@
 # Changelog
 
-## 1.0.129 (22.12.2026)
+## 1.0.129 (23.12.2026)
 ### New
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
 
 ### Fixes
+* `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `summer-sale.aspx`: the page title is shown translated instead of in English; the cutter, iMovie and video maker pages have a longer title that says what the page offers
+* `summer-sale.aspx`, `education.aspx`, `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the meta description is shown translated instead of in English; the one-line descriptions of the education and register pages are rewritten
 * Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
 * Translations: 38 missing PT texts of the Affiliates, Privacy Policy and Installed pages
 * Translations: 35 missing PT texts of the AI plugins blocks (AVS Video Editor and AVS Video Converter pages)

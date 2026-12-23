@@ -169,7 +169,7 @@ render(){
         getDevice={this.getDevice} 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title="AVS Video Editor Unlimited Subscription"
+        title={this.props.t("veUnlimitedMetaTitle")}
         metaDescription={this.props.t("veUnlimitedMetaDescription")}
         metaKeywords=""
       >

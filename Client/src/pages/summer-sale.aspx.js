@@ -603,8 +603,8 @@ render(){
         className="summer-sale"
         pageContext={this.props.pageContext}
         t={this.props.t}
-        title="AVS4YOU Summer Sale"
-        metaDescription="Make your summer projects shine with AVS4YOU. Choose your favourite bundle and save up to 30% on our bestsellers."
+        title={this.props.t("summerSaleMetaTitle")}
+        metaDescription={this.props.t("summerSaleMetaDescription")}
         metaKeywords=""
       >
         <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap" rel="stylesheet"></link>

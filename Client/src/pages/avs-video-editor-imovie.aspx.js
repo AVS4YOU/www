@@ -10,7 +10,7 @@ const AvsVideoEditorImovie = ({pageContext, t}) => {
             className="avs-video-editor"
             pageContext={pageContext}
             t={t}
-            title="AVS Video Editor"
+            title={t("imovieAlternativeMetaTitle")}
             metaDescription={t("imovieAlternativeMetaDescription")}
             metaKeywords=""
             isTinyFooter

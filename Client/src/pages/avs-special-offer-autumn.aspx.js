@@ -11,7 +11,7 @@ class SpecialOffer extends React.PureComponent {
                 className="special-offer"
                 pageContext={this.props.pageContext}
                 t={this.props.t}
-                title="AVS4YOU Special offer"
+                title={this.props.t("specialOfferMetaTitle")}
                 metaDescription={this.props.t("specialOfferMetaDescription")}
                 metaKeywords=""
                 isTinyFooter
