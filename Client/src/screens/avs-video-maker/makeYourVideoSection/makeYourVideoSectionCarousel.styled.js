@@ -76,7 +76,7 @@ export const MakeYourVideoSectionLgCarouselItemCard = styled.div`
   width: 348px;
   padding: 24px;
 
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     left: 20px;
   }
 
@@ -86,12 +86,12 @@ export const MakeYourVideoSectionLgCarouselItemCard = styled.div`
     padding: 30px 32px 20px 33px;
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     width: calc(100% - 60px);
     margin-top: -20px;
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 12px;
   }
 `
@@ -106,11 +106,11 @@ export const MakeYourVideoSectionLgCarouselItemImg = styled.img`
     width: calc(100% - 80px);
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     width: calc(100% - 30px);
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     width: 100%;
     border-radius: 0;
   }
@@ -125,7 +125,7 @@ export const MakeYourVideoSectionLgCarouselItemTitle = styled.h3`
   font-weight: 700;
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 16px;
   }
 `
@@ -139,7 +139,7 @@ export const MakeYourVideoSectionLgCarouselItemDesc = styled.p`
   font-weight: 400;
   line-height: 24px; /* 150% */
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 13px;
     line-height: 20px;
   }
@@ -217,7 +217,7 @@ export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     .slick-current .box {
       margin: 0 16px;
     }
@@ -242,7 +242,7 @@ export const MakeYourVideoSectionSmCarouselItem = styled.div`
     height: 142px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     height: 120px;
   }
 `
@@ -268,7 +268,7 @@ export const MakeYourVideoSectionSmCarouselItemBox = styled.div`
     background: ${tokens.surfaceWhite};
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     svg {
       width: 48px;
       height: 48px;
@@ -285,7 +285,7 @@ export const MakeYourVideoSectionSmCarouselItemTitle = styled.h3`
   font-weight: 400;
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 13px;
     line-height: 20px;
   }

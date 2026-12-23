@@ -8,11 +8,11 @@ export const FeaturesSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 88px 40px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 16px;
   }
 `
@@ -25,11 +25,11 @@ export const FeaturesSectionContainer = styled.div`
   flex-direction: column;
   gap: 88px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 48px;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 32px;
   }
 `
@@ -44,7 +44,7 @@ export const FeaturesSectionTitle = styled.h2`
   font-weight: 700;
   line-height: normal;
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 24px;
   }
 `
@@ -61,11 +61,11 @@ export const FeaturesSectionList = styled.ul`
   flex-direction: column;
   gap: 224px;
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     gap: 112px;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 64px;
   }
 `
@@ -90,7 +90,7 @@ export const FeaturesSectionItem = styled.li`
     }
   }
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     flex-direction: column;
   }
 `
@@ -98,7 +98,7 @@ export const FeaturesSectionItem = styled.li`
 export const FeaturesSectionItemImg = styled.img`
   border-radius: 3px;
 
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     height: auto;
     max-width: 560px;
     width: 100%;
@@ -118,13 +118,13 @@ export const FeaturesSectionItemCard = styled.div`
 
   color: var(--text-black, #1E272E);
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     margin-bottom: -32px;
     max-width: 496px;
     width: 100%;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     margin-bottom: -16px;
     
     padding: 32px;
@@ -138,7 +138,7 @@ export const FeaturesSectionItemTitle = styled.h3`
   font-weight: 700;
   line-height: normal;
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 16px;
   }
 `
@@ -150,7 +150,7 @@ export const FeaturesSectionItemDesc = styled.p`
   font-weight: 400;
   line-height: normal;
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 14px;
   }
 `

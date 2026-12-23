@@ -200,7 +200,7 @@ const RowContent = styled.div`
         margin-top: 32px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: ${tokens.bp768}) {
         .secondBlockWrapper .HeaderListItem{
             display: block;
         }
@@ -272,7 +272,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         grid-gap: 65px;
         padding-top: 120px;
 
@@ -292,7 +292,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         grid-gap: 25px;
 
         &.imgRight{

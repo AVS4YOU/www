@@ -16,7 +16,7 @@ const TrustSectionStyled = styled.section`
     box-sizing: border-box;
   }
 
-  @media screen and (max-width: 1050px) {
+  @media screen and (max-width: ${tokens.bpTablet}) {
     .trust-section__title {
       font-size: 20px;
     }
@@ -33,12 +33,12 @@ const TrustSectionContainer = styled.div`
   align-items: center;
   gap: 16px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 0;
     padding: 80px 0;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     gap: 16px;
     padding: 48px 16px 68px;
     
@@ -59,11 +59,11 @@ const TrustSectionUsers = styled.div`
   align-items: center;
   gap: 24px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     margin-bottom: 13px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     margin-bottom: 0;
     gap: 16px;
   }
@@ -76,11 +76,11 @@ const TrustSectionStars = styled.div`
 `
 const TrustSectionImg = styled.img`
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     margin-bottom: 2px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     margin-bottom: 0;
   }
 `

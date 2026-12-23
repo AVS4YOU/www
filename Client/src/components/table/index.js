@@ -122,7 +122,7 @@ td, th {
 
 @media 
 only screen and (max-width: 760px),
-(min-device-width: 768px) and (max-device-width: 1024px)  {
+(min-device-width: ${tokens.bp768}) and (max-device-width: ${tokens.bp1024})  {
 
 	table { 
 	  	width: 90%; 
@@ -155,7 +155,7 @@ only screen and (max-width: 760px),
 
 }
 
-@media only screen and (max-device-width: 600px) {
+@media only screen and (max-device-width: ${tokens.bpPhoneL}) {
   .headerTable{
     text-align: center;
     font-size:25px;

@@ -175,7 +175,7 @@ const StyledTable = styled.div`
       }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
       .buttonsWrapper .mainButton {
           margin: 0;
       }
@@ -205,7 +205,7 @@ const StyledTable = styled.div`
       }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         .ListTitle {
             padding: 14px 0;
             line-height: 22px;
@@ -220,7 +220,7 @@ const StyledTable = styled.div`
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: ${tokens.bp768}) {
       .buttonsWrapper .mainButton {
           margin: auto;
       }
@@ -230,7 +230,7 @@ const StyledTable = styled.div`
       }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: ${tokens.bp500}) {
      .bg {
         margin: 0px 16px;
 
@@ -290,11 +290,11 @@ const BuyButton = styled(Button) `
           transition: background 2s;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
       padding: 8px 44px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
       p {
         font-size: 16px;
       }
@@ -424,7 +424,7 @@ const StyledHero = styled.div`
         }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
       width: 100%;
       text-align: left;
       min-height: 632px;
@@ -463,7 +463,7 @@ const StyledHero = styled.div`
       }
     }
 
-    @media (max-width: 600px) { 
+    @media (max-width: ${tokens.bpPhoneL}) { 
       min-height: 522px;
       text-align: center;
       background-position-x: 50%;
@@ -544,7 +544,7 @@ const StyledBottom = styled.div`
         line-height: 52px;
       }
 
-      @media (max-width: 1024px) {
+      @media (max-width: ${tokens.bp1024}) {
         min-height: 350px;
         max-height: 350px;
         background-position-x: 50%;
@@ -563,7 +563,7 @@ const StyledBottom = styled.div`
         }
       } 
 
-      @media (max-width: 600px) { 
+      @media (max-width: ${tokens.bpPhoneL}) { 
         min-height: 240px;
         max-height: 240px;
         margin-top: 60px;

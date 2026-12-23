@@ -35,7 +35,7 @@ font-family: 'Open Sans',sans-serif,Arial;
   max-width: ${remy(650)};
 }
 
-@media (min-width: 768px) {
+@media (min-width: ${tokens.bp768}) {
   max-width: ${remy(880)};
 }
 
@@ -45,7 +45,7 @@ font-family: 'Open Sans',sans-serif,Arial;
 @media (min-width: 1080px) {
   width: 100%;
 }
-@media (min-width: 1200px) {
+@media (min-width: ${tokens.bpLaptop}) {
   max-width: ${remy(1200)};
 }
 @media (min-width: 1440px){
@@ -73,7 +73,7 @@ ${({ xs }) => (xs ? getWidth(xs) : 'width: 100%')};
   ${({ sm }) => sm && getWidth(sm)};
 }
 
-@media (min-width: 768px) {
+@media (min-width: ${tokens.bp768}) {
   ${({ md }) => md && getFlex(md)};
   ${({ md }) => md && getWidth(md)};
 }
@@ -83,7 +83,7 @@ ${({ xs }) => (xs ? getWidth(xs) : 'width: 100%')};
   ${({ lg }) => lg && getWidth(lg)};
 }
 
-@media (min-width: 1200px) {
+@media (min-width: ${tokens.bpLaptop}) {
   ${({ xl }) => xl && getFlex(xl)};
   ${({ xl }) => xl && getWidth(xl)};
 }
@@ -216,7 +216,7 @@ font-family:'Open Sans',sans-serif,Arial;
 &:hover {
   box-shadow: 0 0 ${remy(40)} rgba(0,0,0,.15);
 }
-@media (max-width: 1200px){
+@media (max-width: ${tokens.bpLaptop}){
   min-height: ${remy(515)};
 }
 @media (min-width: 1280px) {

@@ -70,7 +70,7 @@ const StyledForm = styled.div`
         }
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: ${tokens.bpTabletS}) {
         .inputsWrapper{
             grid-template-columns: 1fr;
             grid-gap:0;

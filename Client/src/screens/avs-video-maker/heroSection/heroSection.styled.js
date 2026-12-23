@@ -22,12 +22,12 @@ export const HeroSectionStyled = styled.section`
     padding: 64px 0 0 0;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 0;
     border-radius: 0;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     border-radius: 0;
   }
 `
@@ -41,7 +41,7 @@ export const HeroSectionLinkWrapper = styled.span`
     left: 113px;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     display: none;
   }
   
@@ -66,11 +66,11 @@ export const HeroSectionContainer = styled.div`
     background-image: url("${bg2x}");
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     border-radius: 50px 50px 0 0;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     border-radius: 0;
   }
 `
@@ -85,12 +85,12 @@ export const HeroSectionContent = styled.div`
   position: relative;
   z-index: 1;
   
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     padding: 187px 0 370px 40px;
     max-width: 417px;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     max-width: 100%;
     padding: 80px 33px 178px 31px;
     box-sizing: border-box;
@@ -107,13 +107,13 @@ export const HeroSectionContentTitle = styled.h1`
   font-weight: 700;
   line-height: normal;
   
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     font-size: 48px;
     font-weight: 600;
     margin: 0 0 16px;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 32px;
     text-align: center;
   }
@@ -127,13 +127,13 @@ export const HeroSectionContentSubtitle = styled.p`
   line-height: normal;
   display: block;
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     margin: 0 0 64px;
     font-size: 18px;
     font-weight: 400;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 16px;
     text-align: center;
   }
@@ -172,7 +172,7 @@ export const HeroSectionContentLink = styled.span`
       line-height: 24px;
     }
 
-    @media screen and (max-width: 1400px) {
+    @media screen and (max-width: ${tokens.bpDesktop}) {
       padding: 12px 24.5px;
       span:first-child {
         font-size: 20px;
@@ -184,7 +184,7 @@ export const HeroSectionContentLink = styled.span`
       }
     }
 
-    @media screen and (max-width: 700px) {
+    @media screen and (max-width: ${tokens.bpTabletS}) {
       span:first-child {
         font-size: 16px;
         
@@ -203,17 +203,17 @@ export const HeroSectionVideo = styled.video`
     right: -122px;
     height: 100%;
     
-    @media screen and (max-width: 1200px) {
+    @media screen and (max-width: ${tokens.bpLaptop}) {
         right: -510px;
     }
     
-    @media screen and (max-width: 700px) {
+    @media screen and (max-width: ${tokens.bpTabletS}) {
         width: 1240px;
         height: auto;
         right: calc(50% - 350px);
     }
     
-    @media screen and (max-width: 500px) {
+    @media screen and (max-width: ${tokens.bp500}) {
         display: none;
     }
 `
@@ -226,7 +226,7 @@ export const HeroSectionMobileVideo = styled.video`
     
     display: none;
     
-    @media screen and (max-width: 500px) {
+    @media screen and (max-width: ${tokens.bp500}) {
         display: block;
     }
     

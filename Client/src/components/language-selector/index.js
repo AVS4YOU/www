@@ -148,7 +148,7 @@ const StyledLanguageSelector = styled.div`
     }
   }
 
-  @media (max-width: 1050px) {
+  @media (max-width: ${tokens.bpTablet}) {
     .mobileBlock {
       display: block;
     }

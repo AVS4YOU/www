@@ -22,7 +22,7 @@ const StyledDropdownElement = styled.div`
         text-decoration: none;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         width: max-content;
         margin: auto;
         margin-bottom: 15px;

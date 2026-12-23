@@ -374,7 +374,7 @@ const BannerWrapperBox = styled.div`
   color: #232730;
   margin-bottom: 12px;
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     min-height: 90px;
   }
 `
@@ -388,7 +388,7 @@ const BannerWrapperSale = styled.h4`
   line-height: normal;
   text-transform: uppercase;
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     font-size: 40px;
   }
 `

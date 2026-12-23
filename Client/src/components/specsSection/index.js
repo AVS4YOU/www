@@ -51,7 +51,7 @@ const SpecsSectionStyled = styled.div`
     }
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 48px 0 90px 0;
   }
 `
@@ -79,7 +79,7 @@ const SpecsSectionItem = styled.div`
   height: 264px;
   margin: 0 30px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     height: 216px;
   }
 `
@@ -93,7 +93,7 @@ const SpecsSectionItemTitle = styled(Text)`
   line-height: 30px;
   margin: 32px 0 16px 0;
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     font-size: 14px;
     margin: 16px 0 8px 0;
   }
@@ -107,7 +107,7 @@ const SpecsSectionItemDesc = styled(Text)`
   font-weight: 400;
   line-height: 24px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     font-size: 14px;
   }
 `

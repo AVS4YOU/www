@@ -78,7 +78,7 @@ const StyledHeaderDownloadButtons = styled.div`
         }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: ${tokens.bp500}) {
         .headerButtonsWrapper{
             .mainButton{
                 display:block;

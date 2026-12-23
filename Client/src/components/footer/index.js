@@ -18,7 +18,7 @@ const FooterGridContainer = styled.div`
     padding: 0px 15px;
     box-sizing: border-box;
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         display: block;
 		padding-top: 30px;
     }

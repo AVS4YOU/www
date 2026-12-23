@@ -6,15 +6,15 @@ export const SpecsSectionStyled = styled.div`
   padding: 167px 46px;
   background-color: ${tokens.surfaceHeader};
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 86px 46px 122px 46px;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 86px 46px 78px 46px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 16px 40px 16px;
   }
   
@@ -32,7 +32,7 @@ export const SpecsSectionContainer = styled.div`
   flex-direction: column;
   gap: 48px;
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 24px;
   }
 `
@@ -97,7 +97,7 @@ export const SpecsSectionCarouselWrapper = styled.div`
     }
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     .slick-list {
       margin: 0 -16px; // your slide margin
     }
@@ -110,7 +110,7 @@ export const SpecsSectionCarouselWrapper = styled.div`
     }
     
   }
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     .slick-slider {
       margin: 0 32px;
     }
@@ -136,11 +136,11 @@ export const SpecsSectionItem = styled.div`
   height: 290px;
   margin: 0 28px;
   
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     margin: 0 16px;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
 
   }
 `
@@ -154,7 +154,7 @@ export const SpecsSectionItemTitle = styled(Text)`
   line-height: 30px;
   margin: 32px 0 16px 0;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     font-size: 14px;
     margin: 16px 0 8px 0;
   }
@@ -168,7 +168,7 @@ export const SpecsSectionItemDesc = styled(Text)`
   font-weight: 400;
   line-height: 24px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     font-size: 14px;
   }
 `

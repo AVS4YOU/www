@@ -74,11 +74,11 @@ const StyledMenuGrid = styled.div`
         display:none;
     }
 
-    @media (max-width: 1400px){
+    @media (max-width: ${tokens.bpDesktop}){
         max-width: 1200;
     }
 
-    @media (max-width: 1050px){
+    @media (max-width: ${tokens.bpTablet}){
         display:block;
         
         .mobileBlock{
@@ -101,7 +101,7 @@ const MenuItemsWrapper = styled.div`
         text-decoration: none;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         padding: 0;
         background-color: ${tokens.surfaceWhite};
         min-height: 100px;

@@ -23,12 +23,12 @@ export const StepsSectionStyled = styled.section`
     gap: 60px;
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     padding: 48px 16px 40px 16px;
     gap: 48px;
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     border-radius: 20px;
   }
 `
@@ -43,7 +43,7 @@ export const StepsSectionTitle = styled.h2`
   line-height: normal;
   text-align: center;
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     font-size: 24px;
   }
 `
@@ -60,14 +60,14 @@ export const StepsSectionStepsStyled = styled.div`
     gap: 48px;
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     gap: 24px;
   }
   
 `
 
 export const StepsSectionStepsControlWrapper = styled.div`
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     width: 100%;
   }
 `
@@ -104,7 +104,7 @@ export const StepsSectionStepsControl = styled.ol`
     }
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     padding-bottom: 16px;
     gap: 0;
     justify-content: space-between;
@@ -159,7 +159,7 @@ export const StepsSectionStepsItem = styled.li`
     }
   }
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     position: relative;
     z-index: 1;
     width: 64px;
@@ -203,7 +203,7 @@ export const StepsSectionStepsItemTitle = styled.h3`
 
   opacity: 0.6;
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: none;
   }
 `
@@ -224,7 +224,7 @@ export const StepsSectionStepsItemIndex = styled.span`
   align-items: center;
   justify-content: center;
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: flex;
   }
 `
@@ -236,7 +236,7 @@ export const StepsSectionStepsItemSubtitle = styled.p`
   font-weight: 400;
   line-height: 28px;
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: none;
   }
 `
@@ -250,7 +250,7 @@ export const StepsSectionStepsItemMobileSubtitle = styled.p`
   margin: 0;
   text-align: center;
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: block;
   }
 `
@@ -304,7 +304,7 @@ export const StepsSectionStepsItemCard = styled.div`
     }
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     &:nth-child(1) {
       .elem {
         width: 180px;
@@ -331,7 +331,7 @@ export const StepsSectionStepsItemCard = styled.div`
     }
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     &:nth-child(1) {
       .elem {
         width: 150px;

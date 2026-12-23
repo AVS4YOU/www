@@ -14,11 +14,11 @@ export const HeroSectionStyled = styled.section`
   background-size: cover;
   background-position: center;
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     padding: 48px 39px 0 40px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 56px 15.5px 75px 16.5px;
   }
 `
@@ -36,7 +36,7 @@ export const HeroSectionContainer = styled.div`
     gap: 30px;
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     flex-direction: column;
     gap: 16px;
   }
@@ -47,7 +47,7 @@ export const HeroSectionMainImg = styled.img`
   width: 800px;
   height: 670px;
   
-  @media screen and (max-width: 1500px) {
+  @media screen and (max-width: ${tokens.bp1500}) {
     height: auto;
     width: 600px;
   }
@@ -56,17 +56,17 @@ export const HeroSectionMainImg = styled.img`
     width: 550px;
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     width: 472.02px;
     height: 402px;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     width: 400px;
     height: auto;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     display: none;
   }
 `
@@ -92,21 +92,21 @@ export const HeroSectionContent = styled.div`
     text-decoration: none;
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     align-items: center;
     text-align: center;
     max-width: 700px;
     gap: 32px;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .main-link {
       padding: 20px 104px;
       font-size: 20px;
     }
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     .main-link {
       padding: 14px 32px;
       font-size: 16px;
@@ -122,7 +122,7 @@ export const HeroSectionBox = styled.div`
 
   color: ${tokens.textOnDark};
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     gap: 16px;
   }
 `
@@ -134,11 +134,11 @@ export const HeroSectionTitle = styled.h1`
   font-weight: 600;
   line-height: normal;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: 48px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 32px;
   }
 `
@@ -149,11 +149,11 @@ export const HeroSectionDesc = styled.p`
   font-weight: 600;
   line-height: normal;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: 18px;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
@@ -168,7 +168,7 @@ export const HeroSectionList = styled.ul`
   flex-direction: column;
   gap: 16px;
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: flex-start;
@@ -176,12 +176,12 @@ export const HeroSectionList = styled.ul`
     row-gap: 16px;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     grid-template-columns: 1fr;
     width: 100%;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 8px;
   }
 `
@@ -203,7 +203,7 @@ export const HeroSectionItem = styled.li`
     flex-shrink: 0;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 14px;
     line-height: normal;
   }

@@ -267,7 +267,7 @@ const StyledVideo = styled.div`
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: ${tokens.bp1024}) {
   .headerContentWrapper{
     display: block;
     padding: 100px 16px 0;
@@ -278,13 +278,13 @@ const StyledVideo = styled.div`
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: ${tokens.bpTabletS}) {
   .headerBackgroundImage {
     background-position-x: 110%;
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: ${tokens.bp500}) {
 
   #IDheaderContentWrapper {
     position: static;
@@ -382,7 +382,7 @@ const StyledVideo = styled.div`
 const StyledButton = styled.div`
   margin-top: 20px;
 
-  @media (max-width: 500px) {
+  @media (max-width: ${tokens.bp500}) {
     text-align: center;
   }
 `;

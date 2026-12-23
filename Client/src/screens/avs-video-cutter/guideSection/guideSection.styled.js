@@ -9,11 +9,11 @@ export const GuideSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 88px 40px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 48px 16px;
   }
 `
@@ -27,7 +27,7 @@ export const GuideSectionContainer = styled.div`
   align-items: center;
   gap: 48px;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 40px;
   }
 `
@@ -41,7 +41,7 @@ export const GuideSectionTitle = styled.h2`
   font-weight: 700;
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 24px;
   }
 `
@@ -139,7 +139,7 @@ export const GuideSectionCard = styled.div`
     display: flex;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 16px;
   }
 `
@@ -153,7 +153,7 @@ export const GuideSectionCardTitle = styled.h3`
   font-weight: 400;
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 16px;
     line-height: 24px;
   }

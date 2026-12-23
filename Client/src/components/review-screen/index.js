@@ -62,13 +62,13 @@ const StyledScreen = styled.div`
             margin: auto;
         }
     }
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         .carouselWrapper{
             width: 55%;
         }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         display: block;
         max-width: 600px;
         margin: auto;
@@ -86,7 +86,7 @@ const StyledScreen = styled.div`
         }
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
 
         padding-top: 50px;
         padding-bottom: 50px;

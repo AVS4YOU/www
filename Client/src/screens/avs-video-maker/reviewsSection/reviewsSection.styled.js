@@ -15,11 +15,11 @@ export const ReviewsSectionStyled = styled.section`
     padding: 80px 56px;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     border-radius: 20px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 16px 36px 16px;
   }
   * {
@@ -33,7 +33,7 @@ export const ReviewsSectionTitleWrapper = styled.div`
   align-items: center;
   gap: 24px;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 16px;
   }
 `
@@ -48,12 +48,12 @@ export const ReviewsSectionTitle = styled.h2`
   line-height: normal;
   text-align: center;
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 20px;
     font-weight: 600;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 16px;
   }
 `
@@ -84,7 +84,7 @@ export const ReviewsSectionCount = styled.p`
     margin-right: 6px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 16px;
   }
 `
@@ -102,7 +102,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     overflow: hidden;
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     .slick-review {
       height: 290px;
     }
@@ -114,13 +114,13 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     .slick-review {
       height: 225px;
     }
   }
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     max-width: 570px;
     margin: 0 auto;
     
@@ -129,7 +129,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     max-width: 450px;
     
     .slick-review {
@@ -137,7 +137,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     max-width: 300px;
     
     .slick-review {

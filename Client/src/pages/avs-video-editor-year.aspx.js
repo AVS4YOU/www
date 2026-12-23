@@ -66,7 +66,7 @@ const MainPageWrapper = styled.div`
   }
   }
 
-  @media (max-width: 1050px) {
+  @media (max-width: ${tokens.bpTablet}) {
     .headerBackground {
       background-image: none;
       background-position: 0 0;
@@ -83,7 +83,7 @@ const MainPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 1500px) {
+  @media (max-width: ${tokens.bp1500}) {
     .headerBackground{
     .fonImage{
       padding-top: 8%;
@@ -130,7 +130,7 @@ const MainPageWrapper = styled.div`
     }
    }
 
-   @media (max-width: 1200px) {
+   @media (max-width: ${tokens.bpLaptop}) {
     .headerBackground{
       .fonImage{
         right: -35%;

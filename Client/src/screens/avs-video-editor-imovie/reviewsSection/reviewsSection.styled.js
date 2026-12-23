@@ -9,11 +9,11 @@ export const ReviewsSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 88px 96px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 16px;
   }
 `
@@ -27,11 +27,11 @@ export const ReviewsSectionContainer = styled.div`
   align-items: center;
   gap: 16px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 0;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 16px;
   }
 `
@@ -42,11 +42,11 @@ export const ReviewsSectionTitleWrapper = styled.div`
   align-items: center;
   gap: 24px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 23px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 16px;
   }
 `
@@ -58,11 +58,11 @@ export const ReviewsSectionDesc = styled.p`
   font-weight: 600;
   line-height: normal;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     margin-bottom: 56px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     margin-bottom: 24px;
   }
 `
@@ -76,12 +76,12 @@ export const ReviewsSectionTitle = styled.h2`
   line-height: normal;
   text-align: center;
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 20px;
     font-weight: 600;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 16px;
   }
 `
@@ -99,7 +99,7 @@ export const ReviewsSectionStars = styled.div`
 `
 
 export const ReviewsSectionUsers = styled.img`
-  @media only screen and (max-width: 800px) and (min-width: 401px) {
+  @media only screen and (max-width: ${tokens.bp800}) and (min-width: 401px) {
     margin: 13px 0 2px 0;
   }
 `
@@ -116,7 +116,7 @@ export const ReviewsSectionCount = styled.p`
     margin-right: 6px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 16px;
   }
 `
@@ -149,7 +149,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     fill: #E2E2E2;
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     max-width: 950px;
     margin: 0 auto;
     .slick-review {
@@ -157,7 +157,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     max-width: 570px;
     
     .slick-review {
@@ -165,7 +165,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 750px) {
+  @media screen and (max-width: ${tokens.bp750}) {
     max-width: 450px;
     
     .slick-review {
@@ -173,7 +173,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     max-width: 256px;
     
     .slick-review {

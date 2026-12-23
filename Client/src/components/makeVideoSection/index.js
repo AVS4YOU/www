@@ -14,7 +14,7 @@ const MakeVideoSectionStyled = styled.section`
     max-width: 464px;
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     padding-bottom: 112px;
   }
   
@@ -25,7 +25,7 @@ const MakeVideoSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding-bottom: 60px;
   }
 

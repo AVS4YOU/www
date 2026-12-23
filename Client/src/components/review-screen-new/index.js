@@ -94,21 +94,21 @@ const StyledScreen = styled.div`
         }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         .carouselBlockBottom {          
             right: -20px;
             bottom: 0px;
         }
     }
 
-    @media (max-width: 1200px) {
+    @media (max-width: ${tokens.bpLaptop}) {
         .carouselBlockBottom {          
             right: -20px;
             bottom: 30px;
         }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         display: block;
         max-width: 600px;
         margin: auto;
@@ -131,7 +131,7 @@ const StyledScreen = styled.div`
         }
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
 
         padding-top: 50px;
         padding-bottom: 50px;

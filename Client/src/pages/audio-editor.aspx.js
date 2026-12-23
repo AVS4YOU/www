@@ -213,7 +213,7 @@ const StyledAudio = styled.div`
     top: -35px;
 }
 
-@media(max-width: 1024px) {
+@media(max-width: ${tokens.bp1024}) {
   .buyAudio3DFlex{
     p{
         font-size: 28px !important;

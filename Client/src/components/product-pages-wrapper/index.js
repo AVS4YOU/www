@@ -198,7 +198,7 @@ const StyledPageWrapper = styled.div`
     margin-top: 30px;
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: ${tokens.bp1024}) {
     .scrollLinksWrapper{
       display:none;
     }
@@ -218,7 +218,7 @@ const StyledPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 750px) {
+  @media (max-width: ${tokens.bp750}) {
 
     .specificationGrid>div{
       display:block;

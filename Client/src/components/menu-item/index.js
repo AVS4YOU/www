@@ -93,7 +93,7 @@ const BackSubmenuButton = styled.div`
     transition: none;
     opacity: 0;
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         display: block;
     }
 
@@ -163,7 +163,7 @@ const StyledMenuItem = styled.div`
         padding: 0 9px;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         ${MediaMobileStyle}
     }
 `;

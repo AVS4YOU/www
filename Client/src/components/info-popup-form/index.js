@@ -23,7 +23,7 @@ const StyledPopupWrapper = styled.div`
         margin: auto;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
         padding:0;
         margin: auto;
         max-width: 290px;

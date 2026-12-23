@@ -46,7 +46,7 @@ const StyledPanelCollapse = styled.div`
             : "height:auto"};
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
     }
 `;
 

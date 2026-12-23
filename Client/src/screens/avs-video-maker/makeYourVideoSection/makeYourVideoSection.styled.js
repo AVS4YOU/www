@@ -11,20 +11,20 @@ export const MakeYourVideoSectionStyled = styled.section`
 
   padding: 112px 40px;
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     padding: 112px 28px;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 48px 28px 40px 28px;
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 48px 16px 40px 16px;
     border-radius: 20px;
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 48px 0 40px;
   }
 `
@@ -38,11 +38,11 @@ export const MakeYourVideoSectionContainer = styled.div`
   align-items: center;
   gap: 72px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 34px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 30px;
   }
 `
@@ -54,11 +54,11 @@ export const MakeYourVideoSectionTitleWrapper = styled.div`
   max-width: 673px;
   text-align: center;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 29px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 24px;
     padding: 0 16px;
   }
@@ -74,11 +74,11 @@ export const MakeYourVideoSectionTitle = styled.h2`
   font-weight: 700;
   line-height: normal;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: 32px;
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 24px;
   }
 `
@@ -91,7 +91,7 @@ export const MakeYourVideoSectionDesc = styled.p`
   font-weight: 400;
   line-height: normal;
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 14px;
   }
 `

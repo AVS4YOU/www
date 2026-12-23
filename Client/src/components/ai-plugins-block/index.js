@@ -210,7 +210,7 @@ const StyledBlock = styled.div`
         }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         padding-top: 120px;
     }
 
@@ -224,7 +224,7 @@ const StyledBlock = styled.div`
         }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         &:first-child {
             padding-top: 120px;
         }

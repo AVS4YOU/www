@@ -96,7 +96,7 @@ const StyledVideo = styled.div`
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: ${tokens.bp768}) {
     .headerBackground {
         display: block;
     }
@@ -131,7 +131,7 @@ const StyledVideo = styled.div`
     }
 }
 
-@media (max-width: 500px) {
+@media (max-width: ${tokens.bp500}) {
 
   .checkBoxWrapper {
     p {

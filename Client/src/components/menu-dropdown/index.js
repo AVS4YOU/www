@@ -42,7 +42,7 @@ const StyledMenuDropdown = styled.div`
         min-width:100%;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         ${mobileStyles}
         right: ${props => props.submenuOpen ? "0" : "-105%"};
         

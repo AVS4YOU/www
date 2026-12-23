@@ -50,7 +50,7 @@ const CookieStyle = styled.div`
         padding: 0 16px;
     }
 
-    @media only screen and (max-width: 600px) {
+    @media only screen and (max-width: ${tokens.bpPhoneL}) {
         .CookieText{
             font-size: 12px;
         }

@@ -21,7 +21,7 @@ export const HeroSectionStyled = styled.section`
       }
   }
 
-    @media screen and (max-width: 1024px) {
+    @media screen and (max-width: ${tokens.bp1024}) {
       max-height: 960px;
       height: 960px;
 
@@ -30,13 +30,13 @@ export const HeroSectionStyled = styled.section`
       }
   }
 
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: ${tokens.bp768}) {
     video {
       left: -50%;
     }
 }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
         max-height: 580px;
         height: 580px;
   }
@@ -63,13 +63,13 @@ export const HeroSectionContainer = styled.div`
     left: 0;
     right: 0;
 
-    @media screen and (max-width: 1024px) {
+    @media screen and (max-width: ${tokens.bp1024}) {
       max-height: 960px;
       top: 174px;
       padding: 0 104px;
   }
 
-    @media screen and (max-width: 500px) {
+    @media screen and (max-width: ${tokens.bp500}) {
         max-height: 580px;
         top: 134px;
         padding: 0 16px;
@@ -87,11 +87,11 @@ export const HeroSectionTitle = styled.h1`
     color: var(--Orange, ${tokens.brandOrange});
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: 56px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 30px;
     margin-bottom: 16px;
   }
@@ -104,7 +104,7 @@ export const HeroSectionDesc = styled.p`
   font-weight: 400;
   line-height: normal;
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     margin-bottom: 40px;
     font-size: 16px;
     line-height: normal;
@@ -140,12 +140,12 @@ export const HeroSectionLink = styled.a`
         text-decoration: none;
     }
 
-    @media screen and (max-width: 500px) {
+    @media screen and (max-width: ${tokens.bp500}) {
         padding: 16px;
         font-size: 16px;
     }
 
-    @media screen and (max-width: 400px) {
+    @media screen and (max-width: ${tokens.bp400}) {
         width: 100%;
     }
 `

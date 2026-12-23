@@ -103,7 +103,7 @@ const StyledCarouselWrapper = styled.div`
             }
         }
     }
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         padding: 24px;
         box-sizing: border-box;
         padding-top:0;
@@ -114,7 +114,7 @@ const StyledCarouselWrapper = styled.div`
         }
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
         padding: 0px;
 
         .carouselImage.visible{
@@ -136,7 +136,7 @@ const StyledCarouselWrapper = styled.div`
         }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: ${tokens.bp500}) {
         .title-image{
             margin-top: 10px;
             font-size: 28px;

@@ -50,11 +50,11 @@ const TrustSectionCarouselStyled = styled.div`
     margin: 0 25px;
   }
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     max-width: 620px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     padding: 0;
     max-width: 100%;
     .quote {

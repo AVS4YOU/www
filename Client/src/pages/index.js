@@ -102,7 +102,7 @@ const StyledMainContentWrapper = styled.div`
         }
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
 
 
 
@@ -146,7 +146,7 @@ const ContentWrapper = styled.div`
     margin-top: 150px;
     margin-bottom: 100px;
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         margin:auto;
     }
 `;
@@ -262,7 +262,7 @@ const MainPageWrapper = styled.div`
     display: table;
   }
 
-  @media (max-width: 1500px) {
+  @media (max-width: ${tokens.bp1500}) {
     .headerBackgroundImage{
       right: -20%;
     }
@@ -283,7 +283,7 @@ const MainPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 1050px) {
+  @media (max-width: ${tokens.bpTablet}) {
     .headerBackground {
       background-position: 0 0;
     }
@@ -335,7 +335,7 @@ const MainPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 750px) {
+  @media (max-width: ${tokens.bp750}) {
 
     .bodyHeader{
       padding-top: 50px;

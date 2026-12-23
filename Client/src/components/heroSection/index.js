@@ -49,7 +49,7 @@ const HeroSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 1500px) {
+  @media screen and (max-width: ${tokens.bp1500}) {
     .hero-section__container {
       padding-left: 40px;
       padding-right: 40px;
@@ -57,7 +57,7 @@ const HeroSectionStyled = styled.section`
   }
 
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     
     .hero-section__list {
       grid-template-columns: 1fr;
@@ -69,7 +69,7 @@ const HeroSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     
     .hero-section__title {
       font-size: 48px;
@@ -81,7 +81,7 @@ const HeroSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 1050px) {
+  @media screen and (max-width: ${tokens.bpTablet}) {
     background-size: 1400px 800px;
     background-position: -348px -153px;
     .hero-section__container {
@@ -111,13 +111,13 @@ const HeroSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     .hero-section__pic {
       display: none;
     }
   }
   
-  @media screen and (max-width: 470px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     background-position-x: center;
     background-position-y: top;
     background-size: cover;
@@ -184,7 +184,7 @@ const HeroSectionList = styled.ul`
   column-gap: 32px;
   row-gap: 16px;
 
-  @media screen and (max-width: 470px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding-left: 15px;
   }
 `
@@ -232,14 +232,14 @@ const HeroSectionButton = styled.a`
     opacity: 0.8;
   }
   
-  @media screen and (max-width: 1050px) {
+  @media screen and (max-width: ${tokens.bpTablet}) {
     padding: 20px;
     font-size: 20px;
     max-width: 383px;
     width: 100%;
   }
   
-  @media screen and (max-width: 470px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 14px 32px;
     font-size: 16px;
   }

@@ -262,7 +262,7 @@ const MainPageWrapper = styled.div`
   }
 
 
-  @media (max-width: 1050px) {
+  @media (max-width: ${tokens.bpTablet}) {
     .headerBackground {
       background-image: none;
       background-position: 0 0;

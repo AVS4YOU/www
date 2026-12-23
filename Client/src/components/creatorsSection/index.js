@@ -12,7 +12,7 @@ const CreatorsSectionStyled = styled.section`
     padding-bottom: 72px;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding-top: 80px;
     
     .creators-section__header {
@@ -20,7 +20,7 @@ const CreatorsSectionStyled = styled.section`
     }
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 0 0;
 
     .creators-section__header {

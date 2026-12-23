@@ -4,11 +4,11 @@ import tokens from "../../../styles/tokens";
 export const FeaturesSectionStyled = styled.section`
   padding: 112px 40px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 88px 40px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 16px;
   }
 `
@@ -25,11 +25,11 @@ export const FeaturesSectionContainer = styled.div`
     gap: 47px;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 15px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 0;
   }
 `
@@ -43,7 +43,7 @@ export const FeaturesSectionTitle = styled.h2`
   line-height: normal;
   text-align: center;
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 24px;
   }
 `
@@ -53,7 +53,7 @@ export const FeaturesSectionCarouselWrapper = styled.div`
   flex-direction: column;
   gap: 40px;
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 32px;
   }
 `
@@ -101,11 +101,11 @@ export const FeaturesSectionCarouselItemCard = styled.div`
     max-width: 430px;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     margin-left: 30px;
     margin-right: 30px;
   }
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 32px;
     margin-bottom: -15px;
     margin-left: 15px;
@@ -121,7 +121,7 @@ export const FeaturesSectionCarouselItemCardTitle = styled.h3`
   font-weight: 700;
   line-height: normal;
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 16px;
   }
 `
@@ -134,7 +134,7 @@ export const FeaturesSectionCarouselItemCardDesc = styled.p`
   font-weight: 400;
   line-height: 28px; /* 155.556% */
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 14px;
     line-height: normal;
   }

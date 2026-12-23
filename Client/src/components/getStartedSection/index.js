@@ -26,13 +26,13 @@ const GetStartedSectionStyled = styled.div`
     text-align: center;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding-top: 80px;
     padding-bottom: 80px;
   }
   
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     padding: 80px 20px 64px;
     .get-started-section__title {
       font-size: 24px;

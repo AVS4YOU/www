@@ -92,7 +92,7 @@ const MakeVideSectionCarouselStyled = styled.div`
   }
 
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     .slider1 {
       .slick-list {
         padding-bottom: 150px;
@@ -101,7 +101,7 @@ const MakeVideSectionCarouselStyled = styled.div`
     }
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slider2 {
       max-width: 700px;
       margin: 0 auto;
@@ -116,7 +116,7 @@ const MakeVideSectionCarouselStyled = styled.div`
     }
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     .slider2 {
       max-width: 100%;
 
@@ -130,7 +130,7 @@ const MakeVideSectionCarouselStyled = styled.div`
     }
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     .slider1 {
       .slick-list {
         padding-bottom: 200px;
@@ -146,11 +146,11 @@ const MakeVideSectionCarouselItem = styled.div`
 const MakeVideSectionCarouselImg = styled.img`
   margin: 0 210px 0 auto;
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     margin: 0 auto;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     width: 100%;
   }
 `
@@ -162,7 +162,7 @@ const MakeVideSectionCarouselTitle = styled.h3`
   font-weight: 700;
   line-height: normal;
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 16px;
   }
 `
@@ -176,7 +176,7 @@ const MakeVideSectionCarouselDesc = styled.p`
   color: ${tokens.textBlack};
   max-width: 284px;
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 14px;
     line-height: normal;
   }
@@ -203,7 +203,7 @@ const CarouselPageStyled = styled.a`
     text-decoration: none;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     max-width: 120px;
   }
 `
@@ -236,24 +236,24 @@ const MakeVideSectionCarouselBox = styled.div`
   top: 58px;
   left: calc(50% - 470px);
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     left: auto;
     right: 815px;
   }
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     right: calc(50% - 174px);
     top: 260px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     gap: 12px;
 
     bottom: -95px;
     top: auto;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     bottom: -160px;
   }
 
@@ -287,7 +287,7 @@ const ArrowStyled = styled.a`
     left: calc(50% - 305px);
   }
   
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     &.slick-prev {
       left: auto;
       right: 1050px;
@@ -299,7 +299,7 @@ const ArrowStyled = styled.a`
     }
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     &.slick-prev {
       top: auto;
       bottom: -60px;
@@ -335,12 +335,12 @@ const CarouselIndex = styled.div`
     font-weight: 700;
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     right: 980px;
     left: auto;
   }
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     right: auto;
     left: calc(50% - 40px);
     bottom: 0;

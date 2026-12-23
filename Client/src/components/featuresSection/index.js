@@ -16,14 +16,14 @@ const FeaturesSectionStyled = styled.section`
     margin: 0;
   }
   
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     .features-section__list {
       grid-template-columns: 248px 248px;
       gap: 48px;
     }
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     .features-section__list {
       grid-template-columns: 280px;
       gap: 32px;
@@ -43,7 +43,7 @@ const FeaturesSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     .features-section__list {
       grid-template-columns: 1fr;
       gap: 32px;
@@ -61,11 +61,11 @@ const FeaturesSectionContainer = styled.div`
   align-items: center;
   gap: 72px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 80px 0;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 25px;
   }
 `
@@ -94,7 +94,7 @@ const FeaturesSectionItem = styled.li`
     text-align: center;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     .features-section__item-desc {
       font-size: 14px;
       line-height: normal;

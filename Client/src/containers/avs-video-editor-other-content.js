@@ -52,7 +52,7 @@ const StyledArrow = styled.div`
     margin-top: 200px;
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: ${tokens.bp1024}) {
     .headerArrow {
       display: none;
     }
@@ -90,13 +90,13 @@ video {
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: ${tokens.bp1024}) {
   .headerBackground {
     height: 732px !important;
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: ${tokens.bp500}) {
   .headerBackground {
     height: auto !important;
     padding-bottom: 50px;

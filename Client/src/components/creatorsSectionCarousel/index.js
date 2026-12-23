@@ -50,13 +50,13 @@ const CreatorsSectionCarouselStyled = styled.div`
     z-index: 3 !important;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slider1 {
       margin-bottom: 90px;
       padding-bottom: 32px;
     }
   }
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     .slider1 {
       max-width: 100%;
       margin-bottom: 55px;
@@ -77,11 +77,11 @@ const CreatorsSectionCarouselWrapper = styled.div`
     background-size: 100% 15px;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 54px 0;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 32px 0;
     background-position: center calc(100% - 8px), center 8px;
     background-size: auto 8px;
@@ -101,7 +101,7 @@ const CreatorsSectionCarouselItemTitle = styled.h3`
   font-weight: 700;
   line-height: normal;
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     font-size: 16px;
     line-height: 30px;
   }
@@ -118,7 +118,7 @@ const CreatorsSectionCarouselItemDesc = styled.p`
   max-width: calc(100% - 70px);
   margin: 0 auto;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     font-size: 14px;
     line-height: normal;
   }
@@ -178,7 +178,7 @@ const ArrowStyled = styled.a`
     }
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     &.slick-next {
       transform: translate(-10px, -32px);
     }

@@ -145,7 +145,7 @@ const StyledForm = styled.div`
         margin-bottom: 20px;
       }
 
-    @media (max-width: 700px) {
+    @media (max-width: ${tokens.bpTabletS}) {
         .inputsWrapper{
             grid-template-columns: 1fr;
             grid-gap:0;
@@ -156,7 +156,7 @@ const StyledForm = styled.div`
         }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: ${tokens.bp500}) {
         padding: 20px;
         margin-top: 0px;
 

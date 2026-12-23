@@ -13,7 +13,7 @@ const SectionTitleStyled = styled.div`
   margin: 0 auto;
   color: ${tokens.textOnDark};
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     gap: 24px;
   }
 `
@@ -26,7 +26,7 @@ const SectionTitleComponent = styled.h2`
   line-height: normal;
   text-align: center;
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 24px;
   }
 `
@@ -39,7 +39,7 @@ const SectionTitleDesc = styled.p`
   line-height: normal;
   text-align: center;
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     font-size: 14px;
   }
 `

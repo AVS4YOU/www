@@ -8,11 +8,11 @@ export const FeaturesSectionStyled = styled.section`
 
   padding: 112px 40px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 80px 40px;
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 48px 16px;
   }
 `
@@ -26,7 +26,7 @@ export const FeaturesSectionContainer = styled.div`
   align-items: center;
   gap: 72px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 32px;
   }
 `
@@ -38,7 +38,7 @@ export const FeaturesSectionTitleWrapper = styled.div`
   max-width: 673px;
   text-align: center;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 24px;
   }
 `
@@ -51,7 +51,7 @@ export const FeaturesSectionTitle = styled.h2`
   font-weight: 700;
   line-height: normal;
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 24px;
   }
 `
@@ -64,7 +64,7 @@ export const FeaturesSectionDesc = styled.p`
   font-weight: 400;
   line-height: normal;
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 16px;
   }
 `

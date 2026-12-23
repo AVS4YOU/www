@@ -82,7 +82,7 @@ const StyledTable = styled.div`
           transition: background 2s;
       }
     }
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         .ListTitle {
             padding: 14px 0;
             line-height: 22px;
@@ -97,7 +97,7 @@ const StyledTable = styled.div`
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: ${tokens.bp768}) {
         padding: 0px !important;
         .imgLeft {
             background-color: ${tokens.surfaceGreyXs};

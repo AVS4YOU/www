@@ -13,11 +13,11 @@ export const PowerSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 80px 0;
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 48px 0;
     gap: 32px;
   }
@@ -32,7 +32,7 @@ export const PowerSectionContainer = styled.div`
   gap: 72px;
   padding-bottom: 40px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding-left: 16px;
     padding-right: 16px;
     width: 100%;
@@ -49,7 +49,7 @@ export const PowerSectionTitle = styled.h2`
   font-weight: 700;
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 24px;
   }
 `
@@ -105,7 +105,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     width: 100%;
     .slick-slider {
       margin: 0;
@@ -132,7 +132,7 @@ export const PowerSectionMiniCarouselItemTitle = styled.h3`
   line-height: normal;
 
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 16px;
   }
 `
@@ -146,7 +146,7 @@ export const PowerSectionMiniCarouselItemDesc = styled.p`
   font-weight: 400;
   line-height: 28px; /* 175% */
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     line-height: normal;
   }
 `
@@ -159,7 +159,7 @@ export const PowerSectionLargeCarouselWrapper = styled.div`
 export const PowerSectionLargeCarouselItem = styled.div`
   padding: 0 16px;
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     padding: 0 4px;
   }
 `
@@ -172,7 +172,7 @@ export const PowerSectionLargeCarouselItemImg = styled.img`
     max-height: 265px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     max-height: 164px;
   }
 `
@@ -196,7 +196,7 @@ export const PowerSectionLink = styled.a`
     text-decoration: none;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     width: calc(100% - 32px);
     margin: 0 auto;
     text-align: center;

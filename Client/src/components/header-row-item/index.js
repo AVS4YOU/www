@@ -249,7 +249,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         grid-gap: 65px;
         padding-top: 25px;
         .headerButtonsWrapper{
@@ -303,7 +303,7 @@ const RowContent = styled.div`
         } 
     }
 
-    @media (max-width: 1400px) {
+    @media (max-width: ${tokens.bpDesktop}) {
         .headerButtonsWrapper{
             padding-top: 30px;
         }
@@ -428,7 +428,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         .headerButtonsWrapper{
             padding-top: 30px;
         }

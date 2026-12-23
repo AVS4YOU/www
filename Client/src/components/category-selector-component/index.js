@@ -28,7 +28,7 @@ const StyledButton = styled.div`
         ${props => props.selected ? `color: ${tokens.textOnDark}` : `color:${tokens.textBlack}`};
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         &:hover{
             text-decoration: none;
         }

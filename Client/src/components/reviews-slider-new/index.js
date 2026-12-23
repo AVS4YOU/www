@@ -34,20 +34,20 @@ const StyledCarouselWrapper = styled.div`
     filter: brightness(0.5);
   }
 
-  @media (max-width: 750px) {
+  @media (max-width: ${tokens.bp750}) {
     .slick-list{
       padding-bottom: 10px;
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: ${tokens.bpPhoneL}) {
     .slick-slider{
       width: 360px;
       margin: auto;
     }
   }
 
-  @media (max-width: 400px) {
+  @media (max-width: ${tokens.bp400}) {
     .slick-slider{
       width: 100%;
     }

@@ -73,7 +73,7 @@ export const FeaturesSectionLgCarouselItemCard = styled.div`
   width: 348px;
   padding: 22px;
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     left: 20px;
   }
   
@@ -82,7 +82,7 @@ export const FeaturesSectionLgCarouselItemCard = styled.div`
     margin-top: -130px;
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     width: calc(100% - 60px);
     margin-top: -20px;
   }
@@ -97,7 +97,7 @@ export const FeaturesSectionLgCarouselItemImg = styled.img`
     width: calc(100% - 80px);
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     width: calc(100% - 30px);
   }
 `
@@ -194,7 +194,7 @@ export const FeaturesSectionSmCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     .slick-current .box {
       margin: 0 5px;
     }

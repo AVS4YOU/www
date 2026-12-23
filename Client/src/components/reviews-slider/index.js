@@ -35,7 +35,7 @@ const StyledCarouselWrapper = styled.div`
     padding-bottom: 20px;
   }
 
-  @media (max-width: 750px) {
+  @media (max-width: ${tokens.bp750}) {
     .slick-list{
       padding-bottom: 10;
     }

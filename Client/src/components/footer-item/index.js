@@ -17,7 +17,7 @@ const FooterLinksWrapper = styled.div`
         text-decoration: none;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
 
         visibility: hidden;
         position: relative;
@@ -42,7 +42,7 @@ const StyledFooterItem = styled.div`
         margin-bottom: 25px;
     }
     
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
 
         width: 100%;
         display: block;

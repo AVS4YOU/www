@@ -20,15 +20,15 @@ export const PowerSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 48px 0 0 0;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     border-radius: 20px;
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 48px 0 0;
     gap: 32px;
   }
@@ -44,11 +44,11 @@ export const PowerSectionContainer = styled.div`
   flex-direction: column;
   gap: 72px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     gap: 32px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 0 16px;
   }
 `
@@ -63,11 +63,11 @@ export const PowerSectionTitle = styled.h2`
   font-weight: 700;
   line-height: normal;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     font-size: 32px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 24px;
   }
 `
@@ -140,20 +140,20 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slick-slider {
       row-gap: 44px;
     }
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     .slick-slider {
       grid-template-areas: "list" "dots";
       padding: 0 16px;
     }
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     .slick-slider {
       row-gap: 40px;
     }
@@ -170,7 +170,7 @@ export const PowerSectionMiniCarouselItemBox = styled.div`
   font-family: "Montserrat", sans-serif;
   color: var(--text-black, ${tokens.textBlack});
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 16px;
   }
 `
@@ -184,7 +184,7 @@ export const PowerSectionMiniCarouselItemTitle = styled.h3`
   margin: 0;
 
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 16px;
     line-height: 30px;
   }
@@ -198,7 +198,7 @@ export const PowerSectionMiniCarouselItemDesc = styled.p`
   line-height: 28px; /* 175% */
   margin: 0;
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     font-size: 14px;
     line-height: normal;
   }
@@ -209,7 +209,7 @@ export const PowerSectionLargeCarouselWrapper = styled.div`
     margin: 0 -16px;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     .slick-list {
       margin: 0;
     }
@@ -219,7 +219,7 @@ export const PowerSectionLargeCarouselItem = styled.div`
   padding: 0 16px;
   display: flex !important;
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 0 42px;
   }
 `
@@ -231,7 +231,7 @@ export const PowerSectionLargeCarouselItemImg = styled.img`
   overflow: hidden;
   height: 488px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     height: 312px;
     border-radius: 20px;
   }

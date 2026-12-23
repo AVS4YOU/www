@@ -59,7 +59,7 @@ const StyledItem = styled.div`
         line-height: 1.7;
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
         &.rewWrapper{
             display: block !important;
         }

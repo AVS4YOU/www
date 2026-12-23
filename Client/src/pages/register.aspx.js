@@ -274,7 +274,7 @@ render(){
             margin-top: 15px;
           }
 
-          @media screen and (max-device-width:600px){
+          @media screen and (max-device-width:${tokens.bpPhoneL}){
 
           
             .ModalStyle{
