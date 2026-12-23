@@ -133,20 +133,19 @@ class ExitPopup extends React.PureComponent {
 
         this.onMouseLeave = this.onMouseLeave.bind(this)
         this.onClosePopup = this.onClosePopup.bind(this)
-        this.setItemToSessionStorage = this.setItemToSessionStorage.bind(this)
     }
 
     componentDidMount() {
-        const pages = JSON.parse(sessionStorage.getItem('pages'))
+        const pages = this.readPages()
         if (REGISTER_PAGES.includes(this.props.pageName)) {
-            this.setItemToSessionStorage({label: 'pages', value: 'visited'})
-        } else if (pages && pages !== 'visited') {
+            this.savePages('visited')
+        } else if (Array.isArray(pages)) {
             const paresPages = [...pages, window.location.pathname]
             const newPages = [...new Set(paresPages)]
-            this.setItemToSessionStorage({label: 'pages', value: newPages})
+            this.savePages(newPages)
         } else if (pages !== 'visited') {
             const newPages = [window.location.pathname]
-            this.setItemToSessionStorage({label: 'pages', value: newPages})
+            this.savePages(newPages)
         }
 
         document.body.addEventListener('mouseleave', this.onMouseLeave)
@@ -157,7 +156,7 @@ class ExitPopup extends React.PureComponent {
     }
 
     onMouseLeave(event) {
-        const pages = JSON.parse(sessionStorage.getItem('pages'))
+        const pages = this.readPages()
 
         if (pages === null || pages === 'visited' || this.props.isMobile) return
         if (Array.isArray(pages) && pages.length < 3) return;
@@ -169,15 +168,21 @@ class ExitPopup extends React.PureComponent {
         })
     }
 
-    setItemToSessionStorage = ({label, value}) => {
-        sessionStorage.setItem(String(label), JSON.stringify(value))
+    // The visited pages of this tab, or 'visited' once the pop-up is switched off. A browser can refuse
+    // sessionStorage (privacy settings, a full store): then nothing is kept and the pop-up is not shown.
+    readPages() {
+        try {
+            return JSON.parse(sessionStorage.getItem('pages'))
+        } catch (e) {
+            return null
+        }
     }
 
-    setItemToSessionStorage(key, value) {
-    try {
-        sessionStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {
-        console.warn("SessionStorage error:", e);
+    savePages(value) {
+        try {
+            sessionStorage.setItem('pages', JSON.stringify(value))
+        } catch (e) {
+            // nothing to do: readPages() answers null and the pop-up stays closed
         }
     }
 
@@ -186,7 +191,7 @@ class ExitPopup extends React.PureComponent {
         this.setState({
             showBanner: false,
         })
-        this.setItemToSessionStorage({label: 'pages', value: 'visited'})
+        this.savePages('visited')
     }
 
     render() {
