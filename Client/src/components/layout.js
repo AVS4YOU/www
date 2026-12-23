@@ -33,7 +33,7 @@ const SHOW_BLACK_FRIDAY = false;
 const SHOW_HALLOWEEN_SIDE_BANNER = false;
 
 // Google Fonts stylesheet of every page, preloaded and linked below (Open Sans comes from gatsby-config.js).
-const GOOGLE_FONTS_URL = "https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kumbh+Sans:wght@100..900&family=Montserrat:wght@100..900&family=Creepster&family=Sora:wght@700&family=Unbounded:wght@300;800&display=swap";
+const GOOGLE_FONTS_URL = "https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Creepster&family=Sora:wght@700&family=Unbounded:wght@300;800&display=swap";
 
 const halloweenBannerLinks = {
     en: "https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=Treat26&CLEAN_CART=ALL",

@@ -27,6 +27,7 @@
 * `robots.txt`: the Disallow lines of the 11 non-English locales start with a slash (`/de/summer-sale.aspx` instead of `de/summer-sale.aspx`), the only form robots.txt allows
 * `robots.txt` names the sitemap of the blog (`https://www.avs4you.com/blog/sitemap_index.xml`) as well as `sitemap.xml`
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `uninstall-offer.aspx` and the seven `installed*.aspx` pages: meta description in all 12 languages (it was empty)
+* Fonts: pages no longer load Google Fonts families, styles and stylesheets that nothing on the site uses; the pages look the same
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
