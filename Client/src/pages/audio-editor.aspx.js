@@ -21,6 +21,7 @@ import SPLIT_3d from "../images/avs-audio-editor-3d/SPLIT_3d.png";
 import MERGE_3d from "../images/avs-audio-editor-3d/MERGE_3d.png";
 
 import Carousel from "../components/carousel-editor-3d/index";
+import tokens from "../styles/tokens";
 
 const StyledAudio = styled.div`
 #IDheaderContentWrapper{

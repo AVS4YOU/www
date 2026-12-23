@@ -5,6 +5,7 @@ import backgroundGradient from '../../images/video-editing/background-gradient.p
 import heroPic from '../../images/video-editing/main-img.png'
 import shadowGradient from '../../images/video-editing/shadow-gradient.png'
 import {Checked } from '../../images/video-editing/icons'
+import tokens from "../../styles/tokens";
 
 const data = [
     'Record video and capture screen',

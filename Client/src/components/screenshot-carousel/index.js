@@ -11,6 +11,7 @@ import RightArrow from '../../images/common/icons/arrow-right.svg';
 import CloseButton from '../../images/common/icons/slider_close.svg';
 import LArrowPopup from '../../images/common/icons/slider_arrow_left.svg';
 import RArrowPopup from '../../images/common/icons/slider_arrow_right.svg';
+import tokens from "../../styles/tokens";
 
 const StyledCarouselWrapper = styled.div`
 

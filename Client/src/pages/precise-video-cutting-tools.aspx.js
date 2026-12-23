@@ -8,6 +8,7 @@ import Text from '../components/text';
 import Star from '../images/main-page/icons/star.svg';
 import Link from '../components/link';
 import videoDiv from '../images/avs-video-editor-tools/video/diving.webm';
+import tokens from "../styles/tokens";
 
 const date = new Date();
 const currentYear = date.getFullYear();

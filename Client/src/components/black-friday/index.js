@@ -15,6 +15,7 @@ import IconClose from "../../images/black-friday-2026/bf-icon-close.svg";
 import SoundSpin from "../../images/black-friday-2026/bf-spin.mp3";
 import SoundClick from "../../images/black-friday-2026/bf-click.mp3";
 import SoundWin from "../../images/black-friday-2026/bf-win.mp3";
+import tokens from "../../styles/tokens";
 
 // One spin per visitor per day: the won sector is kept until the next local midnight.
 const RESULT_COOKIE = "bfWheel2026";

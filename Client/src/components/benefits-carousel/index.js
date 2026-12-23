@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from "prop-types";
 import { Swipeable } from 'react-swipeable';
+import tokens from "../../styles/tokens";
 
 const StyledCarousel = styled.div`
     position: relative;

@@ -22,6 +22,7 @@ import { Trans } from 'react-i18next';
 import AdventBannerGift from "../images/advent-calendar/2026/days/day-1.svg";
 import AdventBannerSanta from "../images/advent-calendar/2026/days/day-24.svg";
 import { getPageUrl } from "../page-url";
+import tokens from "../styles/tokens";
 
 // Advent Calendar 2026 banner on top of every page.
 const SHOW_ADVENT_BANNER = true;

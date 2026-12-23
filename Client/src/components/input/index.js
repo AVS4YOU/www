@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import Text from '../text';
 import ErrorBlock from '../error-block';
+import tokens from "../../styles/tokens";
 
 const StyledInputWrapper = styled.div`
     max-width: 720px;

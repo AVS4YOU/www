@@ -21,6 +21,7 @@ import Star from '../images/main-page/icons/star.svg';
 
 import AvatarJohn from '../images/avs-audio-converter/john.png';
 import AvatarJacky from '../images/avs-audio-converter/jacky.png';
+import tokens from "../styles/tokens";
 
 // languages that have the AI plugins block copy
 const aiLang = ['en', 'de', 'es', 'fr', 'it', 'jp'];

@@ -12,6 +12,7 @@ import ContentRowItem from '../components/content-row-item';
 import summerSaleBottom from '../images/summer-sale/summer_bottom.png'
 import summerSaleHero from '../images/summer-sale/summer_hero.png'
 import summerYear from '../images/summer-sale/2025.png';
+import tokens from "../styles/tokens";
 
 const StyledTable = styled.div`
   scroll-margin-top: 100px;

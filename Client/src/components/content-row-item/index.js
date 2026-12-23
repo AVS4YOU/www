@@ -12,6 +12,7 @@ import Cookies from 'universal-cookie';
 import LinkProducts from '../link';
 import { useTranslation } from 'react-i18next';
 import FreeFlag from '../../components/free-flag';
+import tokens from "../../styles/tokens";
 
 const formSended = new Cookies().get("formSended");
 

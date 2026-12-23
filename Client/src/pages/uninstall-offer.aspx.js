@@ -7,6 +7,7 @@ import Layout from "../components/layout";
 import "../styles/uninstall-offer.less";
 import Link from '../components/link';
 import Cookies from 'universal-cookie';
+import tokens from "../styles/tokens";
 
 const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
 const regExp = /=regnow:(.*):/;

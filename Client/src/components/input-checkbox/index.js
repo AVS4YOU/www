@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import ErrorBlock from '../error-block';
+import tokens from "../../styles/tokens";
 
 const StyledInputWrapper = styled.div`
     width: 16px;

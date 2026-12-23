@@ -11,6 +11,7 @@ import ImageGQL from '../components/image-gql';
 import backDots from "../images/giveaway/back-dots.svg";
 import orangeLine from "../images/giveaway/orange-line.svg";
 import blueLogo from "../images/giveaway/logo.svg";
+import tokens from "../styles/tokens";
 
 const StyledVideo = styled.div`
 

@@ -8,6 +8,7 @@ import WheelRim from "../../images/black-friday-2026/bf-wheel-rim.svg";
 import WheelSpectral from "../../images/black-friday-2026/bf-wheel-spectral.svg";
 import WheelLens from "../../images/black-friday-2026/bf-wheel-lens.svg";
 import WheelPointer from "../../images/black-friday-2026/bf-wheel-pointer.svg";
+import tokens from "../../styles/tokens";
 
 // Motion from the Figma prototype ("MOTION SUPPORT / idle loop B" and
 // "AVS_blackfriday / SPIN 5.01s / fast start + slow outcome").

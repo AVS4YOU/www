@@ -23,6 +23,7 @@ import SHTD from '../images/avs-video-editor-final/cinema-slider/cards-frame/Fra
 import SaveDisc from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame6.svg';
 import SaveWeb from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame7.svg';
 import Devices from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame8.svg';
+import tokens from "../styles/tokens";
 
 
 const HeaderMain = styled.div`

@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import { Link as GatsbyLink } from 'gatsby';
 import Logo from '../images/common/logo.svg';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
+import tokens from "../styles/tokens";
 
 const LogoWrapper = styled.div`
     width: 69px;

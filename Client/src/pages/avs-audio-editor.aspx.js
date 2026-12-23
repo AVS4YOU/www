@@ -22,6 +22,7 @@ import Star from '../images/main-page/icons/star.svg';
 import AvatarDavid from '../images/avs-audio-editor/david.png';
 import AvatarFrank from '../images/avs-audio-editor/frank.png';
 import AvatarJohn from '../images/avs-audio-editor/john.png';
+import tokens from "../styles/tokens";
 
 const lang = ['de', 'es', 'fr', 'it', 'jp']
 

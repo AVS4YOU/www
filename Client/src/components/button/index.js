@@ -2,6 +2,7 @@ import React from 'react';
 import styled, {css} from 'styled-components';
 import Text from '../text';
 import PropTypes from "prop-types";
+import tokens from "../../styles/tokens";
 
 const backgroundColor = {
     blue: "#1373E2",

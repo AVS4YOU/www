@@ -23,6 +23,7 @@ import CreateSlide4 from '../images/avs-video-editor-final/cinema-slider/cards-f
 import CreateSlide5 from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame6.svg';
 import CreateSlide6 from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame7.svg';
 import CreateSlide7 from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame8.svg';
+import tokens from "../styles/tokens";
 
 const MainPageWrapper = styled.div`
   .bodyHeader{

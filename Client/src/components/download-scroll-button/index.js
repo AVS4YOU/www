@@ -6,6 +6,7 @@ import { Link } from "react-scroll";
 import UAParser from 'ua-parser-js';
 import Cookies from 'universal-cookie';
 import Text from '../text';
+import tokens from "../../styles/tokens";
 
 const formSended = new Cookies().get("formSended");
 

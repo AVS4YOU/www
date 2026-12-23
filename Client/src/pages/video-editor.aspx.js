@@ -21,6 +21,7 @@ import mobileVELanding from "../images/avs-video-editor-landing/bg-landing-ve-mo
 import VELanding from "../images/avs-video-editor-landing/avs-video-editor-landing.svg";
 import MobileVELanding from "../images/avs-video-editor-landing/mobile-landing-video-editor.svg";
 import grayLogo from "../images/installed-pack/logo-gray.png";
+import tokens from "../styles/tokens";
 
 const StyledVideo = styled.div`
 

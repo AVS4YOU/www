@@ -8,6 +8,7 @@ import TTP from "../components/cinema-slider-redactor/tps";
 import Star from '../images/main-page/icons/star.svg';
 import Link from '../components/link';
 import videoDiv from '../images/avs-video-editor-tools/video/maker.mp4';
+import tokens from "../styles/tokens";
 
 const date = new Date();
 const currentYear = date.getFullYear();

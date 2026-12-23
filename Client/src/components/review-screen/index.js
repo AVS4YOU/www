@@ -8,6 +8,7 @@ import "slick-carousel/slick/slick-theme.css";
 import Star from '../../images/main-page/icons/star.svg';
 import RevPeople from '../../images/main-page/icons/reviews-people.png'
 import { useTranslation } from "react-i18next";
+import tokens from "../../styles/tokens";
 
 
 const StyledScreen = styled.div`

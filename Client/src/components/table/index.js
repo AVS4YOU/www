@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import Text from '../text';
 
 import Img from '../../images/avs-video-editor-final/cinema-slider/download_icon.svg';
+import tokens from "../../styles/tokens";
 
 const TableStyled = styled.div`
 table { 

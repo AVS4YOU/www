@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import Text from '../text';
 import CheckMarkIcon from '../../images/common/icons/check-mark-icon.svg';
+import tokens from "../../styles/tokens";
 
 const StyledPopupWrapper = styled.div`
     padding: 50px 0;

@@ -10,6 +10,7 @@ import { Link as GatsbyLink } from 'gatsby';
 import styled from 'styled-components';
 import Cookies from 'universal-cookie';
 import bg from '../images/installed-pack/button.png'
+import tokens from "../styles/tokens";
 
 const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
 const regExp = /=regnow:(.*):/;

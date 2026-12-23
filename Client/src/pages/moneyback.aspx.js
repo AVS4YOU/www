@@ -9,6 +9,7 @@ import MoneybackProcedure from '../images/moneyback/icon-moneyback.svg';
 import MoneybackRules from '../images/moneyback/icon-rules.svg';
 import styled from 'styled-components';
 import { Link as ScrollLink } from "react-scroll";
+import tokens from "../styles/tokens";
 
 const MoneybackStyled = styled.div`
 

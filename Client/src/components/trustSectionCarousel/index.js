@@ -2,6 +2,7 @@ import React from "react";
 import Carousel from "react-slick";
 import styled from "styled-components";
 import {Quote} from "../../images/video-editing/icons";
+import tokens from "../../styles/tokens";
 
 const TrustSectionCarouselStyled = styled.div`
   position: relative;

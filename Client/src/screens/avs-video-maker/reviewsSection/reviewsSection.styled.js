@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import tokens from "../../../styles/tokens";
 
 export const ReviewsSectionStyled = styled.section`
   padding: 122px 134px 116px 136px;

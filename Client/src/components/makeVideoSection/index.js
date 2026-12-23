@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import {SectionTitle} from "../sectionTitle";
 import {MakeVideSectionCarousel} from "../makeVideSectionCarousel";
+import tokens from "../../styles/tokens";
 
 const MakeVideoSectionStyled = styled.section`
   background: #FFF;

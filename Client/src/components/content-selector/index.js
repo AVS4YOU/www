@@ -5,6 +5,7 @@ import CategorySelectorComponent from '../category-selector-component';
 
 import LeftArrow from '../../images/common/icons/arrow-left.svg';
 import RightArrow from '../../images/common/icons/arrow-right.svg';
+import tokens from "../../styles/tokens";
 
 const StyledContentSelector = styled.div`
     position:relative;

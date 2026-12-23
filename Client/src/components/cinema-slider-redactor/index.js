@@ -18,6 +18,7 @@ import GroupTrim from "../../images/avs-video-editing-software/group-trim.png";
 import GroupCroup from "../../images/avs-video-editing-software/group-croup.png";
 import GroupSplit from "../../images/avs-video-editing-software/group-split.png";
 import GroupJoin from "../../images/avs-video-editing-software/group-join.png";
+import tokens from "../../styles/tokens";
 
 
 const CinemaSliderStyle = styled.div`

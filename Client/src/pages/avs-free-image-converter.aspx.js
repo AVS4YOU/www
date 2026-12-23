@@ -22,6 +22,7 @@ import {getDownloadLinks} from '../components/download-links';
 import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
 import AvatarAndyStephens from '../images/common/review-carousel/quote_2.png';
 import AvatarWilliamHolmes from '../images/common/review-carousel/quote_1.png';
+import tokens from "../styles/tokens";
 
 class avsFreeImageConverter extends React.PureComponent {
 

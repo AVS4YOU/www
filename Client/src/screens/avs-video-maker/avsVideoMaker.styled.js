@@ -1,4 +1,5 @@
 import styled, { createGlobalStyle } from "styled-components";
+import tokens from "../../styles/tokens";
 
 export const GlobalStyles = createGlobalStyle`
   .header-wrapper {

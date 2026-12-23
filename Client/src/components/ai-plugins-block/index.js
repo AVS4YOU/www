@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import Text from '../text';
 import ImageGQL from '../image-gql';
 import bgOrange from '../../images/main-page/back_picture_orange.svg';
+import tokens from "../../styles/tokens";
 
 const BLUE = '#157BF2';
 const BLUE_HOVER = '#0F6AD6';

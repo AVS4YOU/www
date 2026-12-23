@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import tokens from "../../styles/tokens";
 
 const StyledWrapper = styled.div`
     max-width: 1440px;

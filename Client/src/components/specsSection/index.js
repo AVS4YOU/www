@@ -4,6 +4,7 @@ import styled from "styled-components";
 import {ChevronRight, Device, Disc, Screen, Standard} from "../../images/video-editing/icons";
 import {SectionTitle} from "../sectionTitle";
 import Carousel from 'react-slick'
+import tokens from "../../styles/tokens";
 
 const SpecsSectionStyled = styled.div`
   padding: 112px 20px;

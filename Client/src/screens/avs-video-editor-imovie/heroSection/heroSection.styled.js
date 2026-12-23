@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import tokens from "../../../styles/tokens";
 
 export const HeroSectionStyled = styled.section`
     position: relative;

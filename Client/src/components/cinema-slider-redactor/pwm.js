@@ -21,6 +21,7 @@ import Img2 from "../../images/avs-video-editor-tools/video-maker/cut.webp";
 import Img3 from "../../images/avs-video-editor-tools/video-maker/split.webp";
 import Img4 from "../../images/avs-video-editor-tools/video-maker/merge.webp";
 import Img5 from "../../images/avs-video-editor-tools/video-maker/crop.webp";
+import tokens from "../../styles/tokens";
 
 const CinemaSliderStyle = styled.div`
 .slick-list{

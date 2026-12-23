@@ -9,6 +9,7 @@ import AvatarAndyStephens from '../../images/common/review-carousel/quote_2.png'
 import AvatarWilliamHolmes from '../../images/common/review-carousel/quote_1.png';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import tokens from "../../styles/tokens";
 const StyledCarouselWrapper = styled.div`
 .slick-slider .slick-track,
     .slick-slider .slick-list {

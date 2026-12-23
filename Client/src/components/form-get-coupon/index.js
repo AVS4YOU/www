@@ -8,6 +8,7 @@ import InfoPopup from '../info-popup';
 import ReCAPTCHA from "react-google-recaptcha";
 
 import { RecaptchaKeys, AjaxUrls } from '../../../static/static-data';
+import tokens from "../../styles/tokens";
 
 const StyledForm = styled.div`
 

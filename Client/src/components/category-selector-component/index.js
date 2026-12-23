@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import styled, {css} from 'styled-components';
 import Text from '../text';
+import tokens from "../../styles/tokens";
 
 const SelectedStyles = css`
     background-color:#FE9235;

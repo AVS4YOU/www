@@ -2,6 +2,7 @@ import styled, { keyframes } from "styled-components";
 
 import bg from '../../../images/avs-video-maker/hero-bg.png'
 import bg2x from '../../../images/avs-video-maker/hero-bg@2x.png'
+import tokens from "../../../styles/tokens";
 
 const collage = keyframes`
   from {

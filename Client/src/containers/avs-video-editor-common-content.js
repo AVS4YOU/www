@@ -19,6 +19,7 @@ import Star from '../images/main-page/icons/star.svg';
 import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
 import AvatarLinda from '../images/avs-video-editor/linda_k.png';
 import AvatarMarc from '../images/avs-video-editor/marc_n.png';
+import tokens from "../styles/tokens";
 
 
   export const AvsVideoEditorCommonContent = (props) => (

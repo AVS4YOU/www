@@ -7,6 +7,7 @@ import Image1 from '../../images/video-editing/pic1.2.png'
 import Image3 from '../../images/video-editing/pic1.3.png'
 import Elements from '../../images/video-editing/carousel-elements.png'
 import {ChevronLeftDisabled, ChevronRight} from "../../images/video-editing/icons";
+import tokens from "../../styles/tokens";
 
 
 const CreatorsSectionCarouselStyled = styled.div`

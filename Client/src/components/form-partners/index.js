@@ -8,6 +8,7 @@ import ReCAPTCHA from "react-google-recaptcha";
 import iconNotice from '../../images/giveaway/notice.svg'
 
 import {RecaptchaKeys, AjaxUrls} from '../../../static/static-data';
+import tokens from "../../styles/tokens";
 
 const StyledForm = styled.div`
     box-shadow: 3px 3px 24px #00000014;

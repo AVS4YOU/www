@@ -20,6 +20,7 @@ import Star from '../images/main-page/icons/star.svg';
 import AvatarRobin from '../images/avs-video-remaker/robin_kidderminster.png';
 import AvatarMichael from '../images/avs-video-remaker/michael_bryant.png';
 import AvatarArthur from '../images/avs-video-remaker/arthur_rees.png';
+import tokens from "../styles/tokens";
 
 const lang = ['de','en','es','fr','it','jp']
 

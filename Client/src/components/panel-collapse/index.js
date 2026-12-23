@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import PropTypes from "prop-types";
 import Text from "../text";
 import CloseIcon from '../../images/common/icons/close-popup.svg';
+import tokens from "../../styles/tokens";
 
 const StyledPanelCollapse = styled.div`
 

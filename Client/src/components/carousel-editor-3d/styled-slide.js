@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import tokens from "../../styles/tokens";
 
 const StyledSlider = styled.div`
 max-width: 1180px;

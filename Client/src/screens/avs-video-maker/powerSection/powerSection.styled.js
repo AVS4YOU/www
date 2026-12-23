@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import bg from '../../../images/avs-video-maker/power-section-bg.png'
+import tokens from "../../../styles/tokens";
 
 export const PowerSectionStyled = styled.section`
   padding: 112px 0 0 0;

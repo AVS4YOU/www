@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 import bg from '../../../images/avs-video-cutter/hero-section-bg.png'
+import tokens from "../../../styles/tokens";
 
 export const HeroSectionStyled = styled.section`
   * {

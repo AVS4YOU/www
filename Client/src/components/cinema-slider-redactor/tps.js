@@ -20,6 +20,7 @@ import Img2 from "../../images/avs-video-editor-tools/slider-powerful/green.webp
 import Img3 from "../../images/avs-video-editor-tools/slider-powerful/speed.webp";
 import Img4 from "../../images/avs-video-editor-tools/slider-powerful/stab.webp";
 import Img5 from "../../images/avs-video-editor-tools/slider-powerful/text.webp";
+import tokens from "../../styles/tokens";
 
 const CinemaSliderStyle = styled.div`
 .velfb_description_Text{

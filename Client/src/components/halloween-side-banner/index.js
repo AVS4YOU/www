@@ -14,6 +14,7 @@ import SideBat from "../../images/halloween-2026/side-bat.svg";
 import SideTabPumpkin from "../../images/halloween-2026/side-tab-pumpkin.svg";
 import SideChevron from "../../images/halloween-2026/side-chevron.svg";
 import SideChevronOpen from "../../images/halloween-2026/side-chevron-open.svg";
+import tokens from "../../styles/tokens";
 
 // "Tracking displacement" strips of the VHS logo effect (Figma frame "H 40 / logo white — VHS").
 const LOGO_STRIPS = [

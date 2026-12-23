@@ -33,6 +33,7 @@ import awardFDM from '../images/avs-video-editor/award-fdm-video-editor.png'
 import awardGetApp from '../images/avs-video-editor/award-getapp.png'
 
 import RightArrow from '../images/common/icons/slider_arrow_right.svg';
+import tokens from "../styles/tokens";
 
 const LogoWrapper = styled.div`
     width: 69px;

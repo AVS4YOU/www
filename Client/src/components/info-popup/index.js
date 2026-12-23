@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import newsLetter from '../../images/common/icons/newsletter.svg';
 import closeIcon from '../../images/common/icons/close-popup.svg'
 import Text from '../text';
+import tokens from "../../styles/tokens";
 
 const StyledPopupWrapper = styled.div`
 

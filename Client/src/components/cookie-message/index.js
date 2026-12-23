@@ -3,6 +3,7 @@ import CookieConsent from "react-cookie-consent";
 import styled from 'styled-components';
 import Link from '../link';
 import { useTranslation } from "react-i18next";
+import tokens from "../../styles/tokens";
 
 const CookieStyle = styled.div`
     a{

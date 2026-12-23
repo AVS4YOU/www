@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import Text from '../text'
 import Quote from '../../images/common/review-carousel/quote.svg'
+import tokens from "../../styles/tokens";
 
 const StyledItem = styled.div`
     &.rewWrapper{

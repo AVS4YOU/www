@@ -46,6 +46,7 @@ import ChromakeyPic from "../../images/avs-video-editor-final/cinema-slider/fram
 import AnimCaptionsPic from "../../images/avs-video-editor-final/cinema-slider/frame/Text&Graphics.svg";
 import TiltShiftPic from "../../images/editor-screen-recorder/svg/tilt_shift_pic.svg";
 import SlowMotionPic from "../../images/editor-screen-recorder/svg/slow_motion_pic.svg";
+import tokens from "../../styles/tokens";
 
 
 

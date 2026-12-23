@@ -14,6 +14,7 @@ import iconKnowledge from '../../images/giveaway/icon-books.svg'
 import iconTips from '../../images/giveaway/icon-tips.svg'
 import iconQuestion from '../../images/giveaway/icon-question.svg'
 import iconNotice from '../../images/giveaway/notice.svg'
+import tokens from "../../styles/tokens";
 
 const StyledForm = styled.div`
     padding: 40px;

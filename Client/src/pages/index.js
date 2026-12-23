@@ -29,6 +29,7 @@ import awardPick from '../images/main-page/awards/award-epick.png'
 import awardSoftonic from '../images/main-page/awards/award-softonic.png'
 import awardSoft from '../images/main-page/awards/softonic-award.png'
 import awardSafety from '../images/main-page/awards/award-safety.png'
+import tokens from "../styles/tokens";
 
 const StyledMainContentWrapper = styled.div`
     display:block;

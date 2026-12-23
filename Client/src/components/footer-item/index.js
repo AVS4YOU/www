@@ -1,6 +1,7 @@
 import React from 'react';
 import styled, {css} from 'styled-components';
 import Text from '../text';
+import tokens from "../../styles/tokens";
 
 const closedFooterItem = css`
     height: 0 !important;

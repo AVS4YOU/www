@@ -25,6 +25,7 @@ import Transformation from "../../images/avs-video-editor-final/cinema-slider/ci
 import Transitions from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/transitions.png";
 import VideoOderlay from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-overlay.png";
 import VideoStabilization from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-stab.png";
+import tokens from "../../styles/tokens";
 
 
 const remy = px => `${px / 16}rem`

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import tokens from "../../../styles/tokens";
 
 export const MakeYourVideoSectionStyled = styled.section`
   border-radius: 50px;

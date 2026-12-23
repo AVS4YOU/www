@@ -22,6 +22,7 @@ import ChromaKeyIcon from '../../images/video-editing/icons/chromaKey.png'
 import ColourCorrectionKeyIcon from '../../images/video-editing/icons/colourCorrectionKey.png'
 import FreezeFrameIcon from '../../images/video-editing/icons/freeze.png'
 import PlaybackSpeedIcon from '../../images/video-editing/icons/playbackSpeed.png'
+import tokens from "../../styles/tokens";
 
 
 

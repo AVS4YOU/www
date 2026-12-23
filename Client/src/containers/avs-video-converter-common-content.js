@@ -21,6 +21,7 @@ import Star from '../images/main-page/icons/star.svg';
 import AvatarGayle from '../images/avs-free-video-converter/gayle_hibbert.png';
 import AvatarTerrance from '../images/avs-free-video-converter/terrance_jenkins.png';
 import AvatarLawrence from '../images/avs-free-video-converter/lawrence_thompson.png';
+import tokens from "../styles/tokens";
 
 export const AvsVideoConverterCommonContent = (props) => (
   <ProductPagesWrapper imageName="blue_background_main.jpg">

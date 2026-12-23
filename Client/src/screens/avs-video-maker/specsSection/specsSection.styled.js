@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import Text from "../../../components/text";
+import tokens from "../../../styles/tokens";
 
 export const SpecsSectionStyled = styled.div`
   padding: 167px 46px;

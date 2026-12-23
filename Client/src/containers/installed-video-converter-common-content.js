@@ -6,6 +6,7 @@ import BenefitsCarousel from '../components/benefits-carousel';
 import { Link as GatsbyLink } from 'gatsby';
 import Logo from '../images/common/logo.svg';
 import styled, {createGlobalStyle} from 'styled-components';
+import tokens from "../styles/tokens";
 
 const LogoWrapper = styled.div`
     width: 69px;

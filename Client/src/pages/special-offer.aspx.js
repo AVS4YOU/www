@@ -18,6 +18,7 @@ import supportIcon from '../images/avs-special-offer/support-icon.png'
 import customersIcon from '../images/avs-special-offer/customers-icon.png'
 import marketIcon from '../images/avs-special-offer/market-icon.png'
 import updatesIcon from '../images/avs-special-offer/updates-icon.png'
+import tokens from "../styles/tokens";
 
 
 const LogoWrapper = styled.div`

@@ -6,6 +6,7 @@ import Reviews from '../../images/common/icons/reviews.svg';
 import Screentour from '../../images/common/icons/screentour.svg';
 import Download from '../../images/common/icons/download.svg';
 import AttentionIcon from '../../images/common/icons/red_ring.svg';
+import tokens from "../../styles/tokens";
 
 const StyledPageWrapper = styled.div`
   .headerBackground{

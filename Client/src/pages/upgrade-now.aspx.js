@@ -17,6 +17,7 @@ import audioIcon from '../images/main-page/icons/audio_icon_grey.svg'
 import audioIconWhite from '../images/main-page/icons/audio_icon_white.svg'
 import allSoftIcon from '../images/upgrade-now/all-software.svg'
 import discountIcon from '../images/upgrade-now/icon-discount.svg'
+import tokens from "../styles/tokens";
 
 /*function getLastDayOfMonth(year, month) {
   let date = new Date(year, month + 1, 0);

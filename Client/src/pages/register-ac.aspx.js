@@ -24,6 +24,7 @@ import PeopleIcon from '../images/register/register-people-icon.svg';
 import ModalLogoBtn from '../images/moneyback/logo.svg';
 import ModalCloseBtn from '../images/moneyback/close.svg';
 import ModalIndicatorCheck from '../images/moneyback/indicator-check.svg';
+import tokens from "../styles/tokens";
 
 
 const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";

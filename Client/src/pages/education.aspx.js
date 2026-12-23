@@ -12,6 +12,7 @@ import ContentSelector from '../components/content-selector';
 import ContentRowItem from '../components/content-row-item';
 import ScrollUpButton from '../components/scroll-up-button';
 import styled from 'styled-components';
+import tokens from "../styles/tokens";
 
 const StyledBlock = styled.div`
 

@@ -10,6 +10,7 @@ import bgOrange from '../../images/main-page/back_picture_orange.svg';
 import UAParser from 'ua-parser-js';
 import Cookies from 'universal-cookie';
 import Marker from '../../images/avs-video-editor-final/file-02 2.svg';
+import tokens from "../../styles/tokens";
 const formSended = new Cookies().get("formSended");
 
 const RowContent = styled.div`

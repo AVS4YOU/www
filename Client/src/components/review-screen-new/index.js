@@ -10,6 +10,7 @@ import RevPeople from '../../images/main-page/icons/reviews-people.png'
 import { useTranslation } from "react-i18next";
 
 import Quote from '../../images/common/review-carousel/quote-orange.svg'
+import tokens from "../../styles/tokens";
 
 const StyledScreen = styled.div`
     padding-top: 100px;

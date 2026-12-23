@@ -6,6 +6,7 @@ import videoConverter from '../../images/installed-pack/video-converter-slide.jp
 import videoRemaker from '../../images/installed-pack/video-remaker-slide.jpg'
 import audioConverter from '../../images/installed-pack/audio-converter-slide.jpg'
 import audioEditor from '../../images/installed-pack/audio-editor-slide.jpg'
+import tokens from "../../styles/tokens";
 
 const ClassToggleStyled = styled.div`
 

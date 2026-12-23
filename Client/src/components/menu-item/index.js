@@ -4,6 +4,7 @@ import Text from '../text';
 import PropTypes from "prop-types";
 import MenuDropdown from '../menu-dropdown'
 import Link from '../link';
+import tokens from "../../styles/tokens";
 
 const MediaWidthStyle = css`
     padding: 0 10px;

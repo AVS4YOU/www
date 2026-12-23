@@ -21,6 +21,7 @@ import Star from '../images/main-page/icons/star.svg';
 import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
 import AvatarAndyStephens from '../images/common/review-carousel/quote_2.png';
 import AvatarWilliamHolmes from '../images/common/review-carousel/quote_1.png';
+import tokens from "../styles/tokens";
 
 
 class avsFreeMediaPlayer extends React.PureComponent {

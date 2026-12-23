@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import bg from '../../../images/avs-video-maker/hero-bg.png'
+import tokens from "../../../styles/tokens";
 
 export const GetStartedSectionStyled = styled.section`
   padding: 114px 0 113px 0;
