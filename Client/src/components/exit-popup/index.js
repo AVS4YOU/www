@@ -152,7 +152,7 @@ class ExitPopup extends React.PureComponent {
     }
 
     componentWillUnmount() {
-        window.removeEventListener('mouseleave', this.onMouseLeave)
+        document.body.removeEventListener('mouseleave', this.onMouseLeave)
     }
 
     onMouseLeave(event) {
