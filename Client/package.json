@@ -10,7 +10,7 @@
     "build-storybook": "build-storybook"
   },
   "engines": {
-    "node": ">=14.15.0 <15.0.0 || 16.x"
+    "node": "16.x"
   },
   "browserslist": [
     "chrome >= 49",

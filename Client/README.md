@@ -10,13 +10,11 @@ Every page in `src/pages` is generated once per locale: English at the root
 
 - **Node.js 16.20.2**, the version in [`.nvmrc`](.nvmrc): the last 16.x and the
   newest Node that builds the site without a workaround. The `engines` field
-  of `package.json` allows Node 14.15 and later 14.x, and 16.x, and yarn
-  refuses to install or run scripts on any other version. The build machine
-  of the deploy runs 16.20.2 by default (`node -v` there, checked on
-  23.12.2026); `engines` still admits 14 from the time when that was not
-  known. Node 12 is not
-  supported: `gatsby-source-filesystem` 4.x needs Node 14.15 or later, so
-  `yarn install` stops there. Node 18 and later cannot build
+  of `package.json` allows Node 16.x only, and yarn refuses to install or run
+  scripts on any other version. The build machine of the deploy runs 16.20.2
+  by default (`node -v` there, checked on 23.12.2026). Node 14 built the same
+  site and was allowed until that was known; Node 12 never worked
+  (`gatsby-source-filesystem` 4.x needs Node 14.15 or later). Node 18 and later cannot build
   the site as it is (webpack 4 in Gatsby 2 fails with
   `error:0308010C:digital envelope routines::unsupported`); for local work on
   them see [Local work on Node 18 and later](#local-work-on-node-18-and-later-not-for-deploy).
@@ -74,9 +72,9 @@ NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines build
 
 Limits:
 
-- Never set the flag with the pinned version. Node 14 and 16 refuse to
+- Never set the flag with the pinned version. Node 16 refuses to
   start with it (`--openssl-legacy-provider is not allowed in NODE_OPTIONS`).
-- `engines` stays `>=14.15.0 <15.0.0 || 16.x` on purpose, so that Jenkins stops at
+- `engines` stays `16.x` on purpose, so that Jenkins stops at
   `yarn` with a clear error instead of failing later in the build when its
   Node is wrong.
 - Do not deploy a build made on Windows. A case-insensitive file system merges
@@ -351,7 +349,7 @@ Summary page of every run lists the real times and sizes.
 Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and
 `yarn build` in this folder for the branches `test.new`, `test.teststatic` and
 `production.avs4you`, then uploads `public/` to S3 behind CloudFront. The
-Jenkins agent has to run a Node version that `engines` allows (14.15 or later 14.x, or 16.x);
+Jenkins agent has to run a Node version that `engines` allows (16.x);
 its default Node is 16.20.2 (checked on 23.12.2026), the version of `.nvmrc` and the one the
 build is tested with. `deploy.sh` prints `node -v` at the start of the build log.
 

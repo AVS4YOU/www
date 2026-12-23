@@ -35,7 +35,7 @@ ESLint warnings; do not add new ones.
 
 ## Commands
 
-All in `Client/`. Node **16.20.2** (`Client/.nvmrc`; `engines` allows 14.15+ and 16.x) and
+All in `Client/`. Node **16.20.2** (`Client/.nvmrc`; `engines` allows 16.x only) and
 **Yarn 1**; `yarn.lock` is the only lock file, never use npm. How to switch Node, the Node 18+
 workaround for local work, build size and expected warnings: `Client/README.md`.
 
