@@ -45,15 +45,6 @@ const LogoWrapper = styled.div`
 
 const lang = ['de','es','fr','it','jp']
 
-const isEngLang = (currentLang) => {
-    let isEngLang = false;
-    for(let i = 0; i<lang.length; i++) {
-        if(lang[i] === currentLang) isEngLang = true;
-    }
-
-    return isEngLang;
-}
-
 class AvsVideoEditorLandig extends React.PureComponent {
 
   constructor(props) {
@@ -289,7 +280,7 @@ render(){
             <div id="reviews" className="backgroundWrapper" style={{marginTop:"0px"}}>
               
             <ReviewScreen
-              widgets={!isEngLang(this.props.locale)}
+              widgets={!lang.includes(this.props.locale)}
               reviews={videoEditorReviews}
             />
             </div>

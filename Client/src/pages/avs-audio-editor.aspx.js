@@ -18,15 +18,6 @@ import AvatarJohn from '../images/avs-audio-editor/john.png';
 
 const lang = ['de', 'es', 'fr', 'it', 'jp']
 
-const isEngLang = (currentLang) => {
-    let isEngLang = false;
-    for (let i = 0; i < lang.length; i++) {
-        if (lang[i] === currentLang) isEngLang = true;
-    }
-
-    return isEngLang;
-}
-
 // languages that have the AI plugins block copy
 const aiLang = ['en', 'de', 'es', 'fr', 'it', 'jp'];
 const isAiLang = (currentLang) => aiLang.includes(currentLang);
@@ -160,7 +151,7 @@ class avsAudioEditor extends React.PureComponent {
                     </PageContentWrapper>
                     <div id="reviews" className="backgroundWrapper">
                         <ReviewScreen
-                          widgets={!isEngLang(this.props.locale)}
+                          widgets={!lang.includes(this.props.locale)}
                           reviews={[
                             { name: "David Lehrman", avatar: AvatarDavid, text: "I use Audio Editor to boost the overall mix volume of my work so it matches studio mastered recordings I love this program This Suite is the best money I ever spent" },
                             { name: "Frank Lindt", avatar: AvatarFrank, text: "I trust AVS Tools and AVS Team I love and respect these tools Very easy to handle this software No need too much practical experiences Creative mind and common sense that is enough to finish new audio/video ventures" },

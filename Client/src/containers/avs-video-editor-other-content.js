@@ -106,25 +106,6 @@ video {
 
 const lang = ['de','es','fr','it','jp']
 
-const isEngLang = (currentLang) => {
-    let isEngLang = false;
-    for(let i = 0; i<lang.length; i++) {
-        if(lang[i] === currentLang) isEngLang = true;
-    }
-
-    return isEngLang;
-}
-
-const language = ['de']
-
-const isDeLang = (currentLanguage) => {
-    let isDeLang = false;
-    for(let i = 0; i<language.length; i++) {
-        if(lang[i] === currentLanguage) isDeLang = true;
-    }
-
-    return isDeLang;
-}
 
 export const AvsVideoEditorOtherContent = (props) => (
   <ProductPagesWrapper>
@@ -246,7 +227,7 @@ export const AvsVideoEditorOtherContent = (props) => (
       <div className="awards-product" style={{verticalAlign:"middle"}}><img src={awardCapterra}/></div>
       <div className="awards-product" style={{verticalAlign:"middle"}}><img src={awardSoftChecker}/></div>
       
-      {isDeLang (props.locale)
+      {props.locale === "de"
           ?
      <div className="awards-product" style={{verticalAlign:"middle"}}><a href="https://www.netzwelt.de/download/11230-free-video-dub.html"><img style={{maxWidth:"140px"}} src={awardNetzwelt}/></a></div>
       :
@@ -356,7 +337,7 @@ export const AvsVideoEditorOtherContent = (props) => (
   <div id="reviews" className="backgroundWrapper" style={{marginTop:"0px"}}>
     
   <ReviewScreen
-    widgets={!isEngLang(props.locale)}
+    widgets={!lang.includes(props.locale)}
     reviews={videoEditorReviews}
   />
         
