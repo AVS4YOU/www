@@ -18,7 +18,7 @@ export const StepsSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     padding: 48px 40px;
     gap: 60px;
   }
@@ -55,7 +55,7 @@ export const StepsSectionStepsStyled = styled.div`
   width: 100%;
   gap: 30px;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     flex-direction: column-reverse;
     gap: 48px;
   }
@@ -93,7 +93,7 @@ export const StepsSectionStepsControl = styled.ol`
     background-color: #E2E2E2;
   }
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     flex-direction: row;
     padding: 0 0 36px 0;
     
@@ -146,7 +146,7 @@ export const StepsSectionStepsItem = styled.li`
     }
   }
 
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     width: 100%;
     &.active {
       &:before {

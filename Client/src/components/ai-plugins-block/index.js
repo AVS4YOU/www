@@ -214,7 +214,7 @@ const StyledBlock = styled.div`
         padding-top: 120px;
     }
 
-    @media (max-width: 1300px) {
+    @media (max-width: ${tokens.bp1300}) {
         &.split .aiText {
             margin-left: 10px;
         }

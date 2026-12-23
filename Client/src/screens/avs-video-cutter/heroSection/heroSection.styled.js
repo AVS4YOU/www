@@ -32,7 +32,7 @@ export const HeroSectionContainer = styled.div`
   justify-content: space-between;
   gap: 96px;
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     gap: 30px;
   }
   
@@ -52,7 +52,7 @@ export const HeroSectionMainImg = styled.img`
     width: 600px;
   }
   
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     width: 550px;
   }
   

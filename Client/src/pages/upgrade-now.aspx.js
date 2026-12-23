@@ -123,7 +123,7 @@ const LogoWrapper = styled.div`
                 background-image: url(${videoIconWhite});
             }
           }
-            @media (max-width: 1300px) {
+            @media (max-width: ${tokens.bp1300}) {
           .selectorText:before{
           display: none;
           }

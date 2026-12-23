@@ -67,7 +67,7 @@ const StepsSectionCardsList = styled.ul`
   padding: 0;
   width: 100%;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     flex-direction: column;
   }
 `

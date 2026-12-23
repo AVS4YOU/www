@@ -21,7 +21,7 @@ export const FeaturesSectionContainer = styled.div`
   flex-direction: column;
   gap: 72px;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     gap: 47px;
   }
   
@@ -65,7 +65,7 @@ export const FeaturesSectionCarouselItemBox = styled.div`
   grid-template-columns: 2fr 3fr;
   align-items: center;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     grid-template-columns: 1fr;
     justify-items: center;
   }
@@ -76,7 +76,7 @@ export const FeaturesSectionCarouselItemImg = styled.img`
   height: 400px;
   object-fit: cover;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     height: auto;
   }
 `
@@ -96,7 +96,7 @@ export const FeaturesSectionCarouselItemCard = styled.div`
   flex-direction: column;
   gap: 16px;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     margin: 25px 0 -32px 0;
     max-width: 430px;
   }

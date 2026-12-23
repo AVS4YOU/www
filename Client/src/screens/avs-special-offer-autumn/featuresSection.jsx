@@ -94,7 +94,7 @@ const FeaturesSectionTitle = styled.h2`
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     font-size: ${tokens.fontSize34};
   }
   @media screen and (max-width: ${tokens.bp800}) {
@@ -122,7 +122,7 @@ const FeaturesSectionList = styled.ul`
   justify-content: space-evenly;
   gap: 20px;
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     padding: 50px 10px 0 10px;
   }
 
@@ -150,7 +150,7 @@ const FeaturesSectionItem = styled.li`
 
   max-width: 160px;
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     gap: 25px;
     max-width: 120px;
   }
@@ -173,7 +173,7 @@ const FeaturesSectionItemImg = styled.img`
   width: 72px;
   height: 72px;
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     width: 55px;
     height: 55px;
   }
@@ -193,7 +193,7 @@ const FeaturesSectionItemTitle = styled.h3`
   font-weight: ${tokens.fontWeightSemibold};
   line-height: 38px;
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     font-size: ${tokens.fontSize18};
     line-height: 20px;
     font-weight: ${tokens.fontWeightRegular};
@@ -219,7 +219,7 @@ const FeaturesSectionLine = styled.img`
     display: none;
   }
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     top: 22px;
   }
 

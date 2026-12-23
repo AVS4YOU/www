@@ -221,7 +221,7 @@ const HeroSectionSale = styled.div`
     }
   }
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     padding: 52px 65px 73px 65px;
   }
 `

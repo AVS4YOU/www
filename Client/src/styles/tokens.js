@@ -107,10 +107,12 @@ const tokens = {
   bp750: "750px",
   bp768: "768px",
   bp800: "800px",
+  bp1000: "1000px",
   bp1024: "1024px",
   bpTablet: "1050px",
   bp1100: "1100px",
   bpLaptop: "1200px",
+  bp1300: "1300px",
   bpDesktop: "1400px",
   bp1500: "1500px",
 

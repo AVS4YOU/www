@@ -281,7 +281,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1300px) {
+    @media (max-width: ${tokens.bp1300}) {
 
         .flexWrapper{
             padding-left: 10px;

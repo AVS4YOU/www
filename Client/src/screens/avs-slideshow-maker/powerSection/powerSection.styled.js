@@ -168,7 +168,7 @@ export const PowerSectionLargeCarouselItemImg = styled.img`
   width: 100%;
   object-fit: cover;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     max-height: 265px;
   }
 

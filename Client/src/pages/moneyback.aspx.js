@@ -327,7 +327,7 @@ const MoneybackStyled = styled.div`
       }
   }
 
-  @media (max-width: 1300px){
+  @media (max-width: ${tokens.bp1300}){
     .common-info-block{
         max-width:285px;
     }

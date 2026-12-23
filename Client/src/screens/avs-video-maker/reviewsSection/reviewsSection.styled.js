@@ -108,7 +108,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     }
   }
 
-  @media screen and (max-width: 1300px) {
+  @media screen and (max-width: ${tokens.bp1300}) {
     .slick-review {
       height: 260px;
     }
