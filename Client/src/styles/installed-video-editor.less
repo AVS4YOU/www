@@ -29,7 +29,7 @@
 
     .header__heading.installed{
         font-size: 38px;
-        color: #fff;
+        color: @text-on-dark;
         font-weight: 400;
         line-height: 44px;
         text-align: center;
@@ -40,8 +40,8 @@
     }
 
     .header__heading.exclusive{
-        background-color: #38add8;
-        color: #fff;
+        background-color: @blue-cyan;
+        color: @text-on-dark;
         text-decoration: none;
         padding: 3px 9px 3px 9px;
         margin: auto;
@@ -55,8 +55,8 @@
     }
 
     .header__buy{
-        background-color: #38add8;
-        color: #fff;
+        background-color: @blue-cyan;
+        color: @text-on-dark;
         text-decoration: none;
         padding: 12px 50px 12px;
         border-radius: 5px;
@@ -99,7 +99,7 @@
     .header__new__price{
         display: table-cell;
         font-size: 60px;
-        color: #fff;
+        color: @text-on-dark;
         vertical-align: top;
         line-height: 73.93px;
         text-align: center;
@@ -112,7 +112,7 @@
 
     main .common__heading {
         font-size: 42px;
-        color: #333333;
+        color: @text-ink;
         text-align: center;
         font-weight: 400;
         text-transform: uppercase; 
@@ -139,7 +139,7 @@
             transition: 0.3s;
             background-repeat: no-repeat;
             background-position: 50% 30%;
-            background-color:#fff;
+            background-color:@surface-white;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
             border-radius: 15px;
             height: 70px;
@@ -188,7 +188,7 @@
         } 
         
         .body-company__text{
-            color: #555555;
+            color: @text-body;
             font-size: 20px;
             padding-top: 40px;
             max-width: 678px;
@@ -198,7 +198,7 @@
     }
 
     .common-info-block__headline {
-        color: #000000;
+        color: @text-black;
         font-size: 28px;
         margin-top: -240px;
         font-weight: 600;
@@ -220,7 +220,7 @@
         font-size: 34px;
         font-weight: 400;
         text-align: center;
-        color: #130d3d;
+        color: @text-navy;
         line-height: 43px;
 }
 
@@ -231,7 +231,7 @@
         display: block;
         font-size: 17px;
         line-height: 22px;
-        color: #393939;
+        color: @text-graphite;
         font-weight: 600;
         a{
             margin: 0 auto;
@@ -276,7 +276,7 @@
 }
 
     .contact-body{
-        background-color:#fff;
+        background-color:@surface-white;
 
         .contact-body__max-width{
             position: relative;
@@ -319,7 +319,7 @@
             right: 0;
             padding: 7px 27px 5px;
             background-color: #8db523;
-            color: #fff;
+            color: @text-on-dark;
             font-size: 16px;
             font-weight: 400;
             text-transform: uppercase;
@@ -329,9 +329,9 @@
         .download-product {
             display: table;
             font-size: 17px;
-            color: #fff;
+            color: @text-on-dark;
             text-transform: uppercase;
-            background-color: #38add8;
+            background-color: @blue-cyan;
             margin: auto;
             height: 48px;
             width: 264px;
@@ -443,7 +443,7 @@
         }
 
         .header .header__background-gradient{
-            background: radial-gradient(closest-side at 37% 52%, #000000CC 0%, #131313AB 162%, #54545400 362%) 0% 0% no-repeat padding-box;
+            background: radial-gradient(closest-side at 37% 52%, @overlay-header-from 0%, @overlay-header-via 162%, @overlay-header-to 362%) 0% 0% no-repeat padding-box;
         }
 
         .header{

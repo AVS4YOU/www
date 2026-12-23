@@ -1,11 +1,11 @@
 @import (reference) "tokens.less";
 
-@dwn-blue: #157BF2;
+@dwn-blue: @brand-blue-accent;
 @dwn-text: #1E272E;
-@dwn-grey: #555555;
+@dwn-grey: @text-body;
 @dwn-border: #EEEEEE;
-@dwn-light-blue: #EEF8FF;
-@dwn-orange: #FB8A29;
+@dwn-light-blue: @surface-sky;
+@dwn-orange: @orange-deep;
 @dwn-max: 1520px;
 @dwn-program-col: 640px;
 
@@ -40,7 +40,7 @@
 
         &--blue {
             background-color: @dwn-blue;
-            color: #fff;
+            color: @text-on-dark;
 
             &:hover {
                 background-color: #0F6AD6;
@@ -49,17 +49,17 @@
         }
 
         &--border {
-            background-color: #fff;
+            background-color: @surface-white;
             color: @dwn-blue;
 
             &:hover {
                 background-color: @dwn-blue;
-                color: #fff;
+                color: @text-on-dark;
             }
         }
 
         &--white {
-            background-color: #fff;
+            background-color: @surface-white;
             color: @dwn-blue;
 
             &:hover {
@@ -88,7 +88,7 @@
         height: 26px;
         padding: 0 20px;
         background-color: @dwn-orange;
-        color: #fff;
+        color: @text-on-dark;
         font-size: 14px;
         font-weight: 700;
         line-height: 26px;
@@ -149,14 +149,14 @@
         overflow-wrap: anywhere;
         font-weight: 600;
         line-height: normal;
-        color: #fff;
+        color: @text-on-dark;
     }
 
     .dwn-hero__subtitle {
         font-size: 24px;
         font-weight: 700;
         line-height: normal;
-        color: #fff;
+        color: @text-on-dark;
     }
 
     .dwn-hero__buttons {
@@ -176,7 +176,7 @@
         align-items: center;
         gap: 48px;
         padding: 80px 16px;
-        background-color: #fff;
+        background-color: @surface-white;
     }
 
     .dwn-section__heading {
@@ -226,7 +226,7 @@
     .dwn-sections-row {
         display: flex;
         justify-content: center;
-        background-color: #fff;
+        background-color: @surface-white;
 
         .dwn-section {
             flex: 1 1 0;
@@ -302,7 +302,7 @@
     // 64-bit / 32-bit hint
     .dwn-hint-wrapper {
         padding: 0 16px;
-        background-color: #fff;
+        background-color: @surface-white;
     }
 
     .dwn-hint {
@@ -333,7 +333,7 @@
         align-items: center;
         gap: 32px;
         padding: 60px 16px;
-        background-color: #fff;
+        background-color: @surface-white;
     }
 
     .dwn-options__intro {
@@ -505,7 +505,7 @@
         align-items: center;
         gap: 48px;
         padding: 80px 16px;
-        background-color: #F9F9F9;
+        background-color: @surface-grey-xs;
     }
 
     .dwn-faq__title {
@@ -521,7 +521,7 @@
     }
 
     .dwn-faq__item {
-        background-color: #fff;
+        background-color: @surface-white;
         border: 1px solid @dwn-border;
 
         & + .dwn-faq__item {

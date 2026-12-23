@@ -2,11 +2,11 @@
 
 // AVS4YOU Advent Calendar 2026
 
-@navy: #012a5a;
-@dark: #32393e;
+@navy: @navy-promo;
+@dark: @text-slate;
 @blue: #2d8dd1;
-@yellow: #f4be30;
-@orange: #fe9235;
+@yellow: @gold-promo;
+@orange: @brand-orange;
 
 .advent-calendar {
   background-color: @navy;
@@ -27,7 +27,7 @@
   .advent-heading {
     max-width: 1060px;
     margin: 0 auto;
-    color: #fff;
+    color: @text-on-dark;
     text-align: center;
     font-family: "Open Sans", sans-serif;
 
@@ -36,7 +36,7 @@
       font-size: 48px;
       font-weight: 700;
       line-height: normal;
-      color: #fff;
+      color: @text-on-dark;
     }
   }
 
@@ -45,7 +45,7 @@
     font-size: 24px;
     font-weight: 600;
     line-height: 40px;
-    color: #fff;
+    color: @text-on-dark;
 
     span {
       color: @yellow;
@@ -93,7 +93,7 @@
       left: 9px;
       right: 9px;
       height: 2px;
-      background: #fff;
+      background: @surface-white;
       transform: rotate(-45deg);
     }
   }
@@ -233,7 +233,7 @@
     left: 8px;
     width: 16px;
     height: 2px;
-    background: #fff;
+    background: @surface-white;
     transform: rotate(45deg);
   }
 
@@ -291,7 +291,7 @@
 
 .ac-popup__asterisk {
   font-weight: 400;
-  color: #000;
+  color: @text-black;
   user-select: none;
 }
 
