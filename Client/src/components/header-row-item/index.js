@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Text from '../text';
 import { Link } from "react-scroll";
 import Button from '../button';
@@ -12,6 +12,97 @@ import Cookies from 'universal-cookie';
 import Marker from '../../images/avs-video-editor-final/file-02 2.svg';
 import tokens from "../../styles/tokens";
 const formSended = new Cookies().get("formSended");
+
+// The text column of the row and its list, also used by the page avs-video-screen-recorder.
+export const headerRowTextStyles = css`
+  .flexWrapper{
+      display: table-cell;
+      vertical-align: middle;
+      margin: auto;
+      padding-top: 25px;
+      padding-bottom: 25px;
+      width:60%;
+      font-family:${tokens.fontSans};
+      .tableWrapper{
+          display: table;
+          margin: auto;
+          width: 95%;
+          margin-left:18%;
+          padding-top:15px;
+          .tableWrapperHeader{
+              display: inline-table;
+              width: 90%;
+              height: 45%;
+              padding: 20px;
+              z-index: 1;
+              background-color: ${tokens.surfaceWhite};
+              .headerText{
+                  width: 85%;
+              }
+          }
+          .tableWrapperHeader35{
+              display: inline-table;
+              width: 100%;
+              height: 45%;
+              padding: 20px;
+              z-index: 1;
+              background-color: ${tokens.surfaceWhite};
+          }
+      }
+  }
+
+  .ListItem{
+      padding-left: 30px;
+      padding-bottom: 10px;
+      position:relative;
+      color:${tokens.textBody};
+      font-weight: ${tokens.fontWeightMedium};
+      list-style-type: none;
+      font-family:${tokens.fontSans};
+      font-size:${tokens.fontSize14};
+      &>span{
+          display:block;
+          font-weight:bold;
+          font-size:19px;
+      }
+
+      &:before{
+          content: '';
+          width: 20px;
+          height: 20px;
+          background-image: url(${Marker});
+          background-repeat: no-repeat;
+          position: absolute;
+          left:0;
+          top: 0;
+      }
+
+      &.LinkItem{
+          text-decoration:none;
+          color: ${tokens.brandBlueLink};
+          font-weight: ${tokens.fontWeightMedium};   
+          font-size: ${tokens.fontSize18};
+
+          &:before{
+              content: none;
+          }
+
+          &:hover{
+              text-decoration:underline;
+          }
+
+      }
+
+      &.footnote{
+          font-size:${tokens.fontSize14};
+          font-weight:${tokens.fontWeightMedium};
+
+          &:before{
+              content: none;
+          }
+      }
+  }
+`;
 
 const RowContent = styled.div`
     display:table;
@@ -91,93 +182,7 @@ const RowContent = styled.div`
         max-width: 450px;  
     }
 
-    .flexWrapper{
-        display: table-cell;
-        vertical-align: middle;
-        margin: auto;
-        padding-top: 25px;
-        padding-bottom: 25px;
-        width:60%;
-        font-family:${tokens.fontSans};
-        .tableWrapper{
-            display: table;
-            margin: auto;
-            width: 95%;
-            margin-left:18%;
-            padding-top:15px;
-            .tableWrapperHeader{
-                display: inline-table;
-                width: 90%;
-                height: 45%;
-                padding: 20px;
-                z-index: 1;
-                background-color: ${tokens.surfaceWhite};
-                .headerText{
-                    width: 85%;
-                }
-            }
-            .tableWrapperHeader35{
-                display: inline-table;
-                width: 100%;
-                height: 45%;
-                padding: 20px;
-                z-index: 1;
-                background-color: ${tokens.surfaceWhite};
-            }
-        }
-    }
-
-    .ListItem{
-        padding-left: 30px;
-        padding-bottom: 10px;
-        position:relative;
-        color:${tokens.textBody};
-        font-weight: ${tokens.fontWeightMedium};
-        list-style-type: none;
-        font-family:${tokens.fontSans};
-        font-size:${tokens.fontSize14};
-        &>span{
-            display:block;
-            font-weight:bold;
-            font-size:19px;
-        }
-
-        &:before{
-            content: '';
-            width: 20px;
-            height: 20px;
-            background-image: url(${Marker});
-            background-repeat: no-repeat;
-            position: absolute;
-            left:0;
-            top: 0;
-        }
-
-        &.LinkItem{
-            text-decoration:none;
-            color: ${tokens.brandBlueLink};
-            font-weight: ${tokens.fontWeightMedium};   
-            font-size: ${tokens.fontSize18};
-
-            &:before{
-                content: none;
-            }
-
-            &:hover{
-                text-decoration:underline;
-            }
-
-        }
-
-        &.footnote{
-            font-size:${tokens.fontSize14};
-            font-weight:${tokens.fontWeightMedium};
-
-            &:before{
-                content: none;
-            }
-        }
-    }
+    ${headerRowTextStyles}
     .HeaderListItemTable{
         display:inline-flex;
         padding-top: 10px; 
