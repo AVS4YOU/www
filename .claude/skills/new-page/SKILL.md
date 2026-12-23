@@ -76,7 +76,9 @@ and open those pages to check (`grep -rln "components/<name>" Client/src`).
 - **Block**: put its markup where the page builds the neighbouring blocks. Product pages are split:
   `avs-video-editor.aspx` and `avs-free-video-converter.aspx` render
   `src/containers/avs-video-*-common-content.js` for some locales and `*-other-content.js` for the
-  others; a block that must show in every locale goes into both (`dd329a58`). Texts in 12 locales
+  others; a block that must show in every locale goes into both (`dd329a58`). The header, the
+  download button and the technical specification of every program page are in
+  `src/components/product-page-blocks`: a change there reaches 12 pages. Texts in 12 locales
   next to the page's keys (`dwn_` keys for `downloads.aspx`), styles in the page's LESS file.
 - **A program on `downloads.aspx`** (`5efebac0`): an entry in `VIDEO_PRODUCTS`, `AUDIO_PRODUCTS` or
   `IMAGE_PRODUCTS` (id, name, installer file name, box picture `src/images/download/box-*.png`,

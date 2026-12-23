@@ -44,8 +44,9 @@ node .claude/skills/edit-text/scripts/locale-keys.js show dwn_image_software    
 `Client/static` that names the key. Then:
 
 - **The key is used on more than one page** (`"$69/00"` is the old price on `register.aspx`,
-  `register-ac.aspx` and `register-vc.aspx`): a change for all of them edits the value; a change
-  for one page needs a new key for that page and a change of that page's code
+  `register-ac.aspx` and `register-vc.aspx`, one component, `src/components/register-page`): a change
+  for all of them edits the value; a change for one page needs a new key for that page and a prop
+  of that component
   (`translations.md`, "Same English, different translation"). Ask which one is meant.
 - **`find` finds nothing**: the text is in the code. Search it: `grep -rn "old words" Client/src
   Client/static`. Common places: an English literal in a page's JSX (older pages, e.g.

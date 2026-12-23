@@ -78,8 +78,8 @@ not see a changed `common.json` until it is restarted.
   `MetaDescription` in the block "PAGE META TITLES AND DESCRIPTIONS" at the end of each locale file.
 - **Links between pages** use `src/components/link` (`import Link from "../components/link"`),
   which adds the locale prefix: write `to="/downloads.aspx"`, never `/de/...`.
-- **Styles.** Two systems: LESS files in `src/styles/` imported by the page (31 pages), and
-  styled-components inside components (and in 23 pages). New page styles go into the page's LESS
+- **Styles.** Two systems: LESS files in `src/styles/` imported by the page (28 pages), and
+  styled-components inside components (and in 18 pages). New page styles go into the page's LESS
   file, as the 2026 redesigns `downloads.aspx` and `advent-calendar.aspx` do; a component keeps
   the system it already uses. **Values come from the design tokens** in `src/styles/tokens.less`
   (129: colours, fonts, font sizes and weights, breakpoints, widths, radii, shadows, spacing), each
@@ -93,8 +93,8 @@ not see a changed `common.json` until it is restarted.
   block uses. `src/styles/tokens.js` is generated: after changing `tokens.less` run
   `node scripts/design-tokens.js` and commit both files.
 - **Images.** `import pic from "../images/<page>/pic.png"` and `<img src={pic} alt="..." />`
-  (about 700 imports), or `<ImageGQL imageName="pic.png" />` (`src/components/image-gql`, about
-  100 uses), which picks a resized copy from `src/images` **by file name alone**. Details:
+  (about 600 imports), or `<ImageGQL imageName="pic.png" />` (`src/components/image-gql`, about
+  60 uses), which picks a resized copy from `src/images` **by file name alone**. Details:
   `.claude/rules/images-and-static.md`.
 - **Navigation** is in `src/components/header/index.js` and `src/components/footer/index.js`;
   the other places a new page may need are in `.claude/rules/pages.md`.

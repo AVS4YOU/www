@@ -32,8 +32,8 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
 - **A name the code refers to must match the file exactly, case included**: `Hero.png` in the
   import and `hero.png` on disk works on Windows and fails on the Linux build server.
 - **Unique within `src/images` for anything used by `ImageGQL`**: it finds the picture by
-  `originalName`, the file name without the folder, and takes the first match. 46 file names
-  already occur twice (`header-image.png`, `video-editor.png`, ...); none of those is requested
+  `originalName`, the file name without the folder, and takes the first match. 37 file names
+  already occur in more than one folder (`video-editor.png`, ...); none of those is requested
   through `ImageGQL` today. Before adding a file for `ImageGQL`, check the name:
   `find Client/src/images -iname "<name>"`.
 
@@ -47,7 +47,7 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
 
 ## Size
 
-- `src/images` is 437 MB and `static` 140 MB; every file is uploaded to S3 on every deploy, and an
+- `src/images` is 433 MB and `static` 140 MB; every file is uploaded to S3 on every deploy, and an
   imported picture is downloaded by every visitor of the page. Compress before adding: a photo as
   JPG or WebP, a flat picture as PNG or SVG, and no wider than twice its largest display width.
 - Large downloads (ZIP, PDF, video over a few MB) go to `static/` only when they must be on the
