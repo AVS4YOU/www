@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import Slider from "react-slick";
 import styled from 'styled-components';
 import Text from '../text';
+import SliderButtons from "./slider-buttons";
 
 import backgroundImage from "../../images/avs-video-editor-final/cinema-slider/MaskGroup.png";
 import  img1  from "../../images/avs-video-editor-final/cinema-slider/Trim_black.svg";
@@ -222,51 +223,7 @@ const CinemaSliderStyle = styled.div`
 `;
 
 export class AVSCinemaSlider extends Component {  
-    state = {
-        slideIndex: 0,
-        updateCount: 0,
-        activeSlide: 0,
-      };   
-      
-      constructor(props){
-        super(props);
-        this.handleOnMouseOverTrim = this.handleOnMouseOverTrim.bind(this);
-        this.handleOnMouseOverCroup = this.handleOnMouseOverCroup.bind(this);
-        this.handleOnMouseOverJoin = this.handleOnMouseOverJoin.bind(this);
-        this.handleOnMouseOverSplit = this.handleOnMouseOverSplit.bind(this);
-        this.handleOnMouseOut = this.handleOnMouseOut.bind(this);
-        this.state = {
-            hoveringTrim: false,
-            hoveringCroup: false,
-            hoveringJoin: false,
-            hoveringSplit: false
-        };
-    }
-
-    handleOnMouseOverTrim(event){
-      event.preventDefault();
-      this.setState({hoveringTrim:true});
-    }
-    handleOnMouseOverCroup(event){
-      event.preventDefault();
-      this.setState({hoveringCroup:true});
-    }
-    handleOnMouseOverJoin(event){
-      event.preventDefault();
-      this.setState({hoveringJoin:true});
-    }
-    handleOnMouseOverSplit(event){
-      event.preventDefault();
-      this.setState({hoveringSplit:true});
-    }
-
-    handleOnMouseOut(event){
-        event.preventDefault();
-        this.setState({hoveringTrim:false});
-        this.setState({hoveringCroup:false});
-        this.setState({hoveringJoin:false});
-        this.setState({hoveringSplit:false});
-    }
+    state = {};
 
     render() {
 
@@ -394,47 +351,18 @@ export class AVSCinemaSlider extends Component {
             <Text align="center" className="headerDescriptionSlider" as="h5" color={tokens.textSlate} fontSize={16} >{this.props.headerDescriptionSlider}</Text>      
       </div>
     <div className="container">  
-       <div className="scrollLinksWrapper">
-          <div onMouseEnter={this.handleOnMouseOverTrim} onMouseLeave={this.handleOnMouseOut} className="scrollSlideTrim" aria-hidden="true">
-            {this.state.hoveringTrim || this.state.activeSlide === 0 ?
-              <div onClick={() => this.slider.slickGoTo(0)} style={{ backgroundImage: `url(${Actimg1})` }} className="scrollToButton" aria-hidden="true"> 
-              <Text color={tokens.orangeRed} align="center">{this.props.NameButtonTrim}</Text>
-              </div> 
-                : <div onClick={() => this.slider.slickGoTo(0)} style={{ backgroundImage: `url(${img1})`}} className="scrollToButton" aria-hidden="true"> 
-                  <Text color={tokens.textMuted} align="center">{this.props.NameButtonTrim}</Text> 
-                   </div>}
-          </div>
-
-          <div onMouseEnter={this.handleOnMouseOverCroup} onMouseLeave={this.handleOnMouseOut} className="scrollSlideCrop" aria-hidden="true">
-            {this.state.hoveringCroup || this.state.activeSlide === 1 ?
-              <div onClick={() => this.slider.slickGoTo(1)} style={{ backgroundImage: `url(${Actimg2})`}} className="scrollToButton" aria-hidden="true">
-              <Text color={tokens.orangeRed} align="center">{this.props.NameButtonCrop}</Text>
-              </div>   
-            : <div onClick={() => this.slider.slickGoTo(1)} style={{ backgroundImage: `url(${img2})`}} className="scrollToButton" aria-hidden="true">
-            <Text color={tokens.textMuted} align="center">{this.props.NameButtonCrop}</Text>
-            </div>}
-          </div>
-
-          <div onMouseEnter={this.handleOnMouseOverSplit} onMouseLeave={this.handleOnMouseOut} className="scrollSlideSplit" aria-hidden="true">
-            {this.state.hoveringSplit || this.state.activeSlide === 2 ?
-              <div onClick={() => this.slider.slickGoTo(2)} style={{ backgroundImage: `url(${Actimg3})`}} className="scrollToButton" aria-hidden="true">
-              <Text color={tokens.orangeRed} align="center">{this.props.NameButtonSplit}</Text>
-              </div>
-            :   <div onClick={() => this.slider.slickGoTo(2)} style={{ backgroundImage: `url(${img3})`}} className="scrollToButton" aria-hidden="true">
-                <Text color={tokens.textMuted} align="center">{this.props.NameButtonSplit}</Text>
-                </div>}
-            </div>    
-
-          <div onMouseEnter={this.handleOnMouseOverJoin} onMouseLeave={this.handleOnMouseOut} className="scrollSlideJoin" aria-hidden="true">
-            {this.state.hoveringJoin || this.state.activeSlide === 3 ?            
-              <div onClick={() => this.slider.slickGoTo(3)} style={{ backgroundImage: `url(${Actimg4})`}} className="scrollToButton" aria-hidden="true"> 
-              <Text color={tokens.orangeRed} align="center">{this.props.NameButtonJoin}</Text>
-              </div>
-            : <div onClick={() => this.slider.slickGoTo(3)} style={{ backgroundImage: `url(${img4})`}} className="scrollToButton" aria-hidden="true"> 
-              <Text color={tokens.textMuted} align="center">{this.props.NameButtonJoin}</Text>
-              </div>}
-          </div>    
-          </div>
+      <SliderButtons
+        buttons={[
+          { name: "Trim", icon: img1, activeIcon: Actimg1, text: this.props.NameButtonTrim },
+          { name: "Crop", icon: img2, activeIcon: Actimg2, text: this.props.NameButtonCrop },
+          { name: "Split", icon: img3, activeIcon: Actimg3, text: this.props.NameButtonSplit },
+          { name: "Join", icon: img4, activeIcon: Actimg4, text: this.props.NameButtonJoin },
+        ]}
+        activeSlide={this.state.activeSlide}
+        onSelect={(i) => this.slider.slickGoTo(i)}
+        color={tokens.textMuted}
+        activeColor={tokens.orangeRed}
+      />
       <Slider ref={slider => (this.slider = slider)} {...settings}>
           {imgSlides()}
         </Slider>      
