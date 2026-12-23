@@ -98,7 +98,7 @@ pool is recycled.
 | `SupportEmail` | Who receives the `support` letters | `Web.config` | `support@avs4you.com` |
 | `EmailPatternsBaseDir` | The folder with the e-mail templates | `Web.config` | `~/App_Data/Emails` |
 | `recaptcha.verify-url` | The address that checks the captcha | in neither file | Google's `siteverify` address |
-| `maxFileSize` | The largest uploaded file in bytes. ASP.NET itself refuses a request over 4 MB (`maxRequestLength`) | in neither file | 10485760 |
+| `maxFileSize` | The largest uploaded file in bytes. All the files of one upload together are limited by `maxRequestLength` of `httpRuntime` in `Web.config`: 16 MB | in neither file | 10485760 |
 | `UploadMaxAgeHours` | Uploaded files older than this many hours are deleted | in neither file | 24; at least 1 |
 
 Without `AppSettings.config` the service starts and `api/health` answers `ok`, but `api/email` answers

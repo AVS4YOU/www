@@ -217,7 +217,7 @@ reads.
 
    | Form | Where | The letter goes to |
    |---|---|---|
-   | Support, with a file under 4 MB attached | `https://teststatic.avs4you.com/support.aspx` | `SupportEmail` |
+   | Support, with a file of about 5 MB attached | `https://teststatic.avs4you.com/support.aspx` | `SupportEmail` |
    | Education | `https://teststatic.avs4you.com/education.aspx` | `SalesEmail` |
    | Partners (reseller) | `https://teststatic.avs4you.com/partners.aspx` | `SalesEmail` |
    | Coupon: shown on phones and tablets only, behind the "get $5 coupon code" button. Once sent, the browser does not show it again: use a private window | `https://teststatic.avs4you.com/`, on a phone or in the browser's device emulation | the address you type |
@@ -239,7 +239,7 @@ reads.
 | `Error recaptcha` for real visitors | `recaptcha.private-key` is missing or wrong, or `AppSettings.config` is not in the site folder. The log has a `reCAPTCHA` line |
 | `Error email sending` | The log has an `SMTP` line or a line of the letter, with the reason |
 | `api/health` answers 503 | No templates in `App_Data\Emails` |
-| Uploads fail | The account of the pool cannot write to `App_Data`, or the file is over 4 MB |
+| Uploads fail | The account of the pool cannot write to `App_Data`, or the files of one request are over 16 MB together (`maxRequestLength` in `Web.config`); a server whose IIS has a lower `maxAllowedContentLength` refuses them earlier, with the status 413 |
 
 ## Roll back
 
