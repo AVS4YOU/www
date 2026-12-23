@@ -65,7 +65,6 @@ render(){
         metaDescription={this.props.t("specialOfferMetaDescription")}
         metaKeywords=""
       >
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap" rel="stylesheet"></link>
         <div className="header-specail-offer">
             <LogoWrapper href="/">
               <GatsbyLink className="headerLogo" to="/" id="home_special-offer">

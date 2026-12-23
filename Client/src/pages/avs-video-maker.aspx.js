@@ -41,8 +41,6 @@ const AvsVideoMaker = (props) => {
             isTinyFooter
             headerIsDisabled={isActive}
         >
-            <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap"
-                  rel="stylesheet"></link>
             <GlobalStyles/>
             <HeroSection t={props.t}/>
             <AvsVideoMakerContainer>

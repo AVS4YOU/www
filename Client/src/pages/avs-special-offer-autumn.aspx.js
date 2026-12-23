@@ -17,8 +17,6 @@ class SpecialOffer extends React.PureComponent {
                 isTinyFooter
                 headerIsDisabled
             >
-                <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap"
-                      rel="stylesheet"></link>
                 <HeroSection />
                 <ProductsSection/>
                 <FeaturesSection/>

@@ -150,7 +150,6 @@ render(){
         metaDescription={this.props.t("specialOfferMetaDescription")}
         metaKeywords=""
       >
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap" rel="stylesheet"></link>
 
 <div className="headerSpecialOfferHalloween">
 <div className="web-halloween"></div>
