@@ -7,9 +7,7 @@ using System.Web;
 using System.Web.Configuration;
 using System.Web.Http;
 using System.Web.Http.Cors;
-using System.Web.Mvc;
 using avs4youAPI.Models;
-using HttpPostAttribute = System.Web.Http.HttpPostAttribute;
 
 namespace avs4youAPI.Controllers
 {
