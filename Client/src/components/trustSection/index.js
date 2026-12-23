@@ -3,7 +3,6 @@ import styled from "styled-components";
 import { Star} from "../../images/video-editing/icons";
 import users from '../../images/video-editing/users.png'
 import Text from "../text";
-import '../../screens//video-editing/fonts.css'
 import {TrustSectionCarousel} from "../trustSectionCarousel";
 import tokens from "../../styles/tokens";
 
