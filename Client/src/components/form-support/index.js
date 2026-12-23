@@ -1,35 +1,22 @@
 import React from 'react';
 import styled from "styled-components";
 import Text from '../text';
-import Input from '../input';
 import Link from '../link';
 import Button from '../button';
 import CloseIcon from '../../images/common/icons/close-popup.svg';
 import InfoPopupForm from '../info-popup-form';
-import ReCAPTCHA from "react-google-recaptcha";
-import iconNotice from '../../images/giveaway/notice.svg'
-
-import {RecaptchaKeys, AjaxUrls} from '../../../static/static-data';
+import { FormBase, messageFormStyles } from "../form-base";
+import {AjaxUrls} from '../../../static/static-data';
 import tokens from "../../styles/tokens";
 
 const StyledForm = styled.div`
-    box-shadow: ${tokens.shadowPanel};
-    padding: 40px;
+    ${messageFormStyles}
     background-color: ${tokens.surfaceWhite};
-    width: 100%;
-    box-sizing: border-box;
-    margin: auto;
-    margin-top: 30px;
-    display: block;
 
     .filesFormatWrapper{
         max-width:500px;
         margin-bottom: 24px;
         margin-top: 10px;
-    }
-
-    .recaptchaWrapper{
-        margin-bottom: 24px
     }
 
     .agreeTermsWrapper{
@@ -133,304 +120,53 @@ const StyledForm = styled.div`
             display:none;
         }
     }
-
-    .formHeader{
-        color:#161922;
-        font-size:${tokens.fontSize24};
-        padding-bottom: 25px;
-        font-weight:${tokens.fontWeightSemibold};
-    }
-
-    .notice{
-        display: grid;
-        grid-gap: 14px;
-        grid-template-columns: 12px 1fr;
-        align-items: center;
-        padding-left: 12px;
-        margin-top: -15px;
-        padding-bottom: 20px;
-    }
-
-    .inputsWrapper{
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        grid-gap: 20px;
-    }
-
-    .formInput{
-        width: 100%;  
-        margin: 0;
-        margin-bottom: 25px;
-
-        &.textArea .main-input{
-            max-width: 100%;
-            min-width: 100%;
-            height:160px;
-        }
-    }
-
-    .main-input{
-        border-color: ${tokens.borderControl};
-    }
-
-    .errorBlock{
-
-        &:before{
-            content: none;
-        }
-    }
-
-    @media (max-width: ${tokens.bpTabletS}) {
-        .inputsWrapper{
-            grid-template-columns: 1fr;
-            grid-gap:0;
-        }
-
-        .formHeader{
-            font-size:${tokens.fontSize18};
-        }
-    }
-
-    @media (max-width: ${tokens.bpPhone}) {
-        padding: 20px;
-
-        .formHeader{
-            text-align:center;
-        }
-    }
 `;
 
-/**
-* Enum for employee activation status.
-* @readonly
-*/
-const ErrorStatus = Object.freeze({
-    NoError: 0,
-    Empty: 1,
-    Incorrect: 2
-});
-
-class FormSupport extends React.Component {
+class FormSupport extends FormBase {
     constructor(props) {
-        super(props);
+        super(props, ["name", "email", "comment", "subscriptions"]);
 
-        this.state = {
-            name: { value: "", status: ErrorStatus.NoError, inputClassName: "" },
-            email: { value: "", status: ErrorStatus.NoError, inputClassName: "" },
-            comment: { value: "", status: ErrorStatus.NoError, inputClassName: "" },
-            subscriptions: { value: "", status: ErrorStatus.NoError, inputClassName: "" },
-            recaptchaValue: "",
-
-            file: {},
-            fileInputsId: ["file0"],
-            showAddFile: true,
-
-            formSended: false,
-            errorNotice: true,
-        };
-
-        this.recaptchaRef = React.createRef();
-
-        this.fileInputs = this.state.fileInputsId.map((id) => <input id={id} name={id} type="file" onChange={this.onChangeFileUpload} />);
-
-        this.nameErrorText = "";
-        this.emailErrorText = "";
-        this.commentErrorText = "";
-        this.subscriptionsErrorText = "";
-
-        this.regexpEmail = new RegExp('^(([^<>()[\\]\\\\.,;:\\s@\\"]+(\\.[^<>()[\\]\\\\.,;:\\s@\\"]+)*)|(\\".+\\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$', 'i')
-
+        this.state.file = {};
+        this.state.fileInputsId = ["file0"];
+        this.state.showAddFile = true;
     }
 
     request = () => {
+        if (!this.verifyData()) return;
 
-        if (this.verifyData()) {
+        const data = {
+            UserEmail: this.state.email.value,
+            UserName: this.state.name.value,
+            Comment: this.state.comment.value,
+            numOfSubs: this.state.subscriptions.value,
+            RecaptchaValue: this.state.recaptchaValue,
+            MailPatternName: "ru-support.html",
+            MailType: "support"
+        };
 
-            if(Object.keys(this.state.file).length !== 0) {
-                let formData = new FormData();
-                let fileNames = [];
+        if (Object.keys(this.state.file).length === 0) {
+            this.sendForm(data);
+            return;
+        }
 
-                for(let fileId in this.state.file){
+        let formData = new FormData();
+        let fileNames = [];
 
-                    let file = this.state.file[fileId];
+        for (let fileId in this.state.file) {
+            let file = this.state.file[fileId];
 
-                    if(!file.deleted){
-                        formData.append(file.name, file);
-                        fileNames.push(file.name);
-                    }
-                }
-
-                this.sendFile(formData).then(
-                    this.sendForm({
-                        UserEmail: this.state.email.value,
-                        UserName: this.state.name.value,
-                        Comment: this.state.comment.value,
-                        numOfSubs: this.state.subscriptions.value,
-                        RecaptchaValue: this.state.recaptchaValue,
-                        MailPatternName: "ru-support.html",
-                        MailType: "support",
-                        FileNames: fileNames
-                    })
-                ).catch(
-                    console.log()
-                );
-            } else {
-                this.sendForm({
-                    UserEmail: this.state.email.value,
-                    UserName: this.state.name.value,
-                    Comment: this.state.comment.value,
-                    numOfSubs: this.state.subscriptions.value,
-                    RecaptchaValue: this.state.recaptchaValue,
-                    MailPatternName: "ru-support.html",
-                    MailType: "support"
-                })
+            if (!file.deleted) {
+                formData.append(file.name, file);
+                fileNames.push(file.name);
             }
-
-        } else {
         }
-    };
 
-    isEmpty = (value) => {
-        return !value || !value.length;
-    }
-
-    isEmailInvalid = (value) => {
-        return !value.match(this.regexpEmail)
-    }
-
-    validate = (inputName, value) => {
-        switch (inputName) {
-            case "checkbox":
-                return value ? ErrorStatus.NoError : ErrorStatus.Empty;
-            case "name":
-                return this.isEmpty(value) ? ErrorStatus.Empty : ErrorStatus.NoError;
-            case "email":
-                if (this.isEmpty(value))
-                    return ErrorStatus.Empty;
-                else if (this.isEmailInvalid(value))
-                    return ErrorStatus.Incorrect;
-                else
-                    return ErrorStatus.NoError;
-            default:
-                return ErrorStatus.NoError;
-        }
-    }
-
-    verifyData = () => {
-
-        const nameStatus = this.validate("name", this.state.name.value);
-        this.setError("name", nameStatus);
-        this.updateInputClassName("name", nameStatus);
-        this.updateErrorText("name", nameStatus);
-
-        const emailStatus = this.validate("email", this.state.email.value);
-        this.setError("email", emailStatus);
-        this.updateInputClassName("email", emailStatus);
-        this.updateErrorText("email", emailStatus);
-
-        let formValid = nameStatus === ErrorStatus.NoError &&
-            emailStatus === ErrorStatus.NoError && this.state.recaptchaValue.length > 0;
-
-        return formValid;
-    }
-
-    updateInputClassName = (inputName, status) => {
-        if (status === ErrorStatus.Empty) {
-            this.setFocusInput(inputName, "error");
-
-        } else if (status === ErrorStatus.Incorrect) {
-            this.setFocusInput(inputName, "focus error");
-
-        } else if (this.state[inputName].value) {
-            this.setFocusInput(inputName, "focus");
-
-        } else {
-            this.setFocusInput(inputName, "");
-
-        }
-    }
-
-    updateErrorText = (inputName, status) => {
-
-        switch (status) {
-            case ErrorStatus.Empty:
-                this.setErrorText(inputName, "is empty");
-                break
-            case ErrorStatus.Incorrect:
-                this.setErrorText(inputName, "is incorrect");
-                break
-            default:
-                break
-        }
-    }
-
-    setInputData = (inputName, value) => {
-        const field = this.state[inputName];
-
-        if (!field) throw new Error("Unknown name");
-
-        this.setState(
-            {
-                [inputName]: { ...field, value: value }
-            }
+        this.sendFile(formData).then(
+            this.sendForm({ ...data, FileNames: fileNames })
+        ).catch(
+            console.log()
         );
-    }
-
-    setError = (inputName, newStatus) => {
-        const field = this.state[inputName];
-
-        if (!field) throw new Error("Unknown name");
-
-        if (field.status !== newStatus) {
-            this.setState(
-                {
-                    [inputName]: { ...field, status: newStatus }
-                }
-            )
-        }
-    }
-
-    setFocusInput = (inputName, className) => {
-        const field = this.state[inputName];
-
-        if (!field) throw new Error("Unknown name");
-
-        this.setState({
-            [inputName]: { ...field, inputClassName: className }
-        })
-    }
-
-    setErrorText = (inputName, error) => {
-        switch (inputName) {
-            case "name":
-                this.nameErrorText = `name ${error}`;
-                break
-            case "email":
-                this.emailErrorText = `email ${error}`
-                break
-            case "comment":
-                this.commentErrorText = `comment ${error}`
-                break
-            case "subscriptions":
-                this.subscriptionsErrorText = `comment ${error}`
-                break
-            default:
-                break
-        }
-    }
-
-    onChangeInput = (e) => {
-        this.setInputData(e.target.name, e.target.value);
-    }
-
-    OnChangeRecaptcha = () => {
-        this.setState({
-            recaptchaValue: this.recaptchaRef.current.getValue()
-        })
-        this.setState({
-            errorNotice: true
-        }) 
-    }
+    };
 
     onChangeFileUpload = (e) => {
 
@@ -442,29 +178,6 @@ class FormSupport extends React.Component {
             file: { ...field, [inputId]: file }
         });
     }
-
-    onBlurInput = (e) => {
-        let status = ErrorStatus.NoError;
-
-        if (e.target.name === "email" && e.target.value && this.isEmailInvalid(e.target.value)){
-            status = ErrorStatus.Incorrect;
-        }
-
-        this.setError(e.target.name, status);
-        this.updateInputClassName(e.target.name, status);
-        this.updateErrorText(e.target.name, status);
-    }
-
-    onFocusInput = (e) => {
-        this.setError(e.target.name, ErrorStatus.NoError);
-        this.setFocusInput(e.target.name, "focus")
-    };
-
-    onKeyPress = (event) => {
-        if (event.key === "Enter") {
-            this.request();
-        }
-    };
 
     onClickRemove = (e) => {
 
@@ -493,23 +206,6 @@ class FormSupport extends React.Component {
         }
     };
 
-    showNotice = () => {
-        if (this.state.recaptchaValue.length > 0) {
-            this.setState({
-                errorNotice: true
-            })            
-        } else {
-            this.setState({
-                errorNotice: false
-            })            
-        }
-    }
-
-    onClick = () => {
-        this.request();
-        this.showNotice();
-    };
-
     sendFile = async (formData) => {
         let url = AjaxUrls.domain + "api/file";
 
@@ -532,35 +228,6 @@ class FormSupport extends React.Component {
         }
     };
 
-    sendForm = async (data) => {
-
-        let url = AjaxUrls.domain + "api/email";
-
-        try {
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json;charset=utf-8'
-                },
-                body: JSON.stringify(data),
-            });
-
-            let responseTest = await response.text();
-
-            if (responseTest.indexOf("Error") > -1) {
-                console.log(responseTest)
-            } else {
-                this.setState({
-                    formSended: true
-                })
-                console.log("Email sended")
-            }
-
-        } catch (error) {
-            console.log(error)
-        }
-    }
-
     render() {
         return (
             <StyledForm>
@@ -574,79 +241,11 @@ class FormSupport extends React.Component {
                             Write a message
                         </Text>
                         <div className="inputsWrapper">
-                            <Input
-                                tabIndex="0"
-
-                                inputName="name"
-                                inputLabel="Name"
-
-                                value={this.state.name.value}
-                                inputClassName={this.state.name.inputClassName}
-                                errorText={this.nameErrorText}
-                                onKeyPress={this.onKeyPress}
-                                onChange={this.onChangeInput}
-                                onBlur={this.onBlurInput}
-                                onFocus={this.onFocusInput}
-
-                                className="formInput"
-                                required={true}
-
-                            />
-                            <Input
-                                tabIndex="0"
-
-                                inputName="email"
-                                inputLabel="Email address"
-
-                                value={this.state.email.value}
-                                inputClassName={this.state.email.inputClassName}
-                                errorText={this.emailErrorText}
-                                onKeyPress={this.onKeyPress}
-                                onChange={this.onChangeInput}
-                                onBlur={this.onBlurInput}
-                                onFocus={this.onFocusInput}
-
-                                className="formInput"
-                                required={true}
-                            />
-
-                            <Input
-                                tabIndex="0"
-
-                                inputName="subscriptions"
-                                inputLabel="Number of subscriptions"
-
-                                value={this.state.subscriptions.value}
-                                inputClassName={this.state.subscriptions.inputClassName}
-                                errorText={this.subscriptionsErrorText}
-                                onKeyPress={this.onKeyPress}
-                                onChange={this.onChangeInput}
-                                onBlur={this.onBlurInput}
-                                onFocus={this.onFocusInput}
-
-                                className="formInput"
-                            />
-
+                            {this.renderInput("name", { inputLabel: "Name", required: true })}
+                            {this.renderInput("email", { inputLabel: "Email address", required: true })}
+                            {this.renderInput("subscriptions", { inputLabel: "Number of subscriptions" })}
                         </div>
-                        <Input
-                            as="textarea"
-                            tabIndex="0"
-
-                            inputName="comment"
-                            inputLabel=""
-                            placeholder="Give us a brief description of your specific needs"
-
-                            value={this.state.comment.value}
-                            inputClassName={this.state.comment.inputClassName}
-                            errorText={this.commentErrorText}
-                            onKeyPress={this.onKeyPress}
-                            onChange={this.onChangeInput}
-                            onBlur={this.onBlurInput}
-                            onFocus={this.onFocusInput}
-
-                            className="formInput textArea"
-                        />
-
+                        {this.renderInput("comment", { as: "textarea", inputLabel: "", placeholder: "Give us a brief description of your specific needs", className: "formInput textArea" })}
                         {this.state.fileInputsId.map((id) =>
                             <div key={"attachFileWrapper" + id}
                                 className={[
@@ -671,17 +270,7 @@ class FormSupport extends React.Component {
                                 Other file types have to be packed using a zip-archiver to be accepted. Max file size 5 Mb.
                             </Text>
                         </div>
-                        <div className="recaptchaWrapper">
-                            <ReCAPTCHA
-                                ref={this.recaptchaRef}
-                                onChange={this.OnChangeRecaptcha}
-                                sitekey={RecaptchaKeys.public}
-                            />
-                        </div>
-                        {this.state.errorNotice ? null :
-                        <div className="errorBlock notice"><img width="15px" src={iconNotice}/><Text fontSize={13} fontWeight={500}>reCAPTCHA is required</Text>
-                        </div> 
-                        }
+                        {this.renderRecaptcha()}
                         <Button
                             tabIndex="0"
                             className="getCouponButton"
