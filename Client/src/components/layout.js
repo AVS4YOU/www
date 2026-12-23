@@ -10,6 +10,7 @@ import {PageContext} from '../context/page-context';
 import {Helmet} from "react-helmet";
 import {withPrefix} from "gatsby";
 import Cookies from 'universal-cookie';
+import PageHead from "./page-head";
 import CookieMessage from "../components/cookie-message";
 import {getCookieConsentValue} from "react-cookie-consent";
 import CustomLink from '../components/link';
@@ -21,13 +22,11 @@ import {XClose} from "../images/icons/xClose";
 import { Trans } from 'react-i18next';
 import AdventBannerGift from "../images/advent-calendar/2026/days/day-1.svg";
 import AdventBannerSanta from "../images/advent-calendar/2026/days/day-24.svg";
-import { getPageUrl } from "../page-url";
 import tokens from "../styles/tokens";
 import {
     SHOW_ADVENT_BANNER,
     SHOW_BLACK_FRIDAY,
     SHOW_HALLOWEEN_SIDE_BANNER,
-    GOOGLE_FONTS_URL,
     halloweenBannerLinks,
 } from "./promo-banners/campaigns";
 
@@ -688,36 +687,18 @@ class Layout extends React.PureComponent {
         }
     }
 
-    // Address of this page in a locale: the same one for the canonical link and the hreflang links
-    getPageUrl(locale) {
-        return getPageUrl(this.props.pageContext.siteUrl, locale, this.props.pageContext.originalPath);
-    }
-
     render() {
         const BlackFriday = this.state.BlackFriday;
         return (
             <PageContext.Provider value={this.props.pageContext}>
+                <PageHead
+                    title={this.props.title}
+                    metaDescription={this.props.metaDescription}
+                    metaKeywords={this.props.metaKeywords}
+                    pageContext={this.props.pageContext}
+                />
                 <Helmet>
-                    <title>{this.props.title}</title>
-                    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"></meta>
-                    <meta httpEquiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
-                    <meta httpEquiv="Pragma" content="no-cache" />
-                    <meta httpEquiv="Expires" content="0" />
-                    {this.props.metaDescription && <meta name="description" content={this.props.metaDescription}/>}
-                    {this.props.metaKeywords && <meta name="keywords" content={this.props.metaKeywords}/>}
-                    {this.props.pageContext.originalPath}
-                    <link rel="canonical" href={this.getPageUrl(this.props.pageContext.locale)}></link>
-                    <link rel="preconnect" href="https://fonts.googleapis.com"></link>
-                    <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin></link>
-
-                    {GOOGLE_FONTS_URL && <link rel="preload" as="style" href={GOOGLE_FONTS_URL}></link>}
-                    {GOOGLE_FONTS_URL && <link href={GOOGLE_FONTS_URL} rel="stylesheet" media="all" onLoad="this.media='all'"></link>}
                     <script src="https://secure.avangate.com/content/check_affiliate_v2.js"></script>
-                    {this.props.pageContext.availableLocales.map(({ value, hreflang }) => (
-                        <link rel="alternate" key={hreflang} href={this.getPageUrl(value)} hrefLang={hreflang}></link>
-                    ))}
-                    <link rel="alternate" href={this.getPageUrl("en")} hrefLang="x-default"></link>
-
                     <script>
                         {`window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
