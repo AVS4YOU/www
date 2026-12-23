@@ -243,7 +243,7 @@ render(){
             background-color: ${tokens.brandOrange};
             border: 1px solid ${tokens.brandOrange};
             padding: 20px 25px;
-            border-radius: 5px;
+            border-radius: ${tokens.radiusMd};
             color:${tokens.textOnDark};
             max-width: 315px;
             margin-top: 15px;
@@ -260,7 +260,7 @@ render(){
           .One-Year{
             max-width: 315px;
             padding: 20px 25px;
-            border-radius: 5px;
+            border-radius: ${tokens.radiusMd};
             background-color:#32393d;
             border: 1px solid ${tokens.brandOrange};
             margin-top: 10px;
@@ -299,7 +299,7 @@ render(){
               background-color: ${tokens.brandOrange};
               border: 1px solid ${tokens.brandOrange};
               padding: 20px 25px;
-              border-radius: 5px;
+              border-radius: ${tokens.radiusMd};
               color:${tokens.textOnDark};
               margin-top: 15px;
               text-transform: none;
@@ -314,7 +314,7 @@ render(){
             
             .One-Year{
               padding: 20px 25px;
-              border-radius: 5px;
+              border-radius: ${tokens.radiusMd};
               background-color:#32393d;
               border: 1px solid ${tokens.brandOrange};
               margin-top: 10px;

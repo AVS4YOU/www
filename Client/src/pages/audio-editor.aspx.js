@@ -109,7 +109,7 @@ const StyledAudio = styled.div`
   padding-top: 120px;
   padding-bottom: 80px;
   margin: 0 auto;
-  max-width: 1180px;
+  max-width: ${tokens.containerContent};
   height: 480px;
   #workFormatsItemId{
     flex-direction: column;

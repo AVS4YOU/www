@@ -210,7 +210,7 @@ const HerSectionGradient = styled.span`
 
 const HeroSectionButton = styled.a`
   padding: 24px;
-  border-radius: 3px;
+  border-radius: ${tokens.radiusSm};
   background: ${tokens.brandBlueAccent};
   font-size: ${tokens.fontSize24};
   font-style: normal;

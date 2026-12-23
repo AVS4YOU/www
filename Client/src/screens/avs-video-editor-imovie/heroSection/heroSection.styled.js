@@ -114,7 +114,7 @@ export const HeroSectionDesc = styled.p`
 export const HeroSectionLink = styled.a`
     color: inherit;
     padding: 16px 45px;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background: var(--Orange, ${tokens.brandOrange});
     max-width: 456px;
 

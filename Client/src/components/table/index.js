@@ -11,7 +11,7 @@ table {
 	width: 907px; 
   border-collapse: collapse; 
   margin:50px auto;
-  box-shadow: 0 5px 7px rgba(0, 0, 0, .2);
+  box-shadow: ${tokens.shadowTable};
 	}
   
 tr { 
@@ -93,12 +93,12 @@ td, th {
     text-align: left;
     padding-left: 5%;
     font-weight: 0;  
-    border-radius: 0px 5px 5px 0px;
+    border-radius: 0px ${tokens.radiusMd} ${tokens.radiusMd} 0px;
   }
   tr:first-child .tableId{
     text-align: center; 
     font-weight: ${tokens.fontWeightMedium};
-    border-radius: 5px 0px 0px 5px;
+    border-radius: ${tokens.radiusMd} 0px 0px ${tokens.radiusMd};
   }
   tr:first-child .hDataTitle{
     text-align: left;

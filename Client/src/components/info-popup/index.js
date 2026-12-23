@@ -24,7 +24,7 @@ const StyledPopupWrapper = styled.div`
     .infoPopup{
         background-image: url(${newsLetter});
         background-position: 50% 35px;
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         position: fixed;
         background-repeat: no-repeat;
         background-color: ${tokens.surfaceWhite};

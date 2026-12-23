@@ -14,7 +14,7 @@ const backgroundColor = {
 const backgroundStylesButton = css`
     background-color: ${props => backgroundColor[props.backgroundColor] || backgroundColor.blue};
     ${props => props.padding && "padding:" + props.padding};
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     text-decoration: none;
     ${(props) => props.border && "border:" + props.border};
     &:hover{

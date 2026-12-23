@@ -51,7 +51,7 @@ import tokens from "../../styles/tokens";
 
 
 const SliderStyle = styled.div`
-max-width: 1180px;
+max-width: ${tokens.containerContent};
 max-height: 100%;
 margin: 0 auto;
 
@@ -163,7 +163,7 @@ margin: 0 auto;
     background-size: 36px;
     border: 1px solid rgba(50, 57, 62, 0.15);
     box-sizing: border-box;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background-position: 50% 15px;
     p{
       font-size: ${tokens.fontSize11};

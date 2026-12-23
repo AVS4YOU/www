@@ -48,7 +48,7 @@
             padding: 40px 0;
             background-color: @surface-white;
             box-shadow: 3px 3px 24px #e3e3e3;
-            border-radius: 10px;
+            border-radius: @radius-10;
             min-width: 440px;
             
             &.unlimited-block{
@@ -58,7 +58,7 @@
                 .unlimited-block-content{
                     border: 1px solid @orange-deep;
                     border-top: none;
-                    border-radius: 10px;
+                    border-radius: @radius-10;
                     border-top-left-radius: 0;
                     border-top-right-radius: 0;
                     padding-top: 42px;
@@ -69,8 +69,8 @@
                 .popular-banner{
                     background-color: @orange-deep;
                     padding: 10px;
-                    border-top-left-radius: 10px;
-                    border-top-right-radius: 10px;
+                    border-top-left-radius: @radius-10;
+                    border-top-right-radius: @radius-10;
                     
                     p{
                         font-size: @font-size-16;
@@ -116,7 +116,7 @@
             display: block;
             max-width: 274px;
             padding: 16px 0px;
-            border-radius: 10px;
+            border-radius: @radius-10;
 
             .prev-price-text{
                 font-size: @font-size-16;
@@ -210,14 +210,14 @@
         border-radius: 0;
         border-bottom: 1px solid #E4E4E4;
         &:first-child{
-            border-top-left-radius: 5px;
-            border-top-right-radius: 5px;
+            border-top-left-radius: @radius-md;
+            border-top-right-radius: @radius-md;
         }
         &:last-child{
             margin-bottom:0px;
             border:none;
-            border-bottom-left-radius: 5px;
-            border-bottom-right-radius: 5px;
+            border-bottom-left-radius: @radius-md;
+            border-bottom-right-radius: @radius-md;
         }
     }
     .questions-block{

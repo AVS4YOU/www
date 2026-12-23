@@ -70,7 +70,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
         background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 
@@ -87,7 +87,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
     width: 38px;
     height: 38px;
     box-shadow: 0px 3px 8px 0px rgba(34,60,80,0.2);
-    border-radius: 50%;
+    border-radius: ${tokens.radiusRound};
 
     &.slick-disabled {
       box-shadow: none;
@@ -178,7 +178,7 @@ export const PowerSectionLargeCarouselItemImg = styled.img`
 `
 
 export const PowerSectionLink = styled.a`
-  border-radius: 3px;
+  border-radius: ${tokens.radiusSm};
   background: ${tokens.brandBlueAccent};
   padding: 16px 32px;
   color: ${tokens.textOnDark};

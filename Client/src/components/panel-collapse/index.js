@@ -9,8 +9,8 @@ const StyledPanelCollapse = styled.div`
 
     width:100%;
     background-color:${tokens.surfaceWhite};
-    box-shadow: 3px 3px 24px #9A9A9A29;
-    border-radius: 5px;
+    box-shadow: ${tokens.shadowPanel};
+    border-radius: ${tokens.radiusMd};
     position:relative;
 
     &:hover{

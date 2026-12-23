@@ -7,7 +7,7 @@ export const StepsSectionStyled = styled.section`
   background-size: cover;
   background-position: center;
   padding: 112px 122px 53px 90px;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   
   display: flex;
   flex-direction: column;
@@ -29,7 +29,7 @@ export const StepsSectionStyled = styled.section`
   }
 
   @media screen and (max-width: ${tokens.bpPhoneL}) {
-    border-radius: 20px;
+    border-radius: ${tokens.radius20};
   }
 `
 
@@ -219,7 +219,7 @@ export const StepsSectionStepsItemIndex = styled.span`
   line-height: normal;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: ${tokens.radiusRound};
   background-color: #5F6060;
   align-items: center;
   justify-content: center;
@@ -363,7 +363,7 @@ export const StepsSectionStepsItemCardImg = styled.video`
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: ${tokens.radius20};
   flex-grow: 1;
 `
 

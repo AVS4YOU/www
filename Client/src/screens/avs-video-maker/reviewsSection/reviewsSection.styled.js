@@ -3,7 +3,7 @@ import tokens from "../../../styles/tokens";
 
 export const ReviewsSectionStyled = styled.section`
   padding: 122px 134px 116px 136px;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   background: ${tokens.surfaceHeader};
   
   display: flex;
@@ -16,7 +16,7 @@ export const ReviewsSectionStyled = styled.section`
   }
   
   @media screen and (max-width: ${tokens.bpPhoneL}) {
-    border-radius: 20px;
+    border-radius: ${tokens.radius20};
   }
   
   @media screen and (max-width: ${tokens.bp500}) {
@@ -96,7 +96,7 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     width: 93%;
     height: 230px;
     margin: 0 auto;
-    border-radius: 20px;
+    border-radius: ${tokens.radius20};
     border: 1px solid var(--text-grey-xs, ${tokens.greyLight});
     background: var(--bg-white, ${tokens.surfaceWhite});
     overflow: hidden;

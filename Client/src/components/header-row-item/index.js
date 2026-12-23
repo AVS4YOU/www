@@ -220,7 +220,7 @@ const RowContent = styled.div`
             &.mobileSended{
                 background-color: ${tokens.surfaceWhite};
                 color: ${tokens.textInk};
-                border-radius: 5px;
+                border-radius: ${tokens.radiusMd};
                 border: 1px solid #333;
                 p{
                     color: ${tokens.textInk};

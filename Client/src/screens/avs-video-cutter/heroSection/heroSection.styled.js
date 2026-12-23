@@ -78,7 +78,7 @@ export const HeroSectionContent = styled.div`
 
   .main-link {
     padding: 24px 148px;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background: var(--Orange, ${tokens.brandOrange});
     width: max-content;
 

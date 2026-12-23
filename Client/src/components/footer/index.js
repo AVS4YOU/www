@@ -13,7 +13,7 @@ import tokens from "../../styles/tokens";
 const FooterGridContainer = styled.div`
     display: table;
     width: 100%;
-    max-width: 1210px;
+    max-width: ${tokens.containerFooter};
     margin: auto;
     padding: 0px 15px;
     box-sizing: border-box;

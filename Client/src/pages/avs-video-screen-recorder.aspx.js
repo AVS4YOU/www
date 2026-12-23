@@ -28,7 +28,7 @@ import tokens from "../styles/tokens";
 
 const HeaderMain = styled.div`
 .headerAVSVScrRec{
-  max-width:1180px;
+  max-width:${tokens.containerContent};
   margin: 0 auto;
     padding-top: 45px;
     padding-bottom: 125px;
@@ -331,7 +331,7 @@ const CardInfo = styled.div`
         max-width: 472px;
         border: 1px solid rgba(50, 57, 62, 0.15);
         box-sizing: border-box;
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         padding: 30px;
         
         &:nth-child(1):before{
@@ -438,7 +438,7 @@ const CardInfoFooter = styled.div`
   }
 }
 .body-reseller{
-  max-width: 1180px;
+  max-width: ${tokens.containerContent};
   width: 100%;
   margin: auto;
   box-sizing: border-box;

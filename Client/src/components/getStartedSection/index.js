@@ -48,7 +48,7 @@ const GetStartedSectionStyled = styled.div`
 
 const GetStartedSectionButton = styled.a`
   padding: 16px 32px;
-  border-radius: 3px;
+  border-radius: ${tokens.radiusSm};
   background: ${tokens.surfaceWhite};
   color: ${tokens.textMuted};
   font-size: ${tokens.fontSize18};

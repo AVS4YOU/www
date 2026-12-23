@@ -13,7 +13,7 @@ export const PowerSectionStyled = styled.section`
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   overflow: hidden;
   
   * {
@@ -25,7 +25,7 @@ export const PowerSectionStyled = styled.section`
   }
   
   @media screen and (max-width: ${tokens.bpPhoneL}) {
-    border-radius: 20px;
+    border-radius: ${tokens.radius20};
   }
 
   @media screen and (max-width: ${tokens.bp400}) {
@@ -106,7 +106,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
         background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 
@@ -119,7 +119,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
     width: 38px;
     height: 38px;
     box-shadow: 0px 3px 8px 0px rgba(34, 60, 80, 0.2);
-    border-radius: 50%;
+    border-radius: ${tokens.radiusRound};
     position: static;
     transform: none;
 
@@ -227,12 +227,12 @@ export const PowerSectionLargeCarouselItem = styled.div`
 export const PowerSectionLargeCarouselItemImg = styled.img`
   width: 100%;
   object-fit: cover;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   overflow: hidden;
   height: 488px;
   
   @media screen and (max-width: ${tokens.bp800}) {
     height: 312px;
-    border-radius: 20px;
+    border-radius: ${tokens.radius20};
   }
 `

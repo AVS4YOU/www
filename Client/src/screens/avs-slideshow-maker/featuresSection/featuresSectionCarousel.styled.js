@@ -23,7 +23,7 @@ export const FeaturesSectionLgCarouselWrapper = styled.div`
   .slick-arrow {
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: ${tokens.radiusRound};
     z-index: 10;
     
     bottom: -30px;
@@ -181,7 +181,7 @@ export const FeaturesSectionSmCarouselWrapper = styled.div`
         background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 

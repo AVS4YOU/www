@@ -53,7 +53,7 @@ const StyledForm = styled.div`
         padding: 15px;
         background-color:${tokens.surfaceWhite};
         background-position: 12px 50%;
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         max-width: 100%;
         border: none;
         padding: 0px 15px 0px 37px;

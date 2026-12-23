@@ -27,7 +27,7 @@ export const UsageSectionContainer = styled.div`
   .download-link {
     text-decoration: none;
     padding: 16px 32px;
-    border-radius: 3px;
+    border-radius: ${tokens.radiusSm};
     background: var(--Blue, ${tokens.brandBlueAccent});
 
     color: ${tokens.textOnDark};

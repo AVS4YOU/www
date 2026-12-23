@@ -21,9 +21,9 @@ const GetItNowLink = styled.a`
   text-align: center;
 
   background: ${tokens.orangeDeep};
-  border-radius: 5px;
-  -moz-border-radius: 5px;
-  -webkit-border-radius: 5px;
+  border-radius: ${tokens.radiusMd};
+  -moz-border-radius: ${tokens.radiusMd};
+  -webkit-border-radius: ${tokens.radiusMd};
   cursor: pointer;
   padding: 15px 0;
   display: block;

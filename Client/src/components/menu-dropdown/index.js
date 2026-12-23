@@ -26,7 +26,7 @@ const mobileStyles = css`
 const StyledMenuDropdown = styled.div`
     background-color: ${tokens.surfaceWhite};
     box-sizing: border-box;
-    box-shadow: 0px 3px 12px #00000029;
+    box-shadow: ${tokens.shadowDropdown};
     width: max-content;
     opacity: ${props => props.visibly ? 1 : 0 };
     visibility: ${props => props.visibly ? "visible" : "hidden" };

@@ -58,7 +58,7 @@ const StyledTable = styled.div`
     }
 
     .mainButton {
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         background: radial-gradient(65.92% 91.38% at 50% 50%, #A45AFF 0%, #943FFE 20.83%, #8D3DF0 57.29%, #542D85 93.23%);
         background-color: #943FFE;
         padding: 20px 25px !important;
@@ -77,7 +77,7 @@ const StyledTable = styled.div`
         }
 
         &:hover {
-          border-radius: 5px;
+          border-radius: ${tokens.radiusMd};
           background: #943FFE;
           transition: background 2s;
       }
@@ -112,11 +112,11 @@ padding: 5px 0;
     padding: 0px;
     max-width: 242px;
     text-align: center;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background: var(--Halloween, radial-gradient(63.83% 93.1% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%));
 
     &:hover {
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         background: radial-gradient(94.56% 137.93% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%);
     }
 `;

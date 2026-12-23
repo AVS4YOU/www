@@ -116,7 +116,7 @@ export const GuideSectionStepsItemBox = styled.div`
   font-style: normal;
   font-weight: 800;
   line-height: normal;
-  border-radius: 50%;
+  border-radius: ${tokens.radiusRound};
   cursor: pointer;
 
   display: flex;

@@ -16,7 +16,7 @@ const collage = keyframes`
 export const HeroSectionStyled = styled.section`
   padding: 64px 131px 0 131px;
   background-color: ${tokens.surfaceHeader};
-  border-radius: 0 0 50px 50px;
+  border-radius: 0 0 ${tokens.radius50} ${tokens.radius50};
   
   @media screen and (max-width: 1650px) {
     padding: 64px 0 0 0;
@@ -53,7 +53,7 @@ export const HeroSectionLinkWrapper = styled.span`
 export const HeroSectionContainer = styled.div`
   max-width: 1658px;
   margin: 0 auto;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   overflow: hidden;
   position: relative;
 
@@ -67,7 +67,7 @@ export const HeroSectionContainer = styled.div`
   }
   
   @media screen and (max-width: ${tokens.bp800}) {
-    border-radius: 50px 50px 0 0;
+    border-radius: ${tokens.radius50} ${tokens.radius50} 0 0;
   }
   
   @media screen and (max-width: ${tokens.bpTabletS}) {
@@ -147,7 +147,7 @@ export const HeroSectionContentLink = styled.span`
     width: max-content;
     gap: 4px;
     padding: 16px 72px;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     border: 1px solid #B25831;
     color: ${tokens.textOnDark};
     background: #DE6A31;

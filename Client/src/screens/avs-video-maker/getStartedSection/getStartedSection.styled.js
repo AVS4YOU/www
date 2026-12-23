@@ -56,7 +56,7 @@ export const GetStartedSectionLink = styled.span`
   a {
     display: block;
     text-decoration: none;
-    border-radius: 3px;
+    border-radius: ${tokens.radiusSm};
     background: var(--bg-white, ${tokens.surfaceWhite});
     color: var(--text-grey-s, ${tokens.textMuted});
     font-size: ${tokens.fontSize18};

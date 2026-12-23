@@ -191,7 +191,7 @@ const MainPageWrapper = styled.div`
   .headerContentWrapper{
     padding-top: 260px;
     padding-bottom: 320px;
-    max-width: 750px;
+    max-width: ${tokens.containerHeroCopy};
   }
 
   .headerBackground{

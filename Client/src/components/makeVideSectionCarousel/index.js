@@ -195,7 +195,7 @@ const CarouselPageStyled = styled.a`
   text-decoration: none;
   color: ${tokens.textBlack};
   min-height: 98px;
-  border-radius: 5px;
+  border-radius: ${tokens.radiusMd};
   margin: 0 14px;
   cursor: pointer;
 

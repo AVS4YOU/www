@@ -69,7 +69,7 @@ const StyledHeaderDownloadButtons = styled.div`
                 width: 12px;
                 height: 12px;
                 border: 1px solid ${tokens.borderControl};
-                border-radius: 1px;
+                border-radius: ${tokens.radiusXs};
                 opacity: 1;
                 z-index: 1;
                 position: absolute;

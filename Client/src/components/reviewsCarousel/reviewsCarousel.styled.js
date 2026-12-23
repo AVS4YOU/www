@@ -45,7 +45,7 @@ export const ReviewsCarouselBox = styled.div`
         background: ${tokens.controlDot};
         height: 12px;
         width: 12px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 

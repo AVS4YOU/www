@@ -88,7 +88,7 @@ export const SpecsSectionCarouselWrapper = styled.div`
         background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 

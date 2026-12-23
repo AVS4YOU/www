@@ -16,9 +16,9 @@ const StyledInputWrapper = styled.div`
         display: block;
         position:relative;
         width: 100%;
-        border-radius: 5px;
-        border-top-right-radius: 5px;
-        border-bottom-right-radius: 5px;
+        border-radius: ${tokens.radiusMd};
+        border-top-right-radius: ${tokens.radiusMd};
+        border-bottom-right-radius: ${tokens.radiusMd};
         font-size: ${tokens.fontSize14};
         padding: 12px 16px;
         font-weight: ${tokens.fontWeightMedium};

@@ -26,7 +26,7 @@ export const MakeYourVideoSectionLgCarouselWrapper = styled.div`
   .slick-arrow {
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: ${tokens.radiusRound};
     z-index: 10;
     
     bottom: -30px;
@@ -204,7 +204,7 @@ export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
         background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 
@@ -254,7 +254,7 @@ export const MakeYourVideoSectionSmCarouselItemBox = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  border-radius: 10px;
+  border-radius: ${tokens.radius10};
   
   svg {
     width: 56px;

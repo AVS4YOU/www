@@ -8,7 +8,7 @@ const SelectedStyles = css`
 `;
 
 const StyledButton = styled.div`
-    border-radius:60px;
+    border-radius:${tokens.radiusPill};
     cursor: pointer;
     display: table-cell;
     text-align: center;
@@ -44,7 +44,7 @@ const StyledCategorySelector = styled.div`
     width: auto;
     margin: auto;
     padding:3px;
-    border-radius:60px;
+    border-radius:${tokens.radiusPill};
 
     .buttonWrapper{
         display: table-cell;

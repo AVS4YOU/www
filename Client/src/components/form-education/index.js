@@ -116,7 +116,7 @@ const StyledForm = styled.div`
             .chooseFileButton{
                 color: ${tokens.textBody};
                 padding: 3px 25px;
-                border-radius: 3px;
+                border-radius: ${tokens.radiusSm};
                 border: 1px solid #CECECE;
                 display: table-cell;
                 font-size: ${tokens.fontSize13};

@@ -156,7 +156,7 @@ background: #000000;
   .PL-button {
     flex: none;
     padding: 8px 16px;
-    border-radius: 3px;
+    border-radius: ${tokens.radiusSm};
     background: linear-gradient(180deg, #BFC7CF 0%, #E5EBF0 47%, #D0D8DF 100%);
     font-family: "Open Sans", sans-serif;
     font-size: ${tokens.fontSize14};
@@ -212,7 +212,7 @@ const StyledAdventPL = styled.div`
     flex: none;
     width: 48px;
     height: 48px;
-    border-radius: 6px;
+    border-radius: ${tokens.radiusLg};
     box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s;
 
@@ -272,7 +272,7 @@ const StyledAdventPL = styled.div`
   .advent-pl__button {
     flex: none;
     padding: 8px 16px;
-    border-radius: 6px;
+    border-radius: ${tokens.radiusLg};
     background: ${tokens.brandOrange};
     font-size: ${tokens.fontSize14};
     font-weight: ${tokens.fontWeightSemibold};

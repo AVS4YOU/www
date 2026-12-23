@@ -257,7 +257,7 @@ pointer-events: none;
     align-items: center;
     justify-content: center;
     padding: 8px 16px;
-    border-radius: 10px;
+    border-radius: ${tokens.radius10};
     background: linear-gradient(101.3deg, #FF6D00 1.71%, #FF9E00 53.53%, #FF6D00 101.27%);
     font-family: "Creepster", "Segoe UI", sans-serif;
     font-size: ${tokens.fontSize20};

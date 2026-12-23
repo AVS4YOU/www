@@ -121,7 +121,7 @@ const StyledVideo = styled.div`
       content: '';
       width: 5px;
       height: 5px;
-      border-radius: 5px;
+      border-radius: ${tokens.radiusMd};
       background-color: ${tokens.brandBlueLink};
       position: absolute;
       left:0;

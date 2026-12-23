@@ -46,7 +46,7 @@ const InstalledAudioConverterButNow = styled.a`
   color: ${tokens.textOnDark};
   text-decoration: none;
   padding: 12px 50px 12px;
-  border-radius: 5px;
+  border-radius: ${tokens.radiusMd};
   margin: auto;
   letter-spacing: 1.5px;
   font-weight: ${tokens.fontWeightRegular};

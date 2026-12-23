@@ -41,8 +41,8 @@ const StyledContentSelector = styled.div`
     }
 
     .previous-button{
-        border-top-right-radius: 50px;
-        border-bottom-right-radius: 50px;
+        border-top-right-radius: ${tokens.radius50};
+        border-bottom-right-radius: ${tokens.radius50};
         background-image: url(${LeftArrow});   
         background-position: 35% 50%;  
     }
@@ -50,8 +50,8 @@ const StyledContentSelector = styled.div`
     .next-button{
         right:0;
         left:auto;
-        border-top-left-radius: 50px;
-        border-bottom-left-radius: 50px;
+        border-top-left-radius: ${tokens.radius50};
+        border-bottom-left-radius: ${tokens.radius50};
         background-image: url(${RightArrow}); 
         background-position: 65% 50%;
     }

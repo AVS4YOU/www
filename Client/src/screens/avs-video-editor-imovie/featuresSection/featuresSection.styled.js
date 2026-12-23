@@ -96,7 +96,7 @@ export const FeaturesSectionItem = styled.li`
 `
 
 export const FeaturesSectionItemImg = styled.img`
-  border-radius: 3px;
+  border-radius: ${tokens.radiusSm};
 
   @media screen and (max-width: ${tokens.bp1100}) {
     height: auto;

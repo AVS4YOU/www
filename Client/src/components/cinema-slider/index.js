@@ -43,7 +43,7 @@ background-color: ${tokens.surfaceWhite};
   margin:10px;
   padding: 10px;
   border: 1px solid #f5f5f5;
-  border-radius: 5px;
+  border-radius: ${tokens.radiusMd};
   box-shadow: 5px 5px 30px rgba(0,0,0,0.25);
   font-family: ${tokens.fontSans};
 `;
@@ -212,7 +212,7 @@ const ButtonSliderStyle = styled.div`
       display: inline-block;
       width: 30px;
       height: 30px;
-      border-radius: 50%;
+      border-radius: ${tokens.radiusRound};
       border: none;
       box-shadow: 0 0 2px rgba(0,0,0,.15);
     }

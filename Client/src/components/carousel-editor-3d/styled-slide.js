@@ -2,7 +2,7 @@ import styled from "styled-components";
 import tokens from "../../styles/tokens";
 
 const StyledSlider = styled.div`
-max-width: 1180px;
+max-width: ${tokens.containerContent};
 margin: 0 auto;
 padding: 122px 0 108px;
 background-color: ${tokens.surfaceWhite};
@@ -32,7 +32,7 @@ background-color: ${tokens.surfaceWhite};
 .slick-slider{
     touch-action: none;
     padding-top: 60px;
-    max-width: 1180px;
+    max-width: ${tokens.containerContent};
     .slick-dots{
         bottom: 600px;
         display: -webkit-box;
@@ -49,7 +49,7 @@ background-color: ${tokens.surfaceWhite};
         li{
             width: 130px;
             height: 64px;
-            border-radius: 5px;
+            border-radius: ${tokens.radiusMd};
             margin: 0 5px;
         .nFlex{
             display: flex;
@@ -61,7 +61,7 @@ background-color: ${tokens.surfaceWhite};
             width: 64px;
             height: 64px;
             background-color: #274490;
-            border-radius: 5px;
+            border-radius: ${tokens.radiusMd};
         }
 
         img{
@@ -127,9 +127,9 @@ background-color: ${tokens.surfaceWhite};
             overflow: hidden;
             background-color: #ddd;
             margin: 5px auto;
-            -webkit-border-radius: 20px;
-            -moz-border-radius: 20px;
-            border-radius: 20px;
+            -webkit-border-radius: ${tokens.radius20};
+            -moz-border-radius: ${tokens.radius20};
+            border-radius: ${tokens.radius20};
             bottom: -80px;
         }
 

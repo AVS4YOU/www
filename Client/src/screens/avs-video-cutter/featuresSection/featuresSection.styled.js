@@ -171,7 +171,7 @@ export const FeaturesSectionCarouselControlButton = styled.button`
   svg {
     cursor: pointer;
     box-shadow: 0px 0px 20px 2px rgba(34, 60, 80, 0.2);
-    border-radius: 50%;
+    border-radius: ${tokens.radiusRound};
     width: 38px;
     height: 38px;
     

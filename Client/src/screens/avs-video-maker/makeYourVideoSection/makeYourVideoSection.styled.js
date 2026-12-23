@@ -2,7 +2,7 @@ import styled from "styled-components";
 import tokens from "../../../styles/tokens";
 
 export const MakeYourVideoSectionStyled = styled.section`
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   background: #EEEFF0;
   overflow: hidden;
   * {
@@ -21,7 +21,7 @@ export const MakeYourVideoSectionStyled = styled.section`
 
   @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 48px 16px 40px 16px;
-    border-radius: 20px;
+    border-radius: ${tokens.radius20};
   }
 
   @media screen and (max-width: ${tokens.bp400}) {

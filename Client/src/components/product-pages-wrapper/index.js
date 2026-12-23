@@ -26,7 +26,7 @@ const StyledPageWrapper = styled.div`
   .headerContentWrapper{
     padding-top: 120px;
     padding-bottom: 100px;
-    max-width: 750px;
+    max-width: ${tokens.containerHeroCopy};
     margin: auto;
   }
 
@@ -93,7 +93,7 @@ const StyledPageWrapper = styled.div`
     background-position: 50% 20px;
     background-repeat: no-repeat;
     cursor: pointer;
-    border-radius: 5px;   
+    border-radius: ${tokens.radiusMd};   
     box-shadow: 0px 3px 6px #ffffff;
     transition: 0.15s linear;
 
@@ -240,7 +240,7 @@ const StyledPageWrapper = styled.div`
       &.mobile{
         display: block;
         box-sizing: border-box;
-        border-radius: 15px;
+        border-radius: ${tokens.radius15};
         margin: auto;
         padding: 10px;
         border-bottom-left-radius: 0;

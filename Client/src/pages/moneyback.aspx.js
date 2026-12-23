@@ -153,7 +153,7 @@ const MoneybackStyled = styled.div`
               width:5px;
               height:5px;
               background-color:${tokens.brandBlueLink};
-              border-radius: 3px;
+              border-radius: ${tokens.radiusSm};
               left: -20px;
               top: 10px;
               display:block;
@@ -275,15 +275,15 @@ const MoneybackStyled = styled.div`
       border-bottom: 1px solid #E4E4E4;
 
       &:first-child{
-          border-top-left-radius: 5px;
-          border-top-right-radius: 5px;
+          border-top-left-radius: ${tokens.radiusMd};
+          border-top-right-radius: ${tokens.radiusMd};
       }
 
       &:last-child{
           margin-bottom:0px;
           border:none;
-          border-bottom-left-radius: 5px;
-          border-bottom-right-radius: 5px;
+          border-bottom-left-radius: ${tokens.radiusMd};
+          border-bottom-right-radius: ${tokens.radiusMd};
       }
   }
   .questions-wrapper{
@@ -487,7 +487,7 @@ const MoneybackStyled = styled.div`
               width: auto;
               padding: 4px 16px;
               margin-bottom: 45px;
-              border-radius: 15px;
+              border-radius: ${tokens.radius15};
               font-size: ${tokens.fontSize14};
 
               &:after{

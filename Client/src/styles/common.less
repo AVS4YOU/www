@@ -8,7 +8,7 @@
         .secondaryButton{
             background-color: @brand-blue;
             padding: 9px 35px;
-            border-radius: 5px;
+            border-radius: @radius-md;
 
             p{
                 color: @text-on-dark;
@@ -228,7 +228,7 @@ main {
             position: absolute;
             width: 85px;
             height: 85px;
-            border-radius: 50px;
+            border-radius: @radius-50;
             background-color: @orange-deep;
             left: 0;
             z-index: -1;
@@ -250,15 +250,15 @@ main {
     border-bottom: 1px solid #E4E4E4;
 
     &:first-child{
-        border-top-left-radius: 5px;
-        border-top-right-radius: 5px;
+        border-top-left-radius: @radius-md;
+        border-top-right-radius: @radius-md;
     }
 
     &:last-child{
         margin-bottom:0px;
         border:none;
-        border-bottom-left-radius: 5px;
-        border-bottom-right-radius: 5px;
+        border-bottom-left-radius: @radius-md;
+        border-bottom-right-radius: @radius-md;
     }
 }
 
@@ -392,7 +392,7 @@ main {
                 width: auto;
                 padding: 4px 30px;
                 margin-bottom: 10px;
-                border-radius: 15px;
+                border-radius: @radius-15;
                 text-transform: uppercase;
 
                 &:after{

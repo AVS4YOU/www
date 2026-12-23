@@ -166,7 +166,7 @@ const RowContent = styled.div`
                 content: '';
                 width: 5px;
                 height: 5px;
-                border-radius: 5px;
+                border-radius: ${tokens.radiusMd};
                 background-color: ${tokens.brandBlueLink};
                 position: absolute;
                 left:0;
@@ -185,7 +185,7 @@ const RowContent = styled.div`
                 content: '';
                 width: 5px;
                 height: 5px;
-                border-radius: 5px;
+                border-radius: ${tokens.radiusMd};
                 background-color: ${tokens.brandBlueLink};
                 position: absolute;
                 left:0;
@@ -253,7 +253,7 @@ const RowContent = styled.div`
             &.mobileSended{
                 background-color: ${tokens.brandBlue};
                 padding: 9px 35px;
-                border-radius: 5px;
+                border-radius: ${tokens.radiusMd};
                 a{
                     color: ${tokens.textOnDark};
                 }

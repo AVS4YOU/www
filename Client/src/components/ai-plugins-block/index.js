@@ -70,7 +70,7 @@ const StyledBlock = styled.div`
         align-items: center;
         height: 57px;
         padding: 0 32px;
-        border-radius: 3px;
+        border-radius: ${tokens.radiusSm};
         background-color: ${BLUE};
         color: ${tokens.textOnDark};
         font-family: ${tokens.fontSans};
