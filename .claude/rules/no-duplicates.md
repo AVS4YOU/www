@@ -22,7 +22,8 @@ does the job. Run the search; do not rely on memory of the tree.
 |---|---|---|
 | Component | `Client/src/components/` (one folder per component), `src/screens/`, `src/containers/` | `ls` the folders, then grep for the visible text or the class name of the thing you want: `grep -rn "download-button" Client/src` |
 | Helper (locale check, link builder, date, installer link) | the page itself, `src/components/download-links`, `static/products-info.js` (`shortVersion`) | grep the function body you are about to write, e.g. `grep -rn "includes(currentLang)" Client/src` |
-| Style | `src/styles/common.less` (`.common__heading` and other shared classes), the page's LESS file, the component's styled block | grep the property values: `grep -rn "linear-gradient(180deg, #BFC7CF" Client/src` |
+| Value (colour, font size, breakpoint, radius, shadow, width) | `src/styles/tokens.less` | grep the value in lower case with six digits: `grep -n "#555555" Client/src/styles/tokens.less`; use the token whose note fits the role. No token: a value for one place stays a literal, a value several pages need becomes a token |
+| Style | `src/styles/common.less` (`.common__heading` and other shared classes), the page's LESS file, the component's styled block | grep the property values, by token name first: `grep -rn "@shadow-card\|tokens.shadowCard" Client/src` |
 | Locale key | `Client/src/locales/en/common.json` | grep the English text, not only the key: `grep -n "Download now" Client/src/locales/en/common.json` |
 | File in `static/` or `src/images/` | the same folders | search by content, not by name: two files with different names can be the same picture |
 

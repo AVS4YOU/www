@@ -20,6 +20,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 | `Client/src/containers/`, `Client/src/screens/` | Page parts used by some product pages |
 | `Client/src/locales/<locale>/common.json` | All site texts, one flat JSON file per locale |
 | `Client/src/styles/*.less` | Page styles, one file per page or group of pages, plus `common.less` |
+| `Client/src/styles/tokens.less` | The design tokens: the one place for shared colours, sizes and breakpoints; `tokens.js` is generated from it |
 | `Client/src/images/` | Images imported by the code (bundled by webpack or resized by sharp) |
 | `Client/static/` | Copied to the site root as is: downloads, gift files, pads files, `products-info.js`, `static-data.js` |
 | `Client/scripts/check-i18n.js` | The translation check and its baseline `i18n-baseline.json` |
@@ -43,6 +44,8 @@ yarn install --frozen-lockfile    # not plain `yarn` / `yarn add` unless asked: 
 yarn develop                      # http://localhost:8000/ ; restart it after editing a locale file
 yarn build                        # into Client/public/ (about 2.5 min, 2 GB); `yarn gatsby serve` serves it
 node scripts/check-i18n.js        # translation check, any Node 12-24, no install needed (= yarn check-i18n)
+node scripts/design-tokens.js     # writes src/styles/tokens.js from tokens.less; --check only checks
+node scripts/design-system-page.js  # writes design-system.html: every token and its uses (not committed)
 ```
 
 `gatsby-node.js` reads the locale files once when it starts, so a running `yarn develop` does
@@ -75,8 +78,15 @@ not see a changed `common.json` until it is restarted.
 - **Styles.** Two systems: LESS files in `src/styles/` imported by the page (31 pages), and
   styled-components inside components (and in 23 pages). New page styles go into the page's LESS
   file, as the 2026 redesigns `downloads.aspx` and `advent-calendar.aspx` do; a component keeps
-  the system it already uses. There are no design tokens and no shared breakpoints: read the
-  neighbouring styles.
+  the system it already uses. **Values come from the design tokens** in `src/styles/tokens.less`
+  (130: colours, fonts, font sizes and weights, breakpoints, widths, radii, shadows, spacing), each
+  with a note on its role. In LESS: `@import (reference) "tokens.less";` and `color: @text-body;`.
+  In a styled block or a `style` attribute: `import tokens from "../../styles/tokens";` and
+  `${tokens.textBody}`. Choose by role, not only by value (`text-on-dark` and `surface-white` are
+  both white). A new literal is right only for a value used in one place; a near value
+  (`#f5f5f5` next to a token `#f9f9f9`) is not replaced by the token without the owner's yes: it
+  changes the page. `src/styles/tokens.js` is generated: after changing `tokens.less` run
+  `node scripts/design-tokens.js` and commit both files.
 - **Images.** `import pic from "../images/<page>/pic.png"` and `<img src={pic} alt="..." />`
   (about 700 imports), or `<ImageGQL imageName="pic.png" />` (`src/components/image-gql`, about
   100 uses), which picks a resized copy from `src/images` **by file name alone**. Details:
@@ -164,7 +174,8 @@ Not used by the build, so editing it changes nothing on the site: `Client/url-re
 ## Before saying a change is done
 
 1. `node scripts/check-i18n.js` in `Client/` ends with "OK: no new errors" (exit 0) whenever a
-   locale file or a `t()` key changed.
+   locale file or a `t()` key changed; `node scripts/design-tokens.js --check` ends with "OK"
+   whenever a style changed.
 2. `yarn develop` (restarted if locales changed); the changed page opened at `/<page>.aspx` and
    at least one prefixed locale (`/de/<page>.aspx`, and `/jp/` for long texts), wide and narrow;
    no new errors in the browser console.

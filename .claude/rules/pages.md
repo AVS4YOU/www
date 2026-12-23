@@ -59,6 +59,11 @@ export default withI18next({ ns: "common" })(PageComponent);
   must not show the seasonal banners, `installerAutoSelectIsDisabled` only where the visitor picks
   the installer (`downloads.aspx`).
 - Every visible text through `t()` or `<Trans>`; no English literal in JSX.
+- Styles of a new page: its LESS file starts with `@import (reference) "tokens.less";` and takes
+  colours, font sizes, breakpoints, radii and shadows from there (`color: @text-ink;`,
+  `@media (max-width: @bp-tablet)`). For a new breakpoint use a named one (`bp-phone`,
+  `bp-phone-l`, `bp-tablet-s`, `bp-tablet`, `bp-laptop`, `bp-desktop`); the numbered ones
+  (`bp-800`) are there for the old pages.
 
 ## Links
 

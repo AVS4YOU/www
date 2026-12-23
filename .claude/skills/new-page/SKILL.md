@@ -56,7 +56,9 @@ and open those pages to check (`grep -rln "components/<name>" Client/src`).
    copied from `downloads.aspx.js` or `advent-calendar.aspx.js`, never from an old page (old pages
    such as `summer-sale.aspx.js` have English literals and no translated title). Styles in
    `Client/src/styles/<name>.less`, imported by the page; class names prefixed by a short page id
-   (`dwn-`, `ac-`), as those two pages do.
+   (`dwn-`, `ac-`), as those two pages do. Colours, font sizes, breakpoints, radii and shadows
+   come from the design tokens (`pages.md`, "Required shape"; the list is
+   `Client/src/styles/tokens.less`), not from new literals.
 2. **Texts**: keys `<prefix>PageTitle`, `<prefix>MetaDescription` and one key per text, prefix
    after the page (`translations.md`, "A new key"). Write them in all 12 locales with
    `edit-text` section 3, as one values file whose first key is a section marker of the same form
