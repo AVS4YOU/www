@@ -12,6 +12,7 @@ import ScreenshotsCarousel from '../screenshot-carousel';
 import LastDay, { currentMonth } from '../last-day';
 import Link from '../link';
 import { UpsellModal, upsellModalStyles } from './upsell-modal';
+import affiliateHref, { ONE_YEAR } from "../../affiliate-href";
 import tokens from "../../styles/tokens";
 import "../../styles/register.less";
 
@@ -21,11 +22,6 @@ import ManyYearsIcon from '../../images/register/register-many-years-icon.svg';
 import SecureIcon from '../../images/register/register-secure-icon.svg';
 import SupportIcon from '../../images/register/register-support-icon.svg';
 import PeopleIcon from '../../images/register/register-people-icon.svg';
-
-const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
-const shareItHrefOneYear = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919254]=1";
-
-const regExp = /=regnow:(.*):/;
 
 // Question, answer; the last answer is followed by the link to the refund policy
 const questions = [
@@ -94,18 +90,10 @@ class RegisterPage extends React.PureComponent {
 
   constructor(props){
     super(props);
-    this.cookies = new Cookies();
-
-    this.affiliateID = "";
-    this.siteTrasingCookie = this.cookies.get("Site_Tracing");
-
-    if(this.siteTrasingCookie){
-      this.affiliateID = this.siteTrasingCookie.match(regExp)[1];
-    };
 
     this.state = {
-      hrefUnlim: this.siteTrasingCookie ? shareItHrefUnlim + `&languageid=1&currency=USD&affiliate=${this.affiliateID}` : this.props.t("defaultHrefUnlim"),
-      hrefOneYear: this.siteTrasingCookie ? shareItHrefOneYear + `&languageid=1&currency=USD&affiliate=${this.affiliateID}` : this.props.t("defaultHrefOneYear"),
+      hrefUnlim: affiliateHref(this.props.t("defaultHrefUnlim")),
+      hrefOneYear: affiliateHref(this.props.t("defaultHrefOneYear"), ONE_YEAR),
       documentLoaded: false,
     };
   }

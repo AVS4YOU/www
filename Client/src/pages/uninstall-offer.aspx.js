@@ -6,11 +6,8 @@ import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
 import "../styles/uninstall-offer.less";
 import Link from '../components/link';
-import Cookies from 'universal-cookie';
+import affiliateHref from "../affiliate-href";
 import tokens from "../styles/tokens";
-
-const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
-const regExp = /=regnow:(.*):/;
 
 const GetItNowLink = styled.a`
   font-size: ${tokens.fontSize20};
@@ -38,17 +35,9 @@ class uninstallOffer extends React.PureComponent {
 
   constructor(props) {
     super(props);
-    this.cookies = new Cookies();
-
-    this.affiliateID = "";
-    this.siteTrasingCookie = this.cookies.get("Site_Tracing"); 
-
-    if(this.siteTrasingCookie){
-        this.affiliateID = this.siteTrasingCookie.match(regExp)[1];
-    };
 
     this.state = {
-        hrefGetIt: this.cookies.get("Site_Tracing") ? shareItHrefUnlim + `&languageid=1&currency=USD&affiliate=${this.affiliateID}` : this.props.t("getItHref") + `&SRC=Uninstall_${this.props.t("en")}`,
+        hrefGetIt: affiliateHref(this.props.t("getItHref") + `&SRC=Uninstall_${this.props.t("en")}`),
         documentLoaded: false,
       };
   }

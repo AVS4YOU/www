@@ -6,7 +6,7 @@ import Layout from "../components/layout";
 import styled from 'styled-components';
 import Slider from "react-slick";
 import Link from "../components/link";
-import Cookies from 'universal-cookie';
+import affiliateHref from "../affiliate-href";
 
 import uploadMediaFiles from "../images/installed/04.svg";
 import cutOrTrim        from "../images/installed/02.svg";
@@ -15,14 +15,8 @@ import addBackground    from "../images/installed/01.svg";
 import saveMovie        from "../images/installed/05.svg";
 import tokens from "../styles/tokens"; 
 
-
-const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
-
-
 const date = new Date();
 const currentYear = date.getFullYear();
-const regExp = /=regnow:(.*):/;
-
 
 const StyledFooter = styled.div`
 a {
@@ -678,19 +672,11 @@ padding-top:50px;
 class Installed extends React.PureComponent {
     constructor(props) {
         super(props);
-        this.cookies = new Cookies();
-
-        this.affiliateID = "";
-        this.siteTrasingCookie = this.cookies.get("Site_Tracing"); 
-
-        if(this.siteTrasingCookie){
-            this.affiliateID = this.siteTrasingCookie.match(regExp)[1];
-        };
         this.play = this.play.bind(this);
         this.pause = this.pause.bind(this);
 
         this.state = {
-            hrefUnlim: this.cookies.get("Site_Tracing") ? shareItHrefUnlim + `&languageid=1&currency=USD&affiliate=${this.affiliateID}` : this.props.t("defaultHrefUnlim") + `&SRC=ThanksInstallation_VE_${this.props.t("en")}`,
+            hrefUnlim: affiliateHref(this.props.t("defaultHrefUnlim") + `&SRC=ThanksInstallation_VE_${this.props.t("en")}`),
             documentLoaded: false,
           };
       }
