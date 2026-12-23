@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
 import ReviewsSlider from '../reviews-slider';
+import { defaultReviews } from './reviews';
 import Text from '../text';
 import PageContentWrapper from '../page-content-wrapper';
 import "slick-carousel/slick/slick.css";
@@ -179,7 +180,7 @@ const StyledScreen = styled.div`
     }
 `;
 
-const ReviewsScreen = ({ className, reviewsData, widgets }) => {
+const ReviewsScreen = ({ className, reviews, widgets }) => {
 
     const { t } = useTranslation('common');
 
@@ -204,7 +205,7 @@ const ReviewsScreen = ({ className, reviewsData, widgets }) => {
                 <div className="carouselWrapper">
                     {widgets && <div className="carouselBlock"></div>}
                     {widgets && <div className="carouselBlockBottom"></div>}
-                    <ReviewsSlider reviewsData={reviewsData} widgets={widgets}/>
+                    <ReviewsSlider reviews={reviews} widgets={widgets}/>
                 </div>
                 {!widgets && rating}
             </StyledScreen>
@@ -214,10 +215,14 @@ const ReviewsScreen = ({ className, reviewsData, widgets }) => {
 
 ReviewsScreen.propTypes = {
     className: PropTypes.string,
-    // the written reviews; without it the slider shows its own three
-    reviewsData: PropTypes.array,
+    // the written reviews: { name, avatar, text }, where text is a locale key
+    reviews: PropTypes.array,
     // Gartner widgets instead of the written reviews
     widgets: PropTypes.bool,
+};
+
+ReviewsScreen.defaultProps = {
+    reviews: defaultReviews,
 };
 
 export default ReviewsScreen;

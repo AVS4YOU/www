@@ -144,29 +144,12 @@ render(){
 
           </PageContentWrapper>
           <div id="reviews" className="backgroundWrapper">
-            <ReviewScreen 
-              reviewsData={
-                [
-                  {
-                    name: "Robin Kidderminster",
-                    avatar: AvatarRobin,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("Been using your video software for years What makes it so good It WORKS Its easy to use, works well and unlike many other similar software it is quick, accurate and reliable No brained - the BEST")
-                  },
-                  {
-                    name: "Michael Bryant",
-                    avatar: AvatarMichael,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("As a supporter of your programs, I must say that I have never been disappointed in your software or your customer service team Your software does exactly what I need it to do")
-                  },
-                  {
-                    name: "Arthur Rees",
-                    avatar: AvatarArthur,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("Good applications, prompt service and reasonable pricing Great products, intuitive to learn and help files are concise")
-                  }
-                ]
-              }
+            <ReviewScreen
+              reviews={[
+                { name: "Robin Kidderminster", avatar: AvatarRobin, text: "Been using your video software for years What makes it so good It WORKS Its easy to use, works well and unlike many other similar software it is quick, accurate and reliable No brained - the BEST" },
+                { name: "Michael Bryant", avatar: AvatarMichael, text: "As a supporter of your programs, I must say that I have never been disappointed in your software or your customer service team Your software does exactly what I need it to do" },
+                { name: "Arthur Rees", avatar: AvatarArthur, text: "Good applications, prompt service and reasonable pricing Great products, intuitive to learn and help files are concise" },
+              ]}
             />
             <Button className="trustButton" style={{margin: "auto", display: "table"}}
                     id="review_avs-video-remaker"

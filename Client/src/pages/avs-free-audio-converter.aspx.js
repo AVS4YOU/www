@@ -155,23 +155,11 @@ render(){
 
           </PageContentWrapper>
           <div id="reviews" className="backgroundWrapper">
-            <ReviewScreen 
-              reviewsData={
-                [
-                  {
-                    name: "John Woffod",
-                    avatar: AvatarJohn,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("For the Holidays I had the need to convert audio files for my wife and kids After using your app I saw immediately that it was well written, straight forward, easy to use, fast and very detail oriented so far have run many dozens of M4A to WMA and MP3 conversions"),
-                  },
-                  {
-                    name: "Jacky Lui",
-                    avatar: AvatarJacky,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("The software AVS Audio Converter is a very great and very pleasant to work with The software is a must and that for a very attractive price I am very happy with the AVS Audio Converter software")
-                  }
-                ]
-              }
+            <ReviewScreen
+              reviews={[
+                { name: "John Woffod", avatar: AvatarJohn, text: "For the Holidays I had the need to convert audio files for my wife and kids After using your app I saw immediately that it was well written, straight forward, easy to use, fast and very detail oriented so far have run many dozens of M4A to WMA and MP3 conversions" },
+                { name: "Jacky Lui", avatar: AvatarJacky, text: "The software AVS Audio Converter is a very great and very pleasant to work with The software is a must and that for a very attractive price I am very happy with the AVS Audio Converter software" },
+              ]}
             />
             <Button className="trustButton" style={{margin: "auto", display: "table"}}
                     href="https://www.trustpilot.com/review/www.avs4you.com"

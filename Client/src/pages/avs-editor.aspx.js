@@ -8,6 +8,7 @@ import PanelCollapse from "../components/panel-collapse";
 import PageContentWrapper from "../components/page-content-wrapper";
 import ContentRowItem from '../components/content-row-item';
 import ReviewScreen from '../components/review-screen';
+import { videoEditorReviews } from '../components/review-screen/reviews';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import HeaderDownloadButtons from '../components/header-download-buttons';
@@ -19,9 +20,6 @@ import ImageGQL from '../components/image-gql';
 import { Link as GatsbyLink } from 'gatsby';
 import Logo from '../images/common/logo.svg';
 
-import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
-import AvatarLinda from '../images/avs-video-editor/linda_k.png';
-import AvatarMarc from '../images/avs-video-editor/marc_n.png';
 
 import awardCapterra from '../images/main-page/awards/award-capterra.png'
 import awardGetapp from '../images/main-page/awards/award-getapp.png'
@@ -380,28 +378,7 @@ render(){
               
             <ReviewScreen
               widgets={!isEngLang(this.props.locale)}
-              reviewsData={
-                [
-                  {
-                    name: "Chen Wang",
-                    avatar: AvatarChenWang,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("For the price this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent easy to use with quality results")
-                  },
-                  {
-                    name: "Linda K.",
-                    avatar: AvatarLinda,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("I love all the programs I use the registry cleaner weekly and the video converter almost daily You can not get a better deal for just the registry cleaner alone The audio and video converter programs are easy to work")
-                  },
-                  {
-                    name: "Marc N.",
-                    avatar: AvatarMarc,
-                    revHeader: this.props.t("Our customers say"),
-                    revText: this.props.t("Ive used several AVS products for years and they have never fallen short on what I needed them to do")
-                  }
-                ]
-              }
+              reviews={videoEditorReviews}
             />
             </div>
           </ProductPagesWrapper>

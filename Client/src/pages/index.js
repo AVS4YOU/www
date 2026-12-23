@@ -565,7 +565,7 @@ class mainPage extends React.PureComponent {
         </div>  
 
         <div className="background-color">
-          <ReviewScreen t={this.props.t} revHeader={this.props.t("Our customers say")} />
+          <ReviewScreen />
           <Button className="trustButton"
                   id="review-us-on-trustpilot_main"
                     href="https://www.trustpilot.com/review/www.avs4you.com"

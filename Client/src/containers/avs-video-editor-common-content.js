@@ -6,6 +6,7 @@ import Text from '../components/text';
 import PageContentWrapper from "../components/page-content-wrapper";
 import ContentRowItem from '../components/content-row-item';
 import ReviewScreen from '../components/review-screen';
+import { videoEditorReviews } from '../components/review-screen/reviews';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import HeaderDownloadButtons from '../components/header-download-buttons';
@@ -16,9 +17,6 @@ import ScrollUpButton from '../components/scroll-up-button';
 import Button from '../components/button';
 import Star from '../images/main-page/icons/star.svg';
 
-import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
-import AvatarLinda from '../images/avs-video-editor/linda_k.png';
-import AvatarMarc from '../images/avs-video-editor/marc_n.png';
 import tokens from "../styles/tokens";
 
 
@@ -147,30 +145,7 @@ import tokens from "../styles/tokens";
             </ContentRowItem>
           </PageContentWrapper>
           <div id="reviews" className="backgroundWrapper">
-            <ReviewScreen 
-              reviewsData={
-                [
-                  {
-                    name: "Chen Wang",
-                    avatar: AvatarChenWang,
-                    revHeader: props.t("Our customers say"),
-                    revText: props.t("For the price this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent easy to use with quality results")
-                  },
-                  {
-                    name: "Linda K.",
-                    avatar: AvatarLinda,
-                    revHeader: props.t("Our customers say"),
-                    revText: props.t("I love all the programs I use the registry cleaner weekly and the video converter almost daily You can not get a better deal for just the registry cleaner alone The audio and video converter programs are easy to work")
-                  },
-                  {
-                    name: "Marc N.",
-                    avatar: AvatarMarc,
-                    revHeader: props.t("Our customers say"),
-                    revText: props.t("Ive used several AVS products for years and they have never fallen short on what I needed them to do")
-                  }
-                ]
-              }
-            />
+            <ReviewScreen reviews={videoEditorReviews} />
             <Button className="trustButton" style={{margin: "auto", display: "table"}}
                     id="review_avs-video-editor"
                     href="https://www.trustpilot.com/review/www.avs4you.com" 

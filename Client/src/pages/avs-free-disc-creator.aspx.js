@@ -7,6 +7,7 @@ import Layout from "../components/layout";
 import PageContentWrapper from "../components/page-content-wrapper";
 import ContentRowItem from '../components/content-row-item';
 import ReviewScreen from '../components/review-screen';
+import { freeProgramReviews } from '../components/review-screen/reviews';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import HeaderDownloadButtons from '../components/header-download-buttons';
@@ -16,9 +17,6 @@ import ScrollUpButton from '../components/scroll-up-button';
 import Button from '../components/button';
 import Star from '../images/main-page/icons/star.svg';
 
-import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
-import AvatarAndyStephens from '../images/common/review-carousel/quote_2.png';
-import AvatarWilliamHolmes from '../images/common/review-carousel/quote_1.png';
 import tokens from "../styles/tokens";
 
 class avsFreeDiscCreator extends React.PureComponent {
@@ -152,30 +150,7 @@ class avsFreeDiscCreator extends React.PureComponent {
 
                     </PageContentWrapper>
                     <div id="reviews" className="backgroundWrapper">
-                        <ReviewScreen
-                            reviewsData={
-                                [
-                                    {
-                                        name: "Chen Wang",
-                                        avatar: AvatarChenWang,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("For the price, this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent, easy to use with quality results")
-                                    },
-                                    {
-                                        name: "Andy Stephens",
-                                        avatar: AvatarAndyStephens,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("The product is super easy to download and use Anyone can do this in just minutes The company is always supportive I highly recommend")
-                                    },
-                                    {
-                                        name: "William Holmes",
-                                        avatar: AvatarWilliamHolmes,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("I have been using AVS for several years and can say for sure that it is very convenient user friendly and functional")
-                                    }
-                                ]
-                            }
-                        />
+                        <ReviewScreen reviews={freeProgramReviews} />
                         <Button className="trustButton" style={{margin: "auto", display: "table"}}
                                 href="https://www.trustpilot.com/review/www.avs4you.com"
                                 id="review_avs-free-disc-creator"

@@ -9,6 +9,7 @@ import PanelCollapse from "../components/panel-collapse";
 import ContentRowItem from '../components/content-row-item';
 import AiPluginsBlock from '../components/ai-plugins-block';
 import ReviewScreen from '../components/review-screen';
+import { videoConverterReviews } from '../components/review-screen/reviews';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import HeaderDownloadButtons from '../components/header-download-buttons';
@@ -21,9 +22,6 @@ import Button from '../components/button';
 import Star from '../images/main-page/icons/star.svg';
 import styled from 'styled-components';
 
-import AvatarGayle from '../images/avs-free-video-converter/gayle_hibbert.png';
-import AvatarTerrance from '../images/avs-free-video-converter/terrance_jenkins.png';
-import AvatarLawrence from '../images/avs-free-video-converter/lawrence_thompson.png';
 
 import awardChip from '../images/main-page/awards/award-chip.png'
 import awardSoft from '../images/main-page/awards/softonic-award.png'
@@ -451,30 +449,7 @@ export const AvsVideoConverterOtherContent = (props) => (
 
         <div id="reviews" className="backgroundWrap" style={{marginTop: "0px;"}}>
 
-            <ReviewScreen
-                reviewsData={
-                    [
-                        {
-                            name: "Gayle Hibbert",
-                            avatar: AvatarGayle,
-                            revHeader: props.t("Our customers say"),
-                            revText: props.t("For the price this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent easy to use with quality results Would certainly recommend to anyone who wants good video software at a reasonable price")
-                        },
-                        {
-                            name: "Terrance Jenkins",
-                            avatar: AvatarTerrance,
-                            revHeader: props.t("Our customers say"),
-                            revText: props.t("The product is super easy to download and use Anyone can do this in just minutes The company is always supportive I highly recommend")
-                        },
-                        {
-                            name: "Lawrence Thompson",
-                            avatar: AvatarLawrence,
-                            revHeader: props.t("Our customers say"),
-                            revText: props.t("I have been using AVS for several years and can say for sure that it is very convenient user friendly and functional")
-                        }
-                    ]
-                }
-            />
+            <ReviewScreen reviews={videoConverterReviews} />
             <Button className="trustButton" style={{margin: "auto", display: "table"}}
                     href="https://www.trustpilot.com/review/www.avs4you.com"
                     id="review_avs-free-video-converter"

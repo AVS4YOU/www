@@ -4,10 +4,6 @@ import styled, { css } from 'styled-components';
 import GartnerSnippet from '../gartner-snippet';
 import ReviewCarouselItem from '../review-carousel-item';
 import { useTranslation } from "react-i18next";
-
-import AvatarChenWang from '../../images/common/review-carousel/chen_wang.png';
-import AvatarAndyStephens from '../../images/common/review-carousel/quote_2.png';
-import AvatarWilliamHolmes from '../../images/common/review-carousel/quote_1.png';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import tokens from "../../styles/tokens";
@@ -130,8 +126,7 @@ const widgetsSettings = {
 };
 
 // The slider of review-screen: written reviews one at a time or, with "widgets", Gartner widgets
-
-const ReviewsSlider = ({ reviewsData, widgets }) => {
+const ReviewsSlider = ({ reviews, widgets }) => {
   const { t } = useTranslation('common');
   const [isVideoEditor, setIsVideoEditor] = useState(false);
 
@@ -139,36 +134,14 @@ const ReviewsSlider = ({ reviewsData, widgets }) => {
     setIsVideoEditor(window.location.pathname.includes("/avs-video-editor"));
   }, []);
 
-  const defaultReviewsData = 
-    [
-      {
-        name: "Chen Wang",
-        avatar: AvatarChenWang,
-        revHeader: t("Our customers say"),
-        revText: t("For the price this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent easy to use with quality results")
-      },
-      {
-        name: "Andy Stephens",
-        avatar: AvatarAndyStephens,
-        revHeader: t("Our customers say"),
-        revText: t("The product is super easy to download and use Anyone can do this in just minutes The company is always supportive I highly recommend") 
-      },
-      {
-        name: "William Holmes",
-        avatar: AvatarWilliamHolmes,
-        revHeader: t("Our customers say"),
-        revText: t("I have been using AVS for several years and can say for sure that it is very convenient user friendly and functional") 
-      }
-    ];
-
   const renderReview = (item) =>
     <ReviewCarouselItem
       key={item.name}
       id={item.name}
       name={item.name}
       avatar={item.avatar}
-      revHeader={item.revHeader}
-      revText={item.revText}
+      revHeader={t("Our customers say")}
+      revText={t(item.text)}
     />;
 
   const renderWidget = (snippetId, index) =>
@@ -181,7 +154,7 @@ const ReviewsSlider = ({ reviewsData, widgets }) => {
             {(isVideoEditor ? videoEditorWidgets : commonWidgets).map(renderWidget)}
           </Slider>
         : <Slider {...reviewsSettings} style={{touchAction:"pan-y"}}>
-            {(reviewsData || defaultReviewsData).map(renderReview)}
+            {reviews.map(renderReview)}
           </Slider>
       }
     </StyledCarouselWrapper>

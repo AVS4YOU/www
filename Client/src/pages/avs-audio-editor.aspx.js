@@ -204,28 +204,11 @@ class avsAudioEditor extends React.PureComponent {
                     <div id="reviews" className="backgroundWrapper">
                         <ReviewScreen
                           widgets={!isEngLang(this.props.locale)}
-                          reviewsData={
-                              [
-                                  {
-                                      name: "David Lehrman",
-                                      avatar: AvatarDavid,
-                                      revHeader: this.props.t("Our customers say"),
-                                      revText: this.props.t("I use Audio Editor to boost the overall mix volume of my work so it matches studio mastered recordings I love this program This Suite is the best money I ever spent")
-                                  },
-                                  {
-                                      name: "Frank Lindt",
-                                      avatar: AvatarFrank,
-                                      revHeader: this.props.t("Our customers say"),
-                                      revText: this.props.t("I trust AVS Tools and AVS Team I love and respect these tools Very easy to handle this software No need too much practical experiences Creative mind and common sense that is enough to finish new audio/video ventures")
-                                  },
-                                  {
-                                      name: "John Piquette",
-                                      avatar: AvatarJohn,
-                                      revHeader: this.props.t("Our customers say"),
-                                      revText: this.props.t("I have dealt with and used AVS programs for more then three years They have an incredible assortment of programs The ones I use are tops in those areas and with a ONE package forever pricing, it cannot be beat")
-                                  }
-                              ]
-                          }
+                          reviews={[
+                            { name: "David Lehrman", avatar: AvatarDavid, text: "I use Audio Editor to boost the overall mix volume of my work so it matches studio mastered recordings I love this program This Suite is the best money I ever spent" },
+                            { name: "Frank Lindt", avatar: AvatarFrank, text: "I trust AVS Tools and AVS Team I love and respect these tools Very easy to handle this software No need too much practical experiences Creative mind and common sense that is enough to finish new audio/video ventures" },
+                            { name: "John Piquette", avatar: AvatarJohn, text: "I have dealt with and used AVS programs for more then three years They have an incredible assortment of programs The ones I use are tops in those areas and with a ONE package forever pricing, it cannot be beat" },
+                          ]}
                         />
                         <Button className="trustButton" style={{margin: "auto", display: "table"}}
                                 href="https://www.trustpilot.com/review/www.avs4you.com"

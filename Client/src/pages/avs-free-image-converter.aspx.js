@@ -19,9 +19,6 @@ import Star from '../images/main-page/icons/star.svg';
 import {AVSImageConverter, shortVersion} from '../../static/products-info';
 import {getDownloadLinks} from '../components/download-links';
 
-import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
-import AvatarAndyStephens from '../images/common/review-carousel/quote_2.png';
-import AvatarWilliamHolmes from '../images/common/review-carousel/quote_1.png';
 import tokens from "../styles/tokens";
 
 class avsFreeImageConverter extends React.PureComponent {
@@ -180,30 +177,7 @@ class avsFreeImageConverter extends React.PureComponent {
 
                     </PageContentWrapper>
                     <div id="reviews" className="backgroundWrapper">
-                        <ReviewScreen
-                            reviewsData={
-                                [
-                                    {
-                                        name: "Chen Wang",
-                                        avatar: AvatarChenWang,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("For the price this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent easy to use with quality results")
-                                    },
-                                    {
-                                        name: "Andy Stephens",
-                                        avatar: AvatarAndyStephens,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("The product is super easy to download and use Anyone can do this in just minutes The company is always supportive I highly recommend")
-                                    },
-                                    {
-                                        name: "William Holmes",
-                                        avatar: AvatarWilliamHolmes,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("I have been using AVS for several years and can say for sure that it is very convenient user friendly and functional")
-                                    }
-                                ]
-                            }
-                        />
+                        <ReviewScreen />
                         <Button className="trustButton" style={{margin: "auto", display: "table"}}
                                 id="review_avs-free-image-converter"
                                 href="https://www.trustpilot.com/review/www.avs4you.com"
