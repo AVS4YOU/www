@@ -2,11 +2,11 @@ import React from "react";
 
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
+import ReviewsSection from "../components/reviewsSection";
 import {
     GuideSection,
     HeroSection,
     UsageSection,
-    ReviewsSection,
     FeaturesSection,
 } from '../screens/avs-video-cutter'
 
@@ -28,7 +28,7 @@ const AvsVideoCutter = (props) => {
             <GuideSection t={props.t} />
             <FeaturesSection t={props.t} />
             <UsageSection t={props.t} />
-            <ReviewsSection t={props.t} />
+            <ReviewsSection t={props.t} look="dark" />
         </Layout>
     );
 };

@@ -2,9 +2,9 @@ import React, {useEffect, useState} from "react";
 
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
+import ReviewsSection from "../components/reviewsSection";
 import {
     HeroSection,
-    ReviewsSection,
     SpecsSection,
     MakeYourVideoSection,
     PowerSection,
@@ -44,7 +44,11 @@ const AvsVideoMaker = (props) => {
             <GlobalStyles/>
             <HeroSection t={props.t}/>
             <AvsVideoMakerContainer>
-                <ReviewsSection t={props.t} />
+                <ReviewsSection
+                    t={props.t}
+                    look="card"
+                    title={["Over", "20,000,000", "of satisfied clients!"]}
+                />
                 <PowerSection t={props.t} />
                 <StepsSection t={props.t} />
                 <MakeYourVideoSection t={props.t} />
