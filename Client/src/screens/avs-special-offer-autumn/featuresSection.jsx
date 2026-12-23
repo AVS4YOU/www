@@ -82,7 +82,7 @@ const FeaturesSectionTitleWrapper = styled.div`
 const FeaturesSectionTitle = styled.h2`
   margin: 0;
   text-align: center;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize46};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};

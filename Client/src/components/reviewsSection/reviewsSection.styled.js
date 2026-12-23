@@ -68,7 +68,7 @@ const titleLooks = {
     color: var(--text-black, #1E272E);
   `,
   card: css`
-    font-family: ${tokens.fontLanding};
+    font-family: ${tokens.fontSans};
     color: ${tokens.textOnDark};
   `,
 }

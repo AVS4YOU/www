@@ -140,7 +140,7 @@ export const PowerSectionMiniCarouselItemTitle = styled.h3`
 export const PowerSectionMiniCarouselItemDesc = styled.p`
   margin: 0;
   text-align: center;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize16};
   font-style: normal;
   font-weight: ${tokens.fontWeightRegular};

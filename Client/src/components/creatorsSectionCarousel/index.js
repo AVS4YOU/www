@@ -110,7 +110,7 @@ const CreatorsSectionCarouselItemTitle = styled.h3`
 const CreatorsSectionCarouselItemDesc = styled.p`
   color: ${tokens.textBlack};
   text-align: center;
-  font-family: 'Montserrat';
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize16};
   font-style: normal;
   font-weight: ${tokens.fontWeightRegular};

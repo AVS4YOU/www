@@ -35,7 +35,7 @@ export const GetStartedSectionContainer = styled.div`
 export const GetStartedSectionTitle = styled.h2`
   color: ${tokens.textOnDark};
   text-align: center;
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize36};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};

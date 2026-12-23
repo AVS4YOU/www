@@ -57,7 +57,7 @@ export const PowerSectionTitle = styled.h2`
   color: var(--text-black, ${tokens.textBlack});
   margin: 0;
   text-align: center;
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize36};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};
@@ -167,7 +167,7 @@ export const PowerSectionMiniCarouselItemBox = styled.div`
   display: flex;
   flex-direction: column;
   gap: 32px;
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   color: var(--text-black, ${tokens.textBlack});
   
   @media screen and (max-width: ${tokens.bp800}) {

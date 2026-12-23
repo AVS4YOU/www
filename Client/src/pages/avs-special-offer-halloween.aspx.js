@@ -31,7 +31,7 @@ const StyledTable = styled.div`
     h3 {
         color: #6332A0;
         font-weight: ${tokens.fontWeightBold};
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
     }
 
     .HeaderListItem {
@@ -45,7 +45,7 @@ const StyledTable = styled.div`
     }
 
     p {
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         color: ${tokens.textInk};
     }
 
@@ -170,7 +170,7 @@ render(){
           <Text fontSize={34} fontWeight={700} color={tokens.textOnDark} className="textSpecial">Special Offer</Text>
             <SaleWrapper className="bodyOff">
             <Text fontSize={64} fontWeight={700} color={tokens.textOnDark} className="bodyGrab">Grab</Text>
-            <Text fontSize={130} fontWeight={700} fontFamily={'Montserrat'} color={tokens.textOnDark} className="precent-off">70</Text>
+            <Text fontSize={130} fontWeight={700} color={tokens.textOnDark} className="precent-off">70</Text>
               <SaleWrapper className="precent">
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="text-off">%</Text>
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="letter-off">ff</Text>

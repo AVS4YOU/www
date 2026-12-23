@@ -101,7 +101,7 @@ export const HeroSectionContent = styled.div`
 
 export const HeroSectionContentTitle = styled.h1`
   margin: 0 0 24px;
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   font-size: 64px;
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};

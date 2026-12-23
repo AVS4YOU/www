@@ -233,7 +233,7 @@ const ProductsHeadingTitle = styled.h2`
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-align: center;
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize46};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};
@@ -242,7 +242,7 @@ const ProductsHeadingTitle = styled.h2`
 `
 
 const ProductsHeadingDescWrapper = styled.span`
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   text-align: center;
 
   p {
@@ -266,7 +266,7 @@ const ProductsHeadingDesc2 = styled.p`
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize36};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};
@@ -277,7 +277,7 @@ const ProductsHeadingDesc2 = styled.p`
 
 const ProductsHeadingDesc3 = styled.p`
   color: ${tokens.textSlate};
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize28};
   font-style: normal;
   font-weight: ${tokens.fontWeightSemibold};
@@ -388,7 +388,7 @@ const ProductsItemBox = styled.div`
 const ProductsItemTitle = styled.h3`
   margin: 0;
   color: ${tokens.textInk};
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize28};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};
@@ -397,7 +397,7 @@ const ProductsItemTitle = styled.h3`
 
 const ProductsItemDesc = styled.p`
   margin: 0;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   color: ${tokens.textInk};
   font-size: ${tokens.fontSize24};
   font-style: normal;
@@ -423,7 +423,7 @@ const ProductsItemListItem = styled.li`
   display: flex;
   align-items: center;
   gap: 16px;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   width: inherit;
 
 
@@ -451,7 +451,7 @@ const ProductsItemLink = styled.a`
   font-weight: ${tokens.fontWeightSemibold};
   line-height: 38px; /* 211.111% */
   text-transform: uppercase;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
 
   &:hover {
     text-decoration: none;

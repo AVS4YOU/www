@@ -36,7 +36,7 @@ export const StepsSectionStyled = styled.section`
 export const StepsSectionTitle = styled.h2`
   margin: 0;
   color: ${tokens.textBlack};
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize36};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};
@@ -122,7 +122,7 @@ export const StepsSectionStepsControl = styled.ol`
 `
 
 export const StepsSectionStepsItem = styled.li`
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   color: ${tokens.textBlack};
 
   display: flex;

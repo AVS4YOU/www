@@ -63,7 +63,6 @@ const tokens = {
 
   // Font families
   fontSans: "'Open Sans', sans-serif, Arial",
-  fontLanding: "'Montserrat', sans-serif",
 
   // Font sizes
   fontSize11: "11px",

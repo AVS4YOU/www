@@ -49,7 +49,7 @@ const StyledTable = styled.div`
     h3 {
         color: ${tokens.textInk};
         font-weight: ${tokens.fontWeightBold};
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         padding-bottom: 32px !important;
         font-size: ${tokens.fontSize32};
     }
@@ -73,7 +73,7 @@ const StyledTable = styled.div`
     .ListItem {
         margin: 32px 0 16px;
         color: ${tokens.textBody};
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: ${tokens.fontSize24};
         font-style: normal;
         font-weight: ${tokens.fontWeightBold};
@@ -127,7 +127,7 @@ const StyledTable = styled.div`
 
       .new {
         color: #005BD0;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: ${tokens.fontSize42};
         font-style: normal;
         font-weight: ${tokens.fontWeightBold};
@@ -136,7 +136,7 @@ const StyledTable = styled.div`
 
       .old {
         color: #646161;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: ${tokens.fontSize28};
         font-style: normal;
         font-weight: ${tokens.fontWeightSemibold};
@@ -330,17 +330,17 @@ const StyledHero = styled.div`
       h1 {
         padding: 0;
         color: ${tokens.textInk};
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: 92px;
         font-weight: 800;
         line-height: normal;
       }
 
       h2 {
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         padding: 0 0 58px;
         color: #005BD0;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: 72px;
         font-weight: ${tokens.fontWeightBold};
         line-height: normal;
@@ -350,7 +350,7 @@ const StyledHero = styled.div`
       h4 {
         color: #005BD0;
         padding: 0 0 32px;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: ${tokens.fontSize26};
         font-weight: ${tokens.fontWeightBold};
         line-height: 36px;
@@ -360,7 +360,7 @@ const StyledHero = styled.div`
       h5 {
         color: #D14200;
         padding: 0 0 58px;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: ${tokens.fontSize26};
         font-style: normal;
         font-weight: ${tokens.fontWeightSemibold};
@@ -368,7 +368,7 @@ const StyledHero = styled.div`
       }
 
       .style-button {
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: ${tokens.fontSize28};
         font-style: normal;
         font-weight: ${tokens.fontWeightSemibold};
@@ -397,12 +397,12 @@ const StyledHero = styled.div`
           background-clip: text;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          font-family: Montserrat;
+          font-family: ${tokens.fontSans};
         }
 
         h4 {
           color: #D14200;
-          font-family: Montserrat;
+          font-family: ${tokens.fontSans};
           font-size: ${tokens.fontSize42};
           font-style: normal;
           font-weight: ${tokens.fontWeightBold};
@@ -532,12 +532,12 @@ const StyledBottom = styled.div`
         padding: 170px 40px 0;
         max-width: 1029px;
         margin: auto;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         line-height: 52px;
       }
 
       h2 {
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         padding: 0 40px 44px;
         max-width: 1029px;
         margin: auto;

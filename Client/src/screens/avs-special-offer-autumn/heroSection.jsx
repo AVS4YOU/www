@@ -181,7 +181,7 @@ const HeroSectionBox = styled.div`
 
 const HeroSectionDesc1 = styled.span`
   color: #A8240F;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize32};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};

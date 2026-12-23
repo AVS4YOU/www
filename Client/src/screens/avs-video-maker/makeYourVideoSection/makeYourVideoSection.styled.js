@@ -68,7 +68,7 @@ export const MakeYourVideoSectionTitle = styled.h2`
   margin: 0;
   color: var(--text-black, ${tokens.textBlack});
   text-align: center;
-  font-family: ${tokens.fontLanding};
+  font-family: ${tokens.fontSans};
   font-size: ${tokens.fontSize36};
   font-style: normal;
   font-weight: ${tokens.fontWeightBold};

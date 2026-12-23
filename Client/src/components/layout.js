@@ -33,15 +33,16 @@ const SHOW_BLACK_FRIDAY = false;
 // set to true to bring it back (check the coupon in halloweenBannerLinks first).
 const SHOW_HALLOWEEN_SIDE_BANNER = false;
 
-// Google Fonts stylesheet of every page, preloaded and linked below (Open Sans comes from gatsby-config.js).
-// The font of a seasonal banner is loaded only while its switch above is on.
-const GOOGLE_FONTS_URL = "https://fonts.googleapis.com/css2?" + [
-    "family=Montserrat:wght@100..900",
+// Fonts of the seasonal banners, each loaded only while its switch above is on. The font of the site,
+// Open Sans, comes from gatsby-config.js. With all switches off there is no stylesheet to link: null.
+const BANNER_FONTS = [
     SHOW_HALLOWEEN_SIDE_BANNER && "family=Creepster",
     SHOW_BLACK_FRIDAY && "family=Sora:wght@700",
     SHOW_BLACK_FRIDAY && "family=Unbounded:wght@300;800",
-    "display=swap",
-].filter(Boolean).join("&");
+].filter(Boolean);
+const GOOGLE_FONTS_URL = BANNER_FONTS.length > 0
+    ? "https://fonts.googleapis.com/css2?" + [...BANNER_FONTS, "display=swap"].join("&")
+    : null;
 
 const halloweenBannerLinks = {
     en: "https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=Treat26&CLEAN_CART=ALL",
@@ -737,8 +738,8 @@ class Layout extends React.PureComponent {
                     <link rel="preconnect" href="https://fonts.googleapis.com"></link>
                     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin></link>
 
-                    <link rel="preload" as="style" href={GOOGLE_FONTS_URL}></link>
-                    <link href={GOOGLE_FONTS_URL} rel="stylesheet" media="all" onLoad="this.media='all'"></link>
+                    {GOOGLE_FONTS_URL && <link rel="preload" as="style" href={GOOGLE_FONTS_URL}></link>}
+                    {GOOGLE_FONTS_URL && <link href={GOOGLE_FONTS_URL} rel="stylesheet" media="all" onLoad="this.media='all'"></link>}
                     <script src="https://secure.avangate.com/content/check_affiliate_v2.js"></script>
                     {this.props.pageContext.availableLocales.map(({ value, hreflang }) => (
                         <link rel="alternate" key={hreflang} href={this.getPageUrl(value)} hrefLang={hreflang}></link>
