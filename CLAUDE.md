@@ -97,6 +97,7 @@ not see a changed `common.json` until it is restarted.
 | Prices | Locale values, per locale (`register.aspx` shows the key `"$69/00"`, whose `en` value is `$149.00`) |
 | API address and public reCAPTCHA key of the forms | `Client/static/static-data.js` |
 | robots.txt | Generated from `Client/robots-txt.config.js` by `gatsby-plugin-robots-txt` |
+| Fonts | `GOOGLE_FONTS_URL` in `layout.js` (Montserrat; a banner's font follows its `SHOW_` constant) and `gatsby-config.js` (Open Sans). Add a family or weight only when a style rule uses it; a page does not link its own copy (`advent-calendar.aspx` links Bad Script, which only it uses) |
 
 Seasonal banners: switch them with a constant like `SHOW_BLACK_FRIDAY`, not with
 `display: none` (a hidden component still renders and its images still ship).
