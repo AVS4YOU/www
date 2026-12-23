@@ -78,9 +78,9 @@ const StyledPageWrapper = styled.div`
 
   .carouselHeader{
       padding-top: 100px;
-      font-weight:600;
+      font-weight:${tokens.fontWeightSemibold};
       color:${tokens.textBlack};
-      font-size:32px;
+      font-size:${tokens.fontSize32};
       text-align:center;
   }
 
@@ -204,12 +204,12 @@ const StyledPageWrapper = styled.div`
     }
 
     .headerText{
-      font-size: 48px;
+      font-size: ${tokens.fontSize48};
       padding-bottom: 25px;
     }
 
     .headerDescription{
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       font-weight: 300;
     }
 
@@ -253,11 +253,11 @@ const StyledPageWrapper = styled.div`
     }
 
     .headerText{
-      font-size: 34px;
+      font-size: ${tokens.fontSize34};
     }
 
     .carouselHeader{
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
       padding-top: 50px;
     }
 
@@ -266,15 +266,15 @@ const StyledPageWrapper = styled.div`
     }
 
     .downloadInfoParam{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     .downloadInfoText{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     .headerSpecification{
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
     }
 
     .specificationGrid{
@@ -282,13 +282,13 @@ const StyledPageWrapper = styled.div`
     }
 
     .requirementsHeader{
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       max-width:none;
       text-align:center;
     }
 
     .systemWrapper span{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     .attentionBlock{
@@ -296,7 +296,7 @@ const StyledPageWrapper = styled.div`
     }
 
     .systemInfo{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
       font-style: italic;
     }
 

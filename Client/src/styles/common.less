@@ -17,12 +17,12 @@
     }
 }
 main {
-    font-family: 'Open Sans',sans-serif,Arial;
+    font-family: @font-sans;
     .common__heading{
         font-size: 44px;
         color:@text-ink;
         text-align: center;
-        font-weight: 600;
+        font-weight: @font-weight-semibold;
     }
     .header__button_pad{
         margin-top: 40px;
@@ -78,7 +78,7 @@ main {
         background-color: @orange-soft;
         margin-left: 15px;
         padding: 4px 20px;
-        font-size: 13px;
+        font-size: @font-size-13;
         position: relative;
         top: 0px;
         color: @text-on-dark;
@@ -165,11 +165,11 @@ main {
         .header__heading{
             font-size: 65px;
             color: @text-on-dark;
-            font-weight: 600;
+            font-weight: @font-weight-semibold;
         }
 
         .header__subtitle{
-            font-size: 22px;
+            font-size: @font-size-22;
             max-width: 625px;
             color: @text-on-dark;
             font-weight: 300;
@@ -204,13 +204,13 @@ main {
 
     .common-info-block__headline{
         color:@text-black;
-        font-size: 24px;
+        font-size: @font-size-24;
         padding-bottom: 20px;
-        font-weight: 600;
+        font-weight: @font-weight-semibold;
     }
 
     .common-info-block__text{
-        font-size: 18px;
+        font-size: @font-size-18;
         color:@text-body;
     }
 
@@ -271,9 +271,9 @@ main {
     .panelName{
         padding: 30px 70px;
         padding-left: 40px;
-        font-size: 20px;
+        font-size: @font-size-20;
         text-align: left;
-        font-weight: 600;
+        font-weight: @font-weight-semibold;
         color:@text-black;
         cursor: pointer;
 
@@ -292,7 +292,7 @@ main {
 
     .hiddenText{
         color:@text-muted;
-        font-size: 16px;
+        font-size: @font-size-16;
     }
 }
 
@@ -443,7 +443,7 @@ main {
         }
 
         .common__heading{
-            font-size: 24px;
+            font-size: @font-size-24;
             font-weight: bold;
         }
 
@@ -453,11 +453,11 @@ main {
         }
 
         .common-info-block__headline{
-            font-size: 18px;
+            font-size: @font-size-18;
         }
 
         .common-info-block__text{
-            font-size: 14px;
+            font-size: @font-size-14;
         }
 
         .header{
@@ -468,12 +468,12 @@ main {
             }
 
             .header__heading{
-                font-size: 40px;
+                font-size: @font-size-40;
                 text-align: center;
             }
 
             .header__subtitle{
-                font-size: 16px;
+                font-size: @font-size-16;
                 max-width: 500px;
                 margin: auto;
                 text-align: center;
@@ -484,7 +484,7 @@ main {
             max-width: 47px;
             padding: 20px;
             padding-left: 34px;
-            font-size: 42px;
+            font-size: @font-size-42;
 
             &:before{
                 width: 60px;
@@ -502,6 +502,6 @@ main {
         background: transparent linear-gradient(90deg, @overlay-header-from 100%, #080808A1 100%, #0A0A0A8F 100%, #0C0C0C6A 100%, #1111110A 100%, @overlay-header-to 100%) 0% 0% padding-box;
     }
     .header__button-text{
-        font-size: 14px;
+        font-size: @font-size-14;
     }
 }

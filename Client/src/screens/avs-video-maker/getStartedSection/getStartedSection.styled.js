@@ -35,19 +35,19 @@ export const GetStartedSectionContainer = styled.div`
 export const GetStartedSectionTitle = styled.h2`
   color: ${tokens.textOnDark};
   text-align: center;
-  font-family: "Montserrat", sans-serif;
-  font-size: 36px;
+  font-family: ${tokens.fontLanding};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   margin: 0;
   
   @media screen and (max-width: ${tokens.bp800}) {
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
   }
 
   @media screen and (max-width: ${tokens.bp800}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -59,9 +59,9 @@ export const GetStartedSectionLink = styled.span`
     border-radius: 3px;
     background: var(--bg-white, ${tokens.surfaceWhite});
     color: var(--text-grey-s, ${tokens.textMuted});
-    font-size: 18px;
+    font-size: ${tokens.fontSize18};
     font-style: normal;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     width: max-content;
     padding: 16px 32px;

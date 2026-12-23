@@ -74,7 +74,7 @@ const StyledLanguageSelector = styled.div`
     align-items: center;
 
     span {
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     &:before {

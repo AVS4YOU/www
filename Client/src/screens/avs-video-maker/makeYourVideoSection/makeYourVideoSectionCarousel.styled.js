@@ -120,13 +120,13 @@ export const MakeYourVideoSectionLgCarouselItemTitle = styled.h3`
   margin: 0;
 
   color: ${tokens.textBlack};
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 
@@ -134,13 +134,13 @@ export const MakeYourVideoSectionLgCarouselItemDesc = styled.p`
   margin: 0;
   
   color: ${tokens.textBlack};
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px; /* 150% */
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 13px;
+    font-size: ${tokens.fontSize13};
     line-height: 20px;
   }
 `
@@ -163,17 +163,17 @@ export const MakeYourVideoSectionLgCarouselControl = styled.div`
 export const MakeYourVideoSectionLgCarouselControlCount = styled.span`
   color: ${tokens.textBody};
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 24px;
 `
 
 export const MakeYourVideoSectionLgCarouselControlDesc = styled.p`
   margin: 0;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
 `
 
@@ -280,13 +280,13 @@ export const MakeYourVideoSectionSmCarouselItemTitle = styled.h3`
   margin: 0;
   color: ${tokens.textBlack};
   text-align: center;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 13px;
+    font-size: ${tokens.fontSize13};
     line-height: 20px;
   }
 `

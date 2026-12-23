@@ -77,12 +77,12 @@ const StyledAudio = styled.div`
         padding-left: 40px;
         display: table-column;
         align-items: center;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
     }
     .HeaderListItem35{
         display: table-column;
         align-items: center;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
     }
     .ListItem{
       padding-left: 30px;
@@ -180,14 +180,14 @@ const StyledAudio = styled.div`
       max-width: 551px;
       .buttonBuy{
         p{
-          font-weight: 700;
+          font-weight: ${tokens.fontWeightBold};
         }
       }
       .buttonDownload{
         border: 1px solid #232C33;
         background-color: ${tokens.surfaceWhite};
         p{
-          font-weight: 700;
+          font-weight: ${tokens.fontWeightBold};
         }
       }
     }
@@ -216,10 +216,10 @@ const StyledAudio = styled.div`
 @media(max-width: ${tokens.bp1024}) {
   .buyAudio3DFlex{
     p{
-        font-size: 28px !important;
+        font-size: ${tokens.fontSize28} !important;
     }
     h1{
-      font-size: 14px !important;
+      font-size: ${tokens.fontSize14} !important;
     }
   }
 
@@ -229,7 +229,7 @@ const StyledAudio = styled.div`
     
   .workWithFormats{
     p {
-      font-size: 18px !important;
+      font-size: ${tokens.fontSize18} !important;
     }
   }
 }

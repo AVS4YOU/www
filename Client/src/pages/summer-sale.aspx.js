@@ -48,15 +48,15 @@ const StyledTable = styled.div`
 
     h3 {
         color: ${tokens.textInk};
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         font-family: Montserrat;
         padding-bottom: 32px !important;
-        font-size: 32px;
+        font-size: ${tokens.fontSize32};
     }
 
     .HeaderListItem {
         padding-bottom: 0px;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .ListTitle {
@@ -67,22 +67,22 @@ const StyledTable = styled.div`
     p {
         color: ${tokens.textBody};
         font-family: "Open Sans";
-        font-size: 22px;
+        font-size: ${tokens.fontSize22};
     }
 
     .ListItem {
         margin: 32px 0 16px;
         color: ${tokens.textBody};
         font-family: Montserrat;
-        font-size: 24px;
+        font-size: ${tokens.fontSize24};
         font-style: normal;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
 
         &.one {
           margin: 0px;
           font-family: "Open Sans";
-          font-size: 22px;
-          font-weight: 400;
+          font-size: ${tokens.fontSize22};
+          font-weight: ${tokens.fontWeightRegular};
           padding-bottom: 16px;
         }
     }
@@ -105,14 +105,14 @@ const StyledTable = styled.div`
         border-radius: 4px;
         background: rgba(238, 0, 0, 0.10);
         padding: 4px 12px;
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
       }
 
       .blue {
         border-radius: 4px;
         background: #EAF8FF;
         padding: 4px 12px;
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
 
         &.dark {
           background: #D4F1FF;
@@ -128,18 +128,18 @@ const StyledTable = styled.div`
       .new {
         color: #005BD0;
         font-family: Montserrat;
-        font-size: 42px;
+        font-size: ${tokens.fontSize42};
         font-style: normal;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         line-height: normal;
       }
 
       .old {
         color: #646161;
         font-family: Montserrat;
-        font-size: 28px;
+        font-size: ${tokens.fontSize28};
         font-style: normal;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: normal;
         text-decoration-line: line-through;
       }
@@ -157,8 +157,8 @@ const StyledTable = styled.div`
         p {
             color: ${tokens.textOnDark};
             text-transform: uppercase;
-            font-weight: 500;
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
             text-align: center;
             font-family: "Open Sans";
 
@@ -181,26 +181,26 @@ const StyledTable = styled.div`
       }
 
       .HeaderListItem {
-          font-size: 22px;
+          font-size: ${tokens.fontSize22};
       }
 
       .ListItem {
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         margin: 24px 0 0px;
       }
 
       p {
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
       }
 
       .priceList {
         padding-top: 32px;
 
         .new {
-          font-size: 28px;
+          font-size: ${tokens.fontSize28};
         }
         .old {
-          font-size: 22px;
+          font-size: ${tokens.fontSize22};
         }
       }
     }
@@ -244,12 +244,12 @@ const StyledTable = styled.div`
       }
 
       p {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
       }
 
       .HeaderListItem.mobile {
         padding: 0 16px 18px !important;
-        font-size: 18px !important;
+        font-size: ${tokens.fontSize18} !important;
         padding-bottom: 0 !important;
       }
 
@@ -258,7 +258,7 @@ const StyledTable = styled.div`
         gap: 12px;
 
         .red, .blue {
-          font-size: 12px;
+          font-size: ${tokens.fontSize12};
         }
       }
     }
@@ -272,8 +272,8 @@ const BuyButton = styled(Button) `
 
         p {
             text-transform: uppercase;
-            font-weight: 500;
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
             text-align: center;
             font-family: "Open Sans";
 
@@ -296,7 +296,7 @@ const BuyButton = styled(Button) `
 
     @media (max-width: ${tokens.bpPhoneL}) {
       p {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
       }
     }
   `
@@ -342,7 +342,7 @@ const StyledHero = styled.div`
         color: #005BD0;
         font-family: Montserrat;
         font-size: 72px;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         line-height: normal;
       }
 
@@ -351,8 +351,8 @@ const StyledHero = styled.div`
         color: #005BD0;
         padding: 0 0 32px;
         font-family: Montserrat;
-        font-size: 26px;
-        font-weight: 700;
+        font-size: ${tokens.fontSize26};
+        font-weight: ${tokens.fontWeightBold};
         line-height: 36px;
         max-width: 688px;
       }
@@ -361,9 +361,9 @@ const StyledHero = styled.div`
         color: #D14200;
         padding: 0 0 58px;
         font-family: Montserrat;
-        font-size: 26px;
+        font-size: ${tokens.fontSize26};
         font-style: normal;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: 36px; 
       }
 
@@ -371,7 +371,7 @@ const StyledHero = styled.div`
         font-family: Montserrat;
         font-size: 29px;
         font-style: normal;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: 38px;
       }
 
@@ -403,9 +403,9 @@ const StyledHero = styled.div`
         h4 {
           color: #D14200;
           font-family: Montserrat;
-          font-size: 42px;
+          font-size: ${tokens.fontSize42};
           font-style: normal;
-          font-weight: 700;
+          font-weight: ${tokens.fontWeightBold};
           line-height: normal;
           padding: 0;
         }
@@ -418,7 +418,7 @@ const StyledHero = styled.div`
           bottom: -34px;
 
           h3, h4 {
-            font-size: 26px;
+            font-size: ${tokens.fontSize26};
             white-space: nowrap;
           }
         }
@@ -443,23 +443,23 @@ const StyledHero = styled.div`
       }
 
       h2 {
-        font-size: 48px;
+        font-size: ${tokens.fontSize48};
         padding: 0 0 32px;
       }
 
       h4 {
         max-width: 327px;
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         line-height: 26px;
       }
 
       h5 {
-        font-size: 20px;
+        font-size: ${tokens.fontSize20};
         padding: 0 0 32px;
       }
 
       .style-button {
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
       }
     }
 
@@ -484,28 +484,28 @@ const StyledHero = styled.div`
       }
 
       h1 {
-        font-size: 32px;
+        font-size: ${tokens.fontSize32};
       }
 
       h2 {
-        font-size: 26px;
+        font-size: ${tokens.fontSize26};
         padding: 0 0 18px;
       }
 
       h4 {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         line-height: 22px;
         max-width: 100%;
         padding: 0 0 12px;
       }
 
       h5 {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         padding: 0 0 24px;
       }
 
       .style-button {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
       }
 
       .enjoy {
@@ -514,7 +514,7 @@ const StyledHero = styled.div`
           bottom: -22px;
 
           h3, h4 {
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
           }
         }
     }  
@@ -552,12 +552,12 @@ const StyledBottom = styled.div`
 
         h1 {
           padding: 75px 40px 0;
-          font-size: 26px;
+          font-size: ${tokens.fontSize26};
           line-height: 34px;
         }
 
         h2 {
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
           line-height: 34px;
           padding: 0 40px 32px;
         }
@@ -570,12 +570,12 @@ const StyledBottom = styled.div`
 
         h1 {
           padding: 24px 16px 0;
-          font-size: 16px !important;
+          font-size: ${tokens.fontSize16} !important;
           line-height: 24px;
         }
 
         h2 {
-          font-size: 12px !important;
+          font-size: ${tokens.fontSize12} !important;
           line-height: 24px;
           padding: 0 16px 18px;
         }

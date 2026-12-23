@@ -18,7 +18,7 @@ const MoneybackStyled = styled.div`
       .flagBackgroundFlipped{
           background-color: ${tokens.orangeSoft};
           padding: 8px 10px;
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
           position: relative;
           top: -16px;
           color: ${tokens.textOnDark};
@@ -66,7 +66,7 @@ const MoneybackStyled = styled.div`
       .header__subtitle {
           max-width: 540px;
           padding-top:15px;
-          font-size:18px;
+          font-size:${tokens.fontSize18};
       }
 
       .header__button{
@@ -122,12 +122,12 @@ const MoneybackStyled = styled.div`
       }
 
       .choose-program__content-text{
-          font-size:24px;
+          font-size:${tokens.fontSize24};
           text-align: center;
       }
 
       .choose-program__contact-us{
-          font-size:18px;
+          font-size:${tokens.fontSize18};
           color:#707070;
           padding-top:64px;
           text-align: center;
@@ -167,7 +167,7 @@ const MoneybackStyled = styled.div`
       .round-and-number{
           padding: 0px;
           padding-left: 25px;
-          font-size: 40px;
+          font-size: ${tokens.fontSize40};
           &:before{
               width: 50px;
               height: 50px;
@@ -203,7 +203,7 @@ const MoneybackStyled = styled.div`
           padding-top:60px;
 
           .common__heading{
-              font-size:28px;
+              font-size:${tokens.fontSize28};
               padding-bottom: 23px;
           }
       }
@@ -233,15 +233,15 @@ const MoneybackStyled = styled.div`
           max-width: 365px;
           padding-top: 30px;
           .common-info-block__headline{
-              font-size: 28px;
+              font-size: ${tokens.fontSize28};
           }
           .common-info-block__text{
-              font-size: 16px;
+              font-size: ${tokens.fontSize16};
           }
       }
 
       .body-reasons__button-text{
-          font-size: 28px;
+          font-size: ${tokens.fontSize28};
           text-transform: uppercase;
       }
 
@@ -262,7 +262,7 @@ const MoneybackStyled = styled.div`
   }
 
   .contact-us-text{
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       padding-top:40px;
 
   }
@@ -302,9 +302,9 @@ const MoneybackStyled = styled.div`
       .panelName{
           padding: 30px 70px;
           padding-left: 40px;
-          font-size: 22px;
+          font-size: ${tokens.fontSize22};
           text-align: left;
-          font-weight: 700;
+          font-weight: ${tokens.fontWeightBold};
           color:${tokens.textBlack};
           cursor: pointer;
 
@@ -323,7 +323,7 @@ const MoneybackStyled = styled.div`
 
       .hiddenText{
           color:${tokens.textMuted};
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
       }
   }
 
@@ -352,16 +352,16 @@ const MoneybackStyled = styled.div`
                 padding: 50px 30px 10px;
 
                 .common__heading{
-                    font-size: 28px;
+                    font-size: ${tokens.fontSize28};
                 }
             }
 
             .choose-program__contact-us{
-                font-size:12px;
+                font-size:${tokens.fontSize12};
             }
 
             .choose-program__content-text{
-                font-size: 18px;
+                font-size: ${tokens.fontSize18};
             }
 
             .choose-program__content-wrapper{
@@ -375,7 +375,7 @@ const MoneybackStyled = styled.div`
 
             .top-selector-buttons-wrapper{
                 width: auto;
-                font-size: 14px;
+                font-size: ${tokens.fontSize14};
                 display: table;
             }
 
@@ -416,7 +416,7 @@ const MoneybackStyled = styled.div`
             }
 
             .body-reasons__button-text{
-                font-size: 14px;
+                font-size: ${tokens.fontSize14};
             }
 
             .common-info-block{
@@ -437,7 +437,7 @@ const MoneybackStyled = styled.div`
         margin-top:64px;
 
         .panelName{
-            font-size: 18px;
+            font-size: ${tokens.fontSize18};
             padding: 30px 43px;
             padding-left: 16px;
 
@@ -488,7 +488,7 @@ const MoneybackStyled = styled.div`
               padding: 4px 16px;
               margin-bottom: 45px;
               border-radius: 15px;
-              font-size: 14px;
+              font-size: ${tokens.fontSize14};
 
               &:after{
                   display:none;
@@ -520,7 +520,7 @@ const MoneybackStyled = styled.div`
           }
 
           .header__button-text{
-              font-size: 14px;
+              font-size: ${tokens.fontSize14};
           }
 
           .header__body{
@@ -544,23 +544,23 @@ const MoneybackStyled = styled.div`
           }
 
           .choose-program__list{
-              font-size:14px;
+              font-size:${tokens.fontSize14};
           }
 
           .choose-program__button-text{
-              font-size:14px;
+              font-size:${tokens.fontSize14};
           }
 
           .choose-program__content-text{
-              font-size:14px;
+              font-size:${tokens.fontSize14};
           }
 
           .choose-program__item{
               padding-top: 42px;
 
               .common__heading{
-                  font-size:18px;
-                  font-weight: 600;
+                  font-size:${tokens.fontSize18};
+                  font-weight: ${tokens.fontWeightSemibold};
               }
           }
       }
@@ -580,7 +580,7 @@ const MoneybackStyled = styled.div`
       .contact-us-text{
           padding-left:15px;
           padding-right:15px;
-          font-size:14px;
+          font-size:${tokens.fontSize14};
           text-align: center;
       }
 
@@ -617,13 +617,13 @@ const MoneybackStyled = styled.div`
               }
 
               .selectorText{
-                  font-size: 14px;
+                  font-size: ${tokens.fontSize14};
                   line-height: 27px;
               }
           }
       }
       .choose-program__contact-us{
-          font-size: 12px;
+          font-size: ${tokens.fontSize12};
       }
       
       .screen-wrapper{
@@ -640,10 +640,10 @@ const MoneybackStyled = styled.div`
               padding-right: 0;
               
             .common-info-block__headline{
-                font-size: 18px;
+                font-size: ${tokens.fontSize18};
             }
             .common-info-block__text{
-                font-size: 14px;
+                font-size: ${tokens.fontSize14};
             }
           }
         

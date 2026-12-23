@@ -32,9 +32,9 @@ const InstalledAudioConverterLink = styled.a`
   text-decoration: none;
   padding: 6px 18px;
   margin: auto;
-  font-size: 17px;
+  font-size: ${tokens.fontSize17};
   letter-spacing: 1.5px;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   
   &:hover {
     text-decoration: none;
@@ -49,7 +49,7 @@ const InstalledAudioConverterButNow = styled.a`
   border-radius: 5px;
   margin: auto;
   letter-spacing: 1.5px;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
 
   &:hover {
     text-decoration: none;
@@ -60,7 +60,7 @@ const InstalledAudioConverterDownloadNow = styled.a`
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+  font-size: ${tokens.fontSize17};
   color: ${tokens.textOnDark};
   text-transform: uppercase;
   background-color: ${tokens.blueCyan};

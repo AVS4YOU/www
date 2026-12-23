@@ -18,7 +18,7 @@ const TrustSectionStyled = styled.section`
 
   @media screen and (max-width: ${tokens.bpTablet}) {
     .trust-section__title {
-      font-size: 20px;
+      font-size: ${tokens.fontSize20};
     }
   }
 `
@@ -43,11 +43,11 @@ const TrustSectionContainer = styled.div`
     padding: 48px 16px 68px;
     
     .trust-section__title {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
     }
 
     .trust-section__reviews {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       margin-bottom: 24px;
     }
   }

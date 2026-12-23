@@ -57,18 +57,18 @@ export const PowerSectionTitle = styled.h2`
   color: var(--text-black, ${tokens.textBlack});
   margin: 0;
   text-align: center;
-  font-family: "Montserrat", sans-serif;
-  font-size: 36px;
+  font-family: ${tokens.fontLanding};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp800}) {
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
   }
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -167,7 +167,7 @@ export const PowerSectionMiniCarouselItemBox = styled.div`
   display: flex;
   flex-direction: column;
   gap: 32px;
-  font-family: "Montserrat", sans-serif;
+  font-family: ${tokens.fontLanding};
   color: var(--text-black, ${tokens.textBlack});
   
   @media screen and (max-width: ${tokens.bp800}) {
@@ -177,29 +177,29 @@ export const PowerSectionMiniCarouselItemBox = styled.div`
 
 export const PowerSectionMiniCarouselItemTitle = styled.h3`
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   margin: 0;
 
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     line-height: 30px;
   }
 `
 
 export const PowerSectionMiniCarouselItemDesc = styled.p`
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px; /* 175% */
   margin: 0;
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `

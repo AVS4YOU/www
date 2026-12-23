@@ -28,7 +28,7 @@ const StyledForm = styled.div`
             }
     
             .label-input{
-                font-size: 11px;
+                font-size: ${tokens.fontSize11};
                 top: 2px;
                 left: 17px;
                 color: ${tokens.blueLabel};

@@ -65,7 +65,7 @@ const StyledScreen = styled.div`
     }
 
     .orange{
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         color: ${tokens.orangeSoft};
     }
 

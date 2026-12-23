@@ -71,10 +71,10 @@ const StyledItem = styled.div`
         }
 
         .reviewHeader{
-            font-size: 24px;
+            font-size: ${tokens.fontSize24};
             color: ${tokens.orangeSoft};
             text-align: center;
-            font-weight: 500;
+            font-weight: ${tokens.fontWeightMedium};
         }
 
         .reviewText{

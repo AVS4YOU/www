@@ -101,40 +101,40 @@ export const HeroSectionContent = styled.div`
 
 export const HeroSectionContentTitle = styled.h1`
   margin: 0 0 24px;
-  font-family: "Montserrat", sans-serif;
+  font-family: ${tokens.fontLanding};
   font-size: 64px;
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bpDesktop}) {
-    font-size: 48px;
-    font-weight: 600;
+    font-size: ${tokens.fontSize48};
+    font-weight: ${tokens.fontWeightSemibold};
     margin: 0 0 16px;
   }
   
   @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
     text-align: center;
   }
 `
 
 export const HeroSectionContentSubtitle = styled.p`
   margin: 0 0 88px;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   display: block;
 
   @media screen and (max-width: ${tokens.bpDesktop}) {
     margin: 0 0 64px;
-    font-size: 18px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize18};
+    font-weight: ${tokens.fontWeightRegular};
   }
 
   @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     text-align: center;
   }
 `
@@ -158,35 +158,35 @@ export const HeroSectionContentLink = styled.span`
 
     span:first-child {
       color: ${tokens.textOnDark};
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
       font-style: normal;
-      font-weight: 600;
+      font-weight: ${tokens.fontWeightSemibold};
       line-height: normal;
       text-transform: uppercase;
     }
 
     span:last-child {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       font-style: normal;
-      font-weight: 400;
+      font-weight: ${tokens.fontWeightRegular};
       line-height: 24px;
     }
 
     @media screen and (max-width: ${tokens.bpDesktop}) {
       padding: 12px 24.5px;
       span:first-child {
-        font-size: 20px;
+        font-size: ${tokens.fontSize20};
       }
 
       span:last-child {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         line-height: normal;
       }
     }
 
     @media screen and (max-width: ${tokens.bpTabletS}) {
       span:first-child {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
         
       }
 

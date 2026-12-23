@@ -50,7 +50,7 @@ const MakeVideSectionCarouselStyled = styled.div`
       }
 
       button:before {
-        font-size: 11px;
+        font-size: ${tokens.fontSize11};
         color: ${tokens.controlDot};
       }
 
@@ -157,27 +157,27 @@ const MakeVideSectionCarouselImg = styled.img`
 
 const MakeVideSectionCarouselTitle = styled.h3`
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 
 const MakeVideSectionCarouselDesc = styled.p`
   margin: 0 0 16px 0;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
   color: ${tokens.textBlack};
   max-width: 284px;
 
   @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `
@@ -211,9 +211,9 @@ const CarouselPageStyled = styled.a`
 const CarouselPageText = styled.p`
   margin: 0;
   text-align: center;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
 `
 
@@ -322,9 +322,9 @@ const CarouselIndex = styled.div`
   display: flex;
   gap: 5px;
   color: ${tokens.textBody};
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
 
   bottom: 46px;
@@ -332,7 +332,7 @@ const CarouselIndex = styled.div`
 
   .carousel-index-bold {
     margin: 0;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
   }
 
   @media screen and (max-width: ${tokens.bpDesktop}) {

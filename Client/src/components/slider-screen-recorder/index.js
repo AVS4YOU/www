@@ -115,7 +115,7 @@ margin: 0 auto;
 
 .description-text-screen{
   max-width: 454px;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   line-height: 28px;
   color: ${tokens.textSlate};
   padding-bottom: 21px;
@@ -125,7 +125,7 @@ margin: 0 auto;
   max-width: 454px;
   font-size: 25px;
   line-height: 38px;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   padding-bottom: 20px;
   color: ${tokens.textSlate};
 }
@@ -166,7 +166,7 @@ margin: 0 auto;
     border-radius: 5px;
     background-position: 50% 15px;
     p{
-      font-size: 11px;
+      font-size: ${tokens.fontSize11};
       color: ${tokens.textSlate};
       height: 38px;
       max-width: 95px;

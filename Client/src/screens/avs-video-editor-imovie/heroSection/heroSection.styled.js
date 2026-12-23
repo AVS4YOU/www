@@ -80,7 +80,7 @@ export const HeroSectionTitle = styled.h1`
   margin: 0 0 32px 0;
   font-size: 64px;
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   span {
@@ -92,21 +92,21 @@ export const HeroSectionTitle = styled.h1`
   }
   
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 30px;
+    font-size: ${tokens.fontSize30};
     margin-bottom: 16px;
   }
 `
 
 export const HeroSectionDesc = styled.p`
   margin: 0 0 56px 0;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp500}) {
     margin-bottom: 40px;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     line-height: normal;
   }
 `
@@ -118,9 +118,9 @@ export const HeroSectionLink = styled.a`
     background: var(--Orange, ${tokens.brandOrange});
     max-width: 456px;
 
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     font-style: normal;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     text-transform: uppercase;
 
@@ -130,9 +130,9 @@ export const HeroSectionLink = styled.a`
     gap: 4px;
 
     span {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
         font-style: normal;
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         line-height: 24px;
     }
 
@@ -142,7 +142,7 @@ export const HeroSectionLink = styled.a`
 
     @media screen and (max-width: ${tokens.bp500}) {
         padding: 16px;
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
     }
 
     @media screen and (max-width: ${tokens.bp400}) {

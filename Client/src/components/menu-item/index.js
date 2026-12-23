@@ -15,12 +15,12 @@ const MediaWidthStyle = css`
     }
 
     .textStyles{
-        font-weight: 500;
-        font-size: 12px;
+        font-weight: ${tokens.fontWeightMedium};
+        font-size: ${tokens.fontSize12};
     }
     @media (max-width: 1255px){
         .textStyles{
-            font-size: 11px;
+            font-size: ${tokens.fontSize11};
         }
     }
     @media (max-width: 1182px){
@@ -64,8 +64,8 @@ const MediaMobileStyle = css`
 
     .textStyles{
         color:${tokens.textInk};
-        font-weight: 600;
-        font-size: 16px;
+        font-weight: ${tokens.fontWeightSemibold};
+        font-size: ${tokens.fontSize16};
         display: table;
         position: relative;
     }

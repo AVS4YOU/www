@@ -36,13 +36,13 @@ export const GuideSectionTitle = styled.h2`
   margin: 0;
   color: ${tokens.textBlack};
   text-align: center;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -112,7 +112,7 @@ export const GuideSectionStepsItemBox = styled.div`
 
   color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 28px;
+  font-size: ${tokens.fontSize28};
   font-style: normal;
   font-weight: 800;
   line-height: normal;
@@ -148,13 +148,13 @@ export const GuideSectionCardTitle = styled.h3`
   margin: 0;
   color: var(--text-black, ${tokens.textBlack});
   text-align: center;
-  font-size: 22px;
+  font-size: ${tokens.fontSize22};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     line-height: 24px;
   }
 `

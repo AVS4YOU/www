@@ -68,30 +68,30 @@ export const MakeYourVideoSectionTitle = styled.h2`
   margin: 0;
   color: var(--text-black, ${tokens.textBlack});
   text-align: center;
-  font-family: "Montserrat", sans-serif;
-  font-size: 36px;
+  font-family: ${tokens.fontLanding};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp800}) {
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
   }
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
 export const MakeYourVideoSectionDesc = styled.p`
   margin: 0;
   color: ${tokens.textBlack};
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 `

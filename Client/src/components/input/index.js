@@ -19,39 +19,39 @@ const StyledInputWrapper = styled.div`
         border-radius: 5px;
         border-top-right-radius: 5px;
         border-bottom-right-radius: 5px;
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         padding: 12px 16px;
-        font-weight: 500;
+        font-weight: ${tokens.fontWeightMedium};
         box-sizing: border-box;
         color: ${tokens.textInk};
         outline: none;
         border: 1px solid #fff;
-        font-family: 'Open Sans',sans-serif,Arial;
+        font-family: ${tokens.fontSans};
 
         &::-moz-placeholder { 
-            font-size: 14px;
-            font-weight: 500;
+            font-size: ${tokens.fontSize14};
+            font-weight: ${tokens.fontWeightMedium};
             color: ${tokens.textMuted};
             opacity:1;
         }
 
         &::placeholder{
-            font-size: 14px;
-            font-weight: 500;
+            font-size: ${tokens.fontSize14};
+            font-weight: ${tokens.fontWeightMedium};
             color: ${tokens.textMuted};
             opacity:1;
         }
 
         &::-webkit-input-placeholder{
-            font-size: 14px;
-            font-weight: 500;
+            font-size: ${tokens.fontSize14};
+            font-weight: ${tokens.fontWeightMedium};
             color: ${tokens.textMuted};
             opacity:1;
         }
 
         &::-ms-input-placeholder{
-            font-size: 14px;
-            font-weight: 500;
+            font-size: ${tokens.fontSize14};
+            font-weight: ${tokens.fontWeightMedium};
             color: ${tokens.textMuted};
             opacity:1;
         }
@@ -62,8 +62,8 @@ const StyledInputWrapper = styled.div`
     }
 
     .label-input{
-        font-size: 14px;
-        font-weight: 500;
+        font-size: ${tokens.fontSize14};
+        font-weight: ${tokens.fontWeightMedium};
         color: ${tokens.textMuted};
         position: absolute;
         margin: auto;
@@ -81,7 +81,7 @@ const StyledInputWrapper = styled.div`
         }
 
         .label-input{
-            font-size: 11px;
+            font-size: ${tokens.fontSize11};
             top: -7px;
             left: 12px;
             color: ${tokens.blueLabel};

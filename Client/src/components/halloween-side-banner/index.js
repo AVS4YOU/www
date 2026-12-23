@@ -222,8 +222,8 @@ pointer-events: none;
 .hsb-title {
     margin: 0;
     font-family: "Creepster", "Segoe UI", sans-serif;
-    font-size: 30px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize30};
+    font-weight: ${tokens.fontWeightRegular};
     line-height: normal;
     letter-spacing: 0.02em;
     color: ${tokens.textOnDark};
@@ -245,8 +245,8 @@ pointer-events: none;
 .hsb-text {
     margin: 0;
     font-family: "Open Sans", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: ${tokens.fontSize14};
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     color: ${tokens.textOnDark};
     opacity: 0.76;
@@ -260,7 +260,7 @@ pointer-events: none;
     border-radius: 10px;
     background: linear-gradient(101.3deg, #FF6D00 1.71%, #FF9E00 53.53%, #FF6D00 101.27%);
     font-family: "Creepster", "Segoe UI", sans-serif;
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     line-height: normal;
     letter-spacing: 0.02em;
     color: #250543;
@@ -291,11 +291,11 @@ pointer-events: none;
     }
 
     .hsb-text {
-        font-size: 13px;
+        font-size: ${tokens.fontSize13};
     }
 
     .hsb-button {
-        font-size: 17px;
+        font-size: ${tokens.fontSize17};
         border: 1px solid #FF6D00;
     }
 }

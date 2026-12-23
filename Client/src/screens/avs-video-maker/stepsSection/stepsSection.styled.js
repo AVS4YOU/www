@@ -36,15 +36,15 @@ export const StepsSectionStyled = styled.section`
 export const StepsSectionTitle = styled.h2`
   margin: 0;
   color: ${tokens.textBlack};
-  font-family: "Montserrat", sans-serif;
-  font-size: 36px;
+  font-family: ${tokens.fontLanding};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   text-align: center;
   
   @media screen and (max-width: ${tokens.bp650}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -122,7 +122,7 @@ export const StepsSectionStepsControl = styled.ol`
 `
 
 export const StepsSectionStepsItem = styled.li`
-  font-family: "Montserrat", sans-serif;
+  font-family: ${tokens.fontLanding};
   color: ${tokens.textBlack};
 
   display: flex;
@@ -196,9 +196,9 @@ export const StepsSectionStepsItem = styled.li`
 
 export const StepsSectionStepsItemTitle = styled.h3`
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
   opacity: 0.6;
@@ -213,7 +213,7 @@ export const StepsSectionStepsItemIndex = styled.span`
   color: ${tokens.textOnDark};
   text-align: center;
   font-family: "Open Sans", sans-serif;
-  font-size: 28px;
+  font-size: ${tokens.fontSize28};
   font-style: normal;
   font-weight: 800;
   line-height: normal;
@@ -231,9 +231,9 @@ export const StepsSectionStepsItemIndex = styled.span`
 
 export const StepsSectionStepsItemSubtitle = styled.p`
   margin: 0;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px;
 
   @media screen and (max-width: ${tokens.bp650}) {
@@ -243,9 +243,9 @@ export const StepsSectionStepsItemSubtitle = styled.p`
 
 export const StepsSectionStepsItemMobileSubtitle = styled.p`
   display: none;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px;
   margin: 0;
   text-align: center;

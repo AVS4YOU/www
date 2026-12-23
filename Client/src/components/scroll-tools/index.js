@@ -44,14 +44,14 @@ const ClassToggleStyled = styled.div`
     }
 
     .textItem__heading{
-        font-size: 40px;
+        font-size: ${tokens.fontSize40};
         color: #00819f;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         margin-bottom: 1em;
     }
 
     .textItem__paragraph{
-        font-size: 20px;
+        font-size: ${tokens.fontSize20};
         line-height: 24px;
         margin-bottom: 1em;
     }

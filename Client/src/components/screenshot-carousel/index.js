@@ -66,16 +66,16 @@ const StyledCarouselWrapper = styled.div`
     }
 
     .title-image{
-        font-weight: 400;
-        font-size: 48px;
+        font-weight: ${tokens.fontWeightRegular};
+        font-size: ${tokens.fontSize48};
         text-align: center;
         margin-top: 80px;
         margin-bottom: 30px;
     }
 
     .description-image{
-        font-weight: 400;
-        font-size: 24px;
+        font-weight: ${tokens.fontWeightRegular};
+        font-size: ${tokens.fontSize24};
         text-align: center;
         margin-bottom: 30px;
     }
@@ -139,11 +139,11 @@ const StyledCarouselWrapper = styled.div`
     @media (max-width: ${tokens.bp500}) {
         .title-image{
             margin-top: 10px;
-            font-size: 28px;
+            font-size: ${tokens.fontSize28};
         }
     
         .description-image{
-            font-size: 18px;
+            font-size: ${tokens.fontSize18};
             max-width: 300px;
             margin: auto;
             margin-bottom: 30px;
@@ -221,7 +221,7 @@ const StyledPopupCarousel = styled.div`
         height: 40px;
         position: absolute;
         top: 30px;
-        font-size: 36px;
+        font-size: ${tokens.fontSize36};
         right: 30px;
         text-align: center;
         cursor: pointer;

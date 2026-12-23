@@ -25,11 +25,11 @@ const RowContent = styled.div`
         padding: 4px 10px;
         color: ${tokens.textOnDark};
         background-color: ${tokens.brandOrange};
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .aiPluginText {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .HeaderListItem.mobile, .bgOrange.mobile{
@@ -124,7 +124,7 @@ const RowContent = styled.div`
         padding-bottom: 10px;
         position:relative;
         color:${tokens.textBody};
-        font-weight: 500;
+        font-weight: ${tokens.fontWeightMedium};
 
         &>span{
             display:block;
@@ -135,8 +135,8 @@ const RowContent = styled.div`
         &.LinkItem{
             text-decoration:none;
             color: ${tokens.brandBlueLink};
-            font-weight: 500;
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
 
             &:before{
                 content: none;
@@ -149,8 +149,8 @@ const RowContent = styled.div`
         }
 
         &.footnote{
-            font-size:14px;
-            font-weight:500;
+            font-size:${tokens.fontSize14};
+            font-weight:${tokens.fontWeightMedium};
 
             &:before{
                 content: none;
@@ -210,7 +210,7 @@ const RowContent = styled.div`
         padding-bottom: 20px;
         display: inline-flex;
         align-items: center;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         gap: 24px;
 
         .firstFlagPartWrapper {
@@ -310,12 +310,12 @@ const RowContent = styled.div`
         }
 
         .ListItem{
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
         }
 
         .HeaderListItem{
-            font-size: 18px;
-            font-weight: 600;
+            font-size: ${tokens.fontSize18};
+            font-weight: ${tokens.fontWeightSemibold};
         }
 
         .buttonsWrapper{
@@ -362,7 +362,7 @@ const RowContent = styled.div`
         }
 
         .freeTextMobile{
-            font-size: 24px;
+            font-size: ${tokens.fontSize24};
         }
 
         .HeaderListItem{
@@ -370,10 +370,10 @@ const RowContent = styled.div`
 
             &.mobile{
                 display:block;
-                font-weight: 700;
+                font-weight: ${tokens.fontWeightBold};
                 text-align: center;
                 padding-bottom: 0;
-                font-size: 24px;
+                font-size: ${tokens.fontSize24};
 
                 .mobileFreeInfo{
                     font-size: inherit;

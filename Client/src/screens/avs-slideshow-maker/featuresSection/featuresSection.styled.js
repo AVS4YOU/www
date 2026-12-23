@@ -46,25 +46,25 @@ export const FeaturesSectionTitleWrapper = styled.div`
 export const FeaturesSectionTitle = styled.h2`
   margin: 0;
   color: ${tokens.textBlack};
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
 export const FeaturesSectionDesc = styled.p`
   margin: 0;
   color: ${tokens.textBlack};
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `

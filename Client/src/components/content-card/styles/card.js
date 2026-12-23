@@ -29,7 +29,7 @@ text-align: left;
 .headerDescription{
 padding-top:30px;
 padding-bottom:20px;
-font-family: 'Open Sans',sans-serif,Arial;
+font-family: ${tokens.fontSans};
 }
 @media (min-width: 576px) {
   max-width: ${remy(650)};
@@ -112,7 +112,7 @@ perspective: 1000px;
 transition: all .25s ease-in-out;
 margin:2px;
 border: 1px solid #E2E2E2;
-font-family:'Open Sans',sans-serif,Arial;
+font-family:${tokens.fontSans};
 &:focus,
 &:hover {
   box-shadow: 0 0 ${remy(40)} rgba(0,0,0,.15);
@@ -158,7 +158,7 @@ export const CardFront = styled.div`
 
 export const CardNumber = styled.span`
 word-wrap: break-word;
-font-size: 18px;
+font-size: ${tokens.fontSize18};
 `
 
 export const CardTitle = styled.div`
@@ -166,9 +166,9 @@ export const CardTitle = styled.div`
   padding-left: 25px;
   width: 85%;
   word-wrap: break-word;
-  font-size: 18px;
-  font-weight: 700;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-size: ${tokens.fontSize18};
+  font-weight: ${tokens.fontWeightBold};
+  font-family:${tokens.fontSans};
   opera:-o-prefocus {
     width: 80%;
   }
@@ -191,7 +191,7 @@ padding-left: 25px;
 padding-bottom:10px;
 width: 76%;
 word-wrap: break-word;
-font-size: 14px;
+font-size: ${tokens.fontSize14};
 line-height: 24px;
 @media (min-width: 1920px) {
   width: 80%;
@@ -211,7 +211,7 @@ perspective: 1000px;
 transition: all .25s ease-in-out;
 margin:2px;
 border: 1px solid #E2E2E2;
-font-family:'Open Sans',sans-serif,Arial;
+font-family:${tokens.fontSans};
 &:focus,
 &:hover {
   box-shadow: 0 0 ${remy(40)} rgba(0,0,0,.15);
@@ -254,7 +254,7 @@ export const CardTitleCenter = styled.div`
     padding-left: 15px;
     width: 84%;
     word-wrap: break-word;
-    font-size: 18px;
+    font-size: ${tokens.fontSize18};
     font-weight: bold;
     text-align: center;
 `
@@ -265,6 +265,6 @@ export const CardDescriptionCenter = styled.div`
   padding-left: 15px;
   width: 85%;
   word-wrap: break-word;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   line-height: 26px;
 `

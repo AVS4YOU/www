@@ -72,11 +72,11 @@ const HeroSectionStyled = styled.section`
   @media screen and (max-width: ${tokens.bpLaptop}) {
     
     .hero-section__title {
-      font-size: 48px;
+      font-size: ${tokens.fontSize48};
     }
 
     .hero-section__desc {
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       max-width: 382px;
     }
   }
@@ -97,7 +97,7 @@ const HeroSectionStyled = styled.section`
     }
     
     .hero-section__desc {
-      font-weight: 400;
+      font-weight: ${tokens.fontWeightRegular};
     }
 
     .hero-section__left-box {
@@ -131,21 +131,21 @@ const HeroSectionStyled = styled.section`
     }
     
     .hero-section__title {
-      font-size: 32px;
+      font-size: ${tokens.fontSize32};
     }
 
     .hero-section__desc {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       max-width: 100%;
     }
     
     .hero-section__button {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       padding: 14px 32px;
     }
     
     .hero-section__item-label {
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
       line-height: normal;
     }
   }
@@ -212,9 +212,9 @@ const HeroSectionButton = styled.a`
   padding: 24px;
   border-radius: 3px;
   background: ${tokens.brandBlueAccent};
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   text-transform: uppercase;
   text-decoration: none;
@@ -234,14 +234,14 @@ const HeroSectionButton = styled.a`
   
   @media screen and (max-width: ${tokens.bpTablet}) {
     padding: 20px;
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     max-width: 383px;
     width: 100%;
   }
   
   @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 14px 32px;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 

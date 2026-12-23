@@ -68,7 +68,7 @@ height: 70px;
 }
 .velfb_description {
     text-align: center;
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     max-width: 800px;
     margin: 0 auto;
     height: 115px;
@@ -87,7 +87,7 @@ height: 70px;
     width: 560px;
   }
   .velfb_description_Text{
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 }
 

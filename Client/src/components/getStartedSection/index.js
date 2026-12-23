@@ -18,9 +18,9 @@ const GetStartedSectionStyled = styled.div`
   
   .get-started-section__title {
     margin: 0;
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
     font-style: normal;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     line-height: normal;
     color: ${tokens.textOnDark};
     text-align: center;
@@ -35,7 +35,7 @@ const GetStartedSectionStyled = styled.div`
   @media screen and (max-width: ${tokens.bpTabletS}) {
     padding: 80px 20px 64px;
     .get-started-section__title {
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
     }
   }
   
@@ -51,9 +51,9 @@ const GetStartedSectionButton = styled.a`
   border-radius: 3px;
   background: ${tokens.surfaceWhite};
   color: ${tokens.textMuted};
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   border: none;
   text-align: center;

@@ -27,7 +27,7 @@ const StyledMenuWrapper = styled.div`
 
 const CloseMobileMenu = styled.div`
     color: ${tokens.textInk};
-    font-size: 46px;
+    font-size: ${tokens.fontSize46};
     line-height: 1em;
     font-weight: 300;
     cursor: pointer;
@@ -112,7 +112,7 @@ const MenuItemsWrapper = styled.div`
         top: 0;
         overflow: auto;
         text-align: center;
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
         transition: right .5s;
         width: 100%;
         z-index: 5;

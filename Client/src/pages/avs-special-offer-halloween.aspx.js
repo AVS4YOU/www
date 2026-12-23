@@ -30,13 +30,13 @@ const StyledTable = styled.div`
 
     h3 {
         color: #6332A0;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         font-family: Montserrat;
     }
 
     .HeaderListItem {
         padding-bottom: 0px;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .ListTitle {
@@ -66,8 +66,8 @@ const StyledTable = styled.div`
         p {
             color: ${tokens.textOnDark};
             text-transform: uppercase;
-            font-weight: 500;
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
             width: 209px;
             text-align: center;
 

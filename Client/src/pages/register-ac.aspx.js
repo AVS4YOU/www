@@ -143,7 +143,7 @@ render(){
         .link_modal_plt{
           text-decoration: none;
           color:${tokens.textOnDark};
-          font-size: 18px;
+          font-size: ${tokens.fontSize18};
         }
         .headerModal{
           display: -webkit-box;
@@ -197,13 +197,13 @@ render(){
           }
 
           .H1ModalShaerText{
-            font-size: 40px;
+            font-size: ${tokens.fontSize40};
             text-align:center;
             color: #f9f9f9;
             margin: 40px 0px 20px 0px;
           }
           .H2ModalShaerText{
-            font-size: 22px;
+            font-size: ${tokens.fontSize22};
             margin: 5px 0px 0px 0px;
             text-align:center;
             color: #fb8a2a;
@@ -225,7 +225,7 @@ render(){
             text-decoration: line-through;
           }
           .ModalShaerText{
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
             text-align:center;
             color: #f9f9f9;
           }
@@ -253,7 +253,7 @@ render(){
               width: 400px;
               text-decoration: none;
             color:${tokens.textOnDark};
-            font-size: 18px;
+            font-size: ${tokens.fontSize18};
             margin-top: 10px;
           }
 
@@ -271,7 +271,7 @@ render(){
               width: 400px;
               text-decoration: none;
             color:${tokens.textOnDark};
-            font-size: 18px;
+            font-size: ${tokens.fontSize18};
             margin-top: 15px;
           }
 
@@ -308,7 +308,7 @@ render(){
                 width: 400px;
                 text-decoration: none;
               color:${tokens.textOnDark};
-              font-size: 20px;
+              font-size: ${tokens.fontSize20};
               margin-top: 10px;
             }
             
@@ -325,7 +325,7 @@ render(){
                 width: 400px;
                 text-decoration: none;
               color:${tokens.textOnDark};
-              font-size: 20px;
+              font-size: ${tokens.fontSize20};
               margin-top: 15px;
             }
           }`}</style>}

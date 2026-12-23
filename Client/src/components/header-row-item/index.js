@@ -98,7 +98,7 @@ const RowContent = styled.div`
         padding-top: 25px;
         padding-bottom: 25px;
         width:60%;
-        font-family:'Open Sans',sans-serif,Arial;
+        font-family:${tokens.fontSans};
         .tableWrapper{
             display: table;
             margin: auto;
@@ -132,10 +132,10 @@ const RowContent = styled.div`
         padding-bottom: 10px;
         position:relative;
         color:${tokens.textBody};
-        font-weight: 500;
+        font-weight: ${tokens.fontWeightMedium};
         list-style-type: none;
-        font-family:'Open Sans',sans-serif,Arial;
-        font-size:14px;
+        font-family:${tokens.fontSans};
+        font-size:${tokens.fontSize14};
         &>span{
             display:block;
             font-weight:bold;
@@ -156,8 +156,8 @@ const RowContent = styled.div`
         &.LinkItem{
             text-decoration:none;
             color: ${tokens.brandBlueLink};
-            font-weight: 500;   
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};   
+            font-size: ${tokens.fontSize18};
 
             &:before{
                 content: none;
@@ -170,8 +170,8 @@ const RowContent = styled.div`
         }
 
         &.footnote{
-            font-size:14px;
-            font-weight:500;
+            font-size:${tokens.fontSize14};
+            font-weight:${tokens.fontWeightMedium};
 
             &:before{
                 content: none;
@@ -185,27 +185,27 @@ const RowContent = styled.div`
         padding-left: 40px;
         display: table-column;
         align-items: center;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
     }
     .HeaderListItem35{
         display: table-column;
         align-items: center;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
     }
         
     }
     .headerText{
         padding-left:15px;
-        font-family:'Open Sans',sans-serif,Arial;
+        font-family:${tokens.fontSans};
     }
     .headerDescription{
         padding-left:15px;
-        font-family:'Open Sans',sans-serif,Arial;
+        font-family:${tokens.fontSans};
         padding-bottom: 3px;
     }
     .headerButtonsWrapper{
         padding-top: 30px;
-        font-family:'Open Sans',sans-serif,Arial;
+        font-family:${tokens.fontSans};
     }
     .buttonsWrapper{
         display: table;
@@ -244,7 +244,7 @@ const RowContent = styled.div`
             border: 1px solid #333;
             p{
                 color: ${tokens.textInk};
-                font-weight: 700;
+                font-weight: ${tokens.fontWeightBold};
             }
         }
     }
@@ -410,7 +410,7 @@ const RowContent = styled.div`
                 margin-left: 10%;
                 .rightTableWrapper{
                 .headerText{
-                    font-size:32px;
+                    font-size:${tokens.fontSize32};
                 }
             }
             }
@@ -449,20 +449,20 @@ const RowContent = styled.div`
         }
 
         .ListItem{
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
         }
 
         .HeaderListItem{
             display: table-column;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: ${tokens.fontSize15};
+            font-weight: ${tokens.fontWeightSemibold};
             padding: 0;
             padding-top:10px;
         }
         .HeaderListItem35{
             display: table-column;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: ${tokens.fontSize15};
+            font-weight: ${tokens.fontWeightSemibold};
             padding: 0;
             padding-top:10px;
             #hdlist{
@@ -506,7 +506,7 @@ const RowContent = styled.div`
         }
 
         .freeTextMobile{
-            font-size: 24px;
+            font-size: ${tokens.fontSize24};
         }
 
         .HeaderListItem{
@@ -514,10 +514,10 @@ const RowContent = styled.div`
 
             &.mobile{
                 display:block;
-                font-weight: 700;
+                font-weight: ${tokens.fontWeightBold};
                 text-align: center;
                 padding-bottom: 0;
-                font-size: 24px;
+                font-size: ${tokens.fontSize24};
 
                 .mobileFreeInfo{
                     font-size: inherit;
@@ -533,10 +533,10 @@ const RowContent = styled.div`
 
             &.mobile{
                 display:block;
-                font-weight: 700;
+                font-weight: ${tokens.fontWeightBold};
                 text-align: center;
                 padding-bottom: 0;
-                font-size: 24px;
+                font-size: ${tokens.fontSize24};
 
                 .mobileFreeInfo{
                     font-size: inherit;

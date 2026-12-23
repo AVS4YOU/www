@@ -32,9 +32,9 @@ const StyledForm = styled.div`
 
     .formHeader{
         color:#161922;
-        font-size:24px;
+        font-size:${tokens.fontSize24};
         padding-bottom: 25px;
-        font-weight:600;
+        font-weight:${tokens.fontWeightSemibold};
     }
 
     .recaptchaWrapper{
@@ -77,7 +77,7 @@ const StyledForm = styled.div`
         }
 
         .formHeader{
-            font-size:18px;
+            font-size:${tokens.fontSize18};
         }
     }
 

@@ -28,8 +28,8 @@ const LogoWrapper = styled.div`
 
 const GetItNowLink = styled.a`
   padding: 10px;
-  font-size: 20px;
-  font-weight: 400;
+  font-size: ${tokens.fontSize20};
+  font-weight: ${tokens.fontWeightRegular};
   
   text-transform: none;
   line-height: normal;

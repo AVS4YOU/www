@@ -10,12 +10,12 @@ const CookieStyle = styled.div`
         color: ${tokens.blueSky};
         cursor: pointer;
         text-decoration: underline;
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
     }
     .CookieText{
         font-family: Open Sans;
         color: ${tokens.textOnDark};
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
     }
     .alert-warning{
         align-items: center;
@@ -52,10 +52,10 @@ const CookieStyle = styled.div`
 
     @media only screen and (max-width: ${tokens.bpPhoneL}) {
         .CookieText{
-            font-size: 12px;
+            font-size: ${tokens.fontSize12};
         }
         a{
-            font-size: 12px;
+            font-size: ${tokens.fontSize12};
         }
         .btnWrapperClasses{
             position: relative;

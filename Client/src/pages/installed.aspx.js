@@ -66,7 +66,7 @@ a:hover {
     text-decoration: none;
     }
         .landing-first-block-narrow h1 {
-        font-size: 42px;
+        font-size: ${tokens.fontSize42};
         padding: 50px 0 0 50px;
         text-transform: none;
         text-align: left;
@@ -76,7 +76,7 @@ a:hover {
     color: #0f5b59;
     text-shadow: 0px 1px 0px rgba(255, 255, 255, 1);
     text-align: left;
-    font-weight: 400;
+    font-weight: ${tokens.fontWeightRegular};
     margin: 0;
     }
         .landing-first-block-narrow h1 span {
@@ -125,7 +125,7 @@ a:hover {
     height: 385px;
     z-index: 120;
     padding: 55px 0 0 405px;
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     color: #1c1c1c;
     }
     .lohbn-text {
@@ -148,7 +148,7 @@ a:hover {
     line-height: 1.3em;
     }
     .lohbn-regular-price {
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     color: #1c1c1c;
     position: absolute;
     left: 640px;
@@ -167,16 +167,16 @@ a:hover {
         left: -5px;
         }
     .lohbn-rp {
-    font-size: 38px;
+    font-size: ${tokens.fontSize38};
     vertical-align: top;
     line-height: 1em;
     padding: 0;
     margin: 0;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     display: block;
     }
     .lohbn-time-note {
-    font-size: 12px;
+    font-size: ${tokens.fontSize12};
     color: #d94242;
     display: block;
     margin: 5px 0 0;
@@ -192,13 +192,13 @@ a:hover {
     }
     .landing-second-block-narrow h2 {
     color: #525252;
-    font-size: 34px;
+    font-size: ${tokens.fontSize34};
     padding-bottom: 40px;
     padding-top: 40px;
     }
         .landing-second-block-narrow h2 b {
         color: #296c31;
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         }
     .lsbn-subheader {
     font-size: 27px;
@@ -212,10 +212,10 @@ a:hover {
         padding: 0;
         width: 50px;
         height: 50px;
-        font-size: 34px;
+        font-size: ${tokens.fontSize34};
         background-color: #D94242;
         border-radius: 100%;
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         text-align: center;
         vertical-align: middle;
         line-height: 1.4em;
@@ -269,11 +269,11 @@ a:hover {
         color: #1c1c1c;
         text-decoration: none;
         text-align: center;
-        font-weight: 600;
-        font-size: 16px;
+        font-weight: ${tokens.fontWeightSemibold};
+        font-size: ${tokens.fontSize16};
         }
             .llbn-ht-block a b {
-            font-weight: 600;
+            font-weight: ${tokens.fontWeightSemibold};
             color: #296c31;
             }
     
@@ -332,8 +332,8 @@ a:hover {
     font-size: 27px;
     }
         .lfbnh b {
-        font-weight: 400;
-        font-size: 40px;
+        font-weight: ${tokens.fontWeightRegular};
+        font-size: ${tokens.fontSize40};
         }
     .lfbn-subheader {
     font-size: 29px;
@@ -360,7 +360,7 @@ a:hover {
     text-align: center;
     }
     .lfbd-header {
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     padding: 0 0 20px;
     }
     .lfbdl-block {
@@ -392,8 +392,8 @@ a:hover {
         text-align: center;
         color: ${tokens.textOnDark};
         text-decoration: none;
-        font-size: 20px;
-        font-weight: 400;
+        font-size: ${tokens.fontSize20};
+        font-weight: ${tokens.fontWeightRegular};
     }
     .download-button {
         background-color: #5aa5cc;
@@ -417,7 +417,7 @@ a:hover {
     position: relative;
     }
         .landing-second-block-narrow h2 {
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         margin: 0;
         text-transform: uppercase;
         }
@@ -429,7 +429,7 @@ a:hover {
     width: 79px;
     height: 10px;
     padding: 105px 0 20px;
-    font-size: 13px;
+    font-size: ${tokens.fontSize13};
     color: #85594D;
     background-repeat: no-repeat;
     background-position: 50% 0;
@@ -454,20 +454,20 @@ a:hover {
     }
     
     .lsbnard-header {
-    font-size: 30px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize30};
+    font-weight: ${tokens.fontWeightRegular};
     color: #11577b;
     padding: 20px 0;
     }
     .lsbnard-text {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     color: #222;
     line-height: 1.7em;
     padding: 0 0 30px;
     }
     .lsbnard-more {
     color: #11577b;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     text-decoration: none;
     }
     
@@ -501,7 +501,7 @@ a:hover {
     margin-right: 30px;
     }
         .ltbn-price .ltbn-usual-price {
-        font-size: 15px;
+        font-size: ${tokens.fontSize15};
         display: block;
         text-decoration: line-through;
         }
@@ -528,7 +528,7 @@ a:hover {
     ul.top-menu li {
     display: inline-block;
     color: #222;
-    font-size: 15px;
+    font-size: ${tokens.fontSize15};
     margin: 0;
     padding: 0 0 0 12px;
     }
@@ -551,7 +551,7 @@ a:hover {
     .lfn-copyright {
     display: inline-flex;
     padding: 0 0 30px 12px;
-    font-size: 12px;
+    font-size: ${tokens.fontSize12};
     }    
       
 `;
@@ -601,8 +601,8 @@ padding-top:50px;
             display: block;
             height: 40px;
             color: #1c1c1c;
-            font-size: 18px;
-            font-weight: 400;
+            font-size: ${tokens.fontSize18};
+            font-weight: ${tokens.fontWeightRegular};
             position: absolute;
             left: 85px;
             top: 11px;
@@ -659,15 +659,15 @@ padding-top:50px;
     padding-top: 10px;
     padding-left: 20%;
     text-align: left;
-    font-size: 18px;
+    font-size: ${tokens.fontSize18};
 }
 
 .slick-dots li button:after {
     display: block;
     height: 40px;
     color: #1c1c1c;
-    font-size: 18px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize18};
+    font-weight: ${tokens.fontWeightRegular};
     position: absolute;
     left: 85px;
     top: 11px;
@@ -771,7 +771,7 @@ render(){
                 <div className="lfb-header-title">
                     <h1>{this.props.t("Thank you")} <span>{this.props.t("for installing")} <b>{this.props.t("AVS Video Editor!")}</b></span>
                     <span style={{fontSize:"29px"}}>{this.props.t("JP for installing")}</span>
-                    <span style={{fontSize:"55px", color:"#0f5b59"}}>{this.props.t("JP Thank you")}</span>
+                    <span style={{fontSize:tokens.fontSize55, color:"#0f5b59"}}>{this.props.t("JP Thank you")}</span>
                     </h1>
                 </div>
                 <span>

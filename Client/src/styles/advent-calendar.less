@@ -33,8 +33,8 @@
 
     h1 {
       margin: 0;
-      font-size: 48px;
-      font-weight: 700;
+      font-size: @font-size-48;
+      font-weight: @font-weight-bold;
       line-height: normal;
       color: @text-on-dark;
     }
@@ -42,8 +42,8 @@
 
   .advent-heading__sub {
     margin: 24px 0 0;
-    font-size: 24px;
-    font-weight: 600;
+    font-size: @font-size-24;
+    font-weight: @font-weight-semibold;
     line-height: 40px;
     color: @text-on-dark;
 
@@ -255,8 +255,8 @@
 
 .ac-popup__title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 700;
+  font-size: @font-size-24;
+  font-weight: @font-weight-bold;
   line-height: normal;
   color: @dark;
 
@@ -267,38 +267,38 @@
 
 .ac-popup__text p {
   margin: 0;
-  font-size: 18px;
+  font-size: @font-size-18;
   line-height: normal;
   color: @dark;
 
   &.small {
-    font-size: 16px;
+    font-size: @font-size-16;
   }
 
   b {
-    font-weight: 700;
+    font-weight: @font-weight-bold;
   }
 }
 
 .ac-popup__coupon {
   margin: 0;
-  font-size: 24px;
-  font-weight: 700;
+  font-size: @font-size-24;
+  font-weight: @font-weight-bold;
   line-height: normal;
   color: @blue;
   user-select: all;
 }
 
 .ac-popup__asterisk {
-  font-weight: 400;
+  font-weight: @font-weight-regular;
   color: @text-black;
   user-select: none;
 }
 
 .ac-popup__expired {
   margin: -8px 0 0;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: @font-size-13;
+  font-weight: @font-weight-bold;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #d0333e;
@@ -315,8 +315,8 @@
   box-sizing: border-box;
   border-radius: 8px;
   background: @orange;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: @font-size-16;
+  font-weight: @font-weight-semibold;
   line-height: 1.33;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -333,7 +333,7 @@
 
 .ac-popup__note {
   margin: 0;
-  font-size: 12px;
+  font-size: @font-size-12;
   line-height: normal;
   color: @dark;
 }
@@ -366,7 +366,7 @@
 
 .ac-popup__footnote {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: @font-size-13;
   line-height: normal;
   color: @dark;
 
@@ -379,7 +379,7 @@
 .ac-popup__greeting {
   margin: -6px 0 0;
   font-family: "Bad Script", cursive;
-  font-size: 20px;
+  font-size: @font-size-20;
   line-height: 20px;
   color: @blue;
 }
@@ -405,12 +405,12 @@
     }
 
     .advent-heading h1 {
-      font-size: 32px;
+      font-size: @font-size-32;
     }
 
     .advent-heading__sub {
       margin-top: 16px;
-      font-size: 18px;
+      font-size: @font-size-18;
       line-height: 28px;
     }
 
@@ -428,7 +428,7 @@
 @media (max-width: 559px) {
   .advent-calendar {
     .advent-heading h1 {
-      font-size: 26px;
+      font-size: @font-size-26;
 
       br {
         display: none;
@@ -436,7 +436,7 @@
     }
 
     .advent-heading__sub {
-      font-size: 16px;
+      font-size: @font-size-16;
       line-height: 24px;
     }
 
@@ -465,18 +465,18 @@
   }
 
   .ac-popup__title {
-    font-size: 20px;
+    font-size: @font-size-20;
   }
 
   .ac-popup__text p {
-    font-size: 16px;
+    font-size: @font-size-16;
 
     &.small {
-      font-size: 14px;
+      font-size: @font-size-14;
     }
   }
 
   .ac-popup__coupon {
-    font-size: 20px;
+    font-size: @font-size-20;
   }
 }

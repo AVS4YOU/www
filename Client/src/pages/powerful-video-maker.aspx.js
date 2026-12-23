@@ -148,11 +148,11 @@ render(){
             <div className="vph_logo"><Link id="home2_powerful-video-maker" to="/"></Link></div>
             <div className="vph_menu vph_menu_footer">
                 <ul>
-                    <li style={{fontSize:"14px"}}><Link id="downloads_powerful-video-maker" to="/downloads.aspx">{this.props.t("Downloads")}</Link></li>
-                    <li style={{fontSize:"14px"}}><Link id="register_powerful-video-maker" to="/register.aspx">{this.props.t("Buy now")}</Link></li>
-                    <li style={{fontSize:"14px"}}><a id="help_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://www.avs4you.com/guides/index.aspx">{this.props.t("Help")}</a></li>
-                    <li style={{fontSize:"14px"}}><a id="support_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://support.avs4you.com/login.aspx">{this.props.t("Support")}</a></li>
-                    <li style={{fontSize:"14px"}}><Link id="contact-us_powerful-video-maker" to="/about-us.aspx#contact-us">{this.props.t("Contact us")}</Link></li>
+                    <li style={{fontSize:tokens.fontSize14}}><Link id="downloads_powerful-video-maker" to="/downloads.aspx">{this.props.t("Downloads")}</Link></li>
+                    <li style={{fontSize:tokens.fontSize14}}><Link id="register_powerful-video-maker" to="/register.aspx">{this.props.t("Buy now")}</Link></li>
+                    <li style={{fontSize:tokens.fontSize14}}><a id="help_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://www.avs4you.com/guides/index.aspx">{this.props.t("Help")}</a></li>
+                    <li style={{fontSize:tokens.fontSize14}}><a id="support_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://support.avs4you.com/login.aspx">{this.props.t("Support")}</a></li>
+                    <li style={{fontSize:tokens.fontSize14}}><Link id="contact-us_powerful-video-maker" to="/about-us.aspx#contact-us">{this.props.t("Contact us")}</Link></li>
                 </ul>
                 <div className="vph_copyright"><Link id="rights_powerful-video-maker" to="/">{this.props.t("Ascensio System SIA")}</Link> {currentYear} {this.props.t("All rights reserved")}</div>
             </div>

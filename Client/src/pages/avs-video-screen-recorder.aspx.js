@@ -54,7 +54,7 @@ const HeaderMain = styled.div`
   padding-top: 25px;
   padding-bottom: 25px;
   width:60%;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
   .tableWrapper{
       display: table;
       margin: auto;
@@ -88,10 +88,10 @@ const HeaderMain = styled.div`
   padding-bottom: 10px;
   position:relative;
   color:${tokens.textBody};
-  font-weight: 500;
+  font-weight: ${tokens.fontWeightMedium};
   list-style-type: none;
-  font-family:'Open Sans',sans-serif,Arial;
-  font-size:14px;
+  font-family:${tokens.fontSans};
+  font-size:${tokens.fontSize14};
   &>span{
       display:block;
       font-weight:bold;
@@ -112,8 +112,8 @@ const HeaderMain = styled.div`
   &.LinkItem{
       text-decoration:none;
       color: ${tokens.brandBlueLink};
-      font-weight: 500;   
-      font-size: 18px;
+      font-weight: ${tokens.fontWeightMedium};   
+      font-size: ${tokens.fontSize18};
 
       &:before{
           content: none;
@@ -126,8 +126,8 @@ const HeaderMain = styled.div`
   }
 
   &.footnote{
-      font-size:14px;
-      font-weight:500;
+      font-size:${tokens.fontSize14};
+      font-weight:${tokens.fontWeightMedium};
 
       &:before{
           content: none;
@@ -142,26 +142,26 @@ const HeaderMain = styled.div`
 .HeaderListItem{
   padding-left: 40px;
   align-items: center;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
 }
 .HeaderListItem35{
   align-items: center;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
 }
   
 }
 .headerText{
   padding-left:15px;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
 }
 .headerDescription{
   padding-left:15px;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
   padding-bottom: 3px;
 }
 .headerButtonsWrapper{
   padding-top: 30px;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
 }
 .buttonsWrapper{
   display: table;
@@ -200,7 +200,7 @@ const HeaderMain = styled.div`
       border: 1px solid #333;
       p{
           color: ${tokens.textInk};
-          font-weight: 700;
+          font-weight: ${tokens.fontWeightBold};
       }
   }
 }
@@ -226,7 +226,7 @@ const MainPageWrapper = styled.div`
   .headerContentWrapper{
     max-width: 400px;
     padding-left:45%;
-    font-family:'Open Sans',sans-serif,Arial;
+    font-family:${tokens.fontSans};
   }
 
   .headerBackground{
@@ -236,7 +236,7 @@ const MainPageWrapper = styled.div`
 
   .headerDescription{
     padding-top:15px;
-    font-family:'Open Sans',sans-serif,Arial;
+    font-family:${tokens.fontSans};
   }
 
   .buttonsWrapper{
@@ -367,13 +367,13 @@ const CardInfo = styled.div`
         }
 
         p{
-          font-size: 14px;
+          font-size: ${tokens.fontSize14};
         }
 
 
         h4{
           font-weight: bold;
-          font-size: 18px;
+          font-size: ${tokens.fontSize18};
           line-height: 24px;
           text-align: left;
           color: ${tokens.textSlate};
@@ -385,14 +385,14 @@ const CardInfo = styled.div`
         h2{
           font-style: normal;
           font-weight: bold;
-          font-size: 32px;
+          font-size: ${tokens.fontSize32};
           line-height: 38px;
           color: ${tokens.textSlate};
         }
     }
 
     .body-reseller__button-text{
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         text-transform: uppercase;
     }
 
@@ -409,7 +409,7 @@ const CardInfoFooter = styled.div`
   .common__heading_recorder{
       font-style: normal;
       font-weight: bold;
-      font-size: 30px;
+      font-size: ${tokens.fontSize30};
       line-height: 50px;
       text-align: center;
       color: ${tokens.textSlate};
@@ -420,7 +420,7 @@ const CardInfoFooter = styled.div`
       margin: 0 auto;
       font-style: normal;
       font-weight: normal;
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       line-height: 28px;    
       text-align: center;
       color: ${tokens.textSlate};
@@ -498,14 +498,14 @@ const CardInfoFooter = styled.div`
       }
 
       p{
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         text-align: center;
         color: ${tokens.textSlate};
       }
 
       h4{
         font-weight: bold;
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         line-height: 24px;
         text-align: center;
         color: ${tokens.textSlate};
@@ -515,7 +515,7 @@ const CardInfoFooter = styled.div`
   }
 
   .body-reseller__button-text{
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       text-transform: uppercase;
   }
 

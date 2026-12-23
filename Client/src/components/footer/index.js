@@ -31,7 +31,7 @@ const StyledFooter = styled.footer`
     display: block;
     background: ${tokens.surfaceHeader};
     color: ${tokens.textOnDarkSoft};
-    font-size: 11px;
+    font-size: ${tokens.fontSize11};
     height:auto;
 
     .footerLogoLink{
@@ -65,7 +65,7 @@ const StyledFooter = styled.footer`
         text-align: center;
         padding: 20px;
         color: ${tokens.textOnDarkMuted};
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
 
         &>a{
             color: ${tokens.textOnDarkMuted};
@@ -77,7 +77,7 @@ const StyledFooter = styled.footer`
         text-align: left;
         text-decoration:none;
         padding-bottom: 12px;
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         color:${tokens.textOnDark};
 
         &:hover{

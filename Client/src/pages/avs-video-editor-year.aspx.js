@@ -29,7 +29,7 @@ const MainPageWrapper = styled.div`
     text-align: center; 
   }
   footerInfoAVS35 {
-    font-family:'Open Sans',sans-serif,Arial;
+    font-family:${tokens.fontSans};
     .headerDescriptionTitleAVS {
         padding-top: 15px;
         padding-left: 33%;
@@ -40,7 +40,7 @@ const MainPageWrapper = styled.div`
   .headerContentWrapper{
     max-width: 400px;
     padding-left:45%;
-    font-family:'Open Sans',sans-serif,Arial;
+    font-family:${tokens.fontSans};
   }
 
   .headerBackground{
@@ -50,7 +50,7 @@ const MainPageWrapper = styled.div`
 
   .headerDescription{
     padding-top:15px;
-    font-family:'Open Sans',sans-serif,Arial;
+    font-family:${tokens.fontSans};
   }
 
   .buttonsWrapper{

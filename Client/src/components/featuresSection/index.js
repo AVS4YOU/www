@@ -9,9 +9,9 @@ const FeaturesSectionStyled = styled.section`
 
   .features-section__title {
     color: ${tokens.textBlack};
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
     font-style: normal;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     line-height: normal;
     margin: 0;
   }
@@ -34,7 +34,7 @@ const FeaturesSectionStyled = styled.section`
     }
     
     .features-section__title {
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
       text-align: center;
     }
     
@@ -87,16 +87,16 @@ const FeaturesSectionItem = styled.li`
   
   .features-section__item-desc {
     color: ${tokens.textBlack};
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     font-style: normal;
-    font-weight: 400;
+    font-weight: ${tokens.fontWeightRegular};
     line-height: 24px;
     text-align: center;
   }
   
   @media screen and (max-width: ${tokens.bpTabletS}) {
     .features-section__item-desc {
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
       line-height: normal;
     }
   }

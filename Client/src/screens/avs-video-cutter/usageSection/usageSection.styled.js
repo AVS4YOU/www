@@ -32,9 +32,9 @@ export const UsageSectionContainer = styled.div`
 
     color: ${tokens.textOnDark};
     text-align: center;
-    font-size: 18px;
+    font-size: ${tokens.fontSize18};
     font-style: normal;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     text-transform: uppercase;
   }
@@ -47,7 +47,7 @@ export const UsageSectionContainer = styled.div`
     align-items: stretch;
     .download-link {
       padding: 14px 32px;
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
     }
   }
 `
@@ -56,9 +56,9 @@ export const UsageSectionTitle = styled.h2`
   margin: 0;
   color: var(--text-black, ${tokens.textBlack});
   text-align: center;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp800}) {
@@ -66,7 +66,7 @@ export const UsageSectionTitle = styled.h2`
   }
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     opacity: 0.96;
   }
 `
@@ -129,14 +129,14 @@ export const UsageSectionItemTitle = styled.h3`
   margin: 48px 0 16px 0;
   color: var(--text-black, ${tokens.textBlack});
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 30px;
   
   @media screen and (max-width: ${tokens.bp400}) {
     margin: 24px 0 8px 0;
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     line-height: 26px;
   }
 `
@@ -145,13 +145,13 @@ export const UsageSectionItemDesc = styled.p`
   margin: 0;
   color: var(--text-grey-m, ${tokens.textBody});
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `

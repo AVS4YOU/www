@@ -39,7 +39,7 @@ const StyledForm = styled.div`
 
     .smallText{
         color:${tokens.textMuted};
-        font-size:12px;
+        font-size:${tokens.fontSize12};
     }
 
     .attachFileWrapper{
@@ -109,12 +109,12 @@ const StyledForm = styled.div`
                 border-radius: 3px;
                 border:1px solid ${tokens.brandBlueAccent};
                 display: table-cell;
-                font-size:13px;
+                font-size:${tokens.fontSize13};
             }
 
             .fileName{
                 color:${tokens.textBody};
-                font-size:12px;
+                font-size:${tokens.fontSize12};
                 margin-left: 10px;
             }
         }
@@ -122,7 +122,7 @@ const StyledForm = styled.div`
 
     .addFileButton{
         text-decoration:underline;
-        font-size:13px;
+        font-size:${tokens.fontSize13};
         color:${tokens.brandBlueAccent};
         display: table;
         padding: 10px;
@@ -136,9 +136,9 @@ const StyledForm = styled.div`
 
     .formHeader{
         color:#161922;
-        font-size:24px;
+        font-size:${tokens.fontSize24};
         padding-bottom: 25px;
-        font-weight:600;
+        font-weight:${tokens.fontWeightSemibold};
     }
 
     .notice{
@@ -187,7 +187,7 @@ const StyledForm = styled.div`
         }
 
         .formHeader{
-            font-size:18px;
+            font-size:${tokens.fontSize18};
         }
     }
 

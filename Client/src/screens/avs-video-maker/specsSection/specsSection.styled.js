@@ -148,14 +148,14 @@ export const SpecsSectionItem = styled.div`
 export const SpecsSectionItemTitle = styled(Text)`
   color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 30px;
   margin: 32px 0 16px 0;
 
   @media screen and (max-width: ${tokens.bpPhoneL}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     margin: 16px 0 8px 0;
   }
 `
@@ -163,12 +163,12 @@ export const SpecsSectionItemTitle = styled(Text)`
 export const SpecsSectionItemDesc = styled(Text)`
   color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
 
   @media screen and (max-width: ${tokens.bpPhoneL}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 `

@@ -36,7 +36,7 @@ const TrustSectionCarouselStyled = styled.div`
     }
 
     button:before {
-      font-size: 15px;
+      font-size: ${tokens.fontSize15};
       color: ${tokens.controlDot};
     }
 

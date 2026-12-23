@@ -25,12 +25,12 @@ const CinemaSliderStyle = styled.div`
 .headerDescriptionSlider{
   margin-left: 30%;
   margin-right: 30%;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
 }
 .headerTitleSlider{
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   padding-bottom: 1%;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
 }
 .slick-slider {
   margin: 30px auto 10px;
@@ -69,7 +69,7 @@ const CinemaSliderStyle = styled.div`
     width:88px;
     padding-top: 86px;
     p{
-      font-family:'Open Sans',sans-serif,Arial;
+      font-family:${tokens.fontSans};
     }
   }
 }
@@ -80,7 +80,7 @@ const CinemaSliderStyle = styled.div`
     width:88px;
     padding-top: 86px;
     p{
-      font-family:'Open Sans',sans-serif,Arial;
+      font-family:${tokens.fontSans};
     }
   }
 }
@@ -90,7 +90,7 @@ const CinemaSliderStyle = styled.div`
     width:88px;
     padding-top: 86px;
     p{
-      font-family:'Open Sans',sans-serif,Arial;
+      font-family:${tokens.fontSans};
     }
   }
 }
@@ -100,7 +100,7 @@ const CinemaSliderStyle = styled.div`
     width:88px;
     padding-top: 86px;
     p{
-      font-family:'Open Sans',sans-serif,Arial;
+      font-family:${tokens.fontSans};
     }
   }
 }
@@ -139,7 +139,7 @@ const CinemaSliderStyle = styled.div`
     margin-right: 18%;
   }
   .headerTitleSlider{
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     margin-left: 30%;
     margin-right: 30%;
   }
@@ -175,11 +175,11 @@ const CinemaSliderStyle = styled.div`
   .headerDescriptionSlider{
     margin-left: 15%;
     margin-right: 15%;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
   .headerTitleSlider{
-    font-weight: 600;
-    font-size: 18px
+    font-weight: ${tokens.fontWeightSemibold};
+    font-size: ${tokens.fontSize18}
   }
   .container {
     margin: 0 1px;
@@ -199,11 +199,11 @@ const CinemaSliderStyle = styled.div`
   .headerDescriptionSlider{
     margin-left: 10%;
     margin-right: 10%;
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
   .headerTitleSlider{
-    font-weight: 500;
-    font-size: 16px
+    font-weight: ${tokens.fontWeightMedium};
+    font-size: ${tokens.fontSize16}
   }
   .container {
     margin: 0 1px;

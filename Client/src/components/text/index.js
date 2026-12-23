@@ -23,7 +23,7 @@ const arrowStyle = css`
 `;
 
 const StyledText = styled.p`
-    font-family: 'Open Sans',sans-serif,Arial;
+    font-family: ${tokens.fontSans};
     font-size: ${props => props.fontSize}px;
     color: ${props => props.color};
     font-weight: ${props => props.fontWeight};

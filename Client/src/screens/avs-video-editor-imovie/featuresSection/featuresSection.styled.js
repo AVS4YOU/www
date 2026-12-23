@@ -39,13 +39,13 @@ export const FeaturesSectionTitle = styled.h2`
 
   color: var(--text-black, #1E272E);
   text-align: center;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -133,24 +133,24 @@ export const FeaturesSectionItemCard = styled.div`
 
 export const FeaturesSectionItemTitle = styled.h3`
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 
 export const FeaturesSectionItemDesc = styled.p`
   margin: 0;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 `

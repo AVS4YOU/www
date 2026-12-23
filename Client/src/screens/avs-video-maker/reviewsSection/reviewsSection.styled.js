@@ -40,21 +40,21 @@ export const ReviewsSectionTitleWrapper = styled.div`
 
 export const ReviewsSectionTitle = styled.h2`
   margin: 0;
-  font-family: "Montserrat", sans-serif;
+  font-family: ${tokens.fontLanding};
   color: ${tokens.textOnDark};
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   text-align: center;
   
   @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: ${tokens.fontSize20};
+    font-weight: ${tokens.fontWeightSemibold};
   }
   
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 
@@ -75,9 +75,9 @@ export const ReviewsSectionUsers = styled.img``
 export const ReviewsSectionCount = styled.p`
   margin: 0;
   color: ${tokens.textMuted};
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   
   span {
@@ -85,7 +85,7 @@ export const ReviewsSectionCount = styled.p`
   }
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 

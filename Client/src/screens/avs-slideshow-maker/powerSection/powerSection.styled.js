@@ -44,13 +44,13 @@ export const PowerSectionTitle = styled.h2`
   margin: 0;
   color: ${tokens.textBlack};
   text-align: center;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -126,14 +126,14 @@ export const PowerSectionMiniCarouselItemTitle = styled.h3`
   margin: 0;
   color: var(--text-black, ${tokens.textBlack});
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
 
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 
@@ -141,9 +141,9 @@ export const PowerSectionMiniCarouselItemDesc = styled.p`
   margin: 0;
   text-align: center;
   font-family: Montserrat, sans-serif;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px; /* 175% */
 
   @media screen and (max-width: ${tokens.bp400}) {
@@ -184,9 +184,9 @@ export const PowerSectionLink = styled.a`
   color: ${tokens.textOnDark};
   text-decoration: none;
   
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   width: max-content;
   margin: 0 auto;

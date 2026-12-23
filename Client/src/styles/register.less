@@ -22,14 +22,14 @@
         &>h1{
             color:#F67607;
             font-size:52px;
-            font-weight: 600;
+            font-weight: @font-weight-semibold;
         }
     }
 
     .get-tools-text{
         color:@text-slate;
         text-align:center;
-        font-size: 24px;
+        font-size: @font-size-24;
         margin-top: 10px;
     }
     .product-boxes-image{
@@ -73,7 +73,7 @@
                     border-top-right-radius: 10px;
                     
                     p{
-                        font-size: 16px;
+                        font-size: @font-size-16;
                         text-align: center;
                         color:@text-on-dark;
                     }
@@ -81,29 +81,29 @@
             }
         }
         .subscription-time-text{
-            font-size: 40px;
+            font-size: @font-size-40;
             font-weight: bold;
             text-align: center;
         }
         .access-sub-text{
-            font-size: 18px;
+            font-size: @font-size-18;
             text-align: center;
-            font-weight: 500;
+            font-weight: @font-weight-medium;
             margin-bottom: 25px;
         }
         .access-limit{
             text-align:center;
             background-color:@surface-grey-xs;
             padding: 16px;
-            font-size: 17px;
-            font-weight: 600;
+            font-size: @font-size-17;
+            font-weight: @font-weight-semibold;
             margin-bottom: 25px;
         }
         .sub-now-text{
-            font-size: 18px;
+            font-size: @font-size-18;
             color: @text-ink;
             text-align: center;
-            font-weight: 600;
+            font-weight: @font-weight-semibold;
         }
 
         .price-block{
@@ -119,31 +119,31 @@
             border-radius: 10px;
 
             .prev-price-text{
-                font-size: 16px;
+                font-size: @font-size-16;
                 text-decoration: line-through;
                 text-align: center;
-                font-weight: 600;
+                font-weight: @font-weight-semibold;
                 margin-top: 5px;
             }
     
             .current-price-text{
-                font-size: 48px;
+                font-size: @font-size-48;
                 font-weight: bold;
                 text-align: center;
                 margin-bottom: 5px;
                 color:@orange-check;
 
                 span{
-                    font-size: 24px;
+                    font-size: @font-size-24;
                     vertical-align: super;
                 }
             }
         }
         .limited-offer-text{
-            font-size: 16px;
+            font-size: @font-size-16;
             color: @text-body;
             text-align: center;
-            font-weight: 600;
+            font-weight: @font-weight-semibold;
             &.last{
                 margin-bottom:25px;
             }
@@ -191,7 +191,7 @@
         }
         .text{
             color:@text-black;
-            font-size: 24px;
+            font-size: @font-size-24;
             text-align:center;
             padding-top: 10px;
         }
@@ -228,9 +228,9 @@
         .panelName{
             padding: 30px 70px;
             padding-left: 40px;
-            font-size: 20px;
+            font-size: @font-size-20;
             text-align: left;
-            font-weight: 600;
+            font-weight: @font-weight-semibold;
             color:@text-black;
             cursor: pointer;
             &:before{
@@ -246,39 +246,39 @@
         }
         .hiddenText{
             color:@text-muted;
-            font-size: 16px;
+            font-size: @font-size-16;
         }
     }
     .monthly-price-text {
-        font-size: 24px;
+        font-size: @font-size-24;
         color: @text-ink;
         margin-bottom: 8px;
-        font-weight: 500;
+        font-weight: @font-weight-medium;
       }
 
       .annual-billing-text {
-        font-size: 16px;
+        font-size: @font-size-16;
         color: @text-muted;
         margin-bottom: 5px;
 
         span {
-            font-size: 24px;
+            font-size: @font-size-24;
             color: @text-ink;
         }
       }
 
       .payment-type-text {
-        font-size: 14px;
+        font-size: @font-size-14;
         color: @text-muted;
         font-style: italic;
       }
 
       .unlimited-block .monthly-price-text {
-        font-size: 24px;
+        font-size: @font-size-24;
       }
 
       .unlimited-block .annual-billing-text {
-        font-size: 16px;
+        font-size: @font-size-16;
       }
 }
 @media (max-width: @bp-laptop) {
@@ -307,7 +307,7 @@
             }
         }
         .sale-text > h1{
-            font-size: 34px;
+            font-size: @font-size-34;
         }
         .buy-block-wrapper{
             grid-gap: 25px;
@@ -336,7 +336,7 @@
             display:none;
         }
         .buy-block-wrapper .limited-offer-text{
-            font-weight: 500;
+            font-weight: @font-weight-medium;
         }
         .why-choose-wrapper{ 
             display: block;
@@ -354,10 +354,10 @@
                 max-width: 200px;
             }
             .text{
-                font-size: 16px;
+                font-size: @font-size-16;
             }
             .text_link{
-                font-size: 16px;
+                font-size: @font-size-16;
             }
             .icon{
                 max-width: 80px;
@@ -370,7 +370,7 @@
         .questions-block{
             margin-top:64px;
             .panelName{
-                font-size: 18px;
+                font-size: @font-size-18;
                 padding: 30px 43px;
                 padding-left: 16px;
                 &:before{
@@ -386,12 +386,12 @@
             }
         }
         .sale-text > h1{
-            font-size: 36px;
+            font-size: @font-size-36;
             text-align: center;
-            font-weight: 700;
+            font-weight: @font-weight-bold;
         }
         .get-tools-text{
-            font-size: 16px;
+            font-size: @font-size-16;
         }
         .buy-block-wrapper{
             margin-top:40px;
@@ -399,18 +399,18 @@
                 min-width:0;
             }
             .current-price-text{
-                font-size: 48px;
+                font-size: @font-size-48;
             }
     
             .subscription-time-text{
-                font-size: 28px;
+                font-size: @font-size-28;
             }
     
             .prev-price-text,
             .limited-offer-text,
             .sub-now-text,
             .access-sub-text{
-                font-size: 14px;
+                font-size: @font-size-14;
             }
         }
         .availableCarts{

@@ -21,7 +21,7 @@ const StyledBlock = styled.div`
         padding: 4px 10px;
         background-color: ${tokens.brandOrange};
         color: ${tokens.textOnDark};
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         line-height: 24.375px;
     }
 
@@ -42,12 +42,12 @@ const StyledBlock = styled.div`
     }
 
     .aiIntroInline {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .aiLink {
         color: ${BLUE};
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         text-decoration: underline;
 
         &:hover {
@@ -73,9 +73,9 @@ const StyledBlock = styled.div`
         border-radius: 3px;
         background-color: ${BLUE};
         color: ${tokens.textOnDark};
-        font-family: 'Open Sans', sans-serif, Arial;
-        font-size: 18px;
-        font-weight: 600;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize18};
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: 24.375px;
         text-decoration: none;
 
@@ -85,8 +85,8 @@ const StyledBlock = styled.div`
     }
 
     .aiTextLink {
-        font-family: 'Open Sans', sans-serif, Arial;
-        font-size: 18px;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize18};
         line-height: 24.375px;
         color: ${BLUE};
         text-decoration: underline;
@@ -231,14 +231,14 @@ const StyledBlock = styled.div`
 
         .aiTitle,
         .aiFeatureTitle {
-            font-size: 24px;
+            font-size: ${tokens.fontSize24};
             line-height: 32px;
         }
 
         .aiIntro,
         .aiFeatureText,
         .aiTextLink {
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
             line-height: 22px;
         }
 

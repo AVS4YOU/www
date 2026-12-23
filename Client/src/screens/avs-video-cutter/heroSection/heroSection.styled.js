@@ -84,9 +84,9 @@ export const HeroSectionContent = styled.div`
 
     color: ${tokens.textOnDark};
     text-align: center;
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     font-style: normal;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     text-transform: uppercase;
     text-decoration: none;
@@ -102,14 +102,14 @@ export const HeroSectionContent = styled.div`
   @media screen and (max-width: ${tokens.bp800}) {
     .main-link {
       padding: 20px 104px;
-      font-size: 20px;
+      font-size: ${tokens.fontSize20};
     }
   }
   
   @media screen and (max-width: ${tokens.bp400}) {
     .main-link {
       padding: 14px 32px;
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       width: 100%;
     }
   }
@@ -131,31 +131,31 @@ export const HeroSectionTitle = styled.h1`
   margin: 0;
   font-size: 64px;
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   
   @media screen and (max-width: ${tokens.bp800}) {
-    font-size: 48px;
+    font-size: ${tokens.fontSize48};
   }
   
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
   }
 `
 export const HeroSectionDesc = styled.p`
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp800}) {
-    font-size: 18px;
+    font-size: ${tokens.fontSize18};
   }
 
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 16px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize16};
+    font-weight: ${tokens.fontWeightRegular};
     line-height: 24px;
   }
 `
@@ -193,9 +193,9 @@ export const HeroSectionItem = styled.li`
 
   color: var(--bg-white, ${tokens.textOnDark});
   
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
   text-align: left;
   
@@ -204,7 +204,7 @@ export const HeroSectionItem = styled.li`
   }
   
   @media screen and (max-width: ${tokens.bp400}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `

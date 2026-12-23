@@ -112,7 +112,7 @@ const StyledMainContentWrapper = styled.div`
                 line-height: 35px;
     
                 .selectorText{
-                    font-size: 14px;
+                    font-size: ${tokens.fontSize14};
                     padding-left:0;
                     line-height: 35px;
                 }
@@ -156,7 +156,7 @@ const MainPageWrapper = styled.div`
   .avs4you{
     text-transform: uppercase;
     color: ${tokens.orangeCheck};
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
   }
 
   .background-color{
@@ -311,18 +311,18 @@ const MainPageWrapper = styled.div`
     }
 
     .headerText{
-      font-size: 34px;
+      font-size: ${tokens.fontSize34};
       line-height: normal;
       text-align: center;
     }
 
     .headerDescription{
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       text-align: center;
     }
 
     .bodyHeader{
-      font-size: 28px;
+      font-size: ${tokens.fontSize28};
     }
 
     .awards-item {
@@ -340,11 +340,11 @@ const MainPageWrapper = styled.div`
     .bodyHeader{
       padding-top: 50px;
       padding-bottom: 50px;
-      font-weight: 700;
+      font-weight: ${tokens.fontWeightBold};
     }
 
     .awards-text {
-      font-size: 14px !important;
+      font-size: ${tokens.fontSize14} !important;
     }
 
     .list-awards {
@@ -364,11 +364,11 @@ const MainPageWrapper = styled.div`
     }
 
     .bodyHeader{
-      font-size: 22px;
+      font-size: ${tokens.fontSize22};
     }
 
     .HeaderListItem.mobile{
-      font-size: 20px;
+      font-size: ${tokens.fontSize20};
     }
 
     .list-awards {

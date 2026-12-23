@@ -28,7 +28,7 @@ const CreatorsSectionCarouselStyled = styled.div`
       }
 
       button:before {
-        font-size: 11px;
+        font-size: ${tokens.fontSize11};
         color: ${tokens.controlDot};
       }
 
@@ -96,13 +96,13 @@ const CreatorsSectionCarouselItemTitle = styled.h3`
   margin: 0 0 16px 0;
   color: ${tokens.textBlack};
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     line-height: 30px;
   }
 `
@@ -111,15 +111,15 @@ const CreatorsSectionCarouselItemDesc = styled.p`
   color: ${tokens.textBlack};
   text-align: center;
   font-family: 'Montserrat';
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px;
   max-width: calc(100% - 70px);
   margin: 0 auto;
 
   @media screen and (max-width: ${tokens.bpPhoneL}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `

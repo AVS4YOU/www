@@ -45,7 +45,7 @@ background-color: ${tokens.surfaceWhite};
   border: 1px solid #f5f5f5;
   border-radius: 5px;
   box-shadow: 5px 5px 30px rgba(0,0,0,0.25);
-  font-family: 'Open Sans',sans-serif,Arial;
+  font-family: ${tokens.fontSans};
 `;
 const CardSide = css`
   position: absolute;
@@ -78,8 +78,8 @@ const CardTitle = styled.div`
     padding-left:15px;
     width: 90%;
     word-wrap: break-word;
-    font-size: 20px;
-    font-weight: 700;
+    font-size: ${tokens.fontSize20};
+    font-weight: ${tokens.fontWeightBold};
     font-family: ''Open Sans',sans-serif,Arial';
 `
 const CardDescription = styled.div`
@@ -88,7 +88,7 @@ const CardDescription = styled.div`
  padding-bottom:10px;
  width: 90%;
  word-wrap: break-word;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-family: ''Open Sans',sans-serif,Arial';
 `
 const CinemaSliderStyle = styled.div`
@@ -167,8 +167,8 @@ background-color: ${tokens.surfaceWhite};
           .scrollToSlideText{
             outline:none;
             width: 108px;
-            font-size:12px;
-            font-family: 'Open Sans',sans-serif,Arial;
+            font-size:${tokens.fontSize12};
+            font-family: ${tokens.fontSans};
         }
       }  
   }
@@ -221,7 +221,7 @@ const ButtonSliderStyle = styled.div`
     }
 .btnPrevArrow{
   outline: none;
-  font-size: 15px;
+  font-size: ${tokens.fontSize15};
   background-image:url(${ArrowStl});
   background-color: ${tokens.surfaceWhite};
   background-repeat: no-repeat;
@@ -232,7 +232,7 @@ const ButtonSliderStyle = styled.div`
 }
   .btnNextArrow{
   outline: none;
-  font-size: 15px;
+  font-size: ${tokens.fontSize15};
   background-image:url(${ArrowStl});
   transform: rotate(180deg);
   background-color: ${tokens.surfaceWhite};

@@ -24,7 +24,7 @@ import tokens from "../../styles/tokens";
 
 const CinemaSliderStyle = styled.div`
 .velfb_description_Text{
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
 }
 .slick-list{
   margin: 0 150px;
@@ -77,7 +77,7 @@ height: 50px;
 }
 .velfb_description {
     text-align: center;
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     max-width: 800px;
     margin: 0 auto;
     height: 115px;
@@ -98,7 +98,7 @@ height: 50px;
     height: 60px;
   }
   .velfb_description_Text{
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 }
 

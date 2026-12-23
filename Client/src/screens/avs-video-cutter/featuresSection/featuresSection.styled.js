@@ -37,14 +37,14 @@ export const FeaturesSectionContainer = styled.div`
 export const FeaturesSectionTitle = styled.h2`
   margin: 0;
   color: var(--text-black, ${tokens.textBlack});
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   text-align: center;
   
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -116,26 +116,26 @@ export const FeaturesSectionCarouselItemCard = styled.div`
 export const FeaturesSectionCarouselItemCardTitle = styled.h3`
   color: var(--text-black, ${tokens.textBlack});
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 
 export const FeaturesSectionCarouselItemCardDesc = styled.p`
   color: var(--text-black, ${tokens.textBlack});
   margin: 0;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px; /* 155.556% */
 
   @media screen and (max-width: ${tokens.bp500}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `
@@ -149,10 +149,10 @@ export const FeaturesSectionCarouselControl = styled.div`
 export const FeaturesSectionCarouselControlBox = styled.div`
   color: var(--text-grey-m, ${tokens.textBody});
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
   line-height: 24px;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   
   display: flex;
   align-items: center;
@@ -188,5 +188,5 @@ export const FeaturesSectionCarouselControlButton = styled.button`
 `
 
 export const FeaturesSectionCarouselControlCurrent = styled.span`
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
 `

@@ -20,27 +20,27 @@ const SectionTitleStyled = styled.div`
 
 const SectionTitleComponent = styled.h2`
   margin: 0;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   text-align: center;
   
   @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
   }
 `
 
 const SectionTitleDesc = styled.p`
   margin: 0;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   text-align: center;
 
   @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 `
 

@@ -29,8 +29,8 @@ tr {
     width:25%;
     text-align: center;
     vertical-align:middle;
-    font-size: 22px;
-    font-weight: 700;
+    font-size: ${tokens.fontSize22};
+    font-weight: ${tokens.fontWeightBold};
   }
   .tableDwn{
     width:25%;
@@ -52,7 +52,7 @@ th {
 	}
   .hDataTitle{
     padding-top: 10px;
-    font-size: 22px;
+    font-size: ${tokens.fontSize22};
     color: ${tokens.textInk};
   }
   .tableTitle a :hover{
@@ -63,7 +63,7 @@ td, th {
 	padding: 10px; 
 	/*border: 1px solid #ccc; */
 	text-align: left; 
-	font-size: 16px;
+	font-size: ${tokens.fontSize16};
   }
   .hrfTableTitle{
     text-decoration: none;
@@ -74,7 +74,7 @@ td, th {
   }
   tr:first-child td{
     image-rendering: none;
-    font-size: 22px;
+    font-size: ${tokens.fontSize22};
     color: ${tokens.textBlack}; 
     background-color: ${tokens.surfaceGreyTable};
     vertical-align:middle;
@@ -97,25 +97,25 @@ td, th {
   }
   tr:first-child .tableId{
     text-align: center; 
-    font-weight: 500;
+    font-weight: ${tokens.fontWeightMedium};
     border-radius: 5px 0px 0px 5px;
   }
   tr:first-child .hDataTitle{
     text-align: left;
     padding-top: 0px;
-    font-weight: 500;
+    font-weight: ${tokens.fontWeightMedium};
     text-decoration: none;
   }
 
   .TextTable{
     width: 904px;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     margin:50px auto;
   }
 
   .headerTable{
     width: 90%;
-    font-size: 48px;
+    font-size: ${tokens.fontSize48};
     margin:50px auto;
     text-align: center;
   }
@@ -136,12 +136,12 @@ only screen and (max-width: 760px),
   }
 
 	th, td, tr { 
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
 	}
 	
 	td { 
     position: cover;
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 
 	td:before { 
@@ -159,7 +159,7 @@ only screen and (max-width: 760px),
   .headerTable{
     text-align: center;
     font-size:25px;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     width: 90%;
 }
 .TextTable{
@@ -173,33 +173,33 @@ only screen and (max-width: 760px),
 }
 
 th, td, tr { 
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
 }
 
 td { 
   position: relative;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   padding-left: 5px;
 }
 
 .hDataTitle{
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   width: 85%;
 }
 .tableTitleDesc{
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
 }
 .tableId{
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   width: 5%;
 }
 .tableDwn{
   width: 10%;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
 }
 tr:first-child td{
   image-rendering: none;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   color: ${tokens.textBlack}; 
   vertical-align:middle;
 }

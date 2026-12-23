@@ -67,7 +67,7 @@ height: 640px;
 .bf-label {
     font-family: "Sora", "Open Sans", sans-serif;
     font-size: 29.239px;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     letter-spacing: -0.3655px;
     fill: ${tokens.textOnDark};
 }

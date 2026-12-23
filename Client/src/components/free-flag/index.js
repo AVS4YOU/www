@@ -11,7 +11,7 @@ const StyledFreeFlag = styled.div`
     }
 
     span {
-        font-size: 13px;
+        font-size: ${tokens.fontSize13};
         color: ${tokens.textOnDark};
     }
 

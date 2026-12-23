@@ -13,8 +13,8 @@ const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&
 const regExp = /=regnow:(.*):/;
 
 const GetItNowLink = styled.a`
-  font-size: 20px;
-  font-weight: 600;
+  font-size: ${tokens.fontSize20};
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: 1em;
   text-transform: uppercase;
   color: ${tokens.textOnDark};

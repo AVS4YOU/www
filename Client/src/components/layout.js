@@ -100,16 +100,16 @@ background: #000000;
     gap: 0.4em;
     margin: 0;
     font-family: "Unbounded", "Open Sans", sans-serif;
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     line-height: normal;
     text-transform: uppercase;
 
     @media (max-width: 1249px) {
-        font-size: 20px;
+        font-size: ${tokens.fontSize20};
     }
 
     @media (max-width: 1049px) {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
     }
   }
 
@@ -133,23 +133,23 @@ background: #000000;
   .PL-text {
     margin: 0;
     font-family: "Open Sans", sans-serif;
-    font-size: 18px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize18};
+    font-weight: ${tokens.fontWeightRegular};
     line-height: normal;
     letter-spacing: -0.01em;
     color: ${tokens.greyLight};
 
     b {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         color: #F1F341;
     }
 
     @media (max-width: 1249px) {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
     }
 
     @media (max-width: 1049px) {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
     }
   }
 
@@ -159,8 +159,8 @@ background: #000000;
     border-radius: 3px;
     background: linear-gradient(180deg, #BFC7CF 0%, #E5EBF0 47%, #D0D8DF 100%);
     font-family: "Open Sans", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: ${tokens.fontSize14};
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     text-transform: uppercase;
     color: #172027;
@@ -168,7 +168,7 @@ background: #000000;
 
     @media (max-width: 1049px) {
         padding: 6px 12px;
-        font-size: 12px;
+        font-size: ${tokens.fontSize12};
     }
   }
 
@@ -239,22 +239,22 @@ const StyledAdventPL = styled.div`
 
   .advent-pl__text {
     margin: 0;
-    font-size: 20px;
-    font-weight: 600;
+    font-size: ${tokens.fontSize20};
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: 1.3;
     color: ${tokens.textOnDark};
 
     @media (max-width: 1049px) {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
     }
 
     @media (max-width: 749px) {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
     }
   }
 
   .advent-pl__accent {
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     color: ${tokens.goldPromo};
   }
 
@@ -274,8 +274,8 @@ const StyledAdventPL = styled.div`
     padding: 8px 16px;
     border-radius: 6px;
     background: ${tokens.brandOrange};
-    font-size: 14px;
-    font-weight: 600;
+    font-size: ${tokens.fontSize14};
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     text-transform: uppercase;
     color: #FEFEFE;
@@ -344,8 +344,8 @@ const BannerWrapperToday = styled.p`
   margin: 7px 0 2px 0;
   height: 38px;
   color: #F07D1A;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: ${tokens.fontSize16};
+  font-weight: ${tokens.fontWeightBold};
   text-align: center;
   text-transform: uppercase;
 `
@@ -359,8 +359,8 @@ const BannerWrapperLinkWrapper = styled.span`
     width: 176px;
     color: ${tokens.textOnDark};
     text-align: center;
-    font-size: 16px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize16};
+    font-weight: ${tokens.fontWeightRegular};
     text-decoration: none;
     padding: 7.5px 0;
   }
@@ -382,22 +382,22 @@ const BannerWrapperBox = styled.div`
 const BannerWrapperSale = styled.h4`
   margin: 0;
   text-align: center;
-  font-size: 48px;
+  font-size: ${tokens.fontSize48};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   text-transform: uppercase;
   
   @media screen and (max-width: ${tokens.bpPhoneL}) {
-    font-size: 40px;
+    font-size: ${tokens.fontSize40};
   }
 `
 
 const BannerWrapperSaleDesc = styled.p`
   margin: 0;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   text-align: center;
 `

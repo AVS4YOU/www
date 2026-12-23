@@ -71,7 +71,7 @@ background-color: ${tokens.surfaceWhite};
         }
 
         .textDots{
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
             padding-top: 10px;
         }
 
@@ -98,11 +98,11 @@ background-color: ${tokens.surfaceWhite};
             max-width: 380px;
             height: 260px;
             .text-slide-t{
-                font-size: 20px;
+                font-size: ${tokens.fontSize20};
                 line-height: 28px;
             }
             .text-slide-head{
-                font-size: 34px;
+                font-size: ${tokens.fontSize34};
                 line-height: 34px;
             }
         }

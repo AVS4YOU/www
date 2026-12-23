@@ -109,7 +109,7 @@ const StyledVideo = styled.div`
   padding-bottom: 10px;
   position:relative;
   color:${tokens.textBlack};
-  font-weight: 500;
+  font-weight: ${tokens.fontWeightMedium};
 
   &>span{
       display:block;
@@ -263,7 +263,7 @@ const StyledVideo = styled.div`
   }
 
   .headerText {
-    font-size: 48px;
+    font-size: ${tokens.fontSize48};
   }
 }
 
