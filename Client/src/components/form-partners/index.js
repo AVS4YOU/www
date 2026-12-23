@@ -60,7 +60,7 @@ const StyledForm = styled.div`
     }
 
     .main-input{
-        border-color: #CECECE;
+        border-color: ${tokens.borderControl};
     }
 
     .errorBlock{

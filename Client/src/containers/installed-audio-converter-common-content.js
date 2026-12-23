@@ -182,10 +182,10 @@ export const InstalledAudioConverterCommonContent = (props) => (
 
             <div className="resourcesTable" style={{margin: "auto"}}>
     <div className="helpful">{props.t("Helpful resources")}</div>
-    <div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-audio-converter" href={props.t("onlinehelpAudioHref")} style={{color: tokens.textGraphite}}>{props.t("Knowledge center")}</a></div>
-    <div className="tipsIcon"><a id="tips_installed-audio-converter" href={props.t("supportAudioHref")} style={{color: tokens.textGraphite}}>{props.t("Tips tricks")}</a></div>
+    <div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-audio-converter" href={props.t("onlinehelpAudioHref")} style={{color: tokens.textInk}}>{props.t("Knowledge center")}</a></div>
+    <div className="tipsIcon"><a id="tips_installed-audio-converter" href={props.t("supportAudioHref")} style={{color: tokens.textInk}}>{props.t("Tips tricks")}</a></div>
     <div className="questionIcon">{props.t("Got a question")}
-    <br/>{props.t("Contact our")} <a id="support-team_installed-audio-converter" href={props.t("guidesAudioHref")} style={{color: tokens.textGraphite}}>{props.t("support team")}</a> </div>
+    <br/>{props.t("Contact our")} <a id="support-team_installed-audio-converter" href={props.t("guidesAudioHref")} style={{color: tokens.textInk}}>{props.t("support team")}</a> </div>
     </div>
     </div>
   </div>

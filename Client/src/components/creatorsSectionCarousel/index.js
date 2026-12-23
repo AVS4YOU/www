@@ -67,7 +67,7 @@ const CreatorsSectionCarouselStyled = styled.div`
 
 const CreatorsSectionCarouselWrapper = styled.div`
   padding: 48px 0;
-  background-color: #EEEFF0;
+  background-color: ${tokens.surfaceGreyS};
   background-image: url("${Elements}"), url("${Elements}");
   background-repeat: no-repeat, no-repeat;
   background-position: center calc(100% - 17px), center 17px;

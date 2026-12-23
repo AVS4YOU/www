@@ -3,7 +3,7 @@ import tokens from "../../../styles/tokens";
 
 export const MakeYourVideoSectionStyled = styled.section`
   border-radius: ${tokens.radius50};
-  background: #EEEFF0;
+  background: ${tokens.surfaceGreyS};
   overflow: hidden;
   * {
     box-sizing: border-box;

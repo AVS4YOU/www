@@ -398,7 +398,7 @@ const ProductsItemTitle = styled.h3`
 const ProductsItemDesc = styled.p`
   margin: 0;
   font-family: Montserrat, sans-serif;
-  color: #444;
+  color: ${tokens.textInk};
   font-size: ${tokens.fontSize24};
   font-style: normal;
   font-weight: ${tokens.fontWeightSemibold};

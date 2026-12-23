@@ -42,7 +42,7 @@ background-color: ${tokens.surfaceWhite};
   perspective: 1000px;
   margin:10px;
   padding: 10px;
-  border: 1px solid #f5f5f5;
+  border: 1px solid ${tokens.surfaceGreyXs};
   border-radius: ${tokens.radiusMd};
   box-shadow: 5px 5px 30px rgba(0,0,0,0.25);
   font-family: ${tokens.fontSans};

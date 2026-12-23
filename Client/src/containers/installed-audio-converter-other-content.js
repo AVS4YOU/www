@@ -74,9 +74,9 @@ export const InstalledAudioConverterOtherContent = (props) => (
   <div className="resourcesTable_other" style={{margin: "auto"}}> 
   <div className="helpful_other">{props.t("Helpful resources")}</div>
   <div className="knowledge_other">
-    <div className="helpful-block"><div className="blue-bg-helpful"><div className="knowledgeIcon_other"></div></div><a id="knowledge-center_installed-audio-converter" href={props.t("onlinehelpAudioHref")} style={{color: "#016FD0"}}>{props.t("Knowledge center")}</a></div>
-    <div className="helpful-block"><div className="blue-bg-helpful"><div className="tipsIcon_other"></div></div><a id="tips-tricks_installed-audio-converter" href={props.t("supportAudioHref")} style={{color: "#016FD0"}}>{props.t("Tips tricks")}</a></div>
-    <div className="helpful-block"><div className="blue-bg-helpful"><div className="questionIcon_other"></div></div><a id="support-team_installed-audio-converter" href={props.t("guidesAudioHref")} style={{color: "#016FD0"}}>{props.t("Got a question")} {props.t("Contact our")} {props.t("support team")}</a> </div>
+    <div className="helpful-block"><div className="blue-bg-helpful"><div className="knowledgeIcon_other"></div></div><a id="knowledge-center_installed-audio-converter" href={props.t("onlinehelpAudioHref")} style={{color: tokens.brandBlueLink}}>{props.t("Knowledge center")}</a></div>
+    <div className="helpful-block"><div className="blue-bg-helpful"><div className="tipsIcon_other"></div></div><a id="tips-tricks_installed-audio-converter" href={props.t("supportAudioHref")} style={{color: tokens.brandBlueLink}}>{props.t("Tips tricks")}</a></div>
+    <div className="helpful-block"><div className="blue-bg-helpful"><div className="questionIcon_other"></div></div><a id="support-team_installed-audio-converter" href={props.t("guidesAudioHref")} style={{color: tokens.brandBlueLink}}>{props.t("Got a question")} {props.t("Contact our")} {props.t("support team")}</a> </div>
   </div>
   </div>
   </div>

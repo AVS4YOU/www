@@ -131,7 +131,7 @@ render(){
             right: 0;
               padding: 35px 15px;
               box-sizing: border-box;
-              background-color: #32393d;
+              background-color: ${tokens.surfaceHeader};
               margin: 40px auto;
               z-index: 2;
               text-align: left;
@@ -205,7 +205,7 @@ render(){
             font-size: ${tokens.fontSize22};
             margin: 5px 0px 0px 0px;
             text-align:center;
-            color: #fb8a2a;
+            color: ${tokens.orangeDeep};
             padding-bottom: 5px;
           }
           .modal-current-price-text{
@@ -260,7 +260,7 @@ render(){
             max-width: 315px;
             padding: 20px 25px;
             border-radius: ${tokens.radiusMd};
-            background-color:#32393d;
+            background-color:${tokens.surfaceHeader};
             border: 1px solid ${tokens.brandOrange};
             margin-top: 10px;
             text-transform: none;
@@ -313,7 +313,7 @@ render(){
             .One-Year{
               padding: 20px 25px;
               border-radius: ${tokens.radiusMd};
-              background-color:#32393d;
+              background-color:${tokens.surfaceHeader};
               border: 1px solid ${tokens.brandOrange};
               margin-top: 10px;
               text-transform: none;

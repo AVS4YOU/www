@@ -29,6 +29,7 @@
 * `robots.txt` names the sitemap of the blog (`https://www.avs4you.com/blog/sitemap_index.xml`) as well as `sitemap.xml`
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `uninstall-offer.aspx` and the seven `installed*.aspx` pages: meta description in all 12 languages (it was empty)
 * Fonts: pages no longer load Google Fonts families, styles and stylesheets that nothing on the site uses; the pages look the same
+* Colours that differed by a shade are now one colour on all pages. What can be noticed: borders of the fields in the forms of `education.aspx`, `partners.aspx`, `support.aspx` and `avs-video-remaker-giveaway.aspx` and thin dividing lines are a little darker; the dark grey text of the `installed-*` pages, `uninstall-offer.aspx`, `upgrade-now.aspx`, `summer-sale.aspx`, `avs-special-offer-autumn.aspx` and `avs-special-offer-halloween.aspx` is a little darker; the blue of links and buttons on `installed-audio-converter.aspx` and `installed-video-converter.aspx` is the blue of the other pages
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)

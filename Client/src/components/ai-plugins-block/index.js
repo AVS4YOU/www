@@ -7,7 +7,7 @@ import bgOrange from '../../images/main-page/back_picture_orange.svg';
 import tokens from "../../styles/tokens";
 
 const BLUE = tokens.brandBlueAccent;
-const BLUE_HOVER = '#0F6AD6';
+const BLUE_HOVER = tokens.brandBlue;
 
 const StyledBlock = styled.div`
     padding-top: 180px;

@@ -638,7 +638,7 @@ render(){
                           getButtonLinkId="get-it-now-ve_summer-sale"
                       >
                         <div className="blockList oneBlock">
-                          <Text className="blue dark" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="blue dark" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
                           <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Make stunning videos with music and effects</Text>
                           <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Record video or capture screen</Text>
@@ -661,8 +661,8 @@ render(){
                           buyButtonLinkId="buy-ae-ve_summer-sale"
                       >
                         <div className="blockList">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Most popular</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Most popular</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
                           <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Editor </Text>
                           <Text color={tokens.textBody} fontWeight={400} fontSize={22}>All-in-one video editing and recording software! Craft stunning videos with precision and style without special skills. Record, capture screen, trim, merge, apply effects, add audio and text overlays.</Text>
@@ -683,8 +683,8 @@ render(){
                           buyButtonLinkId="buy-vc-ve_summer-sale"
                       >
                         <div className="blockList">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Video Suite</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Video Suite</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
                           <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Converter</Text>
                           <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Convert, compress, resize, basic editing, over 100 formats, including 5K/6K/8K videos. Fast batch processing.</Text>
@@ -705,8 +705,8 @@ render(){
                           buyButtonLinkId="buy-ac-ae_summer-sale"
                       >
                         <div className="blockList">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Audio Suite</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Audio Suite</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
                           <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Audio Editor</Text>
                           <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Record audio from any input source, create audio mixes, remove noise, polish your recordings with special effects and filters, and more.</Text>
@@ -727,8 +727,8 @@ render(){
                           buyButtonLinkId="buy-ac-vc_summer-sale"
                       >
                         <div className="blockList oneBlock">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Ultimate converter bundle</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Ultimate converter bundle</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
                         <Text color={tokens.textBody} fontWeight={400} fontSize={22}>All you need to make your audio and video files compatible with mobile devices, gadgets, popular video platforms and social media.</Text>
                         <div className="priceList">

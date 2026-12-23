@@ -48,7 +48,6 @@ const tokens = {
   textInk: "#333333",
   textBody: "#555555",
   textMuted: "#666666",
-  textGraphite: "#393939",
   textSlate: "#32393e",
   textNavy: "#130d3d",
   textGreyS: "#888f95",

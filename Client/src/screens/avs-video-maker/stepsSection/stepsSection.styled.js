@@ -165,7 +165,7 @@ export const StepsSectionStepsItem = styled.li`
     width: 64px;
     height: 48px;
     padding: 0 8px;
-    background: #EEEFF0;
+    background: ${tokens.surfaceGreyS};
     
 
     &:before {

@@ -117,7 +117,7 @@ const StyledForm = styled.div`
                 color: ${tokens.textBody};
                 padding: 3px 25px;
                 border-radius: ${tokens.radiusSm};
-                border: 1px solid #CECECE;
+                border: 1px solid ${tokens.borderControl};
                 display: table-cell;
                 font-size: ${tokens.fontSize13};
                 background-color: ${tokens.surfaceWhite};
@@ -200,7 +200,7 @@ const StyledForm = styled.div`
     }
 
     .main-input{
-        border-color: #CECECE;
+        border-color: ${tokens.borderControl};
     }
 
     .errorBlock{

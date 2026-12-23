@@ -160,7 +160,7 @@ const StyledPageWrapper = styled.div`
 
   .requirementsHeader{
     padding-bottom: 10px;
-    border-bottom: 1px solid #D1D1D1;
+    border-bottom: 1px solid ${tokens.borderControl};
     max-width: 407px;
     margin-bottom: 10px;
   }

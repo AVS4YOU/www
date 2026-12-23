@@ -46,7 +46,7 @@ const StyledCarouselWrapper = styled.div`
   }
 
   .slick-dots li.slick-active button:before{
-    color: #1473E6;
+    color: ${tokens.brandBlue};
     opacity: 1;
   }
 

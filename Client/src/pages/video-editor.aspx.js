@@ -137,13 +137,13 @@ const StyledVideo = styled.div`
   display: table-cell;
   max-width: 10%;
   padding: 15px 0;
-  border-bottom: 1px solid #CCCCCC;
+  border-bottom: 1px solid ${tokens.borderControl};
 }
 
 .tableText {
   display: table-cell;
   padding: 10px 15px 0;
-  border-bottom: 1px solid #CCCCCC;
+  border-bottom: 1px solid ${tokens.borderControl};
 }
 
 .block-awards {

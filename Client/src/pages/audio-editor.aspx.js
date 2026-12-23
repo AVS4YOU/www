@@ -68,7 +68,7 @@ const StyledAudio = styled.div`
 }
 
 .hrAudio{
-  border: 1px solid #CACACA;
+  border: 1px solid ${tokens.borderControl};
 }
 
 .HeaderListItemTable{

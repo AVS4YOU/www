@@ -221,10 +221,10 @@ render(){
 
         <div className="resourcesTable" style={{margin: "auto"}}> 
 <div className="helpful">{this.props.t("Helpful resources")}</div>
-<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-video-remaker" href="https://onlinehelp.avs4you.com/avs-video-remaker/" style={{color: tokens.textGraphite}}>{this.props.t("Knowledge center")}</a></div>
-<div className="tipsIcon"><a id="tips_installed-video-remaker" href="https://www.avs4you.com/guides/video.aspx" style={{color: tokens.textGraphite}}>{this.props.t("Tips tricks")}</a></div>
+<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-video-remaker" href="https://onlinehelp.avs4you.com/avs-video-remaker/" style={{color: tokens.textInk}}>{this.props.t("Knowledge center")}</a></div>
+<div className="tipsIcon"><a id="tips_installed-video-remaker" href="https://www.avs4you.com/guides/video.aspx" style={{color: tokens.textInk}}>{this.props.t("Tips tricks")}</a></div>
 <div className="questionIcon">{this.props.t("Got a question")}
-<br/>{this.props.t("Contact our")} <a id="support-team_installed-video-remaker" href="https://support.avs4you.com/login.aspx?_ga=2.17915129.1345987683.1595154508-193195073.1594635509" style={{color: tokens.textGraphite}}>{this.props.t("support team")}</a> </div>
+<br/>{this.props.t("Contact our")} <a id="support-team_installed-video-remaker" href="https://support.avs4you.com/login.aspx?_ga=2.17915129.1345987683.1595154508-193195073.1594635509" style={{color: tokens.textInk}}>{this.props.t("support team")}</a> </div>
 </div>
 </div>
 </Layout>

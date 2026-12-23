@@ -46,7 +46,7 @@ const StyledTable = styled.div`
 
     p {
         font-family: Montserrat;
-        color: #444444;
+        color: ${tokens.textInk};
     }
 
     .ListItem {

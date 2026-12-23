@@ -159,10 +159,10 @@ render(){
 
         <div className="resourcesTable" style={{margin: "auto"}}> 
 <div className="helpful">{this.props.t("Helpful resources")}</div>
-<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_uninstall-offer" href={this.props.t("header_onlinehelp_avs4you")} style={{color: tokens.textGraphite}}>{this.props.t("Knowledge center")}</a></div>
-<div className="tipsIcon"><a id="tips_uninstall-offer" href={this.props.t("header_avs4you_guides")} style={{color: tokens.textGraphite}}>{this.props.t("Tips tricks")}</a></div>
+<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_uninstall-offer" href={this.props.t("header_onlinehelp_avs4you")} style={{color: tokens.textInk}}>{this.props.t("Knowledge center")}</a></div>
+<div className="tipsIcon"><a id="tips_uninstall-offer" href={this.props.t("header_avs4you_guides")} style={{color: tokens.textInk}}>{this.props.t("Tips tricks")}</a></div>
 <div className="questionIcon">{this.props.t("Got a question")}
-<br/>{this.props.t("Contact our")} <a id="support-team_uninstall-offer" href={this.props.t("header_support_avs4you")} style={{color: tokens.textGraphite}}>{this.props.t("support team")}</a> </div>
+<br/>{this.props.t("Contact our")} <a id="support-team_uninstall-offer" href={this.props.t("header_support_avs4you")} style={{color: tokens.textInk}}>{this.props.t("support team")}</a> </div>
 </div>
 </div>
 </Layout>

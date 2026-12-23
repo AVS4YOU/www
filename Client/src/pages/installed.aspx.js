@@ -435,7 +435,7 @@ a:hover {
     background-position: 50% 0;
     cursor: pointer;
     text-align: center;
-    border-bottom: solid 1px #cdcdcd;
+    border-bottom: solid 1px ${tokens.borderControl};
     white-space: nowrap;
     }
     .lsbna-rotate-nav {
@@ -583,7 +583,7 @@ padding-top:50px;
         }
             .slick-dots li:hover,
             .slick-dots li.slick-active {
-            background-color: #EBEBEB;
+            background-color: ${tokens.surfaceGreyS};
             }
             .slick-dots li button {
             color: transparent;
