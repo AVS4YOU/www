@@ -1,69 +1,89 @@
 import React from "react";
 import withI18next from "../components/withI18next";
-import Layout from "../components/layout";
+import { InstalledPage, InstalledHeader, InstalledBenefits, GiftPrograms, GiftProgram, HelpfulResources } from "../components/installed-page";
 import "../styles/installed-audio-converter.less";
-import Cookies from 'universal-cookie';
+import tokens from "../styles/tokens";
 
-import { InstalledAudioConverterCommonContent } from '../containers/installed-audio-converter-common-content';
-import { InstalledAudioConverterOtherContent } from '../containers/installed-audio-converter-other-content';
+const whiteText = { color: tokens.textOnDark };
 
-const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
-const regExp = /=regnow:(.*):/;
+const installedAudioConverter = ({ t, pageContext }) => (
+  <InstalledPage
+    t={t}
+    pageContext={pageContext}
+    name="audio-converter"
+    source="AC"
+    title={t("AVS4YOU best software for processing video, audio, image")}
+  >
+    {(hrefUnlim) => (
+      <div>
+        <InstalledHeader
+          t={t}
+          name="audio-converter"
+          hrefUnlim={hrefUnlim}
+          backgroundImage="installed-audio-converter-header.jpg"
+          heading={t("Thank you for installing AVS Audio Converter")}
+          program={t("AVS audio converter")}
+          subtitle={<>{t("Save 70 on the full version and")}<br/>{t("get access to extra features")}</>}
+          isBuyLinkSmall
+        />
+        <InstalledBenefits
+          t={t}
+          benefits={[
+            ["free", t("Free upgrades")],
+            ["support", t("Free technical support")],
+            ["unlimited", t("Unlimited access to the program")],
+            ["noWatermark", t("No watermark")],
+            ["cut", t("Cut trim split")],
+            ["use", t("Use multithread conversion")],
+            ["create", t("Create audiobooks")],
+          ]}
+          centerSlide={3}
+          marginOffset={-29.5}
+        />
+        <GiftPrograms t={t}>
+          <GiftProgram
+            t={t}
+            id="download-avs-vc_installed-audio-converter"
+            href="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
+            style={whiteText}
+            title="AVS Video Converter"
+            description={t("Allinone video converter with basic video editing features")}
+          />
+          <GiftProgram
+            t={t}
+            id="download-ve_installed-audio-converter"
+            href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
+            style={whiteText}
+            title="AVS Video Editor"
+            description={t("Professional fullfeatured video editor for making high quality videos just in minutes")}
+          />
+          <GiftProgram
+            t={t}
+            id="download-ae_installed-audio-converter"
+            href="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"
+            style={whiteText}
+            title="AVS Audio Editor"
+            description={t("Professional level audio editing and recording software for Windows")}
+          />
+          <GiftProgram
+            t={t}
+            id="download-vr_installed-audio-converter"
+            href="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe"
+            style={whiteText}
+            title="AVS Video ReMaker"
+            description={t("A fast video editing tool to make edits without changing the original video file format")}
+          />
+        </GiftPrograms>
+        <HelpfulResources
+          t={t}
+          name="audio-converter"
+          knowledgeHref={t("onlinehelpAudioHref")}
+          tipsHref={t("supportAudioHref")}
+          supportHref={t("guidesAudioHref")}
+        />
+      </div>
+    )}
+  </InstalledPage>
+);
 
-
-const lang = ['de','en','es','fr','it','jp','da','ko','nl','pl','pt','zh']
-
-const isSomeLang = (currentLang) => {
-    let isSomeLang = false;
-    for(let i = 0; i<lang.length; i++) {
-        if(lang[i] === currentLang) isSomeLang = true;
-    }
-
-    return isSomeLang;
-}
-
-class installedAudioConverter extends React.PureComponent {
-
-  constructor(props) {
-    super(props);
-    this.cookies = new Cookies();
-
-    this.affiliateID = "";
-    this.siteTrasingCookie = this.cookies.get("Site_Tracing"); 
-
-    if(this.siteTrasingCookie){
-        this.affiliateID = this.siteTrasingCookie.match(regExp)[1];
-    };
-
-    this.state = {
-        hrefUnlim: this.cookies.get("Site_Tracing") ? shareItHrefUnlim + `&languageid=1&currency=USD&affiliate=${this.affiliateID}` : this.props.t("defaultHrefUnlim") + `&SRC=ThanksInstallation_AC_${this.props.t("en")}`,
-        documentLoaded: false,
-      };
-  }
-
-  componentDidMount(){  
-    this.setState({
-     documentLoaded: true
-   })
-  }
-
-render(){
-    return (
-      <Layout 
-        headerIsDisabled={true}
-        className="installed-audio-converter-page" 
-        pageContext={this.props.pageContext} 
-        t={this.props.t}
-        title={this.props.t("AVS4YOU best software for processing video, audio, image")}
-        metaDescription={this.props.t("installedMetaDescription")}
-        metaKeywords=""
-      >
-        {isSomeLang(this.props.locale)
-          ? <InstalledAudioConverterCommonContent t={this.props.t} hrefUnlim={this.state.hrefUnlim}/> 
-          : <InstalledAudioConverterOtherContent t={this.props.t} hrefUnlim={this.state.hrefUnlim}/>
-        }
-      </Layout>
-    );
-  }
-};
 export default withI18next({ ns: "common" })(installedAudioConverter);
