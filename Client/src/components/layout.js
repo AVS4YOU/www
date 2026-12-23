@@ -147,7 +147,8 @@ class Layout extends React.PureComponent {
         //     }
         // }
 
-        document.body.addEventListener('resize', this.updateWindowDimensions);
+        // The browser sends `resize` to the window only
+        window.addEventListener('resize', this.updateWindowDimensions);
 
         const queryString = require('query-string');
         const parsed = queryString.parse(document.location.search);
