@@ -8,6 +8,7 @@
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `summer-sale.aspx`: the page title is shown translated instead of in English; the cutter, iMovie and video maker pages have a longer title that says what the page offers
 * `summer-sale.aspx`, `education.aspx`, `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the meta description is shown translated instead of in English; the one-line descriptions of the education and register pages are rewritten
 * Stray spaces and a line break are removed from the page title of `support.aspx` (NL) and `about-us.aspx` (DA) and from the meta descriptions of `avs-free-image-converter.aspx` and `avs-free-video-converter.aspx` (DE)
+* `padfiles.aspx`: the page title and meta description, and `avs-slideshow-maker.aspx` and `video-editing.aspx`: the meta description, are shown translated instead of in English
 * Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
 * Translations: 38 missing PT texts of the Affiliates, Privacy Policy and Installed pages
 * Translations: 35 missing PT texts of the AI plugins blocks (AVS Video Editor and AVS Video Converter pages)
