@@ -55,7 +55,7 @@ Numbers and words like "all", "every", "never" in a message must be true: count 
   `Server/obj/`, `Server/Release/`, `Server/packages/`, `.vs/`. They are in `.gitignore`; never
   force-add them (the server's build output and packages were tracked until December 2026).
 - Secrets: passwords, API keys, tokens, SMTP credentials, the reCAPTCHA private key, AWS keys.
-  The values in `Server/ServerSettings.config` are placeholders and stay placeholders
+  The values in `Server/AppSettings.config` are placeholders and stay placeholders
   (`deploy-and-server.md`), also after you tried real ones in a local run. If you see a real secret in a diff, stop and tell the person.
 - Lock and environment changes nobody asked for: `Client/yarn.lock`, `Client/.nvmrc`.
 - Local editor files: `.idea/`, `*.user`, `*.suo`, `.DS_Store`.

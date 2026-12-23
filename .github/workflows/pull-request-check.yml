@@ -99,7 +99,7 @@ jobs:
           allow_for allow-dependencies Client/yarn.lock,Client/package.json
           allow_for allow-node-version Client/.nvmrc,Client/package.json
           allow_for allow-deploy-pipeline .jenkins/
-          allow_for allow-server-config Server/Web.config,Server/ServerSettings.config
+          allow_for allow-server-config Server/Web.config,Server/AppSettings.config
           allow_for allow-large-files Client/static/,Client/src/images/
 
           args=("origin/$BASE_REF")

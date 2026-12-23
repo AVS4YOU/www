@@ -191,7 +191,7 @@ namespace avs4youAPI.Controllers
                 String.IsNullOrEmpty(SmtpServerName) || String.IsNullOrEmpty(SmtpPort) || String.IsNullOrEmpty(Login) ||
                 String.IsNullOrEmpty(Password) || !int.TryParse(SmtpPort, out Port))
             {
-                ErrorLog.Write("SMTP, " + subject, "not sent: SmtpServer, SmtpPort, SmtpLogin or SmtpPassword is missing or wrong in ServerSettings.config or Web.config");
+                ErrorLog.Write("SMTP, " + subject, "not sent: SmtpServer, SmtpPort, SmtpLogin or SmtpPassword is missing or wrong in AppSettings.config or Web.config");
                 return false;
             }
 

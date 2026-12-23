@@ -54,7 +54,7 @@ A copy with only the files IIS needs, without the sources, goes to `Release/`:
 msbuild avs4youAPI.csproj -restore -p:Configuration=Release -p:DeployOnBuild=true -p:PublishProfile=Release
 ```
 
-`bin/`, `obj/` and `Release/` are not committed. `Release/` holds no `ServerSettings.config`: every server
+`bin/`, `obj/` and `Release/` are not committed. `Release/` holds no `AppSettings.config`: every server
 keeps its own. How to put the copy on a server: `DEPLOY.md`.
 
 ## Run locally
@@ -69,7 +69,7 @@ After the build, in this folder:
 curl.exe http://localhost:8600/api/health
 ```
 
-With the placeholders of `ServerSettings.config` the captcha accepts any answer (it is Google's public test
+With the placeholders of `AppSettings.config` the captcha accepts any answer (it is Google's public test
 key) and no letter can be sent: `api/email` answers `"Error email sending"`. If you put real values there to
 try them, do not commit them.
 
@@ -80,20 +80,20 @@ Debugging is off in `Web.config`. To debug, accept the offer of Visual Studio to
 
 The settings are `appSettings` in two files:
 
-- `ServerSettings.config`: what is set by hand on the server. The repository holds placeholders, and they stay
+- `AppSettings.config`: what is set by hand on the server. The repository holds placeholders, and they stay
   placeholders; the real values are only on the server, and no deployment overwrites that file.
 - `Web.config`: what changes together with the code. It goes to the server as it is.
 
-A key in `ServerSettings.config` wins over the same key in `Web.config`, so a value one server needs
-differently goes into `ServerSettings.config`. The service reads a changed file only after its application
+A key in `AppSettings.config` wins over the same key in `Web.config`, so a value one server needs
+differently goes into `AppSettings.config`. The service reads a changed file only after its application
 pool is recycled.
 
 | Name | What it is for | Where | Value in the repository, or default |
 |---|---|---|---|
-| `SmtpServer`, `SmtpPort` | The mail server (STARTTLS) | `ServerSettings.config` | placeholder |
-| `SmtpLogin`, `SmtpPassword` | The account on the mail server | `ServerSettings.config` | placeholder |
-| `SmtpSender` | The "From" address of the letters | `ServerSettings.config` | placeholder |
-| `recaptcha.private-key` | The private key that matches the public key in `Client/static/static-data.js` | `ServerSettings.config` | Google's public test key, which accepts any answer |
+| `SmtpServer`, `SmtpPort` | The mail server (STARTTLS) | `AppSettings.config` | placeholder |
+| `SmtpLogin`, `SmtpPassword` | The account on the mail server | `AppSettings.config` | placeholder |
+| `SmtpSender` | The "From" address of the letters | `AppSettings.config` | placeholder |
+| `recaptcha.private-key` | The private key that matches the public key in `Client/static/static-data.js` | `AppSettings.config` | Google's public test key, which accepts any answer |
 | `SalesEmail` | Who receives the `reseller` and `education` letters | `Web.config` | `sales@avs4you.com` |
 | `SupportEmail` | Who receives the `support` letters | `Web.config` | `support@avs4you.com` |
 | `EmailPatternsBaseDir` | The folder with the e-mail templates | `Web.config` | `~/App_Data/Emails` |
@@ -101,7 +101,7 @@ pool is recycled.
 | `maxFileSize` | The largest uploaded file in bytes. ASP.NET itself refuses a request over 4 MB (`maxRequestLength`) | in neither file | 10485760 |
 | `UploadMaxAgeHours` | Uploaded files older than this many hours are deleted | in neither file | 24; at least 1 |
 
-Without `ServerSettings.config` the service starts and `api/health` answers `ok`, but `api/email` answers
+Without `AppSettings.config` the service starts and `api/health` answers `ok`, but `api/email` answers
 `"Error recaptcha"` to every submission: there is no private key.
 
 ## What it writes

@@ -192,7 +192,7 @@ Not used by the build, so editing it changes nothing on the site: `Client/url-re
 ## Do not touch without an explicit request
 
 - `.jenkins/`, the deploy branches, `git push` of any kind.
-- `Server/ServerSettings.config` values: placeholders, and they must stay placeholders.
+- `Server/AppSettings.config` values: placeholders, and they must stay placeholders.
   `Server/Web.config`: it goes to the server as it is.
 - `Client/yarn.lock`, dependencies in `package.json`, `Client/.nvmrc` and `engines`.
 - `Client/scripts/i18n-baseline.json` by hand (only `--update-baseline`: `translations.md`).

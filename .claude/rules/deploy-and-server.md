@@ -36,13 +36,13 @@ Neither is changed without an explicit request. Both act on live systems the mom
 - It is **built and deployed by hand**, outside Jenkins and outside this repository's branches:
   a change committed here does not reach the running server by itself. Say so whenever you change
   something in `Server/`.
-- **`Server/ServerSettings.config` holds placeholders, and they must stay placeholders**:
+- **`Server/AppSettings.config` holds placeholders, and they must stay placeholders**:
   `SmtpServer`, `SmtpPort`, `SmtpLogin`, `SmtpPassword`, `SmtpSender`, and `recaptcha.private-key`
   (Google's public test key). `Web.config` reads the file through `appSettings file="..."`. The
   real values live only in the copy on the server. Never put a real value into the file, and
   never "fix" a placeholder by guessing one.
 - A setting that changes with the code goes to `Web.config`, one set by hand on the server to
-  `ServerSettings.config`. The latter stays a `None` item of the project, so that it is never
+  `AppSettings.config`. The latter stays a `None` item of the project, so that it is never
   published over the server's copy; `Web.config` goes to the server as it is.
 - `Server/README.md` describes the endpoints, the build, the local run and the settings;
   `Server/DEPLOY.md` how the service is put on a server, with blanks for what the repository does

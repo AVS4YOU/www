@@ -37,7 +37,7 @@ or keys in this file).
 
 | From `Server/Release/` to the site folder | On the server only: never copy over it, never delete |
 |---|---|
-| `Web.config`, `Global.asax` | `ServerSettings.config`: the real values |
+| `Web.config`, `Global.asax` | `AppSettings.config`: the real values |
 | `bin/` (replaced as a whole) | `App_Data/File/`: files uploaded by visitors |
 | `App_Data/Emails/`: the e-mail templates | `App_Data/Logs/`: the error log |
 
@@ -59,7 +59,7 @@ msbuild avs4youAPI.csproj -restore -p:Configuration=Release -p:DeployOnBuild=tru
 The result is `Server\Release\`. Then copy to a new, empty folder on the server, here `C:\Temp\forms`:
 
 - the folder `Server\Release` (so that `C:\Temp\forms\Release\Web.config` exists);
-- the file `Server\ServerSettings.config` of the repository (`C:\Temp\forms\ServerSettings.config`), the one
+- the file `Server\AppSettings.config` of the repository (`C:\Temp\forms\AppSettings.config`), the one
   with the placeholders.
 
 All commands below run on the server, in PowerShell started as administrator, in one window. Set the folders
@@ -97,7 +97,7 @@ reads.
 
    - `SmtpServer`, `SmtpPort`, `SmtpLogin`, `SmtpPassword`, `SmtpSender`, `recaptcha.private-key`: step 4.
    - `SalesEmail`, `SupportEmail` or `EmailPatternsBaseDir` with a value other than in the new file: add the
-     line to `ServerSettings.config` in step 4.
+     line to `AppSettings.config` in step 4.
    - `webpages:...`, `ClientValidationEnabled`, `UnobtrusiveJavaScriptEnabled`, `Attachments`,
      `system.codedom`, `bindingRedirect` lines, `debug="true"`: old, not needed.
    - **Anything else that was added by hand** (a redirect, an IP rule, an upload limit): the new `Web.config`
@@ -115,16 +115,16 @@ reads.
    `<add .../>` line of the six names above and paste it, whole, over the line with the same name.
 
    ```powershell
-   Copy-Item C:\Temp\forms\ServerSettings.config $site
-   notepad "$site\ServerSettings.config"
+   Copy-Item C:\Temp\forms\AppSettings.config $site
+   notepad "$site\AppSettings.config"
    ```
 
    Check the file. The first command must print nothing: an error names the line that is not valid XML. The
    second must print nothing too: a line it prints still has its placeholder.
 
    ```powershell
-   $null = Select-Xml -Path "$site\ServerSettings.config" -XPath '//add'
-   Compare-Object (Get-Content C:\Temp\forms\ServerSettings.config) (Get-Content "$site\ServerSettings.config") -IncludeEqual -ExcludeDifferent | Where-Object InputObject -match '<add '
+   $null = Select-Xml -Path "$site\AppSettings.config" -XPath '//add'
+   Compare-Object (Get-Content C:\Temp\forms\AppSettings.config) (Get-Content "$site\AppSettings.config") -IncludeEqual -ExcludeDifferent | Where-Object InputObject -match '<add '
    ```
 
    Store a copy of the values where "To fill in" says.
@@ -168,10 +168,10 @@ reads.
 2. See whether the repository has a setting that the server's file lacks:
 
    ```powershell
-   Compare-Object (Select-Xml -Path C:\Temp\forms\ServerSettings.config -XPath '//add').Node.key (Select-Xml -Path "$site\ServerSettings.config" -XPath '//add').Node.key
+   Compare-Object (Select-Xml -Path C:\Temp\forms\AppSettings.config -XPath '//add').Node.key (Select-Xml -Path "$site\AppSettings.config" -XPath '//add').Node.key
    ```
 
-   A name marked `<=` is new: add its line to `$site\ServerSettings.config` with the real value. A name marked
+   A name marked `<=` is new: add its line to `$site\AppSettings.config` with the real value. A name marked
    `=>` was added on this server: leave it. No output: nothing to do.
 3. Back up the site folder:
 
@@ -234,9 +234,9 @@ reads.
 
 | What you see | Likely cause |
 |---|---|
-| Every request answers 500, `api/health` too, right after `ServerSettings.config` was edited | The file is not valid XML (`&` must be written `&amp;`). The ASP.NET error page on the server names `web.config`, but its line number is the line in `ServerSettings.config` |
+| Every request answers 500, `api/health` too, right after `AppSettings.config` was edited | The file is not valid XML (`&` must be written `&amp;`). The ASP.NET error page on the server names `web.config`, but its line number is the line in `AppSettings.config` |
 | Every request answers 500 after a copy | `Web.config` and `bin/` are not of the same build |
-| `Error recaptcha` for real visitors | `recaptcha.private-key` is missing or wrong, or `ServerSettings.config` is not in the site folder. The log has a `reCAPTCHA` line |
+| `Error recaptcha` for real visitors | `recaptcha.private-key` is missing or wrong, or `AppSettings.config` is not in the site folder. The log has a `reCAPTCHA` line |
 | `Error email sending` | The log has an `SMTP` line or a line of the letter, with the reason |
 | `api/health` answers 503 | No templates in `App_Data\Emails` |
 | Uploads fail | The account of the pool cannot write to `App_Data`, or the file is over 4 MB |
@@ -256,6 +256,6 @@ reads.
 3. Start the application pool and repeat "Check after an update". `built` in `api/health` shows the old build
    (a version older than this document may have no `api/health`: check the forms).
 
-A `ServerSettings.config` left by the rolled-back version does no harm: an old `Web.config` with the values in
+An `AppSettings.config` left by the rolled-back version does no harm: an old `Web.config` with the values in
 it does not read the file. Rolling back also takes away the fixes of the newer version, security fixes
 included, so deploy a corrected version soon.
