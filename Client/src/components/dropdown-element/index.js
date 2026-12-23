@@ -5,7 +5,7 @@ import Link from '../link';
 import tokens from "../../styles/tokens";
 
 const StyledDropdownElement = styled.div`
-    background-color: #fff;
+    background-color: ${tokens.surfaceWhite};
     box-sizing: border-box;
     padding: 0 24px;
     width: auto;
@@ -14,7 +14,7 @@ const StyledDropdownElement = styled.div`
     text-decoration: none;
 
     &:hover span {
-        color: #fda050; 
+        color: ${tokens.orangeSoft}; 
         text-decoration: underline;
     }
 
@@ -28,7 +28,7 @@ const StyledDropdownElement = styled.div`
         margin-bottom: 15px;
 
         .selected{
-            color: #FDA050;
+            color: ${tokens.orangeSoft};
         }
     }
 `;

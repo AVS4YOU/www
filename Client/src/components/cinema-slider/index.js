@@ -31,7 +31,7 @@ import tokens from "../../styles/tokens";
 const remy = px => `${px / 16}rem`
 const Card = styled.article`
 outline: none;
-background-color: #fff;
+background-color: ${tokens.surfaceWhite};
   width: 340px;
   height: 210px;
   overflow: hidden;
@@ -94,7 +94,7 @@ const CardDescription = styled.div`
 const CinemaSliderStyle = styled.div`
 .CCinemaSlider{
   position: center center;
-  background: #fff;
+  background: ${tokens.surfaceWhite};
   overflow: none; 
   padding-top: 45px;
   font-family: ''Open Sans',sans-serif,Arial';
@@ -103,7 +103,7 @@ const CinemaSliderStyle = styled.div`
   margin-left: auto;
   margin-right: auto;
   width: 1000px;
-background-color: #fff; 
+background-color: ${tokens.surfaceWhite}; 
   height: 410px; 
   .effectsSliderItem{
     outline: none;
@@ -149,7 +149,7 @@ background-color: #fff;
   .affilSlider{
     outline:none;
       position: center center;
-      background: #fff;
+      background: ${tokens.surfaceWhite};
       overflow: none; 
       padding-top: 25px;
       margin-left: auto;
@@ -175,12 +175,12 @@ background-color: #fff;
 
 
   .slick-slider .slick-dots li.slick-active button:before {
-      color: #FC4B15;
+      color: ${tokens.orangeRed};
       } 
   @media (max-width: 1080px) {
         .affilSlider{
           position: center center;
-          background: #fff;
+          background: ${tokens.surfaceWhite};
           overflow: none; 
           padding-top: 10px;
           margin-left: auto;
@@ -223,7 +223,7 @@ const ButtonSliderStyle = styled.div`
   outline: none;
   font-size: 15px;
   background-image:url(${ArrowStl});
-  background-color: #fff;
+  background-color: ${tokens.surfaceWhite};
   background-repeat: no-repeat;
   vertical-align: middle;
   text-align: center;
@@ -235,7 +235,7 @@ const ButtonSliderStyle = styled.div`
   font-size: 15px;
   background-image:url(${ArrowStl});
   transform: rotate(180deg);
-  background-color: #fff;
+  background-color: ${tokens.surfaceWhite};
   background-repeat: no-repeat;
   vertical-align: middle;
   text-align: center;

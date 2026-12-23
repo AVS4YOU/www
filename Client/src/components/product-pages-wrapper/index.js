@@ -79,7 +79,7 @@ const StyledPageWrapper = styled.div`
   .carouselHeader{
       padding-top: 100px;
       font-weight:600;
-      color:#000000;
+      color:${tokens.textBlack};
       font-size:32px;
       text-align:center;
   }
@@ -144,7 +144,7 @@ const StyledPageWrapper = styled.div`
     padding-top: 25px;
 
     a{
-      color: #1296E6;
+      color: ${tokens.blueLabel};
       text-decoration:none;
 
       &:hover{
@@ -191,7 +191,7 @@ const StyledPageWrapper = styled.div`
 
   .attentionBlock{
     background: url(${AttentionIcon}) no-repeat;
-    background-color: #ffffff;
+    background-color: ${tokens.surfaceWhite};
     background-position: 20px 15px;
     padding: 16px;
     padding-left: 55px;

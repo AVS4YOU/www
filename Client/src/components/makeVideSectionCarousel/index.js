@@ -51,11 +51,11 @@ const MakeVideSectionCarouselStyled = styled.div`
 
       button:before {
         font-size: 11px;
-        color: #9A9997;
+        color: ${tokens.controlDot};
       }
 
       &.slick-active button:before {
-        color: #FE9235;
+        color: ${tokens.brandOrange};
       }
     }
 
@@ -65,7 +65,7 @@ const MakeVideSectionCarouselStyled = styled.div`
   }
 
   .slick-current a {
-    background-color: #FFF;
+    background-color: ${tokens.surfaceWhite};
     filter: drop-shadow(0px 5px 20px rgba(0, 0, 0, 0.25));
   }
 
@@ -173,7 +173,7 @@ const MakeVideSectionCarouselDesc = styled.p`
   font-style: normal;
   font-weight: 400;
   line-height: 24px;
-  color: #000;
+  color: ${tokens.textBlack};
   max-width: 284px;
 
   @media screen and (max-width: 700px) {
@@ -193,7 +193,7 @@ const CarouselPageStyled = styled.a`
   gap: 16px;
   align-items: center;
   text-decoration: none;
-  color: #000;
+  color: ${tokens.textBlack};
   min-height: 98px;
   border-radius: 5px;
   margin: 0 14px;
@@ -224,7 +224,7 @@ const MakeVideSectionCarouselBox = styled.div`
   box-shadow: 0 0 8px 0 #FFF inset, 0 8px 24px 0 rgba(0, 0, 0, 0.08);
   backdrop-filter: blur(4px);
   padding: 30px 32px 15px 33px;
-  color: #000;
+  color: ${tokens.textBlack};
   max-width: 348px;
   width: 100%;
   overflow: hidden;
@@ -321,7 +321,7 @@ const CarouselIndex = styled.div`
   z-index: 11;
   display: flex;
   gap: 5px;
-  color: #555;
+  color: ${tokens.textBody};
   font-size: 16px;
   font-style: normal;
   font-weight: 400;

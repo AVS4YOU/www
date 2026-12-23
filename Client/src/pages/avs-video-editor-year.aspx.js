@@ -396,7 +396,7 @@ render(){
                     className="mainButton" 
                     fontSize={18} 
                     padding="16px 43px"
-                    style={{backgroundColor:"#FC4B15"}}
+                    style={{backgroundColor:tokens.orangeRed}}
                     textTransform="uppercase"
                     id="download-now2_avs-video-editor-year"
                     href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">

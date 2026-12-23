@@ -45,7 +45,7 @@ export const FeaturesSectionTitleWrapper = styled.div`
 
 export const FeaturesSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   font-size: 32px;
   font-style: normal;
   font-weight: 700;
@@ -58,7 +58,7 @@ export const FeaturesSectionTitle = styled.h2`
 
 export const FeaturesSectionDesc = styled.p`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   font-size: 18px;
   font-style: normal;
   font-weight: 400;

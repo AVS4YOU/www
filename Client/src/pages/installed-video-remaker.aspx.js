@@ -31,8 +31,8 @@ const FixStyles = createGlobalStyle`
 `
 
 const InstalledAudioConverterLink = styled.a`
-  background-color: #38add8;
-  color: #fff;
+  background-color: ${tokens.blueCyan};
+  color: ${tokens.textOnDark};
   text-decoration: none;
   padding: 6px 18px;
   margin: auto;
@@ -46,8 +46,8 @@ const InstalledAudioConverterLink = styled.a`
 `
 
 const InstalledAudioConverterButNow = styled.a`
-  background-color: #38add8;
-  color: #fff;
+  background-color: ${tokens.blueCyan};
+  color: ${tokens.textOnDark};
   text-decoration: none;
   padding: 12px 50px 12px;
   border-radius: 5px;
@@ -68,9 +68,9 @@ const InstalledAudioConverterDownloadNow = styled.a`
   align-items: center;
   justify-content: center;
   font-size: 17px;
-  color: #fff;
+  color: ${tokens.textOnDark};
   text-transform: uppercase;
-  background-color: #38add8;
+  background-color: ${tokens.blueCyan};
   width: 100%;
   height: 48px;
   text-align: center;
@@ -185,7 +185,7 @@ render(){
 
               <div className="common-info-block">
               <div className="gift">{this.props.t("Gift")}</div>
-              <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-avs-ve_installed-video-remaker" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe" style={{color: "#fff"}}>{this.props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
+              <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-avs-ve_installed-video-remaker" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe" style={{color: tokens.textOnDark}}>{this.props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
                 <Text as="h4" className="common-info-block__headline">
                 AVS Video Editor
                 </Text>
@@ -221,10 +221,10 @@ render(){
 
         <div className="resourcesTable" style={{margin: "auto"}}> 
 <div className="helpful">{this.props.t("Helpful resources")}</div>
-<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-video-remaker" href="https://onlinehelp.avs4you.com/avs-video-remaker/" style={{color: "#393939"}}>{this.props.t("Knowledge center")}</a></div>
-<div className="tipsIcon"><a id="tips_installed-video-remaker" href="https://www.avs4you.com/guides/video.aspx" style={{color: "#393939"}}>{this.props.t("Tips tricks")}</a></div>
+<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-video-remaker" href="https://onlinehelp.avs4you.com/avs-video-remaker/" style={{color: tokens.textGraphite}}>{this.props.t("Knowledge center")}</a></div>
+<div className="tipsIcon"><a id="tips_installed-video-remaker" href="https://www.avs4you.com/guides/video.aspx" style={{color: tokens.textGraphite}}>{this.props.t("Tips tricks")}</a></div>
 <div className="questionIcon">{this.props.t("Got a question")}
-<br/>{this.props.t("Contact our")} <a id="support-team_installed-video-remaker" href="https://support.avs4you.com/login.aspx?_ga=2.17915129.1345987683.1595154508-193195073.1594635509" style={{color: "#393939"}}>{this.props.t("support team")}</a> </div>
+<br/>{this.props.t("Contact our")} <a id="support-team_installed-video-remaker" href="https://support.avs4you.com/login.aspx?_ga=2.17915129.1345987683.1595154508-193195073.1594635509" style={{color: tokens.textGraphite}}>{this.props.t("support team")}</a> </div>
 </div>
 </div>
 </Layout>

@@ -44,7 +44,7 @@ const HeaderMain = styled.div`
     min-width: 710px;
     min-height: 480px;
     margin: 38px;
-    background-color: #ffffff;
+    background-color: ${tokens.surfaceWhite};
     position: absolute;
 }
 .flexWrapper{
@@ -67,7 +67,7 @@ const HeaderMain = styled.div`
           height: 45%;
           padding: 20px;
           z-index: 1;
-          background-color: #fff;
+          background-color: ${tokens.surfaceWhite};
           .headerText{
               width: 85%;
           }
@@ -78,7 +78,7 @@ const HeaderMain = styled.div`
           height: 45%;
           padding: 20px;
           z-index: 1;
-          background-color: #fff;
+          background-color: ${tokens.surfaceWhite};
       }
   }
 }
@@ -87,7 +87,7 @@ const HeaderMain = styled.div`
   padding-left: 30px;
   padding-bottom: 10px;
   position:relative;
-  color:#555555;
+  color:${tokens.textBody};
   font-weight: 500;
   list-style-type: none;
   font-family:'Open Sans',sans-serif,Arial;
@@ -111,7 +111,7 @@ const HeaderMain = styled.div`
 
   &.LinkItem{
       text-decoration:none;
-      color: #1E72D2;
+      color: ${tokens.brandBlueLink};
       font-weight: 500;   
       font-size: 18px;
 
@@ -170,16 +170,16 @@ const HeaderMain = styled.div`
   padding-bottom: 5px;
   padding-top: 20px;
   .secondaryButton{
-      color:#333333;
+      color:${tokens.textInk};
       display: block;
       margin-left: 50px;
       &.mobileSended{
-          background-color: #fff;
-          color: #333
+          background-color: ${tokens.surfaceWhite};
+          color: ${tokens.textInk}
           border-radius: 5px;
           border: 1px solid #333;
           p{
-              color: #333;
+              color: ${tokens.textInk};
           }
       }
 
@@ -190,16 +190,16 @@ const HeaderMain = styled.div`
 
   .mainButton{
       display: table-cell;
-      background-color: #FC4B15;
+      background-color: ${tokens.orangeRed};
   }
   .secondaryButton{
       display: block;
       margin-left:-25px;
-      background-color: #FFFFFF;
-      color: #333;
+      background-color: ${tokens.surfaceWhite};
+      color: ${tokens.textInk};
       border: 1px solid #333;
       p{
-          color: #333;
+          color: ${tokens.textInk};
           font-weight: 700;
       }
   }
@@ -376,7 +376,7 @@ const CardInfo = styled.div`
           font-size: 18px;
           line-height: 24px;
           text-align: left;
-          color: #32393E;
+          color: ${tokens.textSlate};
           margin-left: 95px;
           padding-top: 16px;
           margin-bottom: 10px;
@@ -387,7 +387,7 @@ const CardInfo = styled.div`
           font-weight: bold;
           font-size: 32px;
           line-height: 38px;
-          color: #32393E;
+          color: ${tokens.textSlate};
         }
     }
 
@@ -412,7 +412,7 @@ const CardInfoFooter = styled.div`
       font-size: 30px;
       line-height: 50px;
       text-align: center;
-      color: #32393E;
+      color: ${tokens.textSlate};
       margin-bottom: 20px;
     }
     .common__heading_recorder_p{
@@ -423,7 +423,7 @@ const CardInfoFooter = styled.div`
       font-size: 18px;
       line-height: 28px;    
       text-align: center;
-      color: #32393E;
+      color: ${tokens.textSlate};
       margin-bottom: 10px;
     }
   
@@ -500,7 +500,7 @@ const CardInfoFooter = styled.div`
       p{
         font-size: 14px;
         text-align: center;
-        color: #32393E;
+        color: ${tokens.textSlate};
       }
 
       h4{
@@ -508,7 +508,7 @@ const CardInfoFooter = styled.div`
         font-size: 18px;
         line-height: 24px;
         text-align: center;
-        color: #32393E;
+        color: ${tokens.textSlate};
         margin-top: 75px;
         padding-bottom: 10px;
       }
@@ -740,7 +740,7 @@ render(){
                     className="mainButton" 
                     fontSize={18} 
                     padding="16px 43px"
-                    style={{backgroundColor:"#FC4B15"}}
+                    style={{backgroundColor:tokens.orangeRed}}
                     textTransform="uppercase"
                     id="download-now2_avs-video-screen-recorder"
                     href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">

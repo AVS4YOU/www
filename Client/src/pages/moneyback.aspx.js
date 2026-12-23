@@ -16,12 +16,12 @@ const MoneybackStyled = styled.div`
   .header{
 
       .flagBackgroundFlipped{
-          background-color: #FDA050;
+          background-color: ${tokens.orangeSoft};
           padding: 8px 10px;
           font-size: 16px;
           position: relative;
           top: -16px;
-          color: #fff;
+          color: ${tokens.textOnDark};
           padding-right: 17px;
           display: table;
           margin-right: 0;
@@ -34,7 +34,7 @@ const MoneybackStyled = styled.div`
               top: 0;
               left: -19px;
               margin: 0em;
-              border: 19px solid #FDA050;
+              border: 19px solid ${tokens.orangeSoft};
               border-left-color: transparent;
               border-right-width: 0em;
           }
@@ -42,8 +42,8 @@ const MoneybackStyled = styled.div`
           &>div{
               content: '';
               border: 10px solid transparent;
-              border-top: 10px solid #FB8A29;
-              border-left: 10px solid #FB8A29;
+              border-top: 10px solid ${tokens.orangeDeep};
+              border-left: 10px solid ${tokens.orangeDeep};
               position: absolute;
               top: auto;
               right: 0;
@@ -51,7 +51,7 @@ const MoneybackStyled = styled.div`
           }
       }
       .colorMoneyback{
-          color:#F59541;
+          color:${tokens.orangeCheck};
       }
       .header__body-wrapper{
           margin-left: 0;
@@ -93,7 +93,7 @@ const MoneybackStyled = styled.div`
   .choose-program{
 
       &.screen-wrapper{
-          background-color: #FFF9F1;
+          background-color: ${tokens.surfaceCream};
           padding: 120px 0;
       }
 
@@ -144,7 +144,7 @@ const MoneybackStyled = styled.div`
       }
 
       .choose-program__list{
-          color:#555555;
+          color:${tokens.textBody};
           padding-bottom: 20px;
           position: relative;
 
@@ -152,7 +152,7 @@ const MoneybackStyled = styled.div`
               content:"";
               width:5px;
               height:5px;
-              background-color:#1E72D2;
+              background-color:${tokens.brandBlueLink};
               border-radius: 3px;
               left: -20px;
               top: 10px;
@@ -192,10 +192,10 @@ const MoneybackStyled = styled.div`
       .choose-program__button-transparent{
           background-color: transparent;
           text-decoration: underline;
-          color: #1373E2;
-          border: 1px solid #1373E2;
+          color: ${tokens.brandBlue};
+          border: 1px solid ${tokens.brandBlue};
           .choose-program__button-text{
-              color:#1373E2;
+              color:${tokens.brandBlue};
           }
       }
 
@@ -252,7 +252,7 @@ const MoneybackStyled = styled.div`
   }
 
   .form{
-      background-color: #FFF9F1;
+      background-color: ${tokens.surfaceCream};
 
       &>img{
           display: block;
@@ -287,7 +287,7 @@ const MoneybackStyled = styled.div`
       }
   }
   .questions-wrapper{
-      background-color: #FFF9F1;
+      background-color: ${tokens.surfaceCream};
       padding-bottom: 70px;
   }
   .common__heading-quest{
@@ -305,7 +305,7 @@ const MoneybackStyled = styled.div`
           font-size: 22px;
           text-align: left;
           font-weight: 700;
-          color:#000000;
+          color:${tokens.textBlack};
           cursor: pointer;
 
           &:before{
@@ -322,7 +322,7 @@ const MoneybackStyled = styled.div`
       }
 
       .hiddenText{
-          color:#666666;
+          color:${tokens.textMuted};
           font-size: 16px;
       }
   }

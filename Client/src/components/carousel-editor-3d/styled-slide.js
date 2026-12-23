@@ -5,7 +5,7 @@ const StyledSlider = styled.div`
 max-width: 1180px;
 margin: 0 auto;
 padding: 122px 0 108px;
-background-color: #fff;
+background-color: ${tokens.surfaceWhite};
 
 .group-button{
     display: -webkit-box;

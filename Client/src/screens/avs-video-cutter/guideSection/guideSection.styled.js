@@ -3,7 +3,7 @@ import tokens from "../../../styles/tokens";
 
 export const GuideSectionStyled = styled.section`
   padding: 112px 40px;
-  background: #F9F9F9;
+  background: ${tokens.surfaceGreyXs};
 
   * {
     box-sizing: border-box;
@@ -34,7 +34,7 @@ export const GuideSectionContainer = styled.div`
 
 export const GuideSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
   font-size: 32px;
   font-style: normal;
@@ -73,7 +73,7 @@ export const GuideSectionStepsLineSegment = styled.span`
   transition: background-color 50ms ease-in-out;
 
   &.active {
-    background: #157BF2;
+    background: ${tokens.brandBlueAccent};
   }
 `
 
@@ -89,7 +89,7 @@ export const GuideSectionStepsList = styled.ol`
 export const GuideSectionStepsItem = styled.li`
   position: relative;
   z-index: 1;
-  background: #F9F9F9;
+  background: ${tokens.surfaceGreyXs};
 
   padding: 0 16px;
   display: flex;
@@ -106,11 +106,11 @@ export const GuideSectionStepsItem = styled.li`
 export const GuideSectionStepsItemBox = styled.div`
   width: 48px;
   height: 48px;
-  background-color: #BBB;
+  background-color: ${tokens.greyLight};
 
   transition: background-color 50ms ease-in-out;
 
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
   font-size: 28px;
   font-style: normal;
@@ -124,7 +124,7 @@ export const GuideSectionStepsItemBox = styled.div`
   justify-content: center;
 
   &.active {
-    background-color: #157BF2;
+    background-color: ${tokens.brandBlueAccent};
   }
 `
 
@@ -146,7 +146,7 @@ export const GuideSectionCard = styled.div`
 
 export const GuideSectionCardTitle = styled.h3`
   margin: 0;
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   text-align: center;
   font-size: 22px;
   font-style: normal;

@@ -35,7 +35,7 @@ a:hover {
     position: relative;
     }
     .landing-first-block {
-    background: #fff url(https://imgs.avs4you.com/en/images/landing/upon-installation/header-bg.jpg) no-repeat 50% 0;
+    background: ${tokens.surfaceWhite} url(https://imgs.avs4you.com/en/images/landing/upon-installation/header-bg.jpg) no-repeat 50% 0;
     background-size: cover;
     height: 490px;
     }
@@ -92,14 +92,14 @@ a:hover {
     width: 910px;
     height: 66px;
     font-size: 25px;
-    color: #fff;
+    color: ${tokens.textOnDark};
     text-transform: uppercase;
     text-align: center;
     padding: 0;
     
     }
         .lfb-offer a {
-        color: #fff;
+        color: ${tokens.textOnDark};
         text-decoration: none;
         width: 670px;
         height: 53px;
@@ -207,7 +207,7 @@ a:hover {
 
     }
         .lsbn-subheader b {
-        color: #fff;
+        color: ${tokens.textOnDark};
         display: inline-block;
         padding: 0;
         width: 50px;
@@ -280,23 +280,23 @@ a:hover {
     
     .landing-footer {
     background-color: #30737C;
-    color: #fff;
+    color: ${tokens.textOnDark};
     }
     .landing-footer-narrow ul li,
     .landing-footer-narrow ul li a,
     .lfn-copyright,
     .lfn-copyright .blacklink {
-    color: #fff;
+    color: ${tokens.textOnDark};
     text-decoration: none;
     }
     .lohbn-buy-button {
         border: 2px #37818A solid;
-        color: #fff;
+        color: ${tokens.textOnDark};
         background-color: #43AABB;
     }
     .lohbn-buy-button:hover {
         color: #37818A;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
     }
     .lfn-social {
         padding-top: 30px;
@@ -310,7 +310,7 @@ a:hover {
     width: 100%;
     height: 490px;
     background-size: cover;
-    color: #fff;
+    color: ${tokens.textOnDark};
     min-width: 920px;
     }
     .landing-first-block-narrow {
@@ -390,7 +390,7 @@ a:hover {
         height: 38px;
         width: 212px;
         text-align: center;
-        color: #fff;
+        color: ${tokens.textOnDark};
         text-decoration: none;
         font-size: 20px;
         font-weight: 400;
@@ -445,7 +445,7 @@ a:hover {
    
     
     .lsbnar-description {
-    background-color: #fff;
+    background-color: ${tokens.surfaceWhite};
     background-position: 610px 50%;
     background-repeat: no-repeat;
     min-height: 263px;
@@ -476,7 +476,7 @@ a:hover {
     width: 100%;
     background: #1D1E29 url(https://imgs.avs4you.com/en/images/landing/bundle/back2.jpg) no-repeat 50% 0;
     background-size: cover;
-    color: #fff;
+    color: ${tokens.textOnDark};
     min-width: 920px;
     }
         .landing-third-block-narrow h2 {
@@ -484,7 +484,7 @@ a:hover {
         font-size: 50px;
         margin: 0;
         padding: 60px 0 0;
-        color: #fff;
+        color: ${tokens.textOnDark};
         }
     .ltbn-price-button {
     padding: 20px 0 0;
@@ -536,7 +536,7 @@ a:hover {
         content: '|';
         display: inline-block;
         margin: 0 0 0 12px;
-        color: #fff;
+        color: ${tokens.textOnDark};
         }
         ul.top-menu li:after {
             content: '|';

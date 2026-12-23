@@ -8,7 +8,7 @@ import tokens from "../../styles/tokens";
 
 const SpecsSectionStyled = styled.div`
   padding: 112px 20px;
-  background-color: #32393E;
+  background-color: ${tokens.surfaceHeader};
 
   .visibleSlider {
     max-width: 1240px;
@@ -29,11 +29,11 @@ const SpecsSectionStyled = styled.div`
 
     button:before {
       font-size: 11px;
-      color: #9A9997;
+      color: ${tokens.controlDot};
     }
 
     &.slick-active button:before {
-      color: #FE9235;
+      color: ${tokens.brandOrange};
     }
   }
 
@@ -85,7 +85,7 @@ const SpecsSectionItem = styled.div`
 `
 
 const SpecsSectionItemTitle = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
   font-size: 16px;
   font-style: normal;
@@ -100,7 +100,7 @@ const SpecsSectionItemTitle = styled(Text)`
 `
 
 const SpecsSectionItemDesc = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
   font-size: 16px;
   font-style: normal;

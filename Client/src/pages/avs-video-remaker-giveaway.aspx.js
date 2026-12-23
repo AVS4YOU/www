@@ -102,7 +102,7 @@ const StyledVideo = styled.div`
     }
 
     .imageBackground {
-        background: #FFFFFF;
+        background: ${tokens.surfaceWhite};
     }
 
     .headerMobile {
@@ -135,7 +135,7 @@ const StyledVideo = styled.div`
 
   .checkBoxWrapper {
     p {
-      color: #000000;
+      color: ${tokens.textBlack};
     }
   }
 

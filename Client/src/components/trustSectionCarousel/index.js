@@ -37,11 +37,11 @@ const TrustSectionCarouselStyled = styled.div`
 
     button:before {
       font-size: 15px;
-      color: #9A9997;
+      color: ${tokens.controlDot};
     }
 
     &.slick-active button:before {
-      color: #FE9235;
+      color: ${tokens.brandOrange};
     }
   }
 

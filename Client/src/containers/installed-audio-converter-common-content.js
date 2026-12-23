@@ -27,8 +27,8 @@ const LogoWrapper = styled.div`
 `;
 
 const InstalledAudioConverterLink = styled.a`
-  background-color: #38add8;
-  color: #fff;
+  background-color: ${tokens.blueCyan};
+  color: ${tokens.textOnDark};
   text-decoration: none;
   padding: 6px 18px;
   margin: auto;
@@ -42,8 +42,8 @@ const InstalledAudioConverterLink = styled.a`
 `
 
 const InstalledAudioConverterButNow = styled.a`
-  background-color: #38add8;
-  color: #fff;
+  background-color: ${tokens.blueCyan};
+  color: ${tokens.textOnDark};
   text-decoration: none;
   padding: 12px 50px 12px;
   border-radius: 5px;
@@ -61,9 +61,9 @@ const InstalledAudioConverterDownloadNow = styled.a`
   align-items: center;
   justify-content: center;
   font-size: 17px;
-  color: #fff;
+  color: ${tokens.textOnDark};
   text-transform: uppercase;
-  background-color: #38add8;
+  background-color: ${tokens.blueCyan};
   width: 100%;
   height: 48px;
   text-align: center;
@@ -134,7 +134,7 @@ export const InstalledAudioConverterCommonContent = (props) => (
 
                 <div className="common-info-block">
                   <div className="gift">{props.t("Gift")}</div>
-                  <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-avs-vc_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe" style={{color: "#fff"}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
+                  <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-avs-vc_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe" style={{color: tokens.textOnDark}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
                     <Text as="h4" className="common-info-block__headline">
                     AVS Video Converter
                     </Text>
@@ -146,7 +146,7 @@ export const InstalledAudioConverterCommonContent = (props) => (
                   <div className="common-info-block">
                   <div className="gift">{props.t("Gift")}</div>
                       <FixStyles />
-                  <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-ve_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe" style={{color: "#fff"}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
+                  <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-ve_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe" style={{color: tokens.textOnDark}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
                     <Text as="h4" className="common-info-block__headline">
                     AVS Video Editor
                     </Text>
@@ -157,7 +157,7 @@ export const InstalledAudioConverterCommonContent = (props) => (
 
                   <div className="common-info-block">
                     <div className="gift">{props.t("Gift")}</div>
-                    <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-ae_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe" style={{color: "#fff"}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
+                    <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-ae_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe" style={{color: tokens.textOnDark}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
                     <Text as="h4" className="common-info-block__headline">
                     AVS Audio Editor
                     </Text>
@@ -168,7 +168,7 @@ export const InstalledAudioConverterCommonContent = (props) => (
 
                   <div className="common-info-block">
                   <div className="gift">{props.t("Gift")}</div>
-                  <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-vr_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe" style={{color: "#fff"}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
+                  <div className="download-product fix-style1"><InstalledAudioConverterDownloadNow id="download-vr_installed-audio-converter" href="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe" style={{color: tokens.textOnDark}}>{props.t("Download now")}</InstalledAudioConverterDownloadNow></div>
                     <Text as="h4" className="common-info-block__headline">
                     AVS Video ReMaker
                     </Text>
@@ -182,10 +182,10 @@ export const InstalledAudioConverterCommonContent = (props) => (
 
             <div className="resourcesTable" style={{margin: "auto"}}>
     <div className="helpful">{props.t("Helpful resources")}</div>
-    <div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-audio-converter" href={props.t("onlinehelpAudioHref")} style={{color: "#393939"}}>{props.t("Knowledge center")}</a></div>
-    <div className="tipsIcon"><a id="tips_installed-audio-converter" href={props.t("supportAudioHref")} style={{color: "#393939"}}>{props.t("Tips tricks")}</a></div>
+    <div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_installed-audio-converter" href={props.t("onlinehelpAudioHref")} style={{color: tokens.textGraphite}}>{props.t("Knowledge center")}</a></div>
+    <div className="tipsIcon"><a id="tips_installed-audio-converter" href={props.t("supportAudioHref")} style={{color: tokens.textGraphite}}>{props.t("Tips tricks")}</a></div>
     <div className="questionIcon">{props.t("Got a question")}
-    <br/>{props.t("Contact our")} <a id="support-team_installed-audio-converter" href={props.t("guidesAudioHref")} style={{color: "#393939"}}>{props.t("support team")}</a> </div>
+    <br/>{props.t("Contact our")} <a id="support-team_installed-audio-converter" href={props.t("guidesAudioHref")} style={{color: tokens.textGraphite}}>{props.t("support team")}</a> </div>
     </div>
     </div>
   </div>

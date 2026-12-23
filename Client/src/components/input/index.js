@@ -23,7 +23,7 @@ const StyledInputWrapper = styled.div`
         padding: 12px 16px;
         font-weight: 500;
         box-sizing: border-box;
-        color: #333;
+        color: ${tokens.textInk};
         outline: none;
         border: 1px solid #fff;
         font-family: 'Open Sans',sans-serif,Arial;
@@ -31,28 +31,28 @@ const StyledInputWrapper = styled.div`
         &::-moz-placeholder { 
             font-size: 14px;
             font-weight: 500;
-            color: #666;
+            color: ${tokens.textMuted};
             opacity:1;
         }
 
         &::placeholder{
             font-size: 14px;
             font-weight: 500;
-            color: #666;
+            color: ${tokens.textMuted};
             opacity:1;
         }
 
         &::-webkit-input-placeholder{
             font-size: 14px;
             font-weight: 500;
-            color: #666;
+            color: ${tokens.textMuted};
             opacity:1;
         }
 
         &::-ms-input-placeholder{
             font-size: 14px;
             font-weight: 500;
-            color: #666;
+            color: ${tokens.textMuted};
             opacity:1;
         }
     }
@@ -64,7 +64,7 @@ const StyledInputWrapper = styled.div`
     .label-input{
         font-size: 14px;
         font-weight: 500;
-        color: #666;
+        color: ${tokens.textMuted};
         position: absolute;
         margin: auto;
         left: 17px;
@@ -77,26 +77,26 @@ const StyledInputWrapper = styled.div`
     &.focus{
 
         .main-input{
-            border: 1px solid #2a9ee5;
+            border: 1px solid ${tokens.blueFocus};
         }
 
         .label-input{
             font-size: 11px;
             top: -7px;
             left: 12px;
-            color: #1296e6;
-            background-color: #fff;
+            color: ${tokens.blueLabel};
+            background-color: ${tokens.surfaceWhite};
             padding: 0 5px;
         }
     }
 
     &.error{
         .main-input{
-            border-color: #FF0C3E;
+            border-color: ${tokens.danger};
         }
 
         .label-input{
-            color: #FF0C3E;
+            color: ${tokens.danger};
         }
 
         .errorBlock{

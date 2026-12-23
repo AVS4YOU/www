@@ -8,19 +8,19 @@ import tokens from "../../styles/tokens";
 const StyledPanelCollapse = styled.div`
 
     width:100%;
-    background-color:#ffffff;
+    background-color:${tokens.surfaceWhite};
     box-shadow: 3px 3px 24px #9A9A9A29;
     border-radius: 5px;
     position:relative;
 
     &:hover{
         .panelName{
-            color:#000000;
+            color:${tokens.textBlack};
         }
     }
     
     .panelName{
-        color:${props => props.isOpen ? "#000000" : "#555555"};
+        color:${props => props.isOpen ? tokens.textBlack : tokens.textBody};
 
         &:before{
             content: "";

@@ -5,7 +5,7 @@ import {CreatorsSectionCarousel} from "../creatorsSectionCarousel";
 import tokens from "../../styles/tokens";
 
 const CreatorsSectionStyled = styled.section`
-  background-color: #F9F9F9;
+  background-color: ${tokens.surfaceGreyXs};
   padding-top: 112px;
   
   .creators-section__header {

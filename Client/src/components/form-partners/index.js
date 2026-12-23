@@ -13,7 +13,7 @@ import tokens from "../../styles/tokens";
 const StyledForm = styled.div`
     box-shadow: 3px 3px 24px #00000014;
     padding: 40px;
-    background-color: #ffffff;
+    background-color: ${tokens.surfaceWhite};
     width: 100%;
     box-sizing: border-box;
     margin: auto;

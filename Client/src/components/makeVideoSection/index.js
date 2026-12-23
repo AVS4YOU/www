@@ -5,7 +5,7 @@ import {MakeVideSectionCarousel} from "../makeVideSectionCarousel";
 import tokens from "../../styles/tokens";
 
 const MakeVideoSectionStyled = styled.section`
-  background: #FFF;
+  background: ${tokens.surfaceWhite};
   padding: 112px 0 54px 0;
   box-sizing: border-box;
   

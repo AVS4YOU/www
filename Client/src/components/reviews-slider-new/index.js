@@ -12,7 +12,7 @@ const StyledCarouselWrapper = styled.div`
       touch-action: pan-y;
     }
   .slick-dots li button:before{
-    color: #9A9997;
+    color: ${tokens.controlDot};
     opacity: 1;
     font-size: 10px;
   }

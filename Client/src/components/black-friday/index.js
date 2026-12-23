@@ -38,7 +38,7 @@ position: relative;
 height: 932px;
 overflow: hidden;
 background: #000000;
-color: #FFFFFF;
+color: ${tokens.textOnDark};
 
 .bf-lines {
     position: absolute;
@@ -161,7 +161,7 @@ color: #FFFFFF;
     font-weight: 400;
     line-height: 40px;
     letter-spacing: -0.64px;
-    color: #BBBBBB;
+    color: ${tokens.greyLight};
 
     b {
         font-weight: 700;
@@ -207,7 +207,7 @@ color: #FFFFFF;
     font-weight: 400;
     line-height: 25px;
     letter-spacing: -0.2px;
-    color: #BBBBBB;
+    color: ${tokens.greyLight};
     opacity: 0.7;
 }
 
@@ -241,7 +241,7 @@ color: #FFFFFF;
     b {
         font-weight: 700;
         letter-spacing: -0.32px;
-        color: #FFFFFF;
+        color: ${tokens.textOnDark};
     }
 
     .bf-coupon {

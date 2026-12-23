@@ -17,10 +17,10 @@ const GetItNowLink = styled.a`
   font-weight: 600;
   line-height: 1em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: ${tokens.textOnDark};
   text-align: center;
 
-  background: #fb8a29;
+  background: ${tokens.orangeDeep};
   border-radius: 5px;
   -moz-border-radius: 5px;
   -webkit-border-radius: 5px;
@@ -79,7 +79,7 @@ render(){
                 <div className="after-text-box"></div>
                 <Text className="text-info-landing-box-gray">{this.props.t("Time-limited offer")}</Text>
                 <Text className="header__old__price">{this.props.t("$59/00")}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a href={this.props.t(`${this.state.hrefGetIt}`)} style={{color: "#fff"}}>{this.props.t("Buy")}</a></Text></table>
+                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a href={this.props.t(`${this.state.hrefGetIt}`)} style={{color: tokens.textOnDark}}>{this.props.t("Buy")}</a></Text></table>
                 </div>
                 <div className="landing-two-offer-block"><Text as="h3" className="text-landing-box">{this.props.t("AVS4YOU Unlimited Subscription")}</Text>
                 <div className="after-text-box"></div>
@@ -159,10 +159,10 @@ render(){
 
         <div className="resourcesTable" style={{margin: "auto"}}> 
 <div className="helpful">{this.props.t("Helpful resources")}</div>
-<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_uninstall-offer" href={this.props.t("header_onlinehelp_avs4you")} style={{color: "#393939"}}>{this.props.t("Knowledge center")}</a></div>
-<div className="tipsIcon"><a id="tips_uninstall-offer" href={this.props.t("header_avs4you_guides")} style={{color: "#393939"}}>{this.props.t("Tips tricks")}</a></div>
+<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_uninstall-offer" href={this.props.t("header_onlinehelp_avs4you")} style={{color: tokens.textGraphite}}>{this.props.t("Knowledge center")}</a></div>
+<div className="tipsIcon"><a id="tips_uninstall-offer" href={this.props.t("header_avs4you_guides")} style={{color: tokens.textGraphite}}>{this.props.t("Tips tricks")}</a></div>
 <div className="questionIcon">{this.props.t("Got a question")}
-<br/>{this.props.t("Contact our")} <a id="support-team_uninstall-offer" href={this.props.t("header_support_avs4you")} style={{color: "#393939"}}>{this.props.t("support team")}</a> </div>
+<br/>{this.props.t("Contact our")} <a id="support-team_uninstall-offer" href={this.props.t("header_support_avs4you")} style={{color: tokens.textGraphite}}>{this.props.t("support team")}</a> </div>
 </div>
 </div>
 </Layout>

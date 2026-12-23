@@ -6,7 +6,7 @@ import ImageGQL from '../image-gql';
 import bgOrange from '../../images/main-page/back_picture_orange.svg';
 import tokens from "../../styles/tokens";
 
-const BLUE = '#157BF2';
+const BLUE = tokens.brandBlueAccent;
 const BLUE_HOVER = '#0F6AD6';
 
 const StyledBlock = styled.div`
@@ -19,8 +19,8 @@ const StyledBlock = styled.div`
     .aiNew {
         flex: none;
         padding: 4px 10px;
-        background-color: #FE9235;
-        color: #fff;
+        background-color: ${tokens.brandOrange};
+        color: ${tokens.textOnDark};
         font-weight: 700;
         line-height: 24.375px;
     }
@@ -72,7 +72,7 @@ const StyledBlock = styled.div`
         padding: 0 32px;
         border-radius: 3px;
         background-color: ${BLUE};
-        color: #fff;
+        color: ${tokens.textOnDark};
         font-family: 'Open Sans', sans-serif, Arial;
         font-size: 18px;
         font-weight: 600;
@@ -158,7 +158,7 @@ const StyledBlock = styled.div`
             margin-left: auto;
             position: relative;
             z-index: 0;
-            border: 1px solid #ECEFF5;
+            border: 1px solid ${tokens.borderCard};
 
             &:before {
                 content: '';

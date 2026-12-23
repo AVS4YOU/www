@@ -10,7 +10,7 @@ import tokens from "../../styles/tokens";
 
 
 const TrustSectionStyled = styled.section`
-  background-color: #32393E;
+  background-color: ${tokens.surfaceHeader};
   
   * {
     box-sizing: border-box;

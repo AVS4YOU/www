@@ -24,7 +24,7 @@ const mobileStyles = css`
 `;
 
 const StyledMenuDropdown = styled.div`
-    background-color: #fff;
+    background-color: ${tokens.surfaceWhite};
     box-sizing: border-box;
     box-shadow: 0px 3px 12px #00000029;
     width: max-content;

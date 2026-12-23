@@ -185,7 +185,7 @@ const StyledAudio = styled.div`
       }
       .buttonDownload{
         border: 1px solid #232C33;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
         p{
           font-weight: 700;
         }

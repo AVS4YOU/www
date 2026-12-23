@@ -39,7 +39,7 @@ const StyledCarouselButton = styled.div`
     width: 8px;
     height: 8px;
     border-radius: 4px;
-    background-color: ${props => !props.active ? "#808080" : "#38add8"};
+    background-color: ${props => !props.active ? "#808080" : tokens.blueCyan};
     margin: 6px;
     cursor: pointer;
 `;

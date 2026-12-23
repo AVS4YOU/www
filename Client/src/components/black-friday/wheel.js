@@ -69,7 +69,7 @@ height: 640px;
     font-size: 29.239px;
     font-weight: 700;
     letter-spacing: -0.3655px;
-    fill: #FFFFFF;
+    fill: ${tokens.textOnDark};
 }
 `;
 

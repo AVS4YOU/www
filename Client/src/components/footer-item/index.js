@@ -50,7 +50,7 @@ const StyledFooterItem = styled.div`
         .footerHeader{
             margin: 0;
             padding: 20px 0px;
-            border-bottom: 1px solid #898D90;
+            border-bottom: 1px solid ${tokens.borderOnDark};
             cursor: pointer;
 
             &:after{

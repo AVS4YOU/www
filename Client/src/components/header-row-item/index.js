@@ -111,7 +111,7 @@ const RowContent = styled.div`
                 height: 45%;
                 padding: 20px;
                 z-index: 1;
-                background-color: #fff;
+                background-color: ${tokens.surfaceWhite};
                 .headerText{
                     width: 85%;
                 }
@@ -122,7 +122,7 @@ const RowContent = styled.div`
                 height: 45%;
                 padding: 20px;
                 z-index: 1;
-                background-color: #fff;
+                background-color: ${tokens.surfaceWhite};
             }
         }
     }
@@ -131,7 +131,7 @@ const RowContent = styled.div`
         padding-left: 30px;
         padding-bottom: 10px;
         position:relative;
-        color:#555555;
+        color:${tokens.textBody};
         font-weight: 500;
         list-style-type: none;
         font-family:'Open Sans',sans-serif,Arial;
@@ -155,7 +155,7 @@ const RowContent = styled.div`
 
         &.LinkItem{
             text-decoration:none;
-            color: #1E72D2;
+            color: ${tokens.brandBlueLink};
             font-weight: 500;   
             font-size: 18px;
 
@@ -214,16 +214,16 @@ const RowContent = styled.div`
         padding-bottom: 5px;
         padding-top: 20px;
         .secondaryButton{
-            color:#333333;
+            color:${tokens.textInk};
             display: block;
             margin-left: 50px;
             &.mobileSended{
-                background-color: #fff;
-                color: #333;
+                background-color: ${tokens.surfaceWhite};
+                color: ${tokens.textInk};
                 border-radius: 5px;
                 border: 1px solid #333;
                 p{
-                    color: #333;
+                    color: ${tokens.textInk};
                 }
             }
 
@@ -234,16 +234,16 @@ const RowContent = styled.div`
 
         .mainButton{
             display: table-cell;
-            background-color: #FC4B15;
+            background-color: ${tokens.orangeRed};
         }
         .secondaryButton{
             display: block;
             margin-left:-25px;
-            background-color: #FFFFFF;
-            color: #333;
+            background-color: ${tokens.surfaceWhite};
+            color: ${tokens.textInk};
             border: 1px solid #333;
             p{
-                color: #333;
+                color: ${tokens.textInk};
                 font-weight: 700;
             }
         }
@@ -522,7 +522,7 @@ const RowContent = styled.div`
                 .mobileFreeInfo{
                     font-size: inherit;
                     font-weight: inherit;
-                    color: #FB8A29;
+                    color: ${tokens.orangeDeep};
                     text-transform: uppercase;
                 }
             }
@@ -541,7 +541,7 @@ const RowContent = styled.div`
                 .mobileFreeInfo{
                     font-size: inherit;
                     font-weight: inherit;
-                    color: #FB8A29;
+                    color: ${tokens.orangeDeep};
                     text-transform: uppercase;
                 }
             }

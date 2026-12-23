@@ -5,7 +5,7 @@ import tokens from "../../styles/tokens";
 
 const GetStartedSectionStyled = styled.div`
   padding: 112px 0;
-  background-color: #157BF2;
+  background-color: ${tokens.brandBlueAccent};
   
   display: flex;
   flex-direction: column;
@@ -22,7 +22,7 @@ const GetStartedSectionStyled = styled.div`
     font-style: normal;
     font-weight: 700;
     line-height: normal;
-    color: #fff;
+    color: ${tokens.textOnDark};
     text-align: center;
   }
   
@@ -49,8 +49,8 @@ const GetStartedSectionStyled = styled.div`
 const GetStartedSectionButton = styled.a`
   padding: 16px 32px;
   border-radius: 3px;
-  background: #FFF;
-  color: #666666;
+  background: ${tokens.surfaceWhite};
+  color: ${tokens.textMuted};
   font-size: 18px;
   font-style: normal;
   font-weight: 600;

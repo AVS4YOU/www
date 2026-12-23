@@ -23,8 +23,8 @@ const RowContent = styled.div`
 
     .newText {
         padding: 4px 10px;
-        color: #fff;
-        background-color: #FE9235;
+        color: ${tokens.textOnDark};
+        background-color: ${tokens.brandOrange};
         font-weight: 700;
     }
 
@@ -47,7 +47,7 @@ const RowContent = styled.div`
         display:block;
         overflow: unset !important;
         ${props => !props.disableBG && `
-            border: 1px solid #ECEFF5;
+            border: 1px solid ${tokens.borderCard};
         `}
     }
 
@@ -123,7 +123,7 @@ const RowContent = styled.div`
     .ListItem{
         padding-bottom: 10px;
         position:relative;
-        color:#555555;
+        color:${tokens.textBody};
         font-weight: 500;
 
         &>span{
@@ -134,7 +134,7 @@ const RowContent = styled.div`
 
         &.LinkItem{
             text-decoration:none;
-            color: #1E72D2;
+            color: ${tokens.brandBlueLink};
             font-weight: 500;
             font-size: 18px;
 
@@ -167,7 +167,7 @@ const RowContent = styled.div`
                 width: 5px;
                 height: 5px;
                 border-radius: 5px;
-                background-color: #1E72D2;
+                background-color: ${tokens.brandBlueLink};
                 position: absolute;
                 left:0;
                 top: 10px;
@@ -186,7 +186,7 @@ const RowContent = styled.div`
                 width: 5px;
                 height: 5px;
                 border-radius: 5px;
-                background-color: #1E72D2;
+                background-color: ${tokens.brandBlueLink};
                 position: absolute;
                 left:0;
                 top: 10px;
@@ -246,19 +246,19 @@ const RowContent = styled.div`
         padding-top: 60px;
 
         .secondaryButton{
-            color:#333333;
+            color:${tokens.textInk};
             display: table-cell;
             padding: 0 25px;
 
             &.mobileSended{
-                background-color: #1373E2;
+                background-color: ${tokens.brandBlue};
                 padding: 9px 35px;
                 border-radius: 5px;
                 a{
-                    color: #fff;
+                    color: ${tokens.textOnDark};
                 }
                 p{
-                    color: #fff;
+                    color: ${tokens.textOnDark};
                 }
             }
 
@@ -378,7 +378,7 @@ const RowContent = styled.div`
                 .mobileFreeInfo{
                     font-size: inherit;
                     font-weight: inherit;
-                    color: #FB8A29;
+                    color: ${tokens.orangeDeep};
                     text-transform: uppercase;
                 }
             }

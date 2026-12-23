@@ -10,7 +10,7 @@ import tokens from "../../styles/tokens";
 const StyledMenuWrapper = styled.div`
     width: 100%;
     height:60px;
-    background-color: ${({isTransparentHeader, customBackgroundColor}) => isTransparentHeader ? 'transparent' : customBackgroundColor || '#32393e'};
+    background-color: ${({isTransparentHeader, customBackgroundColor}) => isTransparentHeader ? 'transparent' : customBackgroundColor || tokens.surfaceHeader};
     // stays on screen while the page scrolls
     position: sticky;
     top: 0;
@@ -26,7 +26,7 @@ const StyledMenuWrapper = styled.div`
 `;
 
 const CloseMobileMenu = styled.div`
-    color: #333;
+    color: ${tokens.textInk};
     font-size: 46px;
     line-height: 1em;
     font-weight: 300;
@@ -103,7 +103,7 @@ const MenuItemsWrapper = styled.div`
 
     @media (max-width: 1050px) {
         padding: 0;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
         min-height: 100px;
         height: 100vh;
         margin: 0;

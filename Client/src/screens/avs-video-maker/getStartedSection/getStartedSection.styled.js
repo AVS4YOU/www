@@ -33,7 +33,7 @@ export const GetStartedSectionContainer = styled.div`
 `
 
 export const GetStartedSectionTitle = styled.h2`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
   font-family: "Montserrat", sans-serif;
   font-size: 36px;
@@ -57,8 +57,8 @@ export const GetStartedSectionLink = styled.span`
     display: block;
     text-decoration: none;
     border-radius: 3px;
-    background: var(--bg-white, #FFF);
-    color: var(--text-grey-s, #666);
+    background: var(--bg-white, ${tokens.surfaceWhite});
+    color: var(--text-grey-s, ${tokens.textMuted});
     font-size: 18px;
     font-style: normal;
     font-weight: 600;

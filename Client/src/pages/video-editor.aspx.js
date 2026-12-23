@@ -37,7 +37,7 @@ const StyledVideo = styled.div`
 }
 
 .headerBackground{
-  background: linear-gradient(180deg, #FFFFFF 0%, #EAF3F7 100%);
+  background: linear-gradient(180deg, ${tokens.surfaceWhite} 0%, #EAF3F7 100%);
 }
 
 #IDheaderContentWrapper{
@@ -108,7 +108,7 @@ const StyledVideo = styled.div`
   padding-left: 20px;
   padding-bottom: 10px;
   position:relative;
-  color:#000000;
+  color:${tokens.textBlack};
   font-weight: 500;
 
   &>span{
@@ -122,7 +122,7 @@ const StyledVideo = styled.div`
       width: 5px;
       height: 5px;
       border-radius: 5px;
-      background-color: #1E72D2;
+      background-color: ${tokens.brandBlueLink};
       position: absolute;
       left:0;
       top: 10px;
@@ -302,7 +302,7 @@ const StyledVideo = styled.div`
 
   .checkBoxWrapper {
     p {
-      color: #000000;
+      color: ${tokens.textBlack};
     }
   }
 

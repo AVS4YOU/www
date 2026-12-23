@@ -119,7 +119,7 @@ export const MakeYourVideoSectionLgCarouselItemImg = styled.img`
 export const MakeYourVideoSectionLgCarouselItemTitle = styled.h3`
   margin: 0;
 
-  color: #000;
+  color: ${tokens.textBlack};
   font-size: 24px;
   font-style: normal;
   font-weight: 700;
@@ -133,7 +133,7 @@ export const MakeYourVideoSectionLgCarouselItemTitle = styled.h3`
 export const MakeYourVideoSectionLgCarouselItemDesc = styled.p`
   margin: 0;
   
-  color: #000;
+  color: ${tokens.textBlack};
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -148,7 +148,7 @@ export const MakeYourVideoSectionLgCarouselItemDesc = styled.p`
 export const MakeYourVideoSectionLgCarouselControl = styled.div`
   position: absolute;
   bottom: -7px;
-  color: #555;
+  color: ${tokens.textBody};
   left: calc(50% - 33px);
   
   align-items: center;
@@ -161,7 +161,7 @@ export const MakeYourVideoSectionLgCarouselControl = styled.div`
 `
 
 export const MakeYourVideoSectionLgCarouselControlCount = styled.span`
-  color: #555;
+  color: ${tokens.textBody};
   text-align: center;
   font-size: 16px;
   font-style: normal;
@@ -188,7 +188,7 @@ export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
   
   .slick-current .box {
     margin: 0 16px;
-    background: #FFF;
+    background: ${tokens.surfaceWhite};
     box-shadow: 0px 5px 20px 0px rgba(0, 0, 0, 0.25);
   }
 
@@ -201,7 +201,7 @@ export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
         &:before {
           content: none;
         }
-        background: #9A9997;
+        background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
         border-radius: 50%;
@@ -209,7 +209,7 @@ export const MakeYourVideoSectionSmCarouselWrapper = styled.div`
     }
 
     .slick-active button {
-      background: #FE9235;
+      background: ${tokens.brandOrange};
     }
 
     li:not(:last-child) {
@@ -265,7 +265,7 @@ export const MakeYourVideoSectionSmCarouselItemBox = styled.div`
   &:hover {
     box-shadow: 0px 5px 20px 0px rgba(0, 0, 0, 0.25);
     margin: 0 16px;
-    background: #FFF;
+    background: ${tokens.surfaceWhite};
   }
   
   @media screen and (max-width: 400px) {
@@ -278,7 +278,7 @@ export const MakeYourVideoSectionSmCarouselItemBox = styled.div`
 
 export const MakeYourVideoSectionSmCarouselItemTitle = styled.h3`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
   font-size: 14px;
   font-style: normal;

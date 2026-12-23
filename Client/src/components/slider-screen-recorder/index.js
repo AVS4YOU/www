@@ -59,7 +59,7 @@ margin: 0 auto;
   margin-left: auto;
   margin-right: auto;
   width: 696px;
-  background-color: #fff; 
+  background-color: ${tokens.surfaceWhite}; 
   height: 385px; 
 }
 
@@ -117,7 +117,7 @@ margin: 0 auto;
   max-width: 454px;
   font-size: 16px;
   line-height: 28px;
-  color: #32393E;
+  color: ${tokens.textSlate};
   padding-bottom: 21px;
 }
 
@@ -127,7 +127,7 @@ margin: 0 auto;
   line-height: 38px;
   font-weight: 700;
   padding-bottom: 20px;
-  color: #32393E;
+  color: ${tokens.textSlate};
 }
 
 #scrollLinksWrapperRR{
@@ -167,7 +167,7 @@ margin: 0 auto;
     background-position: 50% 15px;
     p{
       font-size: 11px;
-      color: #32393E;
+      color: ${tokens.textSlate};
       height: 38px;
       max-width: 95px;
       vertical-align: middle;

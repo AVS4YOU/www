@@ -226,7 +226,7 @@ pointer-events: none;
     font-weight: 400;
     line-height: normal;
     letter-spacing: 0.02em;
-    color: #FFFFFF;
+    color: ${tokens.textOnDark};
     text-shadow: 0 2px 4.3px rgba(34, 34, 34, 0.25);
     white-space: pre-line;
 }
@@ -248,7 +248,7 @@ pointer-events: none;
     font-size: 14px;
     font-weight: 600;
     line-height: normal;
-    color: #FFFFFF;
+    color: ${tokens.textOnDark};
     opacity: 0.76;
 }
 

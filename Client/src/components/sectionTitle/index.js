@@ -11,7 +11,7 @@ const SectionTitleStyled = styled.div`
   gap: 32px;
   max-width: ${({maxWidth}) => maxWidth};
   margin: 0 auto;
-  color: #fff;
+  color: ${tokens.textOnDark};
   
   @media screen and (max-width: 1200px) {
     gap: 24px;

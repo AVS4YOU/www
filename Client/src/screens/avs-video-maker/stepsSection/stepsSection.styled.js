@@ -35,7 +35,7 @@ export const StepsSectionStyled = styled.section`
 
 export const StepsSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   font-family: "Montserrat", sans-serif;
   font-size: 36px;
   font-style: normal;
@@ -123,7 +123,7 @@ export const StepsSectionStepsControl = styled.ol`
 
 export const StepsSectionStepsItem = styled.li`
   font-family: "Montserrat", sans-serif;
-  color: #000;
+  color: ${tokens.textBlack};
 
   display: flex;
   flex-direction: column;
@@ -210,7 +210,7 @@ export const StepsSectionStepsItemTitle = styled.h3`
 
 export const StepsSectionStepsItemIndex = styled.span`
   display: none;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
   font-family: "Open Sans", sans-serif;
   font-size: 28px;

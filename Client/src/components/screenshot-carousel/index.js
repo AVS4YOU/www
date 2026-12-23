@@ -37,7 +37,7 @@ const StyledCarouselWrapper = styled.div`
 
         &:hover{
             box-shadow: 0 20px 40px rgba(0,0,0,.1);
-            background-color: #fff;
+            background-color: ${tokens.surfaceWhite};
             background-image: url(${LeftArrow});
             background-repeat: no-repeat;
             background-position: 45% 50%;
@@ -57,7 +57,7 @@ const StyledCarouselWrapper = styled.div`
         &:hover{
             background-image: url(${RightArrow});
             background-position: 55% 50%;
-            background-color: #ffffff;
+            background-color: ${tokens.surfaceWhite};
         }
     }
 
@@ -96,7 +96,7 @@ const StyledCarouselWrapper = styled.div`
             cursor: pointer;
             box-shadow: 0px 3px 6px #ffffff;
             transition: 0.15s linear;
-            border: 1px solid #ECEFF5;
+            border: 1px solid ${tokens.borderCard};
         
             &:hover{ 
                 box-shadow: 0px 3px 6px #00000029;

@@ -4,7 +4,7 @@ import tokens from "../../../styles/tokens";
 export const ReviewsSectionStyled = styled.section`
   padding: 122px 134px 116px 136px;
   border-radius: 50px;
-  background: #32393E;
+  background: ${tokens.surfaceHeader};
   
   display: flex;
   flex-direction: column;
@@ -41,7 +41,7 @@ export const ReviewsSectionTitleWrapper = styled.div`
 export const ReviewsSectionTitle = styled.h2`
   margin: 0;
   font-family: "Montserrat", sans-serif;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   font-size: 24px;
   font-style: normal;
   font-weight: 700;
@@ -59,7 +59,7 @@ export const ReviewsSectionTitle = styled.h2`
 `
 
 export const ReviewsSectionTitleBlock = styled.span`
-  color: #FE9235;
+  color: ${tokens.brandOrange};
   margin: 0 8px;
 `
 
@@ -74,7 +74,7 @@ export const ReviewsSectionUsers = styled.img``
 
 export const ReviewsSectionCount = styled.p`
   margin: 0;
-  color: #666;
+  color: ${tokens.textMuted};
   font-size: 18px;
   font-style: normal;
   font-weight: 600;
@@ -97,8 +97,8 @@ export const ReviewsSectionCarouselWrapper = styled.div`
     height: 230px;
     margin: 0 auto;
     border-radius: 20px;
-    border: 1px solid var(--text-grey-xs, #BBB);
-    background: var(--bg-white, #FFF);
+    border: 1px solid var(--text-grey-xs, ${tokens.greyLight});
+    background: var(--bg-white, ${tokens.surfaceWhite});
     overflow: hidden;
   }
 

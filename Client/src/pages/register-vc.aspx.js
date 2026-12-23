@@ -142,7 +142,7 @@ render(){
         }
         .link_modal_plt{
           text-decoration: none;
-          color:#ffffff;
+          color:${tokens.textOnDark};
           font-size: 18px;
         }
         .headerModal{
@@ -240,11 +240,11 @@ render(){
           }
 
           .Unlimited-Up{
-            background-color: #FE9235;
-            border: 1px solid #FE9235;
+            background-color: ${tokens.brandOrange};
+            border: 1px solid ${tokens.brandOrange};
             padding: 20px 25px;
             border-radius: 5px;
-            color:#ffffff;
+            color:${tokens.textOnDark};
             max-width: 315px;
             margin-top: 15px;
             text-transform: none;
@@ -252,7 +252,7 @@ render(){
               margin: auto;
               width: 400px;
               text-decoration: none;
-            color:#ffffff;
+            color:${tokens.textOnDark};
             font-size: 18px;
             margin-top: 10px;
           }
@@ -262,15 +262,15 @@ render(){
             padding: 20px 25px;
             border-radius: 5px;
             background-color:#32393d;
-            border: 1px solid #FE9235;
+            border: 1px solid ${tokens.brandOrange};
             margin-top: 10px;
             text-transform: none;
-            color:#ffffff;
+            color:${tokens.textOnDark};
             display: block;
               margin: auto;
               width: 400px;
               text-decoration: none;
-            color:#ffffff;
+            color:${tokens.textOnDark};
             font-size: 18px;
             margin-top: 15px;
           }
@@ -296,18 +296,18 @@ render(){
 
             
             .Unlimited-Up{
-              background-color: #FE9235;
-              border: 1px solid #FE9235;
+              background-color: ${tokens.brandOrange};
+              border: 1px solid ${tokens.brandOrange};
               padding: 20px 25px;
               border-radius: 5px;
-              color:#ffffff;
+              color:${tokens.textOnDark};
               margin-top: 15px;
               text-transform: none;
               display: block;
                 margin: auto;
                 width: 400px;
                 text-decoration: none;
-              color:#ffffff;
+              color:${tokens.textOnDark};
               font-size: 20px;
               margin-top: 10px;
             }
@@ -316,15 +316,15 @@ render(){
               padding: 20px 25px;
               border-radius: 5px;
               background-color:#32393d;
-              border: 1px solid #FE9235;
+              border: 1px solid ${tokens.brandOrange};
               margin-top: 10px;
               text-transform: none;
-              color:#ffffff;
+              color:${tokens.textOnDark};
               display: block;
                 margin: auto;
                 width: 400px;
                 text-decoration: none;
-              color:#ffffff;
+              color:${tokens.textOnDark};
               font-size: 20px;
               margin-top: 15px;
             }

@@ -29,8 +29,8 @@ const StyledFooter = styled.footer`
     clear: both;
     width: 100%;
     display: block;
-    background: #32393E;
-    color: #dbdbdb;
+    background: ${tokens.surfaceHeader};
+    color: ${tokens.textOnDarkSoft};
     font-size: 11px;
     height:auto;
 
@@ -64,11 +64,11 @@ const StyledFooter = styled.footer`
     .rights{
         text-align: center;
         padding: 20px;
-        color: #8e999f;
+        color: ${tokens.textOnDarkMuted};
         font-size: 14px;
 
         &>a{
-            color: #8e999f;
+            color: ${tokens.textOnDarkMuted};
             text-decoration:none;
         }
     }
@@ -78,7 +78,7 @@ const StyledFooter = styled.footer`
         text-decoration:none;
         padding-bottom: 12px;
         font-size: 14px;
-        color:#ffffff;
+        color:${tokens.textOnDark};
 
         &:hover{
             text-decoration: underline;

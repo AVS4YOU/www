@@ -42,7 +42,7 @@ export const ReviewsCarouselBox = styled.div`
         &:before {
           content: none;
         }
-        background: #9A9997;
+        background: ${tokens.controlDot};
         height: 12px;
         width: 12px;
         border-radius: 50%;
@@ -50,7 +50,7 @@ export const ReviewsCarouselBox = styled.div`
     }
 
     .slick-active button {
-      background: #FE9235;
+      background: ${tokens.brandOrange};
     }
     
     li:not(:last-child) {

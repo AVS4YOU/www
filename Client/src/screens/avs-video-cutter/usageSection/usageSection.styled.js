@@ -3,7 +3,7 @@ import tokens from "../../../styles/tokens";
 
 export const UsageSectionStyled = styled.section`
   padding: 112px 40px;
-  background: var(--bg-light-grey-xs, #F9F9F9);
+  background: var(--bg-light-grey-xs, ${tokens.surfaceGreyXs});
 
   @media screen and (max-width: 800px) {
     padding: 88px 40px 88px 40px;
@@ -28,9 +28,9 @@ export const UsageSectionContainer = styled.div`
     text-decoration: none;
     padding: 16px 32px;
     border-radius: 3px;
-    background: var(--Blue, #157BF2);
+    background: var(--Blue, ${tokens.brandBlueAccent});
 
-    color: #FFF;
+    color: ${tokens.textOnDark};
     text-align: center;
     font-size: 18px;
     font-style: normal;
@@ -54,7 +54,7 @@ export const UsageSectionContainer = styled.div`
 
 export const UsageSectionTitle = styled.h2`
   margin: 0;
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   text-align: center;
   font-size: 32px;
   font-style: normal;
@@ -127,7 +127,7 @@ export const UsageSectionItem = styled.li`
 
 export const UsageSectionItemTitle = styled.h3`
   margin: 48px 0 16px 0;
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   text-align: center;
   font-size: 16px;
   font-style: normal;
@@ -143,7 +143,7 @@ export const UsageSectionItemTitle = styled.h3`
 
 export const UsageSectionItemDesc = styled.p`
   margin: 0;
-  color: var(--text-grey-m, #555);
+  color: var(--text-grey-m, ${tokens.textBody});
   text-align: center;
   font-size: 16px;
   font-style: normal;

@@ -79,10 +79,10 @@ export const HeroSectionContent = styled.div`
   .main-link {
     padding: 24px 148px;
     border-radius: 5px;
-    background: var(--Orange, #FE9235);
+    background: var(--Orange, ${tokens.brandOrange});
     width: max-content;
 
-    color: #FFF;
+    color: ${tokens.textOnDark};
     text-align: center;
     font-size: 24px;
     font-style: normal;
@@ -120,7 +120,7 @@ export const HeroSectionBox = styled.div`
   flex-direction: column;
   gap: 24px;
 
-  color: #FFF;
+  color: ${tokens.textOnDark};
   
   @media screen and (max-width: 1200px) {
     gap: 16px;
@@ -191,7 +191,7 @@ export const HeroSectionItem = styled.li`
   align-items: center;
   gap: 16px;
 
-  color: var(--bg-white, #FFF);
+  color: var(--bg-white, ${tokens.textOnDark});
   
   font-size: 16px;
   font-style: normal;

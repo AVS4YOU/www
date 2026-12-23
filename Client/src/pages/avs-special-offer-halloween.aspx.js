@@ -64,7 +64,7 @@ const StyledTable = styled.div`
         padding: 20px 25px !important;
 
         p {
-            color: #FFF;
+            color: ${tokens.textOnDark};
             text-transform: uppercase;
             font-weight: 500;
             font-size: 18px;
@@ -100,7 +100,7 @@ const StyledTable = styled.div`
     @media (max-width: 768px) {
         padding: 0px !important;
         .imgLeft {
-            background-color: #F9F9F9;
+            background-color: ${tokens.surfaceGreyXs};
         }
     }
 `;

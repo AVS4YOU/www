@@ -35,7 +35,7 @@ const StyledContentSelector = styled.div`
         top: 200px;
         margin: auto;
         left:0;
-        background-color:#EEEEEE;
+        background-color:${tokens.surfaceGreyS};
         cursor:pointer;
         background-repeat:no-repeat;
     }

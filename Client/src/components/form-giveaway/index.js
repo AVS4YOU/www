@@ -51,7 +51,7 @@ const StyledForm = styled.div`
     .errorBlock{
         bottom: -21px;
         padding: 15px;
-        background-color:#ffffff;
+        background-color:${tokens.surfaceWhite};
         background-position: 12px 50%;
         border-radius: 5px;
         max-width: 100%;
@@ -60,7 +60,7 @@ const StyledForm = styled.div`
         background-size: 15px;
 
         p{
-            color: #333;
+            color: ${tokens.textInk};
         }
     }
 
@@ -127,7 +127,7 @@ const StyledForm = styled.div`
         padding: 16px 0;
 
         a {
-            color: #000000;
+            color: ${tokens.textBlack};
             text-decoration: underline;
         }
       }  

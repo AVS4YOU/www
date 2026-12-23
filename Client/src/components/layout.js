@@ -137,7 +137,7 @@ background: #000000;
     font-weight: 400;
     line-height: normal;
     letter-spacing: -0.01em;
-    color: #BBBBBB;
+    color: ${tokens.greyLight};
 
     b {
         font-weight: 700;
@@ -180,7 +180,7 @@ background: #000000;
 const StyledAdventPL = styled.div`
   position: relative;
   text-align: center;
-  background: #012A5A;
+  background: ${tokens.navyPromo};
 
   a {
     text-decoration: none;
@@ -198,9 +198,9 @@ const StyledAdventPL = styled.div`
     background:
         radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.5px, transparent 2px) 0 0 / 120px 40px,
         radial-gradient(circle, rgba(244, 190, 48, 0.8) 1.5px, transparent 2px) 60px 20px / 120px 40px,
-        #012A5A;
+        ${tokens.navyPromo};
     font-family: "Open Sans", sans-serif;
-    color: #FFFFFF;
+    color: ${tokens.textOnDark};
 
     @media (max-width: 749px) {
         gap: 12px;
@@ -242,7 +242,7 @@ const StyledAdventPL = styled.div`
     font-size: 20px;
     font-weight: 600;
     line-height: 1.3;
-    color: #FFFFFF;
+    color: ${tokens.textOnDark};
 
     @media (max-width: 1049px) {
         font-size: 16px;
@@ -255,7 +255,7 @@ const StyledAdventPL = styled.div`
 
   .advent-pl__accent {
     font-weight: 700;
-    color: #F4BE30;
+    color: ${tokens.goldPromo};
   }
 
   .advent-pl__nowrap {
@@ -273,7 +273,7 @@ const StyledAdventPL = styled.div`
     flex: none;
     padding: 8px 16px;
     border-radius: 6px;
-    background: #FE9235;
+    background: ${tokens.brandOrange};
     font-size: 14px;
     font-weight: 600;
     line-height: normal;
@@ -316,7 +316,7 @@ const BannerPaddingBox = styled.div`
 `
 
 const BannerWrapperContent = styled.div`
-  background: #FFF;
+  background: ${tokens.surfaceWhite};
   box-shadow: 0 4px 9px 0 rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
@@ -357,7 +357,7 @@ const BannerWrapperLinkWrapper = styled.span`
   a {
     background: #F07D1A;
     width: 176px;
-    color: #FFF;
+    color: ${tokens.textOnDark};
     text-align: center;
     font-size: 16px;
     font-weight: 400;

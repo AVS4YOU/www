@@ -29,11 +29,11 @@ const CreatorsSectionCarouselStyled = styled.div`
 
       button:before {
         font-size: 11px;
-        color: #9A9997;
+        color: ${tokens.controlDot};
       }
 
       &.slick-active button:before {
-        color: #FE9235;
+        color: ${tokens.brandOrange};
       }
     }
   }
@@ -94,7 +94,7 @@ const CreatorsSectionCarouselItem = styled.div`
 
 const CreatorsSectionCarouselItemTitle = styled.h3`
   margin: 0 0 16px 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
   font-size: 24px;
   font-style: normal;
@@ -108,7 +108,7 @@ const CreatorsSectionCarouselItemTitle = styled.h3`
 `
 
 const CreatorsSectionCarouselItemDesc = styled.p`
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
   font-family: 'Montserrat';
   font-size: 16px;

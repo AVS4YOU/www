@@ -302,7 +302,7 @@ render(){
                 toLink="/license-agreement.aspx"
               />
             </PageContentWrapper>
-            <div className="technicalSpecificationWrapper" style={{backgroundColor:"#F9F9F9"}}>
+            <div className="technicalSpecificationWrapper" style={{backgroundColor:tokens.surfaceGreyXs}}>
               <PageContentWrapper>
                   <Text className="headerSpecification" color="#000000" fontSize={32} align="center" fontWeight={600}>{this.props.t("Technical specification")}</Text>
                   <div className="specificationGrid">

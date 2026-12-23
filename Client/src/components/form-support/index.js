@@ -15,7 +15,7 @@ import tokens from "../../styles/tokens";
 const StyledForm = styled.div`
     box-shadow: 3px 3px 24px #00000014;
     padding: 40px;
-    background-color: #ffffff;
+    background-color: ${tokens.surfaceWhite};
     width: 100%;
     box-sizing: border-box;
     margin: auto;
@@ -38,7 +38,7 @@ const StyledForm = styled.div`
     }
 
     .smallText{
-        color:#666666;
+        color:${tokens.textMuted};
         font-size:12px;
     }
 
@@ -104,16 +104,16 @@ const StyledForm = styled.div`
             }
 
             .chooseFileButton{
-                color:#157BF2;
+                color:${tokens.brandBlueAccent};
                 padding: 3px 25px;
                 border-radius: 3px;
-                border:1px solid #157BF2;
+                border:1px solid ${tokens.brandBlueAccent};
                 display: table-cell;
                 font-size:13px;
             }
 
             .fileName{
-                color:#555555;
+                color:${tokens.textBody};
                 font-size:12px;
                 margin-left: 10px;
             }
@@ -123,7 +123,7 @@ const StyledForm = styled.div`
     .addFileButton{
         text-decoration:underline;
         font-size:13px;
-        color:#157BF2;
+        color:${tokens.brandBlueAccent};
         display: table;
         padding: 10px;
         padding-left: 0;

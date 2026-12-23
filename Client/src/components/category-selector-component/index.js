@@ -4,7 +4,7 @@ import Text from '../text';
 import tokens from "../../styles/tokens";
 
 const SelectedStyles = css`
-    background-color:#FE9235;
+    background-color:${tokens.brandOrange};
 `;
 
 const StyledButton = styled.div`
@@ -16,7 +16,7 @@ const StyledButton = styled.div`
     padding: 0 50px;
     
     
-    ${props => props.selected && "background-color:#FE9235;"}
+    ${props => props.selected && `background-color:${tokens.brandOrange};`}
 
     &:hover .selectorText{
         text-decoration: underline;   
@@ -25,7 +25,7 @@ const StyledButton = styled.div`
     .selectorText{
         line-height: 47px; 
         pointer-events: none;
-        ${props => props.selected ? "color: #ffffff" : "color:#000000"};
+        ${props => props.selected ? `color: ${tokens.textOnDark}` : `color:${tokens.textBlack}`};
     }
 
     @media (max-width: 1024px) {
@@ -39,7 +39,7 @@ const StyledButton = styled.div`
 `;
 
 const StyledCategorySelector = styled.div`
-    background-color: #EEEEEE;
+    background-color: ${tokens.surfaceGreyS};
     display: table;
     width: auto;
     margin: auto;

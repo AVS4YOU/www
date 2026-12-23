@@ -5,10 +5,10 @@ import {Illustration1, Illustration2, Illustration3, Illustration4} from "../../
 import tokens from "../../styles/tokens";
 
 const FeaturesSectionStyled = styled.section`
-  background: #F9F9F9;
+  background: ${tokens.surfaceGreyXs};
 
   .features-section__title {
-    color: #000;
+    color: ${tokens.textBlack};
     font-size: 32px;
     font-style: normal;
     font-weight: 700;
@@ -86,7 +86,7 @@ const FeaturesSectionItem = styled.li`
   gap: 48px;
   
   .features-section__item-desc {
-    color: #000;
+    color: ${tokens.textBlack};
     font-size: 16px;
     font-style: normal;
     font-weight: 400;

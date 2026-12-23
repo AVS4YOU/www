@@ -12,11 +12,11 @@ const StyledFreeFlag = styled.div`
 
     span {
         font-size: 13px;
-        color: #fff;
+        color: ${tokens.textOnDark};
     }
 
     .flagContent{
-        background-color: #FDA050;
+        background-color: ${tokens.orangeSoft};
         padding: 2px 20px;
         padding-right: 17px;
         display: inline-flex;
@@ -28,7 +28,7 @@ const StyledFreeFlag = styled.div`
         top: 0;
         right: -13px;
         margin: 0;
-        border-color: #fda050 transparent #fda050 #fda050;
+        border-color: ${tokens.orangeSoft} transparent ${tokens.orangeSoft} ${tokens.orangeSoft};
         border-style: solid;
         border-width: 11px 10px 11px 0;
     }
@@ -36,8 +36,8 @@ const StyledFreeFlag = styled.div`
     .secondFlagPart{
         content: '';
         border: 7px solid transparent;
-        border-top: 7px solid #FB8A29;
-        border-right: 7px solid #FB8A29;
+        border-top: 7px solid ${tokens.orangeDeep};
+        border-right: 7px solid ${tokens.orangeDeep};
         width: 0px;
     }
 `;

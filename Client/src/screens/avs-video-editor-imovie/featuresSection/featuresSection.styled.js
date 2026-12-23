@@ -50,7 +50,7 @@ export const FeaturesSectionTitle = styled.h2`
 `
 
 export const FeaturesSectionTitleElement = styled.span`
-  color: #FE9235;
+  color: ${tokens.brandOrange};
 `
 
 export const FeaturesSectionList = styled.ul`

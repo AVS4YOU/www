@@ -54,7 +54,7 @@ export const HeroSectionContainer = styled.div`
     display: flex;
     flex-direction: column;
 
-    color: #FFF;
+    color: ${tokens.textOnDark};
     position: absolute;
     z-index: 1;
     text-align: center;
@@ -84,7 +84,7 @@ export const HeroSectionTitle = styled.h1`
   line-height: normal;
   
   span {
-    color: var(--Orange, #FE9235);
+    color: var(--Orange, ${tokens.brandOrange});
   }
   
   @media screen and (max-width: 800px) {
@@ -115,7 +115,7 @@ export const HeroSectionLink = styled.a`
     color: inherit;
     padding: 16px 45px;
     border-radius: 5px;
-    background: var(--Orange, #FE9235);
+    background: var(--Orange, ${tokens.brandOrange});
     max-width: 456px;
 
     font-size: 24px;

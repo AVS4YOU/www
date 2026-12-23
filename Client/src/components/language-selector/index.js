@@ -31,7 +31,7 @@ const BackSubmenuButtonShow = css`
 `;
 
 const BackSubmenuButton = styled.div`
-  color: #333;
+  color: ${tokens.textInk};
   position: absolute;
   top: 85px;
   left: 10px;
@@ -197,7 +197,7 @@ const LanguageSelectorWrapperMobile = styled.div`
   width: max-content;
   display: block;
   cursor: pointer;
-  background-color: #fff;
+  background-color: ${tokens.surfaceWhite};
   margin: auto;
 `;
 

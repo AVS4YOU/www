@@ -42,7 +42,7 @@ export const PowerSectionContainer = styled.div`
 
 export const PowerSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
   font-size: 32px;
   font-style: normal;
@@ -67,7 +67,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
         &:before {
           content: none;
         }
-        background: #9A9997;
+        background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
         border-radius: 50%;
@@ -75,7 +75,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
     }
 
     .slick-active button {
-      background: #FE9235;
+      background: ${tokens.brandOrange};
     }
 
     li:not(:last-child) {
@@ -124,7 +124,7 @@ export const PowerSectionMiniCarouselItemBox = styled.div`
 
 export const PowerSectionMiniCarouselItemTitle = styled.h3`
   margin: 0;
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   text-align: center;
   font-size: 24px;
   font-style: normal;
@@ -179,9 +179,9 @@ export const PowerSectionLargeCarouselItemImg = styled.img`
 
 export const PowerSectionLink = styled.a`
   border-radius: 3px;
-  background: #157BF2;
+  background: ${tokens.brandBlueAccent};
   padding: 16px 32px;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-decoration: none;
   
   font-size: 18px;

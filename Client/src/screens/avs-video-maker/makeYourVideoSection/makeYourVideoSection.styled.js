@@ -66,7 +66,7 @@ export const MakeYourVideoSectionTitleWrapper = styled.div`
 
 export const MakeYourVideoSectionTitle = styled.h2`
   margin: 0;
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   text-align: center;
   font-family: "Montserrat", sans-serif;
   font-size: 36px;
@@ -85,7 +85,7 @@ export const MakeYourVideoSectionTitle = styled.h2`
 
 export const MakeYourVideoSectionDesc = styled.p`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   font-size: 18px;
   font-style: normal;
   font-weight: 400;

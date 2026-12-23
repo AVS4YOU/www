@@ -15,7 +15,7 @@ table {
 	}
   
 tr { 
-  background: #fff;
+  background: ${tokens.surfaceWhite};
   height: 180px; 
   }
   .tableTitle{
@@ -47,17 +47,17 @@ tr {
   }
 th { 
 	background: #3498db; 
-	color: white; 
+	color: ${tokens.textOnDark}; 
 	font-weight: bold; 
 	}
   .hDataTitle{
     padding-top: 10px;
     font-size: 22px;
-    color: #333;
+    color: ${tokens.textInk};
   }
   .tableTitle a :hover{
     text-decoration: underline;
-    text-decoration-color: #333;
+    text-decoration-color: ${tokens.textInk};
   }
 td, th { 
 	padding: 10px; 
@@ -75,8 +75,8 @@ td, th {
   tr:first-child td{
     image-rendering: none;
     font-size: 22px;
-    color: #000; 
-    background-color: #E8E8E8;
+    color: ${tokens.textBlack}; 
+    background-color: ${tokens.surfaceGreyTable};
     vertical-align:middle;
   }
 
@@ -86,7 +86,7 @@ td, th {
 
   tr:first-child td a{
     text-decoration: none;
-    color: #000; 
+    color: ${tokens.textBlack}; 
   }
 
   tr:first-child .tableDwn{
@@ -149,7 +149,7 @@ only screen and (max-width: 760px),
 		width: 20%; 
 		white-space: nowrap;
 		content: attr(data-column);
-		color: #000;
+		color: ${tokens.textBlack};
 		font-weight: bold;
 	}
 
@@ -200,7 +200,7 @@ td {
 tr:first-child td{
   image-rendering: none;
   font-size: 14px;
-  color: #000; 
+  color: ${tokens.textBlack}; 
   vertical-align:middle;
 }
 }

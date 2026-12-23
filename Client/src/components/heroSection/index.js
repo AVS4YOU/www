@@ -107,7 +107,7 @@ const HeroSectionStyled = styled.section`
     .hero-section__gradient {
       height: 100%;
       background-image: none;
-      background-color: rgba(0, 0, 0, 0.40);
+      background-color: ${tokens.overlayHero};
     }
   }
   
@@ -211,7 +211,7 @@ const HerSectionGradient = styled.span`
 const HeroSectionButton = styled.a`
   padding: 24px;
   border-radius: 3px;
-  background: #157BF2;
+  background: ${tokens.brandBlueAccent};
   font-size: 24px;
   font-style: normal;
   font-weight: 600;
@@ -219,7 +219,7 @@ const HeroSectionButton = styled.a`
   text-transform: uppercase;
   text-decoration: none;
   border: none;
-  color: #fff;
+  color: ${tokens.textOnDark};
   cursor: pointer;
   width: 506px;
   text-align: center;

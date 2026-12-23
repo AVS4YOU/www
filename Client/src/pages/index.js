@@ -155,12 +155,12 @@ const MainPageWrapper = styled.div`
 
   .avs4you{
     text-transform: uppercase;
-    color: #F59541;
+    color: ${tokens.orangeCheck};
     font-weight: 600;
   }
 
   .background-color{
-    background-color:#FFF9F1;
+    background-color:${tokens.surfaceCream};
     padding-bottom: 100px;
   }
 

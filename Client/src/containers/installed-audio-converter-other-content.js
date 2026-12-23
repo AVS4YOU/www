@@ -36,7 +36,7 @@ export const InstalledAudioConverterOtherContent = (props) => (
       <Text as="h3" className="header__subtitle_installed_other">{props.t("Save 70 on the full version and")} <br /> <div className="plus-header">{props.t("+")}</div> {props.t("Get 4 professional multimedia")} <br /> <div className="plus-header">{props.t("+")}</div> {props.t("free support")}</Text>
       <table className="header__price__block_other"><Text as="h4" className="header__price_other">{props.t("199")}</Text>
       <Text as="h4" className="header__new__price_other">{props.t("59")}</Text></table>
-      <table className="header__buy_other"><Text as="h2" className="header__buy__now_other"><a id="buy-now_installed-audio-converter" href={props.t(`${props.hrefUnlim}`)} style={{color: "#fff"}}>{props.t("Buy now")}</a></Text></table>
+      <table className="header__buy_other"><Text as="h2" className="header__buy__now_other"><a id="buy-now_installed-audio-converter" href={props.t(`${props.hrefUnlim}`)} style={{color: tokens.textOnDark}}>{props.t("Buy now")}</a></Text></table>
     </div>
   </div>
 

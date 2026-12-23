@@ -27,7 +27,7 @@ const StyledPopupWrapper = styled.div`
         border-radius: 5px;
         position: fixed;
         background-repeat: no-repeat;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
         top: 25%;
         padding: 40px;
         padding-top: 125px;

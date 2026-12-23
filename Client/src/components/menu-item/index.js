@@ -63,7 +63,7 @@ const MediaMobileStyle = css`
     }
 
     .textStyles{
-        color:#333333;
+        color:${tokens.textInk};
         font-weight: 600;
         font-size: 16px;
         display: table;
@@ -78,7 +78,7 @@ const BackSubmenuButtonShow = css`
 `;
 
 const BackSubmenuButton = styled.div`
-    color: #333;
+    color: ${tokens.textInk};
     position: absolute;
     top: 85px;
     left: 10px;

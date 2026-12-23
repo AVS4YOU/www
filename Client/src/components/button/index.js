@@ -5,9 +5,9 @@ import PropTypes from "prop-types";
 import tokens from "../../styles/tokens";
 
 const backgroundColor = {
-    blue: "#1373E2",
-    orange: "#FE9235",
-    white: "#FFFFFF",
+    blue: tokens.brandBlue,
+    orange: tokens.brandOrange,
+    white: tokens.surfaceWhite,
     none: "none",
 }
 
@@ -18,7 +18,7 @@ const backgroundStylesButton = css`
     text-decoration: none;
     ${(props) => props.border && "border:" + props.border};
     &:hover{
-        background-color: ${props => props.backgroundColorHover ? props.backgroundColorHover : (props.backgroundColor === "blue" ? "#428fe8" : "#f7a966")}
+        background-color: ${props => props.backgroundColorHover ? props.backgroundColorHover : (props.backgroundColor === "blue" ? tokens.brandBlueHover : tokens.orangeHover)}
     }
 
     .buttonText{
@@ -67,7 +67,7 @@ Button.propTypes = {
 
 Button.defaultProps = {
     fontSize: 18,
-    color: "#ffffff",
+    color: tokens.textOnDark,
     padding: "20px 25px",
     backgroundColor: "blue",
     background: true

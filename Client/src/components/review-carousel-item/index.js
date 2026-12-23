@@ -72,7 +72,7 @@ const StyledItem = styled.div`
 
         .reviewHeader{
             font-size: 24px;
-            color: #FDA050;
+            color: ${tokens.orangeSoft};
             text-align: center;
             font-weight: 500;
         }

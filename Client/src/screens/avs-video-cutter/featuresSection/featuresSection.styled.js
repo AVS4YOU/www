@@ -36,7 +36,7 @@ export const FeaturesSectionContainer = styled.div`
 
 export const FeaturesSectionTitle = styled.h2`
   margin: 0;
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   font-size: 32px;
   font-style: normal;
   font-weight: 700;
@@ -114,7 +114,7 @@ export const FeaturesSectionCarouselItemCard = styled.div`
 `
 
 export const FeaturesSectionCarouselItemCardTitle = styled.h3`
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   margin: 0;
   font-size: 24px;
   font-style: normal;
@@ -127,7 +127,7 @@ export const FeaturesSectionCarouselItemCardTitle = styled.h3`
 `
 
 export const FeaturesSectionCarouselItemCardDesc = styled.p`
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   margin: 0;
   font-size: 18px;
   font-style: normal;
@@ -147,7 +147,7 @@ export const FeaturesSectionCarouselControl = styled.div`
 `
 
 export const FeaturesSectionCarouselControlBox = styled.div`
-  color: var(--text-grey-m, #555);
+  color: var(--text-grey-m, ${tokens.textBody});
   text-align: center;
   font-size: 16px;
   font-style: normal;

@@ -47,7 +47,7 @@ const StyledTable = styled.div`
     }
 
     h3 {
-        color: #333333;
+        color: ${tokens.textInk};
         font-weight: 700;
         font-family: Montserrat;
         padding-bottom: 32px !important;
@@ -65,14 +65,14 @@ const StyledTable = styled.div`
     }
 
     p {
-        color: #555555;
+        color: ${tokens.textBody};
         font-family: "Open Sans";
         font-size: 22px;
     }
 
     .ListItem {
         margin: 32px 0 16px;
-        color: #555555;
+        color: ${tokens.textBody};
         font-family: Montserrat;
         font-size: 24px;
         font-style: normal;
@@ -155,7 +155,7 @@ const StyledTable = styled.div`
         background: var(--button, linear-gradient(0deg, #0084D0 -0.81%, #00CDD0 105.65%));
 
         p {
-            color: #FFF;
+            color: ${tokens.textOnDark};
             text-transform: uppercase;
             font-weight: 500;
             font-size: 18px;
@@ -265,7 +265,7 @@ const StyledTable = styled.div`
 `;
 
 const BuyButton = styled(Button) `
-      color: #FFF;
+      color: ${tokens.textOnDark};
       border-radius: 8px;
       background: var(--button, linear-gradient(0deg, #0084D0 -0.81%, #00CDD0 105.65%));
       padding: 13px 72px;
@@ -278,7 +278,7 @@ const BuyButton = styled(Button) `
             font-family: "Open Sans";
 
             a {
-              color: #FFFFFF;
+              color: ${tokens.textOnDark};
               padding: 13px 44px;
               text-decoration: none;
             }
@@ -329,7 +329,7 @@ const StyledHero = styled.div`
 
       h1 {
         padding: 0;
-        color: #333;
+        color: ${tokens.textInk};
         font-family: Montserrat;
         font-size: 92px;
         font-weight: 800;
@@ -393,7 +393,7 @@ const StyledHero = styled.div`
         text-align: center;
         
         h3 {
-          background: linear-gradient(180deg, #055ABC 0%, #0076FF 1.74%, #005ECC 4.47%, #157BF2 95.83%, #055ABC 100%);
+          background: linear-gradient(180deg, #055ABC 0%, #0076FF 1.74%, #005ECC 4.47%, ${tokens.brandBlueAccent} 95.83%, #055ABC 100%);
           background-clip: text;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;

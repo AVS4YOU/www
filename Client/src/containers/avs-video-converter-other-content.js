@@ -352,7 +352,7 @@ export const AvsVideoConverterOtherContent = (props) => (
                 toLink="/license-agreement.aspx"
             />
         </PageContentWrapper>
-        <div className="technicalSpecificationWrapper" style={{backgroundColor: "#f9f9f9"}}>
+        <div className="technicalSpecificationWrapper" style={{backgroundColor: tokens.surfaceGreyXs}}>
             <PageContentWrapper>
                 <Text as={props.t("h3")} className="headerSpecification" color="#000000" fontSize={32} align="center"
                       fontWeight={600}>{props.t("Technical specification")}</Text>

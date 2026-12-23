@@ -56,12 +56,12 @@ Text.propTypes = {
 
 Text.defaultProps = {
     fontSize: 18,
-    color: "#333333",
+    color: tokens.textInk,
     fontWeight: 500,
     textTransform: "none",
     lineHeight: "normal",
     arrow: false,
-    arrowColor: "#ffffff",
+    arrowColor: tokens.textOnDark,
     arrowDeg: 135
 };
 

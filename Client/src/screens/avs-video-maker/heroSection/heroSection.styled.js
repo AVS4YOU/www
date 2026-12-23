@@ -15,7 +15,7 @@ const collage = keyframes`
 
 export const HeroSectionStyled = styled.section`
   padding: 64px 131px 0 131px;
-  background-color: #32393E;
+  background-color: ${tokens.surfaceHeader};
   border-radius: 0 0 50px 50px;
   
   @media screen and (max-width: 1650px) {
@@ -78,7 +78,7 @@ export const HeroSectionContainer = styled.div`
 export const HeroSectionContent = styled.div`
   padding: 174px 0 313px 113px;
   max-width: 578px;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   display: flex;
   flex-direction: column;
 
@@ -149,7 +149,7 @@ export const HeroSectionContentLink = styled.span`
     padding: 16px 72px;
     border-radius: 5px;
     border: 1px solid #B25831;
-    color: #fff;
+    color: ${tokens.textOnDark};
     background: #DE6A31;
     text-align: center;
     &:hover {
@@ -157,7 +157,7 @@ export const HeroSectionContentLink = styled.span`
     }
 
     span:first-child {
-      color: #FFF;
+      color: ${tokens.textOnDark};
       font-size: 24px;
       font-style: normal;
       font-weight: 600;

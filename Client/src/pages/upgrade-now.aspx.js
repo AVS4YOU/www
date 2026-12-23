@@ -1107,7 +1107,7 @@ render(){
                 <Text className="text-landing-old-price">$69.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>39.00</Text>
                 <Text className="text-landing-limited">{this.props.t("Time limited offer prices valid till ")}{mounth[currentMounth]} {currentDay}, {currentYear}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604110&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" style={{color: "#fff"}}>{this.props.t("Buy now")}</a></Text></table>
+                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604110&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table>
                 </div>
                 <div className="landing-two-offer-block"><div className="landing-bestseller">
                 <Text className="text-bestseller">{this.props.t("Bestseller")}
@@ -1118,7 +1118,7 @@ render(){
                 <Text className="text-landing-old-price">$199.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>59.00</Text>
                 <Text className="text-landing-limited">{this.props.t("Time limited offer prices valid till")} {mounth[currentMounth]} {currentDay}, {currentYear}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now2_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.143321461.1567942970.1598170647-942264271.1594810360" style={{color: "#fff"}}>{this.props.t("Buy now")}</a></Text></table></div></div>
+                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now2_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.143321461.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table></div></div>
 
                 <div className="availableCarts">
             <ImageGQL imageName="register-available-carts.png"/>
@@ -1128,9 +1128,9 @@ render(){
         <div className="want-to-get-container">
             <div className="full-for-free"></div>
           <div className="spread-text"> {this.props.t("Spread the word and get a free license key for AVS Video Editor or AVS Video ReMaker 1 year subscription. To do it,")}
-                <li style={{color: "#1E72D2"}}><span style={{color: "#555555"}}>{this.props.t("Write an article about AVS4YOU programs, publish it in your blog or website, or")}</span></li>
-                <li style={{color: "#1E72D2"}}><span style={{color: "#555555"}}>{this.props.t("Make a video and post it on your YouTube channel, or")}</span></li>
-                <li style={{color: "#1E72D2"}}><span style={{color: "#555555"}}>{this.props.t("Share AVS4YOUcom in 3 different social networks")}.</span></li>
+                <li style={{color: tokens.brandBlueLink}}><span style={{color: tokens.textBody}}>{this.props.t("Write an article about AVS4YOU programs, publish it in your blog or website, or")}</span></li>
+                <li style={{color: tokens.brandBlueLink}}><span style={{color: tokens.textBody}}>{this.props.t("Make a video and post it on your YouTube channel, or")}</span></li>
+                <li style={{color: tokens.brandBlueLink}}><span style={{color: tokens.textBody}}>{this.props.t("Share AVS4YOUcom in 3 different social networks")}.</span></li>
              {this.props.t("Once done, contact us at")} <a id="sales_upgrade-now" href="mailto:sales@avs4you.com">sales@avs4you.com</a> {this.props.t("with links provided")}.
              <br />{this.props.t("The free license key gives you an annual access to the chosen program with all paid features included")}.</div>
     </div>

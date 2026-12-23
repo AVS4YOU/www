@@ -20,7 +20,7 @@ const StyledInputWrapper = styled.div`
                 width: 4px;
                 position: absolute;
                 height: 7px;
-                border: solid #F59541;
+                border: solid ${tokens.orangeCheck};
                 border-width: 0 2px 2px 0;
                 transform: rotate(45deg);
                 left: 1px;
@@ -34,7 +34,7 @@ const StyledInputWrapper = styled.div`
             display: block;
             width: 12px;
             height: 12px;
-            border: 1px solid #C2C2C2;
+            border: 1px solid ${tokens.borderControl};
             border-radius: 1px;
             opacity: 1;
             z-index: 1;
@@ -51,11 +51,11 @@ const StyledInputWrapper = styled.div`
 
     &.error{
         .main-input{
-            border-color: #FF0C3E;
+            border-color: ${tokens.danger};
         }
 
         .label-input{
-            color: #FF0C3E;
+            color: ${tokens.danger};
         }
 
         .errorBlock{

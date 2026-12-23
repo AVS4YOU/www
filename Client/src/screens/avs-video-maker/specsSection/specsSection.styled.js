@@ -4,7 +4,7 @@ import tokens from "../../../styles/tokens";
 
 export const SpecsSectionStyled = styled.div`
   padding: 167px 46px;
-  background-color: #32393E;
+  background-color: ${tokens.surfaceHeader};
 
   @media screen and (max-width: 800px) {
     padding: 86px 46px 122px 46px;
@@ -85,7 +85,7 @@ export const SpecsSectionCarouselWrapper = styled.div`
           content: none;
         }
 
-        background: #9A9997;
+        background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
         border-radius: 50%;
@@ -93,7 +93,7 @@ export const SpecsSectionCarouselWrapper = styled.div`
     }
 
     .slick-active button {
-      background: #FE9235;
+      background: ${tokens.brandOrange};
     }
   }
 
@@ -146,7 +146,7 @@ export const SpecsSectionItem = styled.div`
 `
 
 export const SpecsSectionItemTitle = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
   font-size: 16px;
   font-style: normal;
@@ -161,7 +161,7 @@ export const SpecsSectionItemTitle = styled(Text)`
 `
 
 export const SpecsSectionItemDesc = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
   font-size: 16px;
   font-style: normal;

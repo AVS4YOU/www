@@ -31,19 +31,19 @@ const StyledForm = styled.div`
                 font-size: 11px;
                 top: 2px;
                 left: 17px;
-                color: #1296e6;
+                color: ${tokens.blueLabel};
                 padding: 0;
             }
         }
 
         .error{
-            color:#FF0C3E;
+            color:${tokens.danger};
         }
 
         .errorBlock{
             bottom: -57px;
             padding: 15px;
-            background-color:#ffffff;
+            background-color:${tokens.surfaceWhite};
             background-position: 12px 50%;
             border-radius: 5px;
             padding-left: 37px;
@@ -53,7 +53,7 @@ const StyledForm = styled.div`
             background-size: 15px;
 
             p{
-                color:#333;
+                color:${tokens.textInk};
             }
         }
         
