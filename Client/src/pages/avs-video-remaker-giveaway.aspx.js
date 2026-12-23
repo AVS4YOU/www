@@ -214,6 +214,7 @@ class avsVideoRemakerGiveaway extends React.PureComponent {
                     emailAddressText={this.props.t("Email address")}
                     buttonTextSend={this.props.t("Get Free License")}
                     buttonTextSendId="get-free-license_avs-video-remaker-giveaway"
+                    sendErrorText={this.props.t("formSendError")}
                   />
                   
               </div> 

@@ -37,9 +37,6 @@ class FormPartners extends FormBase {
         })
     }
 
-    // The "sent" message is shown whatever the server answers
-    isMailError = () => false;
-
     render() {
 
         return (
@@ -72,6 +69,7 @@ class FormPartners extends FormBase {
                         >
                             {this.props.buttonTextSend}
                         </Button>
+                        {this.renderSendError()}
                     </div>
 
                 }

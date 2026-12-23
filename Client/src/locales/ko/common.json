@@ -780,6 +780,7 @@
   "Download reseller prose list": "리셀러 가격표 다운로드",
   "Flexible Discounts": "유연한 할인",
   "Send your request": "요청 전송",
+  "formSendError": "요청이 전송되지 않았습니다. 나중에 다시 시도해 주세요.",
 
   "*****************************Privacy Policy********************************": "*****************************Privacy Policy********************************",
   "Privacy Policy": "개인 정보 보호 정책",

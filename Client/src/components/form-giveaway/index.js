@@ -93,6 +93,10 @@ const StyledForm = styled.div`
 
     }
 
+    .notice.sendError{
+        margin-top: 15px;
+    }
+
     .getCouponButton {
         width: 100%;
 
@@ -191,7 +195,7 @@ class FormGiveaway extends FormBase {
         }
     };
 
-    // The "sent" screen is shown whatever the server answers
+    // Another service than the forms API: its answer is not read, only whether it accepted the request
     isMailError = () => false;
 
     render() {
@@ -303,6 +307,7 @@ class FormGiveaway extends FormBase {
                         >
                             {this.props.buttonTextSend}
                         </Button>
+                        {this.renderSendError()}
                     </div>
 
                 }

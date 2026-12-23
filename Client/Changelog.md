@@ -38,6 +38,7 @@
 * `summer-sale.aspx`, `special-offer.aspx`, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `avs-special-offer-autumn.aspx`, `avs-video-maker.aspx`, `avs-slideshow-maker.aspx`, `video-editing.aspx`: headings, buttons and texts written in Montserrat use Open Sans like the rest of the site. The letters are a little narrower, so some texts take one line less and buttons are a few pixels narrower. Montserrat is no longer loaded on any page
 * All pages: the page no longer asks the outside service `ipapi.co` for the visitor's country on the first page of a visit; no page used the answer
 * The "70% OFF" pop-up shown when the mouse leaves the page is no longer shown after a visit to `register.aspx` in the 11 non-English languages, nor after `register-ac.aspx` and `register-vc.aspx` in any language (only the English `register.aspx` switched it off)
+* Forms of `education.aspx`, `partners.aspx`, `support.aspx`, `avs-video-remaker-giveaway.aspx` and the coupon form of the program pages (phones): when the request is not accepted (the server answers with an error or cannot be reached), a message under the button says that the request was not sent, in all 12 languages, and the form stays filled in. Before, `education.aspx`, `partners.aspx` and `avs-video-remaker-giveaway.aspx` said the request was sent whatever the server answered, and the other two forms showed nothing
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)

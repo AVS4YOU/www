@@ -69,6 +69,14 @@ const StyledForm = styled.div`
         margin-top: 18px;
     }
 
+    .sendError{
+        display: grid;
+        grid-gap: 10px;
+        grid-template-columns: 15px 1fr;
+        align-items: center;
+        margin-top: 12px;
+    }
+
     @media (max-width: 360px) {
 
     }
@@ -131,6 +139,7 @@ class FormGetCoupon extends FormBase {
                 >
                     {this.props.t("Get coupon")}
                 </Button>
+                {this.renderSendError()}
 
                 {this.renderRecaptcha()}
 

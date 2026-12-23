@@ -825,6 +825,7 @@
   "Download reseller prose list": "Télécharger la liste des prix revendeurs",
   "Why AVS4YOU Reseller Program": "Pourquoi le Programme revendeur AVS4YOU",
   "Send your request": "Envoyer votre demande",
+  "formSendError": "La demande n'a pas été envoyée. Veuillez réessayer plus tard.",
 
   "*****************************Privacy Policy********************************": "*****************************Politique de confidentialité********************************",
   "Privacy Policy": "Politique de confidentialité",

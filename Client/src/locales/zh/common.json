@@ -831,6 +831,7 @@
   "Download reseller prose list": "下载经销商价格表",
 
   "Send your request": "发送您的申请",
+  "formSendError": "申请未能发送。请稍后重试。",
 
   "*****************************Privacy Policy********************************": "*****************************Privacy Policy********************************",
   "Privacy Policy": "隐私政策",

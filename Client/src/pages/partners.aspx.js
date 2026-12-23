@@ -138,6 +138,7 @@ render(){
               comment={this.props.t("Give us a brief description of your specific needs")}
               buttonTextSend={this.props.t("Send your request")}
               buttonId="send-your-request_partners"
+              sendErrorText={this.props.t("formSendError")}
             />
             <Text className="contact-us-text">{this.props.t("If you have any questions about AVS4YOU partnership program, please contact us at")} <a id="sales_partners" href="mailto:sales@avs4you.com">sales@avs4you.com</a></Text>
           </div>

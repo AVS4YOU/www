@@ -160,7 +160,7 @@ class HeaderDownloadButtons extends React.PureComponent {
                         :
                             <div className="mobileFormWrapper">
                                 {this.state.formIsShown ?    
-                                    <FormGetCoupon t={this.props.t} toShowInfoPopup={this.toShowInfoPopup}/>
+                                    <FormGetCoupon t={this.props.t} sendErrorText={this.props.t("formSendError")} toShowInfoPopup={this.toShowInfoPopup}/>
                                 :
 
                                     <Button 

@@ -43,6 +43,11 @@ export const messageFormStyles = css`
         padding-bottom: 20px;
     }
 
+    .notice.sendError{
+        margin-top: 15px;
+        padding-bottom: 0;
+    }
+
     .formHeader{
         color:#161922;
         font-size:${tokens.fontSize24};
@@ -114,6 +119,7 @@ export class FormBase extends React.Component {
             formSended: false,
             recaptchaValue: "",
             errorNotice: true,
+            sendError: false,
         };
 
         fieldNames.forEach((name) => {
@@ -305,7 +311,24 @@ export class FormBase extends React.Component {
         console.log("Email sended")
     }
 
+    // The request was not accepted: say so, and ask for a new reCAPTCHA answer, because the server
+    // has already used this one
+    onSendError = () => {
+        if (this.recaptchaRef.current) {
+            this.recaptchaRef.current.reset();
+        }
+
+        this.setState({
+            sendError: true,
+            recaptchaValue: ""
+        })
+    }
+
     sendForm = async (data, url = AjaxUrls.domain + "api/email") => {
+        this.setState({
+            sendError: false
+        })
+
         try {
             const response = await fetch(url, {
                 method: 'POST',
@@ -317,14 +340,16 @@ export class FormBase extends React.Component {
 
             let responseText = await response.text();
 
-            if (this.isMailError(responseText)) {
+            if (!response.ok || this.isMailError(responseText)) {
                 console.log(responseText)
+                this.onSendError();
             } else {
                 this.onSended();
             }
 
         } catch (error) {
             console.log(error)
+            this.onSendError();
         }
     }
 
@@ -358,5 +383,12 @@ export class FormBase extends React.Component {
                 <div className="errorBlock notice"><img width="15px" src={iconNotice}/><Text fontSize={13} fontWeight={500}>reCAPTCHA is required</Text></div>
             }
         </>
+    )
+
+    // Shown under the button when the request was not accepted; the page gives the text in `sendErrorText`
+    renderSendError = () => (
+        this.state.sendError
+            ? <div className="errorBlock notice sendError" role="alert"><img width="15px" src={iconNotice} alt=""/><Text fontSize={13} fontWeight={500}>{this.props.sendErrorText}</Text></div>
+            : null
     )
 }

@@ -84,9 +84,6 @@ class FormEducation extends FormBase {
         }
     };
 
-    // The "sent" message is shown whatever the server answers
-    isMailError = () => false;
-
     render() {
         return (
             <StyledForm>
@@ -122,6 +119,7 @@ class FormEducation extends FormBase {
                         >
                             {this.props.formButton}
                         </Button>
+                        {this.renderSendError()}
                         <div className="agreeTermsWrapper">
                             <Text className="smallText">
                         {this.props.formAgreeTermsWrapper} <Link id={this.props.id} to="/privacy.aspx" target="_blank">{this.props.formAgreeLink}</Link>.

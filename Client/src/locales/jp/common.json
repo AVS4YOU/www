@@ -809,6 +809,7 @@
   "Download reseller prose list": "販売者一覧をダウンロード",
   "Why AVS4YOU Reseller Program": "AVS4YOU 販売者を選ぶ理由",
   "Send your request": "リクエストを送信してください",
+  "formSendError": "リクエストを送信できませんでした。しばらくしてからもう一度お試しください。",
 
   "*****************************Privacy Policy********************************": "*****************************Privacy Policy********************************",
   "Privacy Policy": "プライバシーポリシー",

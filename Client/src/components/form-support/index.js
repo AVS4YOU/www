@@ -283,6 +283,7 @@ class FormSupport extends FormBase {
                         >
                             Send your request
                         </Button>
+                        {this.renderSendError()}
                         <div className="agreeTermsWrapper">
                             <Text className="smallText">
                                 By clicking this button, you agree to our <Link id="privacy_form" to="/privacy.aspx" target="_blank">Terms of Service</Link>.
