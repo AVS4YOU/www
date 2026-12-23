@@ -11,6 +11,24 @@ function getLastDayOfMonth(year, month) {
   const currentMounth = date.getMonth();
   const currentYear = date.getFullYear();
   
+  const en_mounth = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ];
+
+  // English name of the current month, which is also its locale key
+  export const currentMonth = en_mounth[currentMounth];
+
   const de_mounth = [
     "Januar",
     "Februar",
@@ -188,6 +206,7 @@ const zh_mounth = [
 ];
 
 
+  let EN_MText = "till " + currentMonth + " " + getLastDayOfMonth(currentYear, currentMounth) + ", " +  currentYear;
   let DE_MText = "nur bis "  + getLastDayOfMonth(currentYear, currentMounth) + ". " + de_mounth[currentMounth] + " "  +  currentYear + " gültig";
   let FR_MText = "valide jusqu’à " + getLastDayOfMonth(currentYear, currentMounth) + " " + fr_mounth[currentMounth] + " "  +  currentYear;
   let IT_MText = "prezzo valido fino al " + getLastDayOfMonth(currentYear, currentMounth) + " " + it_mounth[currentMounth] + " "  +  currentYear;
@@ -207,7 +226,7 @@ function AvsLinkHref(props){
                  
             <Text className="limited-offer-text last">
                 {
-                pageContext.locale === "en" ? props.MText : 
+                pageContext.locale === "en" ? EN_MText : 
                 pageContext.locale === "de" ? DE_MText: 
                 pageContext.locale === "fr" ? FR_MText : 
                 pageContext.locale === "it" ? IT_MText : 
