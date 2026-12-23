@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+import GartnerSnippet from '../gartner-snippet';
 import ReviewCarouselItem from '../review-carousel-item';
 import { useTranslation } from "react-i18next";
 
@@ -10,6 +11,32 @@ import AvatarWilliamHolmes from '../../images/common/review-carousel/quote_1.png
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import tokens from "../../styles/tokens";
+
+const widgetsStyle = css`
+  .slick-next:before, .slick-prev {
+    filter: brightness(0.5);
+  }
+
+  @media (max-width: ${tokens.bp750}) {
+    .slick-list{
+      padding-bottom: 10px;
+    }
+  }
+
+  @media (max-width: ${tokens.bpPhoneL}) {
+    .slick-slider{
+      width: 360px;
+      margin: auto;
+    }
+  }
+
+  @media (max-width: ${tokens.bp400}) {
+    .slick-slider{
+      width: 100%;
+    }
+  }
+`;
+
 const StyledCarouselWrapper = styled.div`
 .slick-slider .slick-track,
     .slick-slider .slick-list {
@@ -35,26 +62,82 @@ const StyledCarouselWrapper = styled.div`
     padding-bottom: 20px;
   }
 
-  @media (max-width: ${tokens.bp750}) {
-    .slick-list{
-      padding-bottom: 10;
-    }
-  }
-
+  ${props => props.widgets && widgetsStyle}
 `;
 
-const ReviewSlider = props => {
-  const { t } = useTranslation('common');
+const StyledWidget = styled(GartnerSnippet)`
+    position: relative;
+    z-index: -1;
+    border: none;
+`;
 
-  const reviews = (reviewsData) => reviewsData.map((item, index) => 
-    <ReviewCarouselItem
-      id={item.name}
-      name={item.name}
-      avatar={item.avatar}
-      revHeader={item.revHeader}
-      revText={item.revText}
-    />
-  );
+// Gartner reviews: of AVS Video Editor on its own page, of the other programs elsewhere
+const videoEditorWidgets = [
+  "a74bc47b-9070-4fcb-9b89-f2c8a41d8428",
+  "bd5c138a-3fcd-4121-ae0b-f7e0cd2a62fd",
+  "77097225-915a-4ed7-aa42-e3dd77cca1aa",
+  "8401fde0-020b-45e9-889b-63e620d5d3a0",
+  "77097225-915a-4ed7-aa42-e3dd77cca1aa",
+];
+
+const commonWidgets = [
+  "af0d15a6-1f3b-4cb7-8d89-cc68f14e7289",
+  "a02edb07-b011-46c9-bd45-a46e37e73256",
+  "bedfaa45-2263-484a-aa4e-96f37d4777cf",
+  "fffdd00f-7d41-477e-bb35-830176fa1fc9",
+  "70946988-3d6d-4dac-9eac-d28b20289c19",
+  "484f1985-346a-4f2f-bba5-978c499b3ba7",
+  "9275f2ae-2be5-473e-8d94-702aa5ed5804",
+  "bd24f0b6-3d8a-40fc-89b9-1660bc4124f0",
+];
+
+const reviewsSettings = {
+  dots: true,
+  infinite: true,
+  swipeToSlide: true,
+  swipe: false,
+  speed: 500,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  arrows: false,
+};
+
+const widgetsSettings = {
+  ...reviewsSettings,
+  swipe: true,
+  slidesToShow: 4,
+  arrows: true,
+  responsive: [
+    {
+      breakpoint: 1025,
+      settings: {
+        swipeToSlide: true,
+        slidesToShow: 2,
+        slidesToScroll: 1,
+        arrows: false,
+      }
+    },
+    {
+      breakpoint: 600,
+      settings: {
+        swipeToSlide: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: false,
+      }
+    }
+  ],
+};
+
+// The slider of review-screen: written reviews one at a time or, with "widgets", Gartner widgets
+
+const ReviewsSlider = ({ reviewsData, widgets }) => {
+  const { t } = useTranslation('common');
+  const [isVideoEditor, setIsVideoEditor] = useState(false);
+
+  useEffect(() => {
+    setIsVideoEditor(window.location.pathname.includes("/avs-video-editor"));
+  }, []);
 
   const defaultReviewsData = 
     [
@@ -78,28 +161,31 @@ const ReviewSlider = props => {
       }
     ];
 
-    const settings = {
-      dots: true,
-      infinite: true,
-      swipeToSlide: true,
-      swipe: false,
-      speed: 500,
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      arrows: false,
-    };
+  const renderReview = (item) =>
+    <ReviewCarouselItem
+      key={item.name}
+      id={item.name}
+      name={item.name}
+      avatar={item.avatar}
+      revHeader={item.revHeader}
+      revText={item.revText}
+    />;
 
-    return ( 
-      <StyledCarouselWrapper>
-        <Slider {...settings} style={{touchAction:"pan-y"}}>
-          {props.reviewsData ? reviews(props.reviewsData) : reviews(defaultReviewsData)}
-        </Slider>
-      </StyledCarouselWrapper>
-    );
+  const renderWidget = (snippetId, index) =>
+    <StyledWidget key={index} snippetId={snippetId} scrolling="no" height="330px" />;
+
+  return (
+    <StyledCarouselWrapper widgets={widgets}>
+      {widgets
+        ? <Slider key={isVideoEditor ? "videoEditor" : "common"} {...widgetsSettings} style={{touchAction:"pan-y"}}>
+            {(isVideoEditor ? videoEditorWidgets : commonWidgets).map(renderWidget)}
+          </Slider>
+        : <Slider {...reviewsSettings} style={{touchAction:"pan-y"}}>
+            {(reviewsData || defaultReviewsData).map(renderReview)}
+          </Slider>
+      }
+    </StyledCarouselWrapper>
+  );
 }
 
-ReviewSlider.defaultProps = {
-  regexp: ""
-}
-
-export default ReviewSlider
+export default ReviewsSlider

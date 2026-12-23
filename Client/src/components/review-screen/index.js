@@ -1,5 +1,6 @@
 import React from 'react';
-import styled from 'styled-components';
+import PropTypes from 'prop-types';
+import styled, { css } from 'styled-components';
 import ReviewsSlider from '../reviews-slider';
 import Text from '../text';
 import PageContentWrapper from '../page-content-wrapper';
@@ -8,13 +9,92 @@ import "slick-carousel/slick/slick-theme.css";
 import Star from '../../images/main-page/icons/star.svg';
 import RevPeople from '../../images/main-page/icons/reviews-people.png'
 import { useTranslation } from "react-i18next";
+import Quote from '../../images/common/review-carousel/quote-orange.svg'
 import tokens from "../../styles/tokens";
 
+// Written reviews: the slider on the left, the rating on the right
+const reviewsStyle = css`
+    display: flex;
+
+    .carouselWrapper{
+        width: 40%;
+    }
+
+    .container{
+        width: 59%;
+    }
+
+    @media (max-width: ${tokens.bp1500}) {
+        .carouselWrapper{
+            width: 55%;
+        }
+    }
+`;
+
+// Gartner widgets: the rating above, the slider across the block between two quotation marks
+const widgetsStyle = css`
+    display: block;
+
+    .carouselWrapper{
+        width: 100%;
+        position: relative;
+    }
+
+    .carouselBlock,
+    .carouselBlockBottom {
+        background-image: url(${Quote});
+        background-repeat: no-repeat;
+        background-size: 122px;
+        width: 122px;
+        height: 122px;
+        position: absolute;
+    }
+
+    .carouselBlock {
+        left: -20px;
+        top: -40px;
+    }
+
+    .carouselBlockBottom {
+        right: -20px;
+        bottom: -30px;
+        z-index: 0;
+        transform: rotate(180deg);
+    }
+
+    .container{
+        width: 100%;
+        padding-bottom: 47px;
+    }
+
+    @media (max-width: ${tokens.bp1500}) {
+        .carouselBlockBottom {
+            bottom: 0px;
+        }
+    }
+
+    @media (max-width: ${tokens.bpLaptop}) {
+        .carouselBlockBottom {
+            bottom: 30px;
+        }
+    }
+
+    @media (max-width: ${tokens.bp1024}) {
+        .carouselBlockBottom {
+            bottom: 0px;
+        }
+    }
+
+    @media (max-width: ${tokens.bp750}) {
+        .carouselBlockBottom {
+            display: none;
+        }
+    }
+`;
 
 const StyledScreen = styled.div`
     padding-top: 100px;
     padding-bottom: 100px;
-    display: flex;
     align-items: center;
 
     div{
@@ -22,15 +102,13 @@ const StyledScreen = styled.div`
     }
 
     .carouselWrapper{
-        width: 40%;
         display: inline-block;
     }
 
     .container{
-        width: 59%;
         display: inline-block;
         box-sizing: border-box;
-        padding: 0px 15px; 
+        padding: 0px 15px;
     }
 
     .orange{
@@ -62,11 +140,8 @@ const StyledScreen = styled.div`
             margin: auto;
         }
     }
-    @media (max-width: ${tokens.bp1500}) {
-        .carouselWrapper{
-            width: 55%;
-        }
-    }
+
+    ${props => props.widgets ? widgetsStyle : reviewsStyle}
 
     @media (max-width: ${tokens.bp1024}) {
         display: block;
@@ -104,33 +179,45 @@ const StyledScreen = styled.div`
     }
 `;
 
-const ReviewsScreen = props => {
+const ReviewsScreen = ({ className, reviewsData, widgets }) => {
 
     const { t } = useTranslation('common');
 
+    const rating =
+        <div className="container">
+            <div className="imgWrapper">
+                <img src={Star} alt="star"/>
+                <img src={Star} alt="star"/>
+                <img src={Star} alt="star"/>
+                <img src={Star} alt="star"/>
+                <img src={Star} alt="star"/>
+            </div>
+            <Text className="text" fontSize={20} fontWeight={600}>{t("Over")} <b className="orange">{t("20 000 000")}</b> {t("of satisfied clients!")}</Text>
+            <img className="revPeople" src={RevPeople} alt="People"/>
+            <Text className="text" color={tokens.textReviews} fontSize={18}>659133 {t("Reviews")}</Text>
+        </div>;
+
     return(
-        <PageContentWrapper className={props.className}>
-            <StyledScreen>
+        <PageContentWrapper className={className}>
+            <StyledScreen widgets={widgets}>
+                {widgets && rating}
                 <div className="carouselWrapper">
-                    <ReviewsSlider 
-                        reviewsData={props.reviewsData}
-                    />
+                    {widgets && <div className="carouselBlock"></div>}
+                    {widgets && <div className="carouselBlockBottom"></div>}
+                    <ReviewsSlider reviewsData={reviewsData} widgets={widgets}/>
                 </div>
-                <div className="container">
-                    <div className="imgWrapper">
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                    </div>
-                    <Text className="text" fontSize={20} fontWeight={600}>{t("Over")} <b className="orange">{t("20 000 000")}</b> {t("of satisfied clients!")}</Text>
-                    <img className="revPeople" src={RevPeople} alt="People"/>
-                    <Text className="text" color={tokens.textReviews} fontSize={18}>659133 {t("Reviews")}</Text>
-                </div>
+                {!widgets && rating}
             </StyledScreen>
         </PageContentWrapper>
     )
 }
+
+ReviewsScreen.propTypes = {
+    className: PropTypes.string,
+    // the written reviews; without it the slider shows its own three
+    reviewsData: PropTypes.array,
+    // Gartner widgets instead of the written reviews
+    widgets: PropTypes.bool,
+};
 
 export default ReviewsScreen;
