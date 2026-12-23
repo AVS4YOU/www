@@ -217,6 +217,7 @@ it is used. LESS files import that file; styled-components and inline styles use
 ```sh
 node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.less
 node scripts/design-tokens.js --check   # fails if tokens.js is stale or the code uses an unknown token
+node scripts/design-system-page.js      # writes design-system.html, the page with all tokens
 ```
 
 In a LESS file of `src/styles/` (`reference` adds no CSS of its own):
@@ -241,6 +242,11 @@ const Title = styled.p`color: ${tokens.textBody}; @media (max-width: ${tokens.bp
   becomes a token.
 - The size props of `Text` and `Button` (`fontSize={18}`) are numbers and take
   no token.
+
+`design-system-page.js` shows every token with a sample, its value, its role and
+the files that use it most. Pass a path to write it somewhere else. The page is
+not part of the site and is in `.gitignore`: it repeats the tokens and counts
+their uses, so a committed copy would be out of date after the next change.
 
 ## Pull request check
 

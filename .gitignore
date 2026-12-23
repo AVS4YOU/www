@@ -1,6 +1,7 @@
 /Client/node_modules
 /Client/.cache
 /Client/public
+/Client/design-system.html
 /Server/.vs
 /Server/bin
 /Server/obj

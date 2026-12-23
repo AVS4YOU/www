@@ -6,6 +6,7 @@
 // tokens.js is generated from this file. After a change here run in Client/:
 //   node scripts/design-tokens.js           writes tokens.js
 //   node scripts/design-tokens.js --check   fails if tokens.js is stale or the code uses an unknown token
+//   node scripts/design-system-page.js      writes the page with all tokens, their roles and uses
 //
 // Format, read by those scripts: one token per line, "@name: value; // where it is used". A line
 // "// ## Group: Title" starts a group. Colours are lower case with six digits;
@@ -79,7 +80,7 @@
 
 // ## font-family: Font families
 @font-sans: 'Open Sans', sans-serif, Arial; // Every page
-@font-landing: 'Montserrat', sans-serif; // Site: landing pages of src/screens
+@font-landing: 'Montserrat', sans-serif; // Site: landing and offer pages
 
 // ## font-size: Font sizes
 @font-size-11: 11px; // Label of a focused Input
