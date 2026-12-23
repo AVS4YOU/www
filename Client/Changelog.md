@@ -33,6 +33,11 @@
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
 * Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `layout.js` switches it, the code stays for the next Halloween
 
+## 1.0.128 (22.12.2026)
+### New
+* Changed products info: version 26.1.2.8, date 21.12.2026 and sizes of the `_x64` / `_x86` installers and the installation package
+* Updated pads files (version, date, file size)
+
 ## 1.0.127 (10.12.2026)
 ### New
 * `advent-calendar.aspx`: day 21 gift is a zip with two Year in Review templates (`static/advent-calendar-2026/my-year-in-review-2026.zip`: `My_Year_in_Review_2026.pdf` and `Review_2026.pdf`)
