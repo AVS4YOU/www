@@ -8,8 +8,8 @@ import products from '../../images/avs-special-offer-autumn/products.png'
 import lineTop from '../../images/avs-special-offer-autumn/hero-top-figure.png'
 import lineBottom from '../../images/avs-special-offer-autumn/hero-bottom-figure.png'
 import title from '../../images/avs-special-offer-autumn/grab70.png'
-import desc from '../../images/avs-special-offer-autumn/onAVS4YOU.png'
-import desc2 from '../../images/avs-special-offer-autumn/multimediaSuite.png'
+import desc from '../../images/avs-special-offer-autumn/on-avs4you.png'
+import desc2 from '../../images/avs-special-offer-autumn/multimedia-suite.png'
 import leaf3 from "../../images/avs-special-offer-autumn/leaf3.png";
 import leaf4 from "../../images/avs-special-offer-autumn/leaf4.png";
 import leaf5 from "../../images/avs-special-offer-autumn/leaf5.png";

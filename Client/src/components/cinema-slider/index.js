@@ -4,16 +4,16 @@ import styled , { css } from "styled-components";
 import Text from '../text';
 
 import ArrowStl from '../../images/avs-video-editor-final/cinema-slider/cinema-slider/arrow.svg';
-import frameChromaKey from "../../images/avs-video-editor-final/cinema-slider/frame/Chroma-Key.svg";
-import frameColourCorrection from "../../images/avs-video-editor-final/cinema-slider/frame/Colour-Correction.svg";
-import frameFreezeFrame from "../../images/avs-video-editor-final/cinema-slider/frame/Freeze-Frame.svg";
-import framePlaybackSpeed from "../../images/avs-video-editor-final/cinema-slider/frame/Playback-Speed.svg";
-import frameSpecialEffects from "../../images/avs-video-editor-final/cinema-slider/frame/Special-Effects.svg";
-import frameTextGraphics from "../../images/avs-video-editor-final/cinema-slider/frame/Text&Graphics.svg";
-import frameTransformation from "../../images/avs-video-editor-final/cinema-slider/frame/Transformation.svg";
-import frameTransitions from "../../images/avs-video-editor-final/cinema-slider/frame/Transitions.svg";
-import frameVideoOderlay from "../../images/avs-video-editor-final/cinema-slider/frame/Video-Overlay.svg";
-import frameVideoStabilization from "../../images/avs-video-editor-final/cinema-slider/frame/Video-Stabilization.svg";
+import frameChromaKey from "../../images/avs-video-editor-final/cinema-slider/frame/chroma-key.svg";
+import frameColourCorrection from "../../images/avs-video-editor-final/cinema-slider/frame/colour-correction.svg";
+import frameFreezeFrame from "../../images/avs-video-editor-final/cinema-slider/frame/freeze-frame.svg";
+import framePlaybackSpeed from "../../images/avs-video-editor-final/cinema-slider/frame/playback-speed.svg";
+import frameSpecialEffects from "../../images/avs-video-editor-final/cinema-slider/frame/special-effects.svg";
+import frameTextGraphics from "../../images/avs-video-editor-final/cinema-slider/frame/text-graphics.svg";
+import frameTransformation from "../../images/avs-video-editor-final/cinema-slider/frame/transformation.svg";
+import frameTransitions from "../../images/avs-video-editor-final/cinema-slider/frame/transitions.svg";
+import frameVideoOderlay from "../../images/avs-video-editor-final/cinema-slider/frame/video-overlay.svg";
+import frameVideoStabilization from "../../images/avs-video-editor-final/cinema-slider/frame/video-stabilization.svg";
 
 import ChromaKey from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/chroma-key.png";
 import ColourCorrection from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/colour-cor.png";

@@ -8,17 +8,17 @@ import ImageGQL from '../components/image-gql';
 import ScrollUpButton from '../components/scroll-up-button';
 import styled from 'styled-components';
 import Button from "../components/button";
-import Marker from "../images/avs-audio-editor-3d/Vector_3d.svg"
+import Marker from "../images/avs-audio-editor-3d/vector-3d.svg"
 import ImgAllKey from "../images/avs-audio-editor-3d/all_key_3d.svg";
 import ImgRec from "../images/avs-audio-editor-3d/sound_rec_3d.svg";
 import ImgMixes from "../images/avs-audio-editor-3d/mixes_3d.svg";
 import ImgTxt from "../images/avs-audio-editor-3d/text_to_speach_3d.svg";
 import Weva from "../images/avs-audio-editor-3d/wave_footer.png";
 import Audioedit from "../images/avs-audio-editor-3d/audioedit.png";
-import CUT_3d from "../images/avs-audio-editor-3d/CUT_3d.png";
-import TRIM_3d from "../images/avs-audio-editor-3d/TRIM_3d.png";
-import SPLIT_3d from "../images/avs-audio-editor-3d/SPLIT_3d.png";
-import MERGE_3d from "../images/avs-audio-editor-3d/MERGE_3d.png";
+import CUT_3d from "../images/avs-audio-editor-3d/cut-3d.png";
+import TRIM_3d from "../images/avs-audio-editor-3d/trim-3d.png";
+import SPLIT_3d from "../images/avs-audio-editor-3d/split-3d.png";
+import MERGE_3d from "../images/avs-audio-editor-3d/merge-3d.png";
 
 import Carousel from "../components/carousel-editor-3d/index";
 import tokens from "../styles/tokens";

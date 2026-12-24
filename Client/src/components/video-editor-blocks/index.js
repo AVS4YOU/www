@@ -9,16 +9,16 @@ import { getDownloadLinks } from '../download-links';
 import {GroupCard} from '../content-card/card-index';
 import tokens from "../../styles/tokens";
 
-import BackGroundImage from '../../images/avs-video-editor-final/fonImage.png';
+import BackGroundImage from '../../images/avs-video-editor-final/fon-image.png';
 
-import FormatsIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame1.svg';
-import CaptureIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame2.svg';
-import SlideshowIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame3.svg';
-import SoundtrackIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame4.svg';
-import FileIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame5.svg';
-import DiscIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame6.svg';
-import Frame7Icon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame7.svg';
-import Frame8Icon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/Frame8.svg';
+import FormatsIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame1.svg';
+import CaptureIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame2.svg';
+import SlideshowIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame3.svg';
+import SoundtrackIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame4.svg';
+import FileIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame5.svg';
+import DiscIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame6.svg';
+import Frame7Icon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame7.svg';
+import Frame8Icon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame8.svg';
 
 // Blocks of the pages about AVS Video Editor: avs-video-editor-year, avs-video-editor-unlimited and
 // video-editing-software.
