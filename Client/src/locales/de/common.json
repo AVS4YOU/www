@@ -499,7 +499,6 @@
   "Report the issue contacting us at": "Melden Sie das Problem, indem Sie uns kontaktieren",
 
   "*****************************About AVS4YOU********************************": "*****************************About AVS4YOU********************************",
-  "AVS4YOU is the home of ultimate multimedia editing family. Learn more about our company, its history, who we are and what we value.": "AVS4YOU ist die Heimat einer umfassenden Familie von Multimedia-Bearbeitungsprogrammen. Erfahren Sie mehr über unser Unternehmen, seine Geschichte, wer wir sind und welche Werte uns wichtig sind.",
   "About": "Über",
   "AVS4YOU is the home of ultimate multimedia editing family learn more": "AVS4YOU: Sonderpreis für unbefristetes Abo",
   "Ascensio System SIA is the home of AVS4YOU.com, a global leader in multimedia software development": "AVS4YOU.com ist eine eingetragene Marke von Ascensio System SIA, einem weltweit führenden Unternehmen in der Entwicklung von Multimedia-Software",
@@ -822,6 +821,7 @@
   "Flexible Discounts": "Flexible Rabatte",
   "Benefit from flexible discounts on volume licenses The more licenses you purchase at once, the higher the discount is": "Profitieren Sie von flexiblen Rabatten auf Volumenlizenzen. Je mehr Lizenzen Sie auf einmal kaufen, desto höher ist der Rabatt.",
   "Download reseller prose list": "Preisliste für Reseller",
+  "To become an AVS4YOU reseller, please, use the form below:": "Um AVS4YOU-Wiederverkäufer zu werden, nutzen Sie bitte das folgende Formular:",
   "Send your request": "Anfrage stellen",
   "formSendError": "Die Anfrage wurde nicht gesendet. Bitte versuchen Sie es später erneut.",
   "AVS4YOU partnership Program for resellers": "AVS4YOU-Partnerprogramm für Wiederverkäufer",
@@ -1838,6 +1838,7 @@
   "privacyMetaTitle": "Datenschutz - AVS4YOU",
   "privacyMetaDescription": "Lesen Sie die Datenschutzerklärung von AVS4YOU: Sie erklärt, wie die AVS4YOU-Website und -Software Ihre personenbezogenen Daten erfassen und verarbeiten und auf welcher Grundlage.",
   "supportMetaDescription": "AVS4YOU Support: Hier finden Sie Antworten zu Lizenzierung, Nutzungsbedingungen, Kauf und Schlüsselwiederherstellung oder senden Sie Ihre Frage über das Formular an das Support-Team.",
+  "upgradeNowMetaTitle": "Upgrade auf die Vollversion - AVS4YOU",
   "upgradeNowMetaDescription": "Upgraden Sie auf die Vollversion von AVS4YOU und erhalten Sie Zugriff auf alle AVS4YOU-Programme, darunter Video Converter, Video Editor und Audio Editor.",
   "movEditorMetaTitle": "AVS Video Editor - MOV- und MP4-Filmeditor für Windows",
   "movEditorMetaDescription": "Erstellen Sie mit AVS Video Editor schnell und einfach professionell aussehende Filme und speichern Sie sie als DVD, MPEG, MP4, AVI, MOV, WMV und in anderen beliebten Formaten.",

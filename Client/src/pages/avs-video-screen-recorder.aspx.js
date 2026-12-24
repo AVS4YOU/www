@@ -11,18 +11,18 @@ import styled from 'styled-components';
 import Button from '../components/button';
 import { headerRowTextStyles } from '../components/header-row-item';
 
-import BackGroundImage from '../images/avs-video-editor-final/fonImage.png';
-import HeaderBackgroundImage from '../images/avs-video-editor-final/backGroundImageFinal.jpg';
+import BackGroundImage from '../images/avs-video-editor-final/fon-image.png';
+import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
 
 import EffectSnapshots from '../images/editor-screen-recorder/svg/effect_i_snapshots.svg';
 import RealTime from '../images/editor-screen-recorder/svg/real-time-draw.svg';
 import RecRecorder from '../images/editor-screen-recorder/svg/rec-recorder.svg';
 import RecVideo from '../images/editor-screen-recorder/svg/record_video.svg';
 
-import SHTD from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame5.svg';
-import SaveDisc from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame6.svg';
-import SaveWeb from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame7.svg';
-import Devices from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame8.svg';
+import SHTD from '../images/avs-video-editor-final/cinema-slider/cards-frame/frame5.svg';
+import SaveDisc from '../images/avs-video-editor-final/cinema-slider/cards-frame/frame6.svg';
+import SaveWeb from '../images/avs-video-editor-final/cinema-slider/cards-frame/frame7.svg';
+import Devices from '../images/avs-video-editor-final/cinema-slider/cards-frame/frame8.svg';
 import tokens from "../styles/tokens";
 
 

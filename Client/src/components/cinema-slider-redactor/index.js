@@ -4,16 +4,16 @@ import styled from 'styled-components';
 import Text from '../text';
 import SliderButtons from "./slider-buttons";
 
-import backgroundImage from "../../images/avs-video-editor-final/cinema-slider/MaskGroup.png";
-import  img1  from "../../images/avs-video-editor-final/cinema-slider/Trim_black.svg";
-import  img2 from "../../images/avs-video-editor-final/cinema-slider/Crop_black.svg";
-import  img3  from "../../images/avs-video-editor-final/cinema-slider/Split_black.svg";
-import  img4  from "../../images/avs-video-editor-final/cinema-slider/Join_black.svg";
+import backgroundImage from "../../images/avs-video-editor-final/cinema-slider/mask-group.png";
+import  img1  from "../../images/avs-video-editor-final/cinema-slider/trim-black.svg";
+import  img2 from "../../images/avs-video-editor-final/cinema-slider/crop-black.svg";
+import  img3  from "../../images/avs-video-editor-final/cinema-slider/split-black.svg";
+import  img4  from "../../images/avs-video-editor-final/cinema-slider/join-black.svg";
 
-import  Actimg1  from "../../images/avs-video-editor-final/cinema-slider/Trim_active.svg";
-import  Actimg2 from "../../images/avs-video-editor-final/cinema-slider/Crop_active.svg";
-import  Actimg3  from "../../images/avs-video-editor-final/cinema-slider/Split_active.svg";
-import  Actimg4  from "../../images/avs-video-editor-final/cinema-slider/Join_active.svg";
+import  Actimg1  from "../../images/avs-video-editor-final/cinema-slider/trim-active.svg";
+import  Actimg2 from "../../images/avs-video-editor-final/cinema-slider/crop-active.svg";
+import  Actimg3  from "../../images/avs-video-editor-final/cinema-slider/split-active.svg";
+import  Actimg4  from "../../images/avs-video-editor-final/cinema-slider/join-active.svg";
 
 import GroupTrim from "../../images/avs-video-editing-software/group-trim.png";
 import GroupCroup from "../../images/avs-video-editing-software/group-croup.png";

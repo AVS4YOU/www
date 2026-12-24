@@ -418,3 +418,213 @@
 
     }
 }
+
+// Tablets and phones. The desktop layout has fixed widths of up to 1000px, so below the width of the
+// burger menu every block follows the screen instead.
+@media (max-width: @bp-tablet) {
+    .upgrade-now-page{
+
+        main .header .header__body{
+            display: block;
+            padding-top: 24px;
+            padding-bottom: 0;
+        }
+
+        // gatsby-image sets "position: absolute" in a style attribute
+        .upgradeImageHeader{
+            display: block;
+            position: relative !important;
+            width: auto;
+            height: auto;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .header__text{
+            padding: 0 16px;
+            text-align: center;
+        }
+
+        .header__heading.upgrade,
+        .header__heading.get{
+            width: auto;
+            text-align: center;
+        }
+
+        .header__heading.upgrade{
+            margin-top: 24px;
+        }
+
+        .header__heading.get{
+            margin-bottom: 32px;
+        }
+
+        .upgrade-now-buttom{
+            margin-bottom: 64px;
+        }
+
+        .title-discover,
+        .title-version{
+            width: auto;
+            margin-bottom: 40px;
+            padding: 0 16px;
+        }
+
+        .choose-program__content-wrapper .top-selector-buttons-wrapper{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: auto;
+            margin: 0 16px;
+            border-radius: @radius-20;
+
+            .top-button{
+                display: block;
+                line-height: 36px;
+                padding: 0 16px;
+            }
+
+            .top-button .selectorText{
+                line-height: 36px;
+                padding-left: 0;
+            }
+        }
+
+        // the side arrows would cover the tabs and the tables; the tabs do the same
+        .content-wrapper ~ .previous-button,
+        .content-wrapper ~ .next-button{
+            display: none;
+        }
+
+        .common__heading__table{
+            margin-top: 48px;
+        }
+
+        .tableProgram{
+            width: calc(100% - 32px);
+            max-width: 910px;
+            margin-top: 16px;
+            // the columns keep their share of the screen, long words wrap inside them
+            table-layout: fixed;
+
+            th, td{
+                width: auto;
+                height: auto;
+                padding: 12px 8px;
+                overflow-wrap: break-word;
+                word-break: break-word;
+            }
+
+            th{
+                width: 26%;
+            }
+
+            th:first-child{
+                width: 48%;
+            }
+        }
+
+        .choose-program__buttons-wrapper{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 24px 16px 48px;
+
+            .choose-program__button-white,
+            .choose-program__button-blue{
+                margin: 8px;
+            }
+        }
+
+        .landing-block{
+            flex-wrap: wrap;
+            justify-content: center;
+            width: auto;
+            padding: 0 4px;
+            margin-bottom: 48px;
+
+            .landing-one-offer-block,
+            .landing-two-offer-block{
+                width: 100%;
+                max-width: 440px;
+                height: auto;
+                margin: 12px;
+                padding-bottom: 32px;
+            }
+
+            .landing-two-offer-block .landing-bestseller{
+                position: static;
+                width: auto;
+                margin: -1px -1px 0;
+            }
+
+            .text-landing-box{
+                width: auto;
+            }
+
+            .header__buy__gray{
+                margin-bottom: 0;
+            }
+        }
+
+        .availableCarts{
+            margin-top: 32px;
+            margin-bottom: 64px;
+            padding: 0 16px;
+        }
+
+        .want-to-get-container{
+            display: block;
+        }
+
+        .want-to-get-container .full-for-free{
+            height: 240px;
+            background-size: contain;
+        }
+
+        .want-to-get-container .spread-text{
+            max-width: none;
+            padding: 0 16px;
+        }
+    }
+}
+
+@media (max-width: @bp-phone-l) {
+    .upgrade-now-page{
+
+        .header__heading.upgrade,
+        .header__heading.get,
+        .title-discover,
+        .title-version,
+        .title-discover .title-discover-orange,
+        .title-version .title-discover-orange{
+            font-size: @font-size-32;
+        }
+
+        .choose-program__content-wrapper .top-selector-buttons-wrapper{
+
+            .top-button{
+                padding: 0 12px;
+            }
+
+            .selectorText{
+                font-size: @font-size-14;
+            }
+        }
+
+        .tableProgram th,
+        .tableProgram td,
+        .tableProgram .choose-program__list{
+            font-size: @font-size-14;
+        }
+
+        // the two version columns are narrow: a smaller heading keeps their words whole
+        .tableProgram th{
+            padding: 12px 4px;
+
+            .choose-program__list{
+                font-size: @font-size-12;
+            }
+        }
+    }
+}

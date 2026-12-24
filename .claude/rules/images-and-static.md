@@ -29,10 +29,16 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
   folders of `src/images` had the same content, so the build wrote them into one folder as
   `ve-<hash>.png` and `VE-<hash>.png`; a build made on Windows kept only one, and the other URL
   would return 404 on S3.
+- **A file with a capital letter in its name does not open on the site at all**: the site
+  lowercases the path of a request before it looks the file up in S3, so `/a/Hero.png` returns 403
+  even when the file is there under that name (seen on teststatic in December 2026, 42 pictures).
+  `gatsby-node.js` gives the files that webpack puts into `static/` lower-case names, but files in
+  `Client/static` and the resized copies behind `ImageGQL` keep the name they have, so theirs must
+  be lower case from the start. It does not show in `yarn develop`.
 - **A name the code refers to must match the file exactly, case included**: `Hero.png` in the
   import and `hero.png` on disk works on Windows and fails on the Linux build server.
 - **Unique within `src/images` for anything used by `ImageGQL`**: it finds the picture by
-  `originalName`, the file name without the folder, and takes the first match. 37 file names
+  `originalName`, the file name without the folder, and takes the first match. 39 file names
   already occur in more than one folder (`video-editor.png`, ...); none of those is requested
   through `ImageGQL` today. Before adding a file for `ImageGQL`, check the name:
   `find Client/src/images -iname "<name>"`.

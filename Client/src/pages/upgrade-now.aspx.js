@@ -292,7 +292,7 @@ render(){
         className="upgrade-now-page" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title={this.props.t("AVS4YOU is the home of ultimate multimedia editing family. Learn more about our company, its history, who we are and what we value.")}
+        title={this.props.t("upgradeNowMetaTitle")}
         metaDescription={this.props.t("upgradeNowMetaDescription")}
         metaKeywords=""
       >
@@ -340,7 +340,7 @@ render(){
           <img  src={discountIcon} alt=""/>
         </div>
 
-            <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Buy now at the")} <span className="title-discover-orange">{this.props.t("best price")}!</span> <br />{this.props.t("In")} {this.props.t(currentMonth)} {this.props.t("only")}!</Text></div>
+            <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Buy now at the")} <span className="title-discover-orange">{this.props.t("best price")}!</span> <br />{this.props.t("In")} {this.props.t(currentMonth)}{this.props.t("saleTextSign")} {this.props.t("only!")}</Text></div>
                 <div className="landing-block"><div className="landing-one-offer-block">
                 <Text className="text-landing-box">{this.props.t("1 year")}</Text>
                 <Text className="text-landing-sub">{this.props.t("subscription")}</Text>

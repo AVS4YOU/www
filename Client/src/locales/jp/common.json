@@ -488,7 +488,6 @@
   "Report the issue contacting us at": "問題を報告するには、以下にお問い合わせください",
 
   "*****************************About AVS4YOU********************************": "*****************************About AVS4YOU********************************",
-  "AVS4YOU is the home of ultimate multimedia editing family. Learn more about our company, its history, who we are and what we value.": "AVS4YOU は、究極のマルチメディア編集ファミリーです。当社の歴史、私たちについて、そして大切にしていることをご紹介します。",
   "About": "沿革",
   "Ascensio System SIA is the home of AVS4YOU.com, a global leader in multimedia software development": "Ascensio System SIA は、マルチメディアソフトウェア開発分野の世界的リーダーである AVS4YOU.com の元会社です",
   "AVS4YOU is the home of ultimate multimedia editing family learn more": "AVS4YOU: 無期限サブスクリプションに特別な価格",
@@ -807,6 +806,7 @@
   "Flexible Discounts": "柔軟性のある割引",
   "Benefit from flexible discounts on volume licenses The more licenses you purchase at once, the higher the discount is": "使用許諾ライセンスの数量により、柔軟な割引を受けることができます。ライセンスの購入量が多いほど、割引も良くなります",
   "Download reseller prose list": "販売者一覧をダウンロード",
+  "To become an AVS4YOU reseller, please, use the form below:": "AVS4YOU のリセラーになるには、以下のフォームをご利用ください：",
   "Why AVS4YOU Reseller Program": "AVS4YOU 販売者を選ぶ理由",
   "Send your request": "リクエストを送信してください",
   "formSendError": "リクエストを送信できませんでした。しばらくしてからもう一度お試しください。",
@@ -1834,6 +1834,7 @@
   "privacyMetaTitle": "プライバシーポリシー - AVS4YOU",
   "privacyMetaDescription": "AVS4YOU のプライバシーポリシーをご覧ください。AVS4YOU のウェブサイトとソフトウェアが個人データをどのように収集・処理するか、その根拠について説明しています。",
   "supportMetaDescription": "AVS4YOU サポート：ライセンス、利用規約、購入、紛失したキーの復旧などに関する回答をご覧いただくか、フォームからサポートチームにお問い合わせください。",
+  "upgradeNowMetaTitle": "フルバージョンへのアップグレード - AVS4YOU",
   "upgradeNowMetaDescription": "AVS4YOU のフルバージョンにアップグレードして、Video Converter、Video Editor、Audio Editor を含むすべての AVS4YOU プログラムをご利用ください。",
   "movEditorMetaTitle": "AVS Video Editor - Windows 用 MOV・MP4 ムービー編集ソフト",
   "movEditorMetaDescription": "AVS Video Editor でプロ並みのムービーを素早く簡単に作成し、DVD、MPEG、MP4、AVI、MOV、WMV などの一般的な形式で保存できます。",

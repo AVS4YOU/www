@@ -204,7 +204,7 @@ render(){
                       secondaryText={this.props.secondaryText && this.props.secondaryText}
                       // as="div"
                       textTransform="uppercase">
-                      <Link id="download-now_avs-special-offer-halloween" to="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" target="_blank" rel="noreferrer noopener" className="style-button"> download now </Link>
+                      <a id="download-now_avs-special-offer-halloween" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button"> download now </a>
               </DownloadNowButton>
               <div className="blockButton"></div>
               <BuyButton className="specialButtonHalloween"

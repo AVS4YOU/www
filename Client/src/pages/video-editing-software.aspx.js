@@ -9,7 +9,7 @@ import ScrollUpButton from '../components/scroll-up-button';
 import HeaderRowItem from '../components/header-row-item';
 import Button from '../components/button';
 import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, mainPageStyles, videoEditorDownloadHref } from '../components/video-editor-blocks';
-import HeaderBackgroundImage from '../images/avs-video-editor-final/backGroundImageFinal.jpg';
+import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
 import tokens from "../styles/tokens";
 
 const MainPageWrapper = styled.div`

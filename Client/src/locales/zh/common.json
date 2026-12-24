@@ -510,7 +510,6 @@
   "Report the issue contacting us at": "请通过以下方式联系我们报告此问题：",
 
   "*****************************About AVS4YOU********************************": "*****************************About AVS4YOU********************************",
-  "AVS4YOU is the home of ultimate multimedia editing family. Learn more about our company, its history, who we are and what we value.": "AVS4YOU 是终极多媒体编辑家族的所在地。了解我们的公司、历史、我们是谁以及我们的价值观。",
   "AVS4YOU is the home of ultimate multimedia editing family.": "Learn more about our company, its history, who we are and what we value.",
   "AVS4YOU is the home of ultimate multimedia editing family learn more": "AVS4YOU 是终极多媒体编辑家族的所在地。了解我们的公司、历史、我们是谁以及我们的价值观。",
   "About": "About",
@@ -829,6 +828,7 @@
   "Our managers carefully lead you through the purchase process and provide you with all accompanying documentation": "我们的经理会认真引导您完成购买流程，并为您提供所有相关文档。",
   "Benefit from flexible discounts on volume licenses The more licenses you purchase at once, the higher the discount is": "享受批量许可证的灵活折扣。一次购买的许可证越多，折扣越高。",
   "Download reseller prose list": "下载经销商价格表",
+  "To become an AVS4YOU reseller, please, use the form below:": "要成为 AVS4YOU 经销商，请使用以下表单：",
 
   "Send your request": "发送您的申请",
   "formSendError": "申请未能发送。请稍后重试。",
@@ -1813,6 +1813,7 @@
   "privacyMetaTitle": "隐私政策 - AVS4YOU",
   "privacyMetaDescription": "阅读 AVS4YOU 隐私政策，了解 AVS4YOU 网站和软件如何收集和处理您的个人数据，以及处理的依据。",
   "supportMetaDescription": "AVS4YOU 支持：查找有关许可、使用条款、购买和找回丢失密钥的解答，或通过表单向支持团队提问。",
+  "upgradeNowMetaTitle": "升级到完整版 - AVS4YOU",
   "upgradeNowMetaDescription": "升级到 AVS4YOU 完整版，即可使用所有 AVS4YOU 程序，包括 Video Converter、Video Editor 和 Audio Editor。",
   "movEditorMetaTitle": "AVS Video Editor - 适用于 Windows 的 MOV 和 MP4 电影编辑器",
   "movEditorMetaDescription": "使用 AVS Video Editor 快速轻松地制作专业品质的电影，并保存为 DVD、MPEG、MP4、AVI、MOV、WMV 等常用格式。",

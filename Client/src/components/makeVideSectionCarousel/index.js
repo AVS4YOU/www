@@ -15,13 +15,13 @@ import PlaybackSpeed from '../../images/video-editing/playback-speed.png'
 
 import TransitionsIcon from '../../images/video-editing/icons/transitions.png'
 import TransformationIcon from '../../images/video-editing/icons/transformation.png'
-import TextGraphicsIcon from '../../images/video-editing/icons/textGraphics.png'
-import VideoOverlayIcon from '../../images/video-editing/icons/videoOverlay.png'
-import VideoStabilizationIcon from '../../images/video-editing/icons/videoStabilization.png'
-import ChromaKeyIcon from '../../images/video-editing/icons/chromaKey.png'
-import ColourCorrectionKeyIcon from '../../images/video-editing/icons/colourCorrectionKey.png'
+import TextGraphicsIcon from '../../images/video-editing/icons/text-graphics-icon.png'
+import VideoOverlayIcon from '../../images/video-editing/icons/video-overlay-icon.png'
+import VideoStabilizationIcon from '../../images/video-editing/icons/video-stabilization-icon.png'
+import ChromaKeyIcon from '../../images/video-editing/icons/chroma-key-icon.png'
+import ColourCorrectionKeyIcon from '../../images/video-editing/icons/colour-correction-key-icon.png'
 import FreezeFrameIcon from '../../images/video-editing/icons/freeze.png'
-import PlaybackSpeedIcon from '../../images/video-editing/icons/playbackSpeed.png'
+import PlaybackSpeedIcon from '../../images/video-editing/icons/playback-speed-icon.png'
 import tokens from "../../styles/tokens";
 
 

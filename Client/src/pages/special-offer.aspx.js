@@ -118,7 +118,7 @@ render(){
               <Button className="specialButtonSummer button-mobile" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
-                      <Link id="download-now_special-offer" to="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" target="_blank" rel="noreferrer noopener" className="style-button"> download now </Link>
+                      <a id="download-now_special-offer" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button"> download now </a>
               </Button>
               <div className="blockButton"></div>
               <RedButton className="specialButtonSummer" 
