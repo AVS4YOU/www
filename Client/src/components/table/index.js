@@ -11,10 +11,10 @@ import styles from "./table.module.scss";
         data
       } = this.props;
       const row = data.map((data) =>
-      <tr>
-        <td className="tableId" key={data.id}>{data.id}</td>
-        <td className="tableTitle" key={data.title}><a id={data.title.id} target="_blank" rel="noreferrer noopener" href={data.title.hr} className="hrfTableTitle"><h1 className="hDataTitle">{data.title.hed}</h1></a><span className="tableTitleDesc">{data.title.desc}</span></td>
-        <td className="tableDwn" key={data.dwn}><span className="spanTableDwn"><img className="tbImg" src={Img} alt="Download button"></img><a id={data.dwn.id} target="_blank" rel="noreferrer noopener" href={data.dwn.hrf} className="hrfTableDwn">{data.dwn.wrd}</a></span></td>
+      <tr key={data.id}>
+        <td className="tableId">{data.id}</td>
+        <td className="tableTitle"><a id={data.title.id} target="_blank" rel="noreferrer noopener" href={data.title.hr} className="hrfTableTitle"><h1 className="hDataTitle">{data.title.hed}</h1></a><span className="tableTitleDesc">{data.title.desc}</span></td>
+        <td className="tableDwn"><span className="spanTableDwn"><img className="tbImg" src={Img} alt="Download button"></img><a id={data.dwn.id} target="_blank" rel="noreferrer noopener" href={data.dwn.hrf} className="hrfTableDwn">{data.dwn.wrd}</a></span></td>
       </tr>
       );
       return (
