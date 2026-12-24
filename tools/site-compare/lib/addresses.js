@@ -35,6 +35,7 @@ const pick = (wanted, all, what) => {
 
 const buildAddresses = ({ pages, locales }) => {
   const list = [];
+  if (pages === "none") return list;
   const chosenPages = pick(pages, allPages, "page");
   for (const page of chosenPages) {
     for (const locale of pick(locales, allLocales, "locale")) list.push({ page, locale, address: addressOf(page, locale) });
@@ -45,4 +46,4 @@ const buildAddresses = ({ pages, locales }) => {
   return list;
 };
 
-module.exports = { buildAddresses, siteUrl, allLocales, defaultLocale };
+module.exports = { client, buildAddresses, siteUrl, allLocales, defaultLocale };

@@ -4,17 +4,22 @@ const path = require("path");
 const { parseArgs } = require("util");
 const { buildAddresses, siteUrl, defaultLocale } = require("./lib/addresses");
 const { compareHtml, compareAssets } = require("./lib/html-level");
+const { compareFiles } = require("./lib/files-level");
 const { groupFindings } = require("./lib/group");
-const { buildReport, writeReport, KIND_NAMES } = require("./lib/report");
+const { buildReport, writeReport, KIND_NAMES, FILE_KIND_NAMES } = require("./lib/report");
+
+const ALL_KINDS = { ...KIND_NAMES, ...FILE_KIND_NAMES };
 
 const HELP = `node compare.js --a <reference URL> --b <candidate URL> [options]
 
-  --pages downloads,index   only these pages (index is the home page, 404 the not-found page)
+  --pages downloads,index   only these pages (index is the home page, 404 the not-found page);
+                            "none" with --files: no pages at all
   --locales en,de,jp        only these locales
   --assets                  also check that every file the pages need opens and has no capital letters
+  --files                   also compare robots.txt, the sitemaps and the files of Client/static
   --layout                  also compare the pages in Chrome or Edge; needs --pages, locales default to en
   --widths 1280,375         widths for --layout
-  --ignore lang,image-file  kinds of difference not to compare (names: ${Object.keys(KIND_NAMES).join(", ")})
+  --ignore lang,image-file  kinds of difference not to compare (names: ${Object.keys(ALL_KINDS).join(", ")})
   --concurrency 8           addresses at a time (one request to each copy)
   --browsers 3              pages at a time for --layout
   --out <folder>            where to write report.md and report.json (default: reports/<time>)
@@ -25,7 +30,7 @@ const readOptions = () => {
   const text = { type: "string" }, flag = { type: "boolean", default: false };
   const { values } = parseArgs({ options: {
     a: text, b: text, pages: text, locales: text, widths: { ...text, default: "1280,375" }, ignore: { ...text, default: "" }, out: text,
-    concurrency: { ...text, default: "8" }, browsers: { ...text, default: "3" }, assets: flag, layout: flag, help: { ...flag, short: "h" },
+    concurrency: { ...text, default: "8" }, browsers: { ...text, default: "3" }, assets: flag, files: flag, layout: flag, help: { ...flag, short: "h" },
   } });
   if (values.help) return null;
   const base = name => {
@@ -39,11 +44,12 @@ const readOptions = () => {
     return Number(value);
   };
   const ignore = values.ignore.split(",").map(name => name.trim()).filter(Boolean);
-  const wrong = ignore.filter(name => !KIND_NAMES[name]);
+  const wrong = ignore.filter(name => !ALL_KINDS[name]);
   if (wrong.length) throw new Error(`--ignore: no such kind: ${wrong.join(", ")}`);
   if (values.layout && !values.pages) throw new Error('--layout needs --pages (a browser is slow: choose the pages, or write "--pages all")');
+  if (values.pages === "none" && (!values.files || values.layout)) throw new Error('"--pages none" is only for --files without --layout');
   return {
-    a: base("a"), b: base("b"), siteUrl, ignore, assets: values.assets, layout: values.layout,
+    a: base("a"), b: base("b"), siteUrl, ignore, assets: values.assets, files: values.files, layout: values.layout,
     pages: values.pages, locales: values.locales || (values.layout ? defaultLocale : undefined),
     widths: values.widths.split(",").map(width => number("widths", width.trim())),
     concurrency: number("concurrency", values.concurrency), browsers: number("browsers", values.browsers),
@@ -64,10 +70,11 @@ const main = async () => {
   const results = await compareHtml(items, options, progress("HTML"));
   const assets = options.assets ? await compareAssets(results, options) : null;
   results.forEach(result => { result.findings = result.findings.filter(({ kind }) => !options.ignore.includes(kind)); });
+  const files = options.files ? await compareFiles(options, progress("Files")) : null;
   const layout = options.layout ? await require("./lib/layout-level").compareLayout(items, options, progress("Browser")) : null;
 
   const seconds = Math.round((Date.now() - started) / 1000);
-  const report = buildReport({ options, results, groups: groupFindings(results), assets, layout, seconds });
+  const report = buildReport({ options, results, groups: groupFindings(results), assets, files, layout, seconds });
   const folder = options.out ? path.resolve(options.out) : path.join(__dirname, "reports", options.startedAt.slice(0, 19).replace(/[:T]/g, "-"));
   writeReport(folder, report);
   console.log(report.console);

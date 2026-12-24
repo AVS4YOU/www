@@ -10,11 +10,11 @@ const ATTEMPTS = 3;
 const request = async (url, { method = "GET", read = false } = {}) => {
   for (let attempt = 1; ; attempt++) {
     try {
-      const response = await fetch(url, { method, headers: HEADERS, redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS) });
+      const response = await fetch(url, { method, headers: method === "HEAD" ? { ...HEADERS, "Accept-Encoding": "identity" } : HEADERS, redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS) });
       const body = read ? Buffer.from(await response.arrayBuffer()) : null;
       if (!read && response.body) await response.body.cancel();
       if (response.status >= 500 && attempt < ATTEMPTS) throw new Error(`status ${response.status}`);
-      return { status: response.status, location: response.headers.get("location"), body };
+      return { status: response.status, headers: response.headers, location: response.headers.get("location"), body };
     } catch (error) {
       if (attempt >= ATTEMPTS) return { status: 0, error: (error.cause && error.cause.code) || error.message };
       await new Promise(resolve => setTimeout(resolve, 500 * attempt));

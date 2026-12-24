@@ -18,6 +18,9 @@ node compare.js --a https://www.avs4you.com --b http://localhost:3101
 # some pages and locales; also open every file B needs
 node compare.js --a https://www.avs4you.com --b http://localhost:3101 --pages downloads,index --locales en,de,jp --assets
 
+# all addresses, and also robots.txt, the sitemaps and the files of Client/static
+node compare.js --a https://www.avs4you.com --b http://localhost:3101 --files
+
 # the same pages in a browser, 1280 and 375 px
 node compare.js --a https://www.avs4you.com --b http://localhost:3101 --pages downloads,index --locales de --layout
 ```
@@ -56,6 +59,22 @@ first of them; the exact wordings are in `report.json`.
 
 A difference that is known and accepted is left out by its kind: `--ignore lang,image-file`.
 
+## Files that are not pages (`--files`)
+
+- `robots.txt`: line by line, in order.
+- `sitemap.xml`, `sitemap-pages.xml`, `sitemap-guides.xml`: the kind of the sitemap, its addresses, and
+  the hreflang links and other data of each address. The dates (`lastmod`) and the order of the
+  addresses are not compared.
+- Every file of `Client/static`, which a build copies to the site root: status, size and checksum. The
+  list is read from the folder. Sizes and checksums come from HEAD requests; a file is downloaded only
+  when the server does not tell its size, or gives no checksum and the file is under 1 MB. A bigger one
+  without a checksum is compared by size alone and is named in the report.
+- Files with a capital letter in the path are listed and not compared: the site cannot serve them.
+
+In `robots.txt` and the sitemaps a copy's own base URL is read as `https://www.avs4you.com`. The kinds
+for `--ignore` are `robots`, `sitemap` and `static`. It adds about 10 seconds; `--pages none --files`
+compares only these files.
+
 ## Level 2: browser (`--layout`)
 
 Opens each page in Chrome, or Edge, already installed on the machine; nothing is downloaded. For every
@@ -93,5 +112,6 @@ hosts. If a page needs one more host to look right, add it there.
 - `--assets`: files that a script asks for later. `--layout` catches those of the opened page.
 - Level 2: line height, borders, shadows, font family, letter spacing, unless they change
   a size; what is inside a picture; hover states; moving parts beyond their first state.
-- Browsers other than Chrome and Edge, response headers, redirects of old addresses, `sitemap.xml`,
-  `robots.txt`, `/blog/` and `/guides/`.
+- Browsers other than Chrome and Edge, response headers, redirects of old addresses, `/blog/` and
+  `/guides/`.
+- `--files`: a file that a copy serves and `Client/static` does not have.

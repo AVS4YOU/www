@@ -9,6 +9,7 @@ const KIND_NAMES = {
   "image-file": "Pictures: file name", field: "Form fields and buttons", script: "Analytics and other scripts", iframe: "iframe (GTM noscript and others)",
   stylesheet: "External style sheets (fonts)", file: "Files the page needs",
 };
+const FILE_KIND_NAMES = { robots: "robots.txt", sitemap: "Sitemaps", static: "Files of Client/static" };
 const CONSOLE_LINES = 25;
 
 // Long values are cut around the first place where they differ
@@ -22,7 +23,7 @@ const shorten = (a, b, limit) => {
 
 const list = (names, total, what) => (names.length === total && total > 1 ? `all ${total} ${what}` : names.length > 4 ? `${names.length} ${what} (${names.slice(0, 3).join(", ")}, ...)` : names.join(", "));
 
-const buildReport = ({ options, results, groups, assets, layout, seconds }) => {
+const buildReport = ({ options, results, groups, assets, files, layout, seconds }) => {
   const pages = new Set(results.map(result => result.page)), locales = new Set(results.map(result => result.locale));
   const different = results.filter(result => result.findings.length);
   const where = group => `${list(group.pages, pages.size, "pages")} | ${list(group.locales, locales.size, "locales")}`;
@@ -38,7 +39,7 @@ const buildReport = ({ options, results, groups, assets, layout, seconds }) => {
   const size = { addresses: opened.length, averageKb: { a: { html: average("a", "bytes"), gzip: average("a", "gzip") }, b: { html: average("b", "bytes"), gzip: average("b", "gzip") } } };
   const views = layout ? layout.views : [];
   const badViews = views.filter(view => view.problems.length);
-  const ok = !different.length && !badViews.length;
+  const ok = !different.length && !badViews.length && !(files && files.findings.length);
 
   const facts = {
     a: options.a, b: options.b, startedAt: options.startedAt, seconds, ignored: options.ignore,
@@ -49,12 +50,17 @@ const buildReport = ({ options, results, groups, assets, layout, seconds }) => {
   const newProblems = assets ? assets.b.problems.filter(({ name, problem }) => !knownProblem.has(name + problem)) : [];
   const assetsLine = assets && `Files B needs: ${assets.b.checked} checked, ${newProblems.length} problems only in B, ${assets.b.problems.length - newProblems.length} on both sides`;
 
+  const filesLine = files && `Files of Client/static: ${files.static.compared} compared, ${files.static.sameByChecksum} the same by checksum, ${files.static.sameBySize} the same by size only, ${files.static.different} different; ${files.capitals.length} not compared (capital letters)`;
+  // "sitemap-pages.xml: addresses only in A: 3"
+  const findingTitle = ({ subject, problem, items }) => `${subject}: ${problem}${items.length > 1 ? `: ${items.length}` : ""}`;
+  const example = ({ address, a, b }, limit) => { const [x, y] = shorten(a, b, limit); return `${address ? `${address}: ` : ""}${x === null ? "(absent)" : x} -> ${y === null ? "(absent)" : y}`; };
+
   // ---- console
   const out = [];
   out.push("", `A ${options.a}`, `B ${options.b}`, "");
-  out.push(`${facts.addresses} addresses: ${facts.identical} identical, ${facts.different} different (${seconds} s)`);
+  out.push(facts.addresses ? `${facts.addresses} addresses: ${facts.identical} identical, ${facts.different} different (${seconds} s)` : `No pages compared (${seconds} s)`);
   if (options.ignore.length) out.push(`Not compared: ${options.ignore.join(", ")}`);
-  out.push(sizeLine);
+  if (facts.addresses) out.push(sizeLine);
   if (assets) out.push(assetsLine);
   if (kinds.length) {
     out.push("", "By kind of difference:");
@@ -65,6 +71,10 @@ const buildReport = ({ options, results, groups, assets, layout, seconds }) => {
       out.push(`  [${group.kind}] ${where(group)}`, `      A: ${a === null ? "(absent)" : a}`, `      B: ${b === null ? "(absent)" : b}`);
     });
     if (groups.length > CONSOLE_LINES) out.push(`  ... and ${groups.length - CONSOLE_LINES} more in the report`);
+  }
+  if (files) {
+    out.push("", `robots.txt, sitemaps and files: ${files.findings.length ? `${files.findings.length} kinds of difference` : "the same"}`, `  ${filesLine}`);
+    files.findings.forEach(finding => out.push(`  [${finding.kind}] ${findingTitle(finding)}`, `      for example ${example(finding.items[0], 90)}`));
   }
   if (layout) {
     out.push("", `Layout (${layout.browser}): ${views.length} views, ${views.length - badViews.length} the same, ${badViews.length} different`);
@@ -113,6 +123,17 @@ const buildReport = ({ options, results, groups, assets, layout, seconds }) => {
     table("Only in B (counted as differences)", newProblems);
     table("On both sides (not counted)", assets.b.problems.filter(problem => !newProblems.includes(problem)));
   }
+  if (files) {
+    md.push("", "## robots.txt, sitemaps and files", "", `${filesLine}.`, "");
+    if (!files.findings.length) md.push("Nothing differs.");
+    files.findings.forEach(finding => {
+      md.push(`- **${findingTitle(finding)}**`);
+      finding.items.slice(0, 10).forEach(item => md.push(`  - ${code(example(item, 200))}`));
+      if (finding.items.length > 10) md.push(`  - ... ${finding.items.length - 10} more in report.json`);
+    });
+    if (files.sizeOnly.length) md.push("", `The same by size only (over 1 MB and no checksum from the server): ${files.sizeOnly.map(file => code("/" + file)).join(", ")}.`);
+    if (files.capitals.length) md.push("", "Not counted: the site cannot serve these files, because it lowercases the path of a request:", "", ...files.capitals.map(file => `- ${code("/" + file)}`));
+  }
   if (layout) {
     md.push("", `## Layout (${layout.browser})`, "", "| Address | Width | Elements A / B | Exact | Within 1 px | Changed | Moved | Only A / B | Page height A / B |", "|---|---|---|---|---|---|---|---|---|");
     views.forEach(({ address, width, elements: e, pageHeight: h }) => md.push(e ? `| ${address} | ${width} | ${e.a} / ${e.b} | ${e.exact} | ${e.shifted} | ${e.changed.length} | ${e.moved.length} | ${e.onlyA.length} / ${e.onlyB.length} | ${h.a} / ${h.b} |` : `| ${address} | ${width} | not opened | | | | | | |`));
@@ -139,7 +160,7 @@ const buildReport = ({ options, results, groups, assets, layout, seconds }) => {
   md.push("");
 
   const json = {
-    summary: { ...facts, size, kinds }, groups, assets, layout,
+    summary: { ...facts, size, kinds }, groups, assets, files, layout,
     addresses: results.map(({ assetsA, assetsB, expectMissing, ...result }) => result),
   };
   return { ok, console: out.join("\n"), markdown: md.join("\n"), json };
@@ -151,4 +172,4 @@ const writeReport = (folder, report) => {
   fs.writeFileSync(path.join(folder, "report.json"), JSON.stringify(report.json, null, 1));
 };
 
-module.exports = { buildReport, writeReport, KIND_NAMES };
+module.exports = { buildReport, writeReport, KIND_NAMES, FILE_KIND_NAMES };
