@@ -1,0 +1,15 @@
+@use "../../styles/tokens" as *;
+
+.wrapper {
+    max-width: 1440px;
+    margin: auto;
+
+    @media (max-width: $bp-1500) {
+        max-width: 1240px;
+        padding: 0 20px;
+    }
+
+    @media (max-width: 350px) {
+        padding: 0 10px;
+    }
+}
