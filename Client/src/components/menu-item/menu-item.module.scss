@@ -1,0 +1,151 @@
+@use "../../styles/tokens" as *;
+
+.backSubmenuButton {
+    color: $text-ink;
+    position: absolute;
+    top: 85px;
+    left: 10px;
+    z-index: 30;
+    padding: 5px 15px;
+    cursor: pointer;
+    display: none;
+    text-transform: uppercase;
+    transition: none;
+    opacity: 0;
+
+    &:where(.open) {
+        opacity: 1;
+        transition: .2s linear;
+        transition-delay: .5s;
+    }
+
+    @media (max-width: $bp-tablet) {
+        display: block;
+    }
+
+    &:after {
+        display: block;
+        content: '';
+        width: 4px;
+        height: 4px;
+        border-top: 1px solid #333;
+        border-left: 1px solid #333;
+        transition: .2s linear;
+        transform: rotate(-45deg);
+        position: absolute;
+        left: 4px;
+        top: 12px;
+    }
+}
+
+.menuItem {
+    background-color: rgba(253,160,78,0);
+    padding: 0 20px;
+    cursor: pointer;
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    height: 60px;
+    transition: .2s linear;
+
+    :global(.menuItemLink) {
+        text-decoration: none;
+        padding: 20px 0;
+    }
+
+    :global(.arrowStyle) {
+        padding-right: 20px;
+    }
+
+    :global(.arrowStyle):after {
+        position: absolute;
+        right: 31px;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+    }
+
+    &:hover {
+        background-color: rgba(253,160,78,.986);
+
+        :global(.arrowStyle):after {
+            transform: rotate(45deg);
+        }
+    }
+
+    & > div {
+        min-width: 100%;
+    }
+
+    &:hover > div {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    @media (max-width: 1450px) {
+        padding: 0 9px;
+
+        :global(.arrowStyle):after {
+            margin-left: 5px;
+            right: 20px;
+        }
+
+        :global(.textStyles) {
+            font-weight: $font-weight-medium;
+            font-size: $font-size-12;
+        }
+
+        @media (max-width: 1255px) {
+            :global(.textStyles) {
+                font-size: $font-size-11;
+            }
+        }
+
+        @media (max-width: 1182px) {
+            :global(.textStyles) {
+                font-size: 9px;
+            }
+        }
+    }
+
+    @media (max-width: $bp-tablet) {
+        height: auto;
+        display: table;
+        text-align: center;
+        position: static;
+        cursor: pointer;
+        background-color: rgba(253,160,78,0);
+        transition: .2s linear;
+        margin: auto;
+        margin-bottom: 16px;
+
+        :global(.arrowStyle) {
+            padding-left: 20px;
+
+            &:after {
+                border-top: 1px solid #333333;
+                border-left: 1px solid #333333;
+                transform: rotate(135deg);
+                margin-top: 0;
+                right: 8px;
+                top: 8px;
+            }
+        }
+
+        &:hover {
+            background-color: transparent;
+
+            :global(.arrowStyle):after {
+                transform: rotate(135deg);
+            }
+        }
+
+        :global(.textStyles) {
+            color: $text-ink;
+            font-weight: $font-weight-semibold;
+            font-size: $font-size-16;
+            display: table;
+            position: relative;
+        }
+    }
+}

@@ -1,0 +1,174 @@
+@use "../../styles/tokens" as *;
+
+.backSubmenuButton {
+    color: $text-ink;
+    position: absolute;
+    top: 85px;
+    left: 10px;
+    z-index: 30;
+    padding: 5px 15px;
+    cursor: pointer;
+    display: block;
+    text-transform: uppercase;
+    transition: none;
+    opacity: 0;
+
+    &:where(.open) {
+        opacity: 1;
+        transition: .2s linear;
+        transition-delay: .5s;
+    }
+
+    &:after {
+        display: block;
+        content: '';
+        width: 4px;
+        height: 4px;
+        border-top: 1px solid #333;
+        border-left: 1px solid #333;
+        transition: .2s linear;
+        transform: rotate(-45deg);
+        position: absolute;
+        left: 4px;
+        top: 12px;
+    }
+}
+
+.languageSelector {
+    :global(.mobileBlock) {
+        display: none;
+    }
+
+    :global(.langDropdown) {
+        margin-bottom: 12px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+
+        span {
+            font-size: $font-size-14;
+        }
+
+        &:before {
+            content: '';
+            height: 16px;
+            width: 16px;
+            margin-right: 8px;
+        }
+
+        &:global(.en):before {
+            background-image: url("../../images/common/languages/english.svg");
+        }
+
+        &:global(.fr):before {
+            background-image: url("../../images/common/languages/france.svg");
+        }
+
+        &:global(.de):before {
+            background-image: url("../../images/common/languages/germany.svg");
+        }
+
+        &:global(.es):before {
+            background-image: url("../../images/common/languages/spain.svg");
+        }
+
+        &:global(.it):before {
+            background-image: url("../../images/common/languages/italy.svg");
+        }
+
+        &:global(.jp):before {
+            background-image: url("../../images/common/languages/japan.svg");
+        }
+
+        &:global(.pl):before {
+            background-image: url("../../images/common/languages/polish-flag.svg");
+        }
+
+        &:global(.ko):before {
+            background-image: url("../../images/common/languages/korea-flag.svg");
+        }
+
+        &:global(.da):before {
+            background-image: url("../../images/common/languages/danish.svg");
+        }
+
+        &:global(.nl):before {
+            background-image: url("../../images/common/languages/netherlands.svg");
+        }
+
+        &:global(.pt):before {
+            background-image: url("../../images/common/languages/portugal-flag.svg");
+        }
+
+        &:global(.zh):before {
+            background-image: url("../../images/common/languages/china.svg");
+        }
+    }
+
+    :global(.languageSelector):before {
+        content: '';
+        background-image: url("../../images/common/languages/language-icon-white.svg");
+        height: 16px;
+        width: 16px;
+        margin-right: 8px;
+    }
+
+    @media (max-width: 1450px) and (min-width: 1051px) {
+        :global(.menu-dropdown) {
+            right: 0;
+            left: auto;
+        }
+    }
+
+    @media (max-width: $bp-tablet) {
+        :global(.mobileBlock) {
+            display: block;
+        }
+
+        :global(.langDropdown) {
+            &:before {
+                content: none;
+            }
+
+            &:global(.selected) {
+                position: relative;
+
+                &:before {
+                    content: '';
+                    background-image: url("../../images/common/languages/selected.svg");
+                    background-repeat: no-repeat;
+                    height: 16px;
+                    width: 16px;
+                    position: absolute;
+                    left: 0px;
+                    background-position: 50%;
+                }
+            }
+        }
+
+        :global(.languageSelector) {
+            grid-template-columns: auto 1fr auto;
+
+            &:before {
+                background-image: url("../../images/common/languages/language-icon-black.svg");
+            }
+        }
+
+        :global(.desktopBlock) {
+            display: none;
+        }
+    }
+}
+
+.languageSelectorWrapperMobile {
+    position: absolute;
+    /*bottom: 0;*/
+    left: 0;
+    right: 0;
+    padding: 20px;
+    width: max-content;
+    display: block;
+    cursor: pointer;
+    background-color: $surface-white;
+    margin: auto;
+}

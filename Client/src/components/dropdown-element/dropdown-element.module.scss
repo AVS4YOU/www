@@ -1,0 +1,30 @@
+@use "../../styles/tokens" as *;
+
+.dropdownElement {
+    background-color: $surface-white;
+    box-sizing: border-box;
+    padding: 0 24px;
+    width: auto;
+    margin-bottom: 20px;
+    display: block;
+    text-decoration: none;
+
+    &:hover span {
+        color: $orange-soft;
+        text-decoration: underline;
+    }
+
+    & > a {
+        text-decoration: none;
+    }
+
+    @media (max-width: $bp-tablet) {
+        width: max-content;
+        margin: auto;
+        margin-bottom: 15px;
+
+        :global(.selected) {
+            color: $orange-soft;
+        }
+    }
+}

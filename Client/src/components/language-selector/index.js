@@ -1,205 +1,12 @@
 import React from 'react';
-import styled, {css} from 'styled-components';
 import MenuItem from '../menu-item';
 import DropdownElement from '../dropdown-element';
 import MenuDropdown from "../menu-dropdown";
 import Text from '../text';
-import LangIconWhite from '../../images/common/languages/language-icon-white.svg';
-import LangIconBlack from '../../images/common/languages/language-icon-black.svg';
-import Selected from '../../images/common/languages/selected.svg';
 import {PageContext} from '../../context/page-context';
-
-import RuIcon from '../../images/common/languages/russian.svg';
-import KrIcon from '../../images/common/languages/korea-flag.svg';
-import PlIcon from '../../images/common/languages/polish-flag.svg';
-import DkIcon from '../../images/common/languages/danish.svg';
-import NlIcon from '../../images/common/languages/netherlands.svg';
-import EnIcon from '../../images/common/languages/english.svg';
-import FrIcon from '../../images/common/languages/france.svg';
-import DeIcon from '../../images/common/languages/germany.svg';
-import EsIcon from '../../images/common/languages/spain.svg';
-import ItIcon from '../../images/common/languages/italy.svg';
-import JpIcon from '../../images/common/languages/japan.svg';
-import PtIcon from '../../images/common/languages/portugal-flag.svg';
-import ZhIcon from '../../images/common/languages/china.svg';
 import tokens from "../../styles/tokens";
-
-const BackSubmenuButtonShow = css`
-  opacity: 1;
-  transition: .2s linear;
-  transition-delay: .5s;
-`;
-
-const BackSubmenuButton = styled.div`
-  color: ${tokens.textInk};
-  position: absolute;
-  top: 85px;
-  left: 10px;
-  z-index: 30;
-  padding: 5px 15px;
-  cursor: pointer;
-  display: block;
-  text-transform: uppercase;
-  -moz-transition: none;
-  -webkit-transition: none;
-  -o-transition: color 0 ease-in;
-  transition: none;
-  opacity: 0;
-
-  ${props => props.submenuOpen && BackSubmenuButtonShow}
-  &:after {
-    display: block;
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-top: 1px solid #333;
-    border-left: 1px solid #333;
-    transition: .2s linear;
-    transform: rotate(-45deg);
-    position: absolute;
-    left: 4px;
-    top: 12px;
-  }
-`;
-
-const StyledLanguageSelector = styled.div`
-  .mobileBlock {
-    display: none;
-  }
-
-  .langDropdown {
-    margin-bottom: 12px;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-
-    span {
-      font-size: ${tokens.fontSize14};
-    }
-
-    &:before {
-      content: '';
-      height: 16px;
-      width: 16px;
-      margin-right: 8px;
-    }
-
-    &.en:before {
-      background-image: url(${EnIcon});
-    }
-
-    &.fr:before {
-      background-image: url(${FrIcon});
-    }
-
-    &.de:before {
-      background-image: url(${DeIcon});
-    }
-
-    &.es:before {
-      background-image: url(${EsIcon});
-    }
-
-    &.it:before {
-      background-image: url(${ItIcon});
-    }
-
-    &.jp:before {
-      background-image: url(${JpIcon});
-    }
-
-    &.pl:before {
-      background-image: url(${PlIcon});
-    }
-
-    &.ko:before {
-      background-image: url(${KrIcon});
-    }
-
-    &.da:before {
-      background-image: url(${DkIcon});
-    }
-
-    &.nl:before {
-      background-image: url(${NlIcon});
-    }
-
-    &.pt:before {
-      background-image: url(${PtIcon});
-    }
-
-    &.zh:before {
-      background-image: url(${ZhIcon});
-    }
-  }
-
-  .languageSelector:before {
-    content: '';
-    background-image: url(${LangIconWhite});
-    height: 16px;
-    width: 16px;
-    margin-right: 8px;
-  }
-
-  @media (max-width: 1450px) and (min-width: 1051px) {
-    .menu-dropdown {
-      right: 0;
-      left: auto;
-    }
-  }
-
-  @media (max-width: ${tokens.bpTablet}) {
-    .mobileBlock {
-      display: block;
-    }
-
-    .langDropdown {
-      &:before {
-        content: none;
-      }
-
-      &.selected {
-        position: relative;
-
-        &:before {
-          content: '';
-          background-image: url(${Selected});
-          background-repeat: no-repeat;
-          height: 16px;
-          width: 16px;
-          position: absolute;
-          left: 0px;
-          background-position: 50%;
-        }
-      }
-    }
-
-    .languageSelector {
-      grid-template-columns: auto 1fr auto;
-
-      &:before {
-        background-image: url(${LangIconBlack});
-      }
-    }
-
-    .desktopBlock {
-      display: none;
-    }
-  }
-`;
-
-const LanguageSelectorWrapperMobile = styled.div`
-  position: absolute;
-  /*bottom: 0;*/
-  left: 0;
-  right: 0;
-  padding: 20px;
-  width: max-content;
-  display: block;
-  cursor: pointer;
-  background-color: ${tokens.surfaceWhite};
-  margin: auto;
-`;
+import classNames from "classnames";
+import styles from "./language-selector.module.scss";
 
 const availableLocales = [
     {value: "en", text: "English"},
@@ -270,16 +77,16 @@ class LanguageSelector extends React.PureComponent {
         return (
             <PageContext.Consumer>
                 {(pageContext) => (
-                    <StyledLanguageSelector {...this.props}>
+                    <div className={classNames(styles.languageSelector, this.props.className)}>
                         <div className="mobileBlock">
-                            <LanguageSelectorWrapperMobile onClick={this.toggleSubmenu}>
+                            <div className={styles.languageSelectorWrapperMobile} onClick={this.toggleSubmenu}>
                                 <Text className="languageSelector" arrow arrowColor={tokens.textInk} fontSize={14}
                                       fontWeight={600} textTransform="uppercase">{this.props.menuItemText}</Text>
-                            </LanguageSelectorWrapperMobile>
+                            </div>
                             <MenuDropdown submenuOpen={this.state.open}>
-                                <BackSubmenuButton submenuOpen={this.state.open} onClick={this.toggleSubmenu}>
+                                <div className={classNames(styles.backSubmenuButton, this.state.open && styles.open)} onClick={this.toggleSubmenu}>
                                     <Text fontSize={14} fontWeight={500} textTransform="uppercase">Back</Text>
-                                </BackSubmenuButton>
+                                </div>
                                 {this.state.availableLocales.map((item) => {
                                         return (
                                             this.props.locale !== item.value
@@ -339,7 +146,7 @@ class LanguageSelector extends React.PureComponent {
                             )}
 
                         </MenuItem>
-                    </StyledLanguageSelector>
+                    </div>
                 )}
             </PageContext.Consumer>
         )
