@@ -182,7 +182,6 @@ render(){
                     fontSize={18} 
                     href={this.props.t("https_onlinehelpstaticcontents_avs4you_com/downloads/schools/avs4you_price_list_for_schoolspdf")}
                     textTransform="uppercase"
-                    t={this.props.t}
                     id="download-education-price-list_education"
                   >
                       {this.props.t("Download education price list")}
