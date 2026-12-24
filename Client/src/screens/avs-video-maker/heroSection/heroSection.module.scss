@@ -1,0 +1,220 @@
+@use "../../../styles/tokens" as *;
+
+.heroSection {
+    padding: 64px 131px 0 131px;
+    background-color: $surface-header;
+    border-radius: 0 0 $radius-50 $radius-50;
+
+    @media screen and (max-width: 1650px) {
+        padding: 64px 0 0 0;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        padding: 0;
+        border-radius: 0;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        border-radius: 0;
+    }
+}
+
+.heroSectionLinkWrapper {
+    position: absolute;
+    top: 10px;
+    left: calc(50% - 610px);
+
+    @media screen and (max-width: 1650px) {
+        left: 113px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        display: none;
+    }
+
+    a {
+        display: block;
+    }
+}
+
+.heroSectionContainer {
+    max-width: 1658px;
+    margin: 0 auto;
+    border-radius: $radius-50;
+    overflow: hidden;
+    position: relative;
+    background-image: url("../../../images/avs-video-maker/hero-bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+        background-image: url("../../../images/avs-video-maker/hero-bg@2x.png");
+    }
+
+    @media screen and (max-width: $bp-800) {
+        border-radius: $radius-50 $radius-50 0 0;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        border-radius: 0;
+    }
+}
+
+.heroSectionContent {
+    padding: 174px 0 313px 113px;
+    max-width: 578px;
+    color: $text-on-dark;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+
+    @media screen and (max-width: $bp-desktop) {
+        padding: 187px 0 370px 40px;
+        max-width: 417px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        max-width: 100%;
+        padding: 80px 33px 178px 31px;
+        box-sizing: border-box;
+        align-items: center;
+        background: rgba(50, 57, 62, 0.40);
+    }
+}
+
+.heroSectionContentTitle {
+    margin: 0 0 24px;
+    font-family: $font-sans;
+    font-size: 64px;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-desktop) {
+        font-size: $font-size-48;
+        font-weight: $font-weight-semibold;
+        margin: 0 0 16px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        font-size: $font-size-32;
+        text-align: center;
+    }
+}
+
+.heroSectionContentSubtitle {
+    margin: 0 0 88px;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+    display: block;
+
+    @media screen and (max-width: $bp-desktop) {
+        margin: 0 0 64px;
+        font-size: $font-size-18;
+        font-weight: $font-weight-regular;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        font-size: $font-size-16;
+        text-align: center;
+    }
+}
+
+.heroSectionContentLink {
+    a {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        width: max-content;
+        gap: 4px;
+        padding: 16px 72px;
+        border-radius: $radius-md;
+        border: 1px solid #B25831;
+        color: $text-on-dark;
+        background: #DE6A31;
+        text-align: center;
+
+        &:hover {
+            text-decoration: none;
+        }
+
+        span:first-child {
+            color: $text-on-dark;
+            font-size: $font-size-24;
+            font-style: normal;
+            font-weight: $font-weight-semibold;
+            line-height: normal;
+            text-transform: uppercase;
+        }
+
+        span:last-child {
+            font-size: $font-size-16;
+            font-style: normal;
+            font-weight: $font-weight-regular;
+            line-height: 24px;
+        }
+
+        @media screen and (max-width: $bp-desktop) {
+            padding: 12px 24.5px;
+
+            span:first-child {
+                font-size: $font-size-20;
+            }
+
+            span:last-child {
+                font-size: $font-size-14;
+                line-height: normal;
+            }
+        }
+
+        @media screen and (max-width: $bp-tablet-s) {
+            span:first-child {
+                font-size: $font-size-16;
+            }
+
+            span:last-child {
+                font-size: 10px;
+            }
+        }
+    }
+}
+
+.heroSectionVideo {
+    position: absolute;
+    top: 0;
+    right: -122px;
+    height: 100%;
+
+    @media screen and (max-width: $bp-laptop) {
+        right: -510px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        width: 1240px;
+        height: auto;
+        right: calc(50% - 350px);
+    }
+
+    @media screen and (max-width: $bp-500) {
+        display: none;
+    }
+}
+
+.heroSectionMobileVideo {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    right: 0;
+    display: none;
+
+    @media screen and (max-width: $bp-500) {
+        display: block;
+    }
+
+    @media screen and (max-width: 410px) {
+        right: -80px;
+    }
+}
