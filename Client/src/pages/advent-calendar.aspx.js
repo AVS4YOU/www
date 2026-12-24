@@ -1,5 +1,5 @@
 ﻿import React, { useState, useEffect, useRef } from "react";
-import { Helmet } from "react-helmet";
+import Head from "next/head";
 import { Trans } from "react-i18next";
 import { TwitterShareButton, FacebookShareButton } from "react-share";
 import { withSoundCloudAudio } from "react-soundplayer/addons";
@@ -332,9 +332,9 @@ class AdventCalendar extends React.PureComponent {
         metaDescription={t("advent26MetaDescription")}
         metaKeywords=""
       >
-        <Helmet>
+        <Head>
           <link href="https://fonts.googleapis.com/css2?family=Bad+Script&display=swap" rel="stylesheet" />
-        </Helmet>
+        </Head>
         <div className="advent-page">
           <CustomPlayer streamUrl={AudioCalendar} preloadType="auto" t={t} />
           <div className="advent-heading">

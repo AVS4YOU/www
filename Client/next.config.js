@@ -44,7 +44,6 @@ module.exports = {
     config.resolve.alias = {
       ...config.resolve.alias,
       "gatsby-i18n$": shim("gatsby-i18n.js"),
-      "react-helmet$": shim("react-helmet.js"),
     };
     // ImageGQL is a Gatsby GraphQL query: a component with the same props takes its place
     config.plugins.push(
