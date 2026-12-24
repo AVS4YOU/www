@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from 'styled-components';
+import classNames from "classnames";
 import Button from '../button';
 import FormGetCoupon from '../form-get-coupon';
 import InfoPopup from '../info-popup';
@@ -8,89 +8,7 @@ import Cookies from 'universal-cookie';
 import { Link } from "react-scroll";
 import Text from '../text';
 import tokens from "../../styles/tokens";
-
-const StyledHeaderDownloadButtons = styled.div`
-
-    display:none;
-
-    ${props => props.touchDevice !== null && "display:block;"}
-
-    .headerButtonsWrapper{
-        display: table;
-        align-items: center;
-        grid-gap: 30px;
-        padding-top: 60px;
-        ${props => props.margin && "margin:" + props.margin};
-
-        .secondaryButton{
-            margin-left:30px;
-            display:inline-block;
-            cursor:pointer;
-            color: ${tokens.textOnDark};
-
-            &:hover{
-                text-decoration: underline;
-            }
-        }
-    }
-
-    .agreeData{
-        display: grid;
-        grid-template-columns: auto 1fr;
-        grid-gap: 5px;
-        margin-top: 10px;
-        position:relative;
-
-        input{
-            cursor: pointer;
-            position:relative;
-            width: 0;
-            height: 0;
-            margin-right: 12px;
-
-            &:checked{
-                &:after{
-                    content: '';
-                    display: block;
-                    width: 4px;
-                    position: absolute;
-                    height: 7px;
-                    border: solid ${tokens.orangeCheck};
-                    border-width: 0 2px 2px 0;
-                    transform: rotate(45deg);
-                    left: 1px;
-                    top: 1px;
-                }
-            }
-
-            &:before{
-                content: '';
-                display: block;
-                width: 12px;
-                height: 12px;
-                border: 1px solid ${tokens.borderControl};
-                border-radius: ${tokens.radiusXs};
-                opacity: 1;
-                z-index: 1;
-                position: absolute;
-                left: -3px;
-            }
-        }
-    }
-
-    @media (max-width: ${tokens.bp500}) {
-        .headerButtonsWrapper{
-            .mainButton{
-                display:block;
-            }
-            .secondaryButton{
-                display: table;
-                margin: auto;
-                margin-top: 20px;
-            }
-        }
-    }
-`;
+import styles from "./header-download-buttons.module.scss";
 
 class HeaderDownloadButtons extends React.PureComponent {
 
@@ -142,7 +60,15 @@ class HeaderDownloadButtons extends React.PureComponent {
 
     render(){
         return(
-            <StyledHeaderDownloadButtons {...this.props} touchDevice={this.state.touchDevice} className={this.props.className} id={undefined}>
+            <div
+                className={classNames(
+                    styles.wrapper,
+                    this.state.touchDevice !== null && styles.ready,
+                    this.props.margin && styles.spaced,
+                    this.props.className
+                )}
+                style={this.props.margin && { "--header-buttons-margin": this.props.margin }}
+            >
                 {this.state.touchDevice ? 
 
                     this.state.formSended 
@@ -198,7 +124,7 @@ class HeaderDownloadButtons extends React.PureComponent {
                         }
                     </div>
                 }     
-            </StyledHeaderDownloadButtons>
+            </div>
         )
     }
 }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import styled from 'styled-components';
+import classNames from "classnames";
 import Button from '../button';
 import AvsLink from '../link';
 import { Link } from "react-scroll";
@@ -7,21 +7,9 @@ import UAParser from 'ua-parser-js';
 import Cookies from 'universal-cookie';
 import Text from '../text';
 import tokens from "../../styles/tokens";
+import styles from "./download-scroll-button.module.scss";
 
 const formSended = new Cookies().get("formSended");
-
-const ButtonWrapper = styled.div`
-
-    .mainButton, .desktopButton{
-        padding: 16px 40px;
-    }
-
-    @media (max-width: 550px) {
-        .mainButton, .desktopButton{
-            padding: 10px 30px;
-        }
-    }
-`;
 
 const DownloadScrollButton = ({
     textDownload = "download now",
@@ -40,9 +28,8 @@ const DownloadScrollButton = ({
         setTouchDevice(result.device.type === "mobile" || result.device.type === "tablet");
     }, [setTouchDevice]);
 
-
     return(
-        <ButtonWrapper id="downloadButton" touchDevice={touchDevice} className={props.className}>
+        <div id="downloadButton" className={classNames(styles.wrapper, props.className)}>
             {touchDevice 
             ?
                 !formSended &&
@@ -59,7 +46,7 @@ const DownloadScrollButton = ({
                     }
                 </div>
             }   
-        </ButtonWrapper>
+        </div>
     )
 }
 
