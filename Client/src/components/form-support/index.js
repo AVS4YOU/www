@@ -1,126 +1,11 @@
 import React from 'react';
-import styled from "styled-components";
 import Text from '../text';
 import Link from '../link';
 import Button from '../button';
-import CloseIcon from '../../images/common/icons/close-popup.svg';
 import InfoPopupForm from '../info-popup-form';
-import { FormBase, messageFormStyles } from "../form-base";
+import { FormBase } from "../form-base";
 import {AjaxUrls} from '../../../static/static-data';
-import tokens from "../../styles/tokens";
-
-const StyledForm = styled.div`
-    ${messageFormStyles}
-    background-color: ${tokens.surfaceWhite};
-
-    .filesFormatWrapper{
-        max-width:500px;
-        margin-bottom: 24px;
-        margin-top: 10px;
-    }
-
-    .agreeTermsWrapper{
-        max-width:190px;
-        margin-top: 16px;
-    }
-
-    .smallText{
-        color:${tokens.textMuted};
-        font-size:${tokens.fontSize12};
-    }
-
-    .attachFileWrapper{
-        display:flex;
-        align-items: center;
-
-        input{
-            opacity: 0;
-            visibility: hidden;
-            position: absolute;
-        }
-
-        .removeFile{
-            display:none;
-            background-image: url(${CloseIcon});
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position:50%;
-            width:16px;
-            height:16px;
-            margin-left: 10px;
-            cursor:pointer;
-        }
-
-        &.hasFile{
-            .removeFile{
-                display: inline-flex;
-            }
-
-            .chooseFileButton{
-                display:none;
-            }
-
-            label{
-                .fileName{
-                    margin-left:0;
-                }
-            }
-        }
-
-        &.deleted{
-            label{
-                .fileName{
-                    text-decoration: line-through;
-                }
-            }
-
-            .removeFile{
-                display:none;
-            }
-        }
-
-        label{
-            display: inline-flex;
-            margin-top: 5px;
-            margin-bottom: 5px;
-            cursor:pointer;
-            align-items: center;
-                
-            &:last-child{
-                margin-bottom:0;
-            }
-
-            .chooseFileButton{
-                color:${tokens.brandBlueAccent};
-                padding: 3px 25px;
-                border-radius: ${tokens.radiusSm};
-                border:1px solid ${tokens.brandBlueAccent};
-                display: table-cell;
-                font-size:${tokens.fontSize13};
-            }
-
-            .fileName{
-                color:${tokens.textBody};
-                font-size:${tokens.fontSize12};
-                margin-left: 10px;
-            }
-        }
-    }
-
-    .addFileButton{
-        text-decoration:underline;
-        font-size:${tokens.fontSize13};
-        color:${tokens.brandBlueAccent};
-        display: table;
-        padding: 10px;
-        padding-left: 0;
-        cursor: pointer;
-
-        &.disable{
-            display:none;
-        }
-    }
-`;
+import styles from "./form-support.module.scss";
 
 class FormSupport extends FormBase {
     constructor(props) {
@@ -243,7 +128,7 @@ class FormSupport extends FormBase {
 
     render() {
         return (
-            <StyledForm>
+            <div className={styles.form}>
                 {this.state.formSended
                     ?
                         <InfoPopupForm/>
@@ -305,7 +190,7 @@ class FormSupport extends FormBase {
                     </div>
                 }
 
-            </StyledForm>
+            </div>
         )
     }
 }

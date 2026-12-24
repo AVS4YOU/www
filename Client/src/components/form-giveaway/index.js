@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from "styled-components";
 import Text from '../text';
 import Button from '../button';
 import InputCheckbox from '../input-checkbox';
@@ -11,165 +10,7 @@ import iconTips from '../../images/giveaway/icon-tips.svg'
 import iconQuestion from '../../images/giveaway/icon-question.svg'
 import { FormBase } from "../form-base";
 import tokens from "../../styles/tokens";
-
-const StyledForm = styled.div`
-    padding: 40px;
-    max-width: 580px;
-    box-sizing: border-box;
-    margin: auto;
-    margin-top: 30px;
-    display: block;
-
-    .checkBoxWrapper{
-        display: grid;
-        grid-template-columns: auto 1fr;
-        grid-gap: 5px;
-        margin: 30px 0;
-        position: relative;
-    }
-
-    .formHeader{
-        color:#161922;
-        font-size:${tokens.fontSize24};
-        padding-bottom: 25px;
-        font-weight:${tokens.fontWeightSemibold};
-    }
-
-    .recaptchaWrapper{
-        margin-bottom: 24px
-    }
-
-    .inputsWrapper{
-        display: block;
-        margin-top: 30px;
-    }
-
-    .errorBlock{
-        bottom: -21px;
-        padding: 15px;
-        background-color:${tokens.surfaceWhite};
-        background-position: 12px 50%;
-        border-radius: ${tokens.radiusMd};
-        max-width: 100%;
-        border: none;
-        padding: 0px 15px 0px 37px;
-        background-size: 15px;
-
-        p{
-            color: ${tokens.textInk};
-        }
-    }
-
-    .formInput{
-        width: 100%;  
-        margin: 0;
-        margin-bottom: 25px;
-
-        &.textArea .main-input{
-            max-width: 100%;
-            min-width: 100%;
-            height:160px;
-        }
-    }
-
-    .main-input{
-        border-color: ${tokens.borderControl};
-    }
-
-    .errorBlock{
-
-        &:before{
-            content: none;
-        }
-    }
-    
-    .notice{
-        display: grid;
-        grid-gap: 14px;
-        grid-template-columns: 12px 1fr;
-        align-items: center;
-        padding-left: 12px;
-        margin-top: -15px;
-
-    }
-
-    .notice.sendError{
-        margin-top: 15px;
-    }
-
-    .getCouponButton {
-        width: 100%;
-
-        p {
-            text-align: center;
-        }
-    }
-    
-      .help-item {
-        display: inline-table;
-        vertical-align: middle;
-        width: auto;
-      }
-
-      .help-img {
-        height: 37px;
-      }
-    
-      .list-help {
-        max-width: 500px;
-        margin: auto;
-        margin-top: 30px;
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-    
-      .help-text {
-        padding: 16px 0;
-
-        a {
-            color: ${tokens.textBlack};
-            text-decoration: underline;
-        }
-      }  
-      
-      hr {
-        margin: 40px 0;
-        background-color: #DADADA;
-      }
-
-      .headerThank {
-        margin-bottom: 40px;
-      }
-
-      .headerVersion {
-        margin-bottom: 20px;
-      }
-
-    @media (max-width: ${tokens.bpTabletS}) {
-        .inputsWrapper{
-            grid-template-columns: 1fr;
-            grid-gap:0;
-        }
-
-        .formHeader{
-            font-size:${tokens.fontSize18};
-        }
-    }
-
-    @media (max-width: ${tokens.bp500}) {
-        padding: 20px;
-        margin-top: 0px;
-
-        .formHeader{
-            text-align:center;
-        }
-
-        .getStarted {
-            font-size: 25px;
-            padding-bottom: 10px;
-        }
-    }
-`;
+import styles from "./form-giveaway.module.scss";
 
 class FormGiveaway extends FormBase {
     constructor(props) {
@@ -201,7 +42,7 @@ class FormGiveaway extends FormBase {
     render() {
 
         return (
-            <StyledForm>
+            <div className={styles.form}>
                 {this.state.formSended
                     ?
                     <div>
@@ -309,7 +150,7 @@ class FormGiveaway extends FormBase {
                     </div>
 
                 }
-            </StyledForm>
+            </div>
         )
     }
 }

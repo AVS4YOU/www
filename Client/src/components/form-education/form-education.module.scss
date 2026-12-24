@@ -1,0 +1,59 @@
+@use "../../styles/tokens" as *;
+@use "../form-base/message-form" as *;
+
+.form {
+    background-color: $surface-cream;
+
+    @include message-form;
+
+    :global(.agreeTermsWrapper) {
+        max-width: 190px;
+        margin-top: 16px;
+    }
+
+    :global(.smallText) {
+        color: $text-muted;
+        font-size: $font-size-12;
+    }
+
+    :global(.inputsWrapper):global(.two) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    :global(.formInput) {
+        position: relative;
+        z-index: 1;
+
+        &:global(.textArea) :global(.main-input) {
+            position: relative;
+            z-index: 1;
+        }
+
+        &:global(.focus) {
+            :global(.label-input) {
+                background-color: transparent;
+                z-index: 1;
+
+                &:before {
+                    content: "";
+                    width: 100%;
+                    height: 1px;
+                    background-color: $surface-white;
+                    display: block;
+                    top: 7px;
+                    position: absolute;
+                    z-index: -1;
+                    left: 0;
+                    right: 0;
+                    margin: auto;
+                }
+            }
+        }
+    }
+
+    @media (max-width: $bp-tablet-s) {
+        :global(.inputsWrapper):global(.two) {
+            grid-template-columns: 1fr;
+        }
+    }
+}

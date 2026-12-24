@@ -1,67 +1,10 @@
 import React from 'react';
-import styled from "styled-components";
 import Text from '../text';
 import Link from '../link';
 import Button from '../button';
 import InfoPopupForm from '../info-popup-form';
-import { FormBase, messageFormStyles } from "../form-base";
-import tokens from "../../styles/tokens";
-
-const StyledForm = styled.div`
-    ${messageFormStyles}
-    background-color: ${tokens.surfaceCream};
-
-    .agreeTermsWrapper{
-        max-width:190px;
-        margin-top: 16px;
-    }
-
-    .smallText{
-        color:${tokens.textMuted};
-        font-size:${tokens.fontSize12};
-    }
-
-    .inputsWrapper.two{
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .formInput{
-        position:relative;
-        z-index:1;
-
-        &.textArea .main-input{
-            position: relative;
-            z-index: 1;
-        }
-
-        &.focus{
-            .label-input{
-                background-color:transparent;
-                z-index:1;
-
-                &:before{
-                    content: "";
-                    width: 100%;
-                    height: 1px;
-                    background-color: ${tokens.surfaceWhite};
-                    display: block;
-                    top: 7px;
-                    position: absolute;
-                    z-index: -1;
-                    left: 0;
-                    right: 0;
-                    margin: auto;
-                }
-            }
-        }
-    }
-
-    @media (max-width: ${tokens.bpTabletS}) {
-        .inputsWrapper.two{
-            grid-template-columns: 1fr;
-        }
-    }
-`;
+import { FormBase } from "../form-base";
+import styles from "./form-education.module.scss";
 
 class FormEducation extends FormBase {
     constructor(props) {
@@ -86,7 +29,7 @@ class FormEducation extends FormBase {
 
     render() {
         return (
-            <StyledForm>
+            <div className={styles.form}>
                 {this.state.formSended
                     ?
                     <InfoPopupForm />
@@ -127,7 +70,7 @@ class FormEducation extends FormBase {
                         </div>
                     </div>
                 }
-            </StyledForm>
+            </div>
         )
     }
 }
