@@ -7,7 +7,7 @@
   "scripts": {
     "generate": "node scripts/link-static.js && node scripts/build-routes.js && node scripts/build-css.js && node scripts/build-pictures.js",
     "dev": "npm run generate && next dev --webpack -p 3100",
-    "build": "npm run generate && next build --webpack && node scripts/finish-export.js && npm run check-output",
+    "build": "npm run generate && next build --webpack && node scripts/finish-export.js && node scripts/build-sitemaps.js && npm run check-output",
     "check-output": "node scripts/check-lower-case.js",
     "serve": "node scripts/serve.js 3101"
   },
