@@ -1,0 +1,54 @@
+@use "../../styles/tokens" as *;
+
+.selector {
+    position: relative;
+
+    :global(.alert-enter) {
+        opacity: 0;
+    }
+
+    :global(.alert-enter-active) {
+        opacity: 1;
+        transition: opacity 300ms;
+    }
+
+    :global(.alert-exit) {
+        opacity: 1;
+    }
+
+    :global(.alert-exit-active) {
+        opacity: 0;
+        transition: opacity 300ms;
+    }
+
+    :global(.previous-button),
+    :global(.next-button) {
+        content: "";
+        display: block;
+        width: 45px;
+        height: 65px;
+        position: absolute;
+        top: 200px;
+        margin: auto;
+        left: 0;
+        background-color: $surface-grey-s;
+        cursor: pointer;
+        background-repeat: no-repeat;
+    }
+
+    :global(.previous-button) {
+        border-top-right-radius: $radius-50;
+        border-bottom-right-radius: $radius-50;
+        background-image: url("../../images/common/icons/arrow-left.svg");
+        background-position: 35% 50%;
+    }
+
+    :global(.next-button) {
+        right: 0;
+        left: auto;
+        border-top-left-radius: $radius-50;
+        border-bottom-left-radius: $radius-50;
+        background-image: url("../../images/common/icons/arrow-right.svg");
+        background-position: 65% 50%;
+    }
+}

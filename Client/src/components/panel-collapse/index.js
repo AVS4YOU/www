@@ -1,54 +1,8 @@
 import React from 'react';
-import styled from 'styled-components';
+import classNames from "classnames";
 import PropTypes from "prop-types";
 import Text from "../text";
-import CloseIcon from '../../images/common/icons/close-popup.svg';
-import tokens from "../../styles/tokens";
-
-const StyledPanelCollapse = styled.div`
-
-    width:100%;
-    background-color:${tokens.surfaceWhite};
-    box-shadow: ${tokens.shadowPanel};
-    border-radius: ${tokens.radiusMd};
-    position:relative;
-
-    &:hover{
-        .panelName{
-            color:${tokens.textBlack};
-        }
-    }
-    
-    .panelName{
-        color:${props => props.isOpen ? tokens.textBlack : tokens.textBody};
-
-        &:before{
-            content: "";
-            position: absolute;
-            margin:auto;
-            background-image: url(${CloseIcon});
-            background-size:contain;
-            background-repeat:no-repeat;
-            ${props => props.isInitialized && "transition: ease-out 0.2s;"}
-
-            ${props => props.isInitialized 
-                ? props.isOpen ? "transform: rotate(0deg)" : "transform: rotate(45deg)"
-                : ""};
-        }
-    }
-
-    .panelContent{
-        width: 100%;
-        overflow: hidden;
-        ${props => props.isInitialized && "transition: ease-out 0.5s;"}
-        ${props => props.isInitialized 
-            ? props.isOpen ? "height:" + props.heightVal + "px" : "height:0px"
-            : "height:auto"};
-    }
-
-    @media (max-width: ${tokens.bpTablet}) {
-    }
-`;
+import styles from "./panel-collapse.module.scss";
 
 class PanelCollapse extends React.Component {
 
@@ -100,14 +54,22 @@ class PanelCollapse extends React.Component {
 
     render(){
         return( 
-            <StyledPanelCollapse className={this.props.className} heightVal={this.state.heightVal} isInitialized={this.state.isInitialized} isOpen={this.state.isOpen} {...this.props}>
+            <div
+                className={classNames(
+                    styles.panel,
+                    this.state.isOpen && styles.open,
+                    this.state.isInitialized && styles.initialized,
+                    this.props.className
+                )}
+                style={this.state.heightVal === null ? undefined : { "--panel-height": this.state.heightVal + "px" }}
+            >
                 <div onClick={this.togglePanel} className="panelNameWrapper" aria-hidden="true">
                     <Text className="panelName">{this.props.panelName}</Text>
                 </div>
                 <div className="panelContent" ref={this.myRef}>
                     {this.props.children}
                 </div>
-            </StyledPanelCollapse>
+            </div>
         )
     }
 }

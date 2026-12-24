@@ -1,86 +1,11 @@
 import React from 'react';
-import styled from "styled-components";
 import Text from '../text';
 import Button from '../button';
 import InputCheckbox from '../input-checkbox';
 import InfoPopup from '../info-popup';
 import { FormBase } from "../form-base";
 import tokens from "../../styles/tokens";
-
-const StyledForm = styled.div`
-
-    .checkBoxWrapper{
-        display: grid;
-        grid-template-columns: auto 1fr;
-        grid-gap: 5px;
-        margin-top: 10px;
-        position: relative;
-    }
-
-    .inputsWrapper, .formCheckbox {   
-        
-        .focus{
-            .main-input{
-                
-            }
-    
-            .label-input{
-                font-size: ${tokens.fontSize11};
-                top: 2px;
-                left: 17px;
-                color: ${tokens.blueLabel};
-                padding: 0;
-            }
-        }
-
-        .error{
-            color:${tokens.danger};
-        }
-
-        .errorBlock{
-            bottom: -57px;
-            padding: 15px;
-            background-color:${tokens.surfaceWhite};
-            background-position: 12px 50%;
-            border-radius: ${tokens.radiusMd};
-            padding-left: 37px;
-
-            border: none;
-            padding: 15px 15px 15px 37px;
-            background-size: 15px;
-
-            p{
-                color:${tokens.textInk};
-            }
-        }
-        
-        .main-input{
-            padding: 16px 16px 8px;
-        }
-    }
-
-    .formCheckbox{
-        .errorBlock{
-            bottom: -80px;
-        }
-    }
-
-    .recaptchaWrapper{
-        margin-top: 18px;
-    }
-
-    .sendError{
-        display: grid;
-        grid-gap: 10px;
-        grid-template-columns: 15px 1fr;
-        align-items: center;
-        margin-top: 12px;
-    }
-
-    @media (max-width: 360px) {
-
-    }
-`;
+import styles from "./form-get-coupon.module.scss";
 
 class FormGetCoupon extends FormBase {
     constructor(props) {
@@ -123,7 +48,7 @@ class FormGetCoupon extends FormBase {
 
     render() {
         return (
-            <StyledForm>
+            <div className={styles.form}>
                 <div className="inputsWrapper">
                     {this.renderInput("email", { inputLabel: this.props.t("Email address"), required: true })}
                 </div>
@@ -165,7 +90,7 @@ class FormGetCoupon extends FormBase {
                     </Text>
                     {this.state.infoIsShown && <InfoPopup closePopupFunction={this.closePopupFunction}></InfoPopup>}
                 </div>
-            </StyledForm>
+            </div>
         )
     }
 }

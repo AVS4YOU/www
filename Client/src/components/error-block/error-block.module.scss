@@ -1,0 +1,29 @@
+.errorBlock {
+    display: none;
+    position: absolute;
+    bottom: -20px;
+    background-image: url("../../images/common/icons/alert-icon.svg");
+    background-repeat: no-repeat;
+    width: auto;
+    max-width: 200px;
+    margin: auto;
+    left: 0;
+    box-sizing: border-box;
+    z-index: 1;
+    border: none;
+    padding: 0;
+    padding-left: 19px;
+    background-position: 0px 50%;
+    background-size: 11px;
+
+    &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        top: -19px;
+        left: 10px;
+        z-index: 1;
+        border: 10px solid transparent;
+        border-bottom: 10px solid #fff;
+    }
+}

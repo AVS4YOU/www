@@ -1,22 +1,12 @@
 import React from "react";
 import PropTypes from "prop-types";
+import classNames from "classnames";
 
-// The carousel goes before the styles: the look of the section must win over the carousel's own
+// The carousel goes before the style module (the last import): the look of the section must win over the carousel's own
 import ReviewsCarousel from "../reviewsCarousel";
-import {
-    ReviewsSectionCarouselWrapper,
-    ReviewsSectionContainer,
-    ReviewsSectionCount,
-    ReviewsSectionHeading,
-    ReviewsSectionStars,
-    ReviewsSectionStyled,
-    ReviewsSectionTitle,
-    ReviewsSectionTitleBlock,
-    ReviewsSectionTitleWrapper,
-    ReviewsSectionUsers
-} from "./reviewsSection.styled";
 import {Star} from "../../images/video-editing/icons";
 import users from "../../images/video-editing/users.png";
+import styles from "./reviewsSection.module.scss";
 
 const carouselSettings = {
     arrows: false,
@@ -49,36 +39,36 @@ const ReviewsSection = ({t, look, heading, title = ["Trusted by", "millions", "o
 
     const content = (
         <>
-            {heading && <ReviewsSectionHeading>{t(heading)}</ReviewsSectionHeading>}
-            <ReviewsSectionTitleWrapper look={look}>
-                <ReviewsSectionStars>
+            {heading && <p className={styles.heading}>{t(heading)}</p>}
+            <div className={classNames(styles.titleWrapper, look !== "card" && styles.band)}>
+                <div className={styles.stars}>
                     <Star/>
                     <Star/>
                     <Star/>
                     <Star/>
                     <Star/>
-                </ReviewsSectionStars>
-                <ReviewsSectionTitle look={look}>
+                </div>
+                <h2 className={classNames(styles.title, styles[look])}>
                     {t(before)}
-                    <ReviewsSectionTitleBlock>{t(accent)}</ReviewsSectionTitleBlock>
+                    <span className={styles.accent}>{t(accent)}</span>
                     {t(after)}
-                </ReviewsSectionTitle>
-            </ReviewsSectionTitleWrapper>
-            <ReviewsSectionUsers look={look} src={users}/>
-            <ReviewsSectionCount>
+                </h2>
+            </div>
+            <img className={classNames(styles.users, look !== "card" && styles.band)} src={users}/>
+            <p className={styles.count}>
                 <span>421937</span>
                 {t("Reviews")}
-            </ReviewsSectionCount>
-            <ReviewsSectionCarouselWrapper look={look}>
+            </p>
+            <div className={classNames(styles.carousel, styles[look])}>
                 <ReviewsCarousel settings={carouselSettings} framed/>
-            </ReviewsSectionCarouselWrapper>
+            </div>
         </>
     );
 
     return (
-        <ReviewsSectionStyled look={look}>
-            {look === "card" ? content : <ReviewsSectionContainer>{content}</ReviewsSectionContainer>}
-        </ReviewsSectionStyled>
+        <section className={classNames(styles.section, styles[look])}>
+            {look === "card" ? content : <div className={styles.container}>{content}</div>}
+        </section>
     )
 }
 

@@ -1,61 +1,7 @@
 import React from 'react';
-import styled from "styled-components";
 import { CSSTransition } from 'react-transition-group';
 import CategorySelectorComponent from '../category-selector-component';
-
-import LeftArrow from '../../images/common/icons/arrow-left.svg';
-import RightArrow from '../../images/common/icons/arrow-right.svg';
-import tokens from "../../styles/tokens";
-
-const StyledContentSelector = styled.div`
-    position:relative;
-
-    .alert-enter {
-        opacity: 0;
-    }
-    .alert-enter-active {
-        opacity: 1;
-        transition: opacity 300ms;
-    }
-    .alert-exit {
-        opacity: 1;
-    }
-    .alert-exit-active {
-        opacity: 0;
-        transition: opacity 300ms;
-    }
-
-    .previous-button,
-    .next-button{
-        content:"";
-        display:block;
-        width:45px;
-        height: 65px;
-        position: absolute;
-        top: 200px;
-        margin: auto;
-        left:0;
-        background-color:${tokens.surfaceGreyS};
-        cursor:pointer;
-        background-repeat:no-repeat;
-    }
-
-    .previous-button{
-        border-top-right-radius: ${tokens.radius50};
-        border-bottom-right-radius: ${tokens.radius50};
-        background-image: url(${LeftArrow});   
-        background-position: 35% 50%;  
-    }
-
-    .next-button{
-        right:0;
-        left:auto;
-        border-top-left-radius: ${tokens.radius50};
-        border-bottom-left-radius: ${tokens.radius50};
-        background-image: url(${RightArrow}); 
-        background-position: 65% 50%;
-    }
-`;
+import styles from "./content-selector.module.scss";
 
 class ContentSelector extends React.Component {
     constructor(props){
@@ -121,7 +67,7 @@ class ContentSelector extends React.Component {
 
     render(){
         return(       
-            <StyledContentSelector>
+            <div className={styles.selector}>
                 <div className={"content-wrapper " + this.props.className }>
                 <CategorySelectorComponent
                     buttonIds={this.props.buttonIds ?? []}
@@ -143,7 +89,7 @@ class ContentSelector extends React.Component {
                 </div>
                 {!this.props.disableArrows && <div className="previous-button" onClick={this.onClickPrev.bind(this)} aria-hidden="true"></div>}
                 {!this.props.disableArrows && <div className="next-button" onClick={this.onClickNext.bind(this)} aria-hidden="true"></div>}
-            </StyledContentSelector>
+            </div>
         )
     }
 }

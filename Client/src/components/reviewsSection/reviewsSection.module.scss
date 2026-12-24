@@ -1,0 +1,324 @@
+@use "../../styles/tokens" as *;
+
+// What differs between the looks: "dark" and "light" are full-width bands, "card" is a dark block
+// with rounded corners inside the page column.
+
+@mixin column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+// The carousel of the two bands; they narrow it to 450px at different widths
+@mixin band-carousel($narrow-width) {
+    :global(.slick-review) {
+        width: 100%;
+        height: 240px;
+    }
+
+    :global(.carousel-item) {
+        padding: 0 15px;
+    }
+
+    :global(.slick-list) {
+        margin: 0 -15px;
+    }
+
+    :global(.slick-dots) {
+        bottom: -43px;
+    }
+
+    @media screen and (max-width: $bp-desktop) {
+        max-width: 950px;
+        margin: 0 auto;
+
+        :global(.slick-review) {
+            height: 270px;
+        }
+    }
+
+    @media screen and (max-width: $bp-1100) {
+        max-width: 570px;
+
+        :global(.slick-review) {
+            height: 235px;
+        }
+    }
+
+    @media screen and (max-width: $narrow-width) {
+        max-width: 450px;
+
+        :global(.slick-review) {
+            height: 180px;
+        }
+    }
+
+    @media screen and (max-width: $bp-650) {
+        max-width: 256px;
+
+        :global(.slick-review) {
+            height: 240px;
+        }
+
+        :global(.carousel-wrapper) {
+            padding-top: 24px;
+        }
+    }
+}
+
+.section {
+    &:where(.dark) {
+        padding: 122px 96px 112px 96px;
+        background: $surface-header;
+
+        @media screen and (max-width: $bp-800) {
+            padding: 80px 96px;
+        }
+
+        @media screen and (max-width: $bp-750) {
+            padding: 80px 40px;
+        }
+
+        @media screen and (max-width: $bp-400) {
+            padding: 48px 16px;
+        }
+    }
+
+    &:where(.light) {
+        padding: 112px 96px;
+        background: $surface-grey-xs;
+
+        @media screen and (max-width: $bp-800) {
+            padding: 88px 96px;
+        }
+
+        @media screen and (max-width: $bp-500) {
+            padding: 48px 16px;
+        }
+    }
+
+    &:where(.card) {
+        padding: 122px 134px 116px 136px;
+        border-radius: $radius-50;
+        background: $surface-header;
+        @include column;
+        gap: 16px;
+
+        @media screen and (max-width: 900px) {
+            padding: 80px 56px;
+        }
+
+        @media screen and (max-width: $bp-phone-l) {
+            border-radius: $radius-20;
+        }
+
+        @media screen and (max-width: $bp-500) {
+            padding: 48px 16px 36px 16px;
+        }
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+}
+
+.container {
+    max-width: 1162px;
+    margin: 0 auto;
+    @include column;
+    gap: 16px;
+
+    @media screen and (max-width: $bp-800) and (min-width: 401px) {
+        gap: 0;
+    }
+}
+
+.heading {
+    margin: 0 0 40px 0;
+    color: $text-black;
+    font-size: $font-size-28;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-800) {
+        margin-bottom: 56px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        margin-bottom: 24px;
+    }
+}
+
+.titleWrapper {
+    @include column;
+    gap: 24px;
+
+    // not on the card
+    &:where(.band) {
+        @media screen and (max-width: $bp-800) {
+            gap: 23px;
+        }
+    }
+
+    @media screen and (max-width: $bp-400) {
+        gap: 16px;
+    }
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+    text-align: center;
+
+    &:where(.dark) {
+        color: $text-on-dark;
+    }
+
+    &:where(.light) {
+        color: var(--text-black, #1E272E);
+    }
+
+    &:where(.card) {
+        font-family: $font-sans;
+        color: $text-on-dark;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        font-size: $font-size-20;
+        font-weight: $font-weight-semibold;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        font-size: $font-size-16;
+    }
+}
+
+.accent {
+    color: $brand-orange;
+    margin: 0 8px;
+}
+
+.stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+// not on the card
+.users:where(.band) {
+    @media only screen and (max-width: $bp-800) and (min-width: 401px) {
+        margin: 13px 0 2px 0;
+    }
+}
+
+.count {
+    margin: 0;
+    color: $text-muted;
+    font-size: $font-size-18;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+
+    span {
+        margin-right: 6px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        font-size: $font-size-16;
+    }
+}
+
+.carousel {
+    width: 100%;
+
+    :global(.slick-review) {
+        margin: 0 auto;
+        border: 1px solid var(--text-grey-xs, $grey-light);
+        background: var(--bg-white, $surface-white);
+        overflow: hidden;
+    }
+
+    &:where(.dark) {
+        @include band-carousel($bp-tablet-s);
+    }
+
+    &:where(.light) {
+        @include band-carousel($bp-750);
+
+        path {
+            fill: #E2E2E2;
+        }
+    }
+
+    &:where(.card) {
+        :global(.slick-review) {
+            width: 93%;
+            height: 230px;
+            border-radius: $radius-20;
+        }
+
+        @media screen and (max-width: $bp-desktop) {
+            :global(.slick-review) {
+                height: 290px;
+            }
+        }
+
+        @media screen and (max-width: $bp-1300) {
+            :global(.slick-review) {
+                height: 260px;
+            }
+        }
+
+        @media screen and (max-width: $bp-laptop) {
+            :global(.slick-review) {
+                height: 225px;
+            }
+        }
+
+        @media screen and (max-width: $bp-1100) {
+            max-width: 570px;
+            margin: 0 auto;
+
+            :global(.slick-review) {
+                border-radius: 0;
+            }
+        }
+
+        @media screen and (max-width: $bp-tablet-s) {
+            max-width: 450px;
+
+            :global(.slick-review) {
+                height: 170px;
+            }
+        }
+
+        @media screen and (max-width: $bp-650) {
+            max-width: 300px;
+
+            :global(.slick-review) {
+                width: 100%;
+                height: 270px;
+            }
+
+            :global(.carousel-wrapper) {
+                padding-top: 18px;
+            }
+        }
+    }
+
+    @media screen and (max-width: $bp-650) {
+        :global(.quotes) {
+            display: none;
+        }
+
+        :global(.carousel-wrapper) {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+}
