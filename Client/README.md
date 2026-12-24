@@ -437,18 +437,46 @@ npm run storybook-build   # writes storybook-static/ : the same as static files 
 Both first write `generated/site.css` and the pictures of `ImageGQL`, as the site build does. Restart
 `npm run storybook` after a change in a style file of `src/styles/`.
 
-The stories are in `stories/`, one `<component>.stories.js` per component; a new file appears by itself. The
-panel under a story changes the properties of the component, the globe in the toolbar the locale. A story
-gets what a page gives to its components: `t` and `pageContext` are in the second argument of `render`:
+Every component of `src/components/` that more than one page or component uses has a story in `stories/`, in one
+of these groups: Base, Forms, Navigation, Page frame, Product page, Carousels, Campaigns. A block of a single page
+has none. The panel under a story changes the properties of the component, the globe in the toolbar the locale.
+
+**How to add a story.** Make `stories/<component>.stories.js`, named after the folder of the component; it appears
+by itself. A story gets what a page gives to its components: `t` and `pageContext` are in the second argument of
+`render`.
 
 ```js
-export const Base = { render: (args, { t, pageContext }) => <Footer t={t} /> };
+import React from "react";
+import FreeFlag from "../src/components/free-flag";
+import { onPhone } from "../.storybook/states";
+
+export default { title: "Base/Free flag", component: FreeFlag };
+
+export const Base = { render: (args, { t }) => <FreeFlag {...args}>{t("Free")}</FreeFlag> };
+
+export const Phone = { ...Base, ...onPhone };
 ```
+
+- Show the states that pages really use, with the properties and texts of a page. Do not copy markup or styles of
+  the site into `stories/`: import them.
+- Write each story as `export const Name = ...`: Storybook does not see `export const { A, B } = ...`.
+- A story stands inside `<main>`, where the font and many styles of a page come from. A part of the frame around it
+  (header, footer, banner) needs `parameters: { outsideMain: true }`. A block that gets its look from the class of a
+  page needs that class around it, see `installed-page.stories.js`.
+- `.storybook/states.js` has the other states: a narrow screen (`onPhone`, `onTablet`), the browser of a phone
+  (`inPhoneBrowser`), the answer of the forms API (`formsAnswer`). `stories/form-states.js` has the stories every
+  form needs.
+
+No story sends a form or loads analytics. The page has a Content-Security-Policy (`main.mjs`) with which the browser
+refuses every address but Storybook itself and Google Fonts; the forms get a made-up answer; reCAPTCHA, the analytics
+scripts and the review pages of Gartner are replaced (`stand-ins.mjs`).
 
 | File of `.storybook/` | What it does |
 |---|---|
 | `main.mjs` | The framework, `@storybook/nextjs-vite`, and what Vite needs to know about this site. Not `@storybook/nextjs`: that one brings an old `domutils` with known vulnerabilities |
-| `preview.js` | What every page has: the stylesheet of the site, `withI18next`, the page context. All of it is the code of the site |
+| `preview.js` | What every page has: the styles in the order of the site, `withI18next`, the page context, `<main>`. All of it is the code of the site |
+| `stand-ins.mjs`, `stand-ins/` | What stories get instead of reCAPTCHA, analytics and the pages of Gartner |
+| `states.js` | States that do not come from properties: a phone, an answer of the API |
 | `texts.js` | Loads the texts of the chosen locale |
 | `site-react.mjs` | Keeps React 18 of the site. Without it the stories would run on the React 19 that is inside Next |
 | `commonjs-sources.mjs` | Lets Vite read the CommonJS files of `src/` and `lib/` (`locale-list.js` and others) |
