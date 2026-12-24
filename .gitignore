@@ -1,60 +1,59 @@
-/Client/node_modules
-# Build output and caches of Next
-/Client/.next
-/Client/out
-/Client/.cache
+# One ignore file for the whole repository. Paths start at the repository root.
+
+# --- Site (Client/): Next ---
+node_modules/
+/Client/.next/
+/Client/out/
+# Resized pictures, kept between builds
+/Client/.cache/
 /Client/next-env.d.ts
 # Written before every `npm run dev` and `npm run build` (npm run generate)
-/Client/generated
+/Client/generated/
 /Client/pages/*
 !/Client/pages/_app.js
 !/Client/pages/_document.js
 # A link to Client/static, made by the same command
 /Client/public
+# Written by scripts/design-system-page.js
 /Client/design-system.html
-/Server/.vs
-/Server/bin
-/Server/obj
-/Server/App_Data/File
-/Server/App_Data/Logs
+# Storybook, built by `npm run storybook-build`
+/Client/storybook-static/
 
-/Server/[Dd]ebug/
-/Server/[Dd]ebugPublic/
-/Server/[Rr]elease/
-/Server/[Rr]eleases/
-/Server/x64/
-/Server/x86/
-/Server/[Ww][Ii][Nn]32/
-/Server/[Aa][Rr][Mm]/
-/Server/[Aa][Rr][Mm]64/
-/Server/bld/
+# --- Tools ---
+/tools/site-compare/reports/
+
+# --- Forms API (Server/): .NET Framework ---
+/Server/.vs/
 /Server/[Bb]in/
 /Server/[Oo]bj/
-/Server/[Ll]og/
-/Server/[Ll]ogs/
-
-# NuGet Packages
+/Server/[Dd]ebug/
+/Server/[Rr]elease/
+/Server/[Pp]ackages/
+/Server/App_Data/File/
+/Server/App_Data/Logs/
 *.nupkg
-# NuGet Symbol Packages
 *.snupkg
-# The packages folder can be ignored because of Package Restore
-**/[Pp]ackages/*
-# except build/, which is used as an MSBuild target.
-!**/[Pp]ackages/build/
-# Uncomment if necessary however generally it will be regenerated when needed
-#!**/[Pp]ackages/repositories.config
-# NuGet v3's project.json files produces more ignorable files
 *.nuget.props
 *.nuget.targets
-
-# User-specific files
-*.rsuser
 *.suo
 *.user
+*.rsuser
 *.userosscache
 *.sln.docstates
 
-.idea
+# --- Secrets and local settings ---
+.env
+.env.*
+!.env.example
+/.claude/settings.local.json
+/.claude/worktrees/
 
-# Visual Studio 2015/2017 cache/options directory
-/Server.vs/
+# --- Logs ---
+*.log
+
+# --- Editors and operating systems ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

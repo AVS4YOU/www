@@ -1,0 +1,31 @@
+# Line endings: text files are stored and checked out with LF on every system, so a file does not
+# change as a whole when it is edited on Windows. Git decides what is text; the lists below only
+# name what it must not guess.
+* text=auto eol=lf
+
+# Scripts that a Unix shell or Jenkins runs
+*.sh text eol=lf
+Jenkinsfile text eol=lf
+
+# Binary: never converted, never shown as a text diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.mp3 binary
+*.wav binary
+*.pdf binary
+*.zip binary
+*.docx binary
+*.pptx binary
+*.db binary
+*.woff binary
+*.woff2 binary
+
+# Written by tools: folded in the diff of a pull request on GitHub
+Client/package-lock.json linguist-generated=true
+Client/src/styles/tokens.js linguist-generated=true
