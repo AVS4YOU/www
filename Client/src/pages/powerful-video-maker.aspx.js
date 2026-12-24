@@ -118,7 +118,7 @@ render(){
                 <div className="vel_bottom_buy">
                     <a className="button buynow" id="buy_powerful-video-maker" href={this.props.t("defaultHrefUnlim")}>{this.props.t("Buy")}</a>
                 </div>
-                <div class="vel_bottom_eula">{this.props.t("By clicking the Download button you agree to our")} <a href="https://www.avs4you.com/license-agreement.aspx" id="license_powerful-video-maker">{this.props.t("End User License Agreement")}</a></div>
+                <div className="vel_bottom_eula">{this.props.t("By clicking the Download button you agree to our")} <a href="https://www.avs4you.com/license-agreement.aspx" id="license_powerful-video-maker">{this.props.t("End User License Agreement")}</a></div>
             </div>
         </div>
     </div>

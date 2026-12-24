@@ -178,7 +178,7 @@ render(){
                     <li><Link id="eula_installed" to="/license-agreement.aspx">{this.props.t("EULA")}</Link></li>
                     <li><Link id="privacy_installed" to="/privacy.aspx">{this.props.t("Privacy")}</Link></li>
                 </ul>
-                <div className="lfn-copyright" style={{paddingLeft: "15px;"}}><Link id="home-footer_installed" to="/" ><Text color={tokens.textOnDark} fontSize={16}>{this.props.t("Ascensio System SIA")}</Text></Link>&nbsp;&nbsp;&nbsp;<Text color={tokens.textOnDark} fontSize={16}> {currentYear} {this.props.t("All rights reserved")}</Text></div>
+                <div className="lfn-copyright" style={{paddingLeft: "15px"}}><Link id="home-footer_installed" to="/" ><Text color={tokens.textOnDark} fontSize={16}>{this.props.t("Ascensio System SIA")}</Text></Link>&nbsp;&nbsp;&nbsp;<Text color={tokens.textOnDark} fontSize={16}> {currentYear} {this.props.t("All rights reserved")}</Text></div>
             </div>
         </div>
         </div>

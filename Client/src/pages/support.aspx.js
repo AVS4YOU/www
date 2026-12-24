@@ -85,7 +85,7 @@ render(){
                 <Text className="common-info-block__text">{this.props.t("Online Help")}</Text>
               </a>
             </div>
-            <input type="checkbox" class="read-more-state" id="read-more-input" />
+            <input type="checkbox" className="read-more-state" id="read-more-input" />
             <div className="common-info-block">
               <Text as="h4" className="common-info-block__headline">
               {this.props.t("Download now")}

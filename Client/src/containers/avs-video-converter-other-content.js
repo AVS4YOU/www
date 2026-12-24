@@ -318,7 +318,7 @@ export const AvsVideoConverterOtherContent = (props) => (
             noteMark="* "
         />
 
-        <div id="reviews" className="backgroundWrap" style={{marginTop: "0px;"}}>
+        <div id="reviews" className="backgroundWrap" style={{marginTop: "0px"}}>
 
             <ReviewScreen reviews={videoConverterReviews} />
             <TrustpilotButton t={props.t} id="review_avs-free-video-converter"/>
