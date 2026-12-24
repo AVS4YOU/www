@@ -1,0 +1,64 @@
+@use "../../styles/tokens" as *;
+
+.section {
+    padding: 112px 0;
+    background-color: $brand-blue-accent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    :global(.get-started-section__title) {
+        margin: 0;
+        font-size: $font-size-32;
+        font-style: normal;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+        color: $text-on-dark;
+        text-align: center;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        padding: 80px 20px 64px;
+
+        :global(.get-started-section__title) {
+            font-size: $font-size-24;
+        }
+    }
+
+    @media screen and (max-width: 350px) {
+        :global(.get-started-section__button) {
+            width: 100%;
+        }
+    }
+}
+
+.button {
+    padding: 16px 32px;
+    border-radius: $radius-sm;
+    background: $surface-white;
+    color: $text-muted;
+    font-size: $font-size-18;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+    border: none;
+    text-align: center;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:active {
+        opacity: 0.8;
+    }
+}
