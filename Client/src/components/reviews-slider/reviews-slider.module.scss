@@ -1,0 +1,61 @@
+@use "../../styles/tokens" as *;
+
+.carouselWrapper {
+    :global(.slick-slider) :global(.slick-track),
+    :global(.slick-slider) :global(.slick-list) {
+        transform: translate3d(0, 0, 0);
+        touch-action: pan-y;
+    }
+
+    :global(.slick-dots) li button:before {
+        color: $control-dot;
+        opacity: 1;
+        font-size: 10px;
+    }
+
+    :global(.slick-dots) li:global(.slick-active) button:before {
+        color: $brand-blue;
+        opacity: 1;
+    }
+
+    :global(.slick-dots) li {
+        margin: 0;
+    }
+
+    :global(.slick-list) {
+        padding-bottom: 20px;
+    }
+
+    // Gartner widgets have arrows and more than one slide in view
+    &:where(.widgets) {
+        :global(.slick-next):before,
+        :global(.slick-prev) {
+            filter: brightness(0.5);
+        }
+
+        @media (max-width: $bp-750) {
+            :global(.slick-list) {
+                padding-bottom: 10px;
+            }
+        }
+
+        @media (max-width: $bp-phone-l) {
+            :global(.slick-slider) {
+                width: 360px;
+                margin: auto;
+            }
+        }
+
+        @media (max-width: $bp-400) {
+            :global(.slick-slider) {
+                width: 100%;
+            }
+        }
+    }
+}
+
+.widget {
+    position: relative;
+    z-index: -1;
+    border: none;
+}
