@@ -1,0 +1,11 @@
+.logoWrapper {
+    width: 69px;
+    height: 60px;
+    display: table;
+
+    & > img {
+        position: absolute;
+        top: 25px;
+        bottom: 0;
+    }
+}

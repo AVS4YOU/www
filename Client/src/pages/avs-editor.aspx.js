@@ -14,7 +14,6 @@ import HeaderDownloadButtons from '../components/header-download-buttons';
 import DownloadScrollButton from '../components/download-scroll-button';
 import {VideoEditor, shortVersion} from '../../static/products-info';
 import ScrollUpButton from '../components/scroll-up-button';
-import styled from 'styled-components';
 import ImageGQL from '../components/image-gql';
 import { ScrollLinks, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 import NextLink from 'next/link';
@@ -30,18 +29,7 @@ import awardGetApp from '../images/avs-video-editor/award-getapp.png'
 
 import RightArrow from '../images/common/icons/slider_arrow_right.svg';
 import tokens from "../styles/tokens";
-
-const LogoWrapper = styled.div`
-    width: 69px;
-    height: 60px;
-    display: table;
-    &>img{
-        position: absolute;
-        top: 25px;
-        bottom: 0;
-    }
-`;
-
+import styles from "./avs-editor.module.scss";
 
 const lang = ['de','es','fr','it','jp']
 
@@ -78,9 +66,9 @@ render(){
             <PageContentWrapper>
             <div className="avs-logo">
           <NextLink className="headerLogo" href="/" prefetch={false}>
-              <LogoWrapper href="/">
+              <div className={styles.logoWrapper} href="/">
                   <img src={Logo} alt="avs4you logo"/>
-              </LogoWrapper>
+              </div>
           </NextLink>
           </div>
               <div id="headerContentWrapper" className="headerContentWrapper" >
