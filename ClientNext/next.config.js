@@ -41,9 +41,6 @@ module.exports = {
     externalDir: true,
     // Report every page that fails, not only the first one
     prerenderEarlyExit: false,
-    // Every page carries all texts of its locale, 230-300 KB, until they are split by page. Next warns
-    // from 128 KB, which would be a warning per page
-    largePageDataBytes: 400 * 1000,
   },
   // The libraries of the sources must come from this project
   bundlePagesRouterDependencies: true,
@@ -72,6 +69,13 @@ module.exports = {
 
     const oneOf = config.module.rules.find(rule => Array.isArray(rule.oneOf)).oneOf;
     oneOf.unshift(
+      // The texts of a locale become a script with a name of its own (lib/texts.js)
+      {
+        test: /[\\/]locales[\\/]\w+[\\/]common\.json$/,
+        type: "asset/resource",
+        use: path.resolve(__dirname, "loaders/locale-texts.js"),
+        generator: { filename: ({ filename }) => `static/texts/${path.basename(path.dirname(filename))}.[contenthash:8].js` },
+      },
       // The pages and layout.js import their LESS and CSS themselves. Next takes global styles only
       // from pages/_app.js, so these imports are emptied: _app.js imports all of them as one file.
       { test: /\.(less|css)$/, issuer: FROM_CLIENT, use: path.resolve(__dirname, "loaders/empty.js") },
