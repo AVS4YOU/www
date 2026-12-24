@@ -473,7 +473,7 @@ function write(dir, valuesFile, after, dryRun) {
     return;
   }
   changed.forEach((c) => fs.writeFileSync(c.file, c.text, "utf8"));
-  console.log(changed.length + " file(s) written. Next: node scripts/check-i18n.js in Client/, then restart yarn develop.");
+  console.log(changed.length + " file(s) written. Next: node scripts/check-i18n.js in Client/, then open the page in npm run dev.");
 }
 
 // ------------------------------------------------------------------ gaps

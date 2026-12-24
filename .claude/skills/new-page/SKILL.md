@@ -50,15 +50,20 @@ create"); in particular:
 When something fits almost, extend it with a prop whose default keeps every current page the same,
 and open those pages to check (`grep -rln "components/<name>" Client/src`).
 
+**When a new component needs a story.** One that two or more pages or components use gets
+`Client/stories/<component>.stories.js` in the same commit, with the states the pages really use
+(`Client/README.md`, "Storybook", "How to add a story"). A block of a single page gets none.
+
 ## 3. A new page
 
 1. **File**: `Client/src/pages/<name>.aspx.js` in the shape of `pages.md` ("Required shape"),
    copied from `downloads.aspx.js` or `advent-calendar.aspx.js`, never from an old page (old pages
    such as `summer-sale.aspx.js` have English literals and no translated title). Styles in
-   `Client/src/styles/<name>.less`, imported by the page; class names prefixed by a short page id
-   (`dwn-`, `ac-`), as those two pages do. Colours, font sizes, breakpoints, radii and shadows
+   `Client/src/pages/<name>.module.scss`, the last import of the page (the two pages above are older and have
+   global files with prefixed class names: do not copy that). Colours, font sizes, breakpoints, radii and shadows
    come from the design tokens (`pages.md`, "Required shape"; the list is
-   `Client/src/styles/tokens.less`), not from new literals.
+   `Client/src/styles/tokens.scss`, shown in Storybook under "Foundations"), not from new literals.
+   Restart `npm run dev`: the routes in `Client/pages/` are written at its start.
 2. **Texts**: keys `<prefix>PageTitle`, `<prefix>MetaDescription` and one key per text, prefix
    after the page (`translations.md`, "A new key"). Write them in all 12 locales with
    `edit-text` section 3, as one values file whose first key is a section marker of the same form
@@ -79,14 +84,14 @@ and open those pages to check (`grep -rln "components/<name>" Client/src`).
   others; a block that must show in every locale goes into both (`dd329a58`). The header, the
   download button and the technical specification of every program page are in
   `src/components/product-page-blocks`: a change there reaches 12 pages. Texts in 12 locales
-  next to the page's keys (`dwn_` keys for `downloads.aspx`), styles in the page's LESS file.
+  next to the page's keys (`dwn_` keys for `downloads.aspx`), styles in the SCSS file the page already has.
 - **A program on `downloads.aspx`** (`5efebac0`): an entry in `VIDEO_PRODUCTS`, `AUDIO_PRODUCTS` or
   `IMAGE_PRODUCTS` (id, name, installer file name, box picture `src/images/download/box-*.png`,
   `products-info` object, badge); the installer table is built from the same lists. A new
   category ("Image software" in `5efebac0`) also needs a new list, its `renderSection` call, a
   `dwn-table__group` row, the section title key, a section icon
   `src/images/download/<category>-icon.svg` and its `dwn-section__icon--<category>` class in
-  `download.less`.
+  `download.scss`.
 - **A program new to the site** also needs its object in `Client/static/products-info.js` (same
   fields as the others), its name in `PRODUCTS` of
   `.claude/skills/product-release/scripts/release.js`, pads files in `Client/static/pads/en` and
@@ -104,13 +109,13 @@ locales; say so.
 ## 6. Check, changelog, commit, report
 
 - Check per `CLAUDE.md` ("Before saying a change is done") and `pages.md` ("Check"): the
-  translation check; `yarn develop` restarted; the page in `en`, `de`, `jp` at 1440, 1024, 768 and
-  375 px; every link and button; `<title>` and `<meta name="description">` in two locales; no new
-  ESLint warning in the `yarn develop` output (missing `alt`, unused imports); `yarn build` for a
+  translation check; `npm run dev` restarted; the page in `en`, `de`, `jp` at 1440, 1024, 768 and
+  375 px; every link and button; `<title>` and `<meta name="description">` in two locales; no React
+  warning in the browser console; `alt` on every picture; `npm run build` for a
   new or removed page. Compare with the mock-up side by side and list the differences you leave.
 - Changelog (version and format: `CLAUDE.md`, "Commits and the changelog") under `### New`: `` * `<name>.aspx`: new page ... `` or `` * `downloads.aspx`: add AVS
   Image Converter ... ``, in the commit of the page.
-- Commit (`git-commits.md`): the page, its LESS file, images, the 12 locale files, the lists you
+- Commit (`git-commits.md`): the page, its SCSS module, images, the 12 locale files, the lists you
   changed and `Client/Changelog.md` together; a refactoring that moves a component to
   `src/components/` goes first, in its own commit.
 - Report in the person's language: the URL in 12 locales, what is on the page, what was reused

@@ -130,8 +130,8 @@ English is the source of every translation; Russian is not a site language.
 
 ## 6. Check, changelog, commit, report
 
-- Check per `CLAUDE.md` ("Before saying a change is done"): the translation check, `yarn develop`
-  **restarted** (it reads locale files only at start), the page in `en` and in every changed
+- Check per `CLAUDE.md` ("Before saying a change is done"): the translation check, `npm run dev`
+  (reload the page after a change), the page in `en` and in every changed
   locale, `jp` or `de` for long texts, wide and narrow.
 - Changelog: a text a visitor sees gets a line, e.g. `` * `register.aspx`: new prices in JP ``
   under `### Fixes` or `### New` (`CLAUDE.md`, "Commits and the changelog").

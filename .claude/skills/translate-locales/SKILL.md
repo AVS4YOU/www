@@ -114,7 +114,7 @@ Per key, from the English value (`edit-text` section 4 for terms, product names,
    (and `scripts/i18n-same-as-en.json` for identical values); the added lines of the locale file
    equal the values written, the removed lines the keys removed, and the baseline lost as many
    entries as missing and empty values were filled and extra keys removed.
-4. Open one page of the batch in that locale (`/pt/<page>.aspx`, `yarn develop` restarted):
+4. Open one page of the batch in that locale (`/pt/<page>.aspx`, `npm run dev`):
    CLAUDE.md "Before saying a change is done".
 5. Commit the batch (`git-commits.md`): the locale file, the baseline, the changelog line.
    Subject like `fix: fill missing Portuguese texts of the video editor pages`; changelog under
