@@ -1,7 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Link from '../components/link';
-import styled from 'styled-components';
 import Text from '../components/text';
 import Layout from "../components/layout";
 import ImageGQL from "../components/image-gql";
@@ -16,25 +15,7 @@ import customersIcon from '../images/avs-special-offer/customers-icon.png'
 import marketIcon from '../images/avs-special-offer/market-icon.png'
 import updatesIcon from '../images/avs-special-offer/updates-icon.png'
 import tokens from "../styles/tokens";
-
-
-const RedButton = styled(Button) `
-    min-width: 205px;
-    background-color: #CC0909;
-    text-align: center;
-
-    &:hover {
-      background-color: #8A0000;
-    }
-`;
-
-const SaleWrapper = styled.div`
-    display: flex;
-
-    &.precent {
-      align-items: baseline;
-    }
-`;
+import styles from "./avs-special-offer.module.scss";
 
 const date = new Date();
 const currentYear = date.getFullYear();
@@ -65,13 +46,13 @@ render(){
         <Text fontSize={34} fontWeight={700} color={tokens.textOnDark} className="textSpecial">{this.props.t("Special Offer")}</Text>
           <div className="text-grab">
           <Text fontSize={64} fontWeight={700} color={tokens.textOnDark} className="bodyGrab">{this.props.t("Grab")}</Text>
-            <SaleWrapper className="bodyOff">
+            <div className={`${styles.saleWrapper} bodyOff`}>
             <Text fontSize={130} fontWeight={700} color={tokens.textOnDark} className="precent-off">70</Text> 
-              <SaleWrapper className="precent">
+              <div className={`${styles.saleWrapper} precent`}>
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="text-off">%</Text> 
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="letter-off">{this.props.t("ff")}</Text>
-              </SaleWrapper>
-            </SaleWrapper> 
+              </div>
+            </div> 
             <Text fontSize={24} fontWeight={700} color={tokens.textOnDark} className="text-de-special">{this.props.t("Rabatt auf die Multimedia Apps")}</Text>
             <div className="text-avs">
               <Text fontSize={24} fontWeight={700} color={tokens.textOnDark} className="text-header-avs">{this.props.t("on")}</Text>
@@ -87,11 +68,11 @@ render(){
                           href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button">{this.props.t("download now")}</a>
               </Button>
               <div className="blockButton"></div>
-              <RedButton forwardedAs="div" className="headerButton" 
+              <Button as="div" className={`${styles.redButton} headerButton`} 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now1_avs-special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button">{this.props.t("buy now")}</Link>
-              </RedButton>
+              </Button>
             </div>
             <Text fontSize={16} fontWeight={400} color={tokens.textOnDark} className="mainHeaderComment">{this.props.t("The offer is valid till December 31, 2022")}{currentYear}</Text>
       </div>
@@ -109,11 +90,11 @@ render(){
                       <a id="download-now2_avs-special-offer" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button">{this.props.t("download now")}</a>
               </Button>
               <div className="blockButton"></div>
-              <RedButton forwardedAs="div" className="specialButton" 
+              <Button as="div" className={`${styles.redButton} specialButton`} 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now2_avs-special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button">{this.props.t("buy now")}</Link>
-              </RedButton>
+              </Button>
             </div>
             <ImageGQL className="full-pack" imageName={this.props.t("packSpecialOffer")}/>
           </div>
