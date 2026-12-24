@@ -9,6 +9,13 @@ const { squash, stripHash, pictureName, INLINE, safeDecode } = require("./normal
 // nobody has thought of is blocked too. Everything not here is refused, and named in the report.
 const ALLOWED_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "imgs.avs4you.com"];
 
+// Playwright waits without a limit for a script that hangs or a tab that is gone, so the limits are here.
+// An ordinary view takes 3-15 s.
+const VIEW_LIMIT_MS = 60000;
+const CLOSE_LIMIT_MS = 5000;
+const QUIET_MS = 500; // no request open for so long: the page has loaded what it wanted
+const QUIET_LIMIT_MS = 5000;
+
 const EXACT_PX = 0.1; // smaller than what is visible: rounding of the browser
 const SHIFT_PX = 1.05;
 
@@ -53,7 +60,9 @@ const settle = async page => {
   // Lazy pictures load when they come into view
   await page.evaluate(async () => {
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight * 0.8) { window.scrollTo(0, y); await pause(60); }
+    // Two drawn frames on every screen: links and pictures notice that they are visible only when a frame is drawn
+    const drawn = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight * 0.8) { window.scrollTo(0, y); await drawn(); await pause(60); }
     window.scrollTo(0, 0);
     const pictures = [...document.images].filter(image => !image.complete && image.getClientRects().length);
     await Promise.race([Promise.all(pictures.map(image => new Promise(resolve => { image.onload = image.onerror = resolve; }))), pause(8000)]);
@@ -62,18 +71,32 @@ const settle = async page => {
   });
 };
 
+const withLimit = (work, ms, message) => {
+  let timer;
+  const limit = new Promise((resolve, reject) => { timer = setTimeout(() => reject(new Error(message)), ms); });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
+};
+// Closing something that is broken must neither fail nor hold the run
+const closeQuietly = target => withLimit(target.close(), CLOSE_LIMIT_MS, "not closed").catch(() => {});
+
 const visit = async (browser, base, item, width, allowedHosts) => {
-  const context = await browser.newContext({ viewport: { width, height: width < 768 ? 812 : 900 }, serviceWorkers: "block", reducedMotion: "reduce" });
   const blocked = new Set(), consoleErrors = [], failed = [];
-  try {
+  let context;
+  const work = async () => {
+    context = await browser.newContext({ viewport: { width, height: width < 768 ? 812 : 900 }, serviceWorkers: "block", reducedMotion: "reduce" });
     await context.route("**/*", route => {
       const { protocol, hostname } = new URL(route.request().url());
-      if (!/^https?:$/.test(protocol) || allowedHosts.includes(hostname)) return route.continue();
+      if (!/^https?:$/.test(protocol) || allowedHosts.includes(hostname)) return route.continue().catch(() => {});
       blocked.add(hostname);
-      return route.abort("blockedbyclient");
+      return route.abort("blockedbyclient").catch(() => {});
     });
     await context.addInitScript(freezeTimers);
     const page = await context.newPage();
+    const crash = new Promise((resolve, reject) => page.on("crash", () => reject(new Error("the tab crashed"))));
+    return Promise.race([crash, readPage(page)]);
+  };
+
+  const readPage = async page => {
     const local = url => stripHash(url.startsWith(base) ? url.slice(base.length) : url);
     page.on("console", message => {
       // Failed requests are listed separately, with their addresses
@@ -86,8 +109,23 @@ const visit = async (browser, base, item, width, allowedHosts) => {
       if (!/BLOCKED_BY_CLIENT|ERR_ABORTED/.test(reason) && allowedHosts.includes(new URL(request.url()).hostname)) failed.push(`${reason} ${local(request.url())}`);
     });
 
-    const answer = await page.goto(base + item.address, { waitUntil: "load", timeout: 60000 });
+    // A request that is still open when the page is read would be seen on one side and missed on the other
+    const open = new Set();
+    let lastChange = Date.now();
+    page.on("request", request => { open.add(request); lastChange = Date.now(); });
+    ["requestfinished", "requestfailed"].forEach(event => page.on(event, request => { open.delete(request); lastChange = Date.now(); }));
+    const quiet = async () => {
+      const until = Date.now() + QUIET_LIMIT_MS;
+      while (Date.now() < until && (open.size || Date.now() - lastChange < QUIET_MS)) await new Promise(resolve => setTimeout(resolve, 100));
+    };
+
+    const answer = await page.goto(base + item.address, { waitUntil: "load", timeout: VIEW_LIMIT_MS });
+    // An error answer of the hosting is XML: Chrome shows it in a viewer of its own, which is no page to measure
+    const type = answer.headers()["content-type"] || "no content type";
+    if (!type.includes("html")) throw new Error(`answers ${answer.status()} with ${type}, not a page`);
+    await quiet(); // the scripts of the page have started
     await settle(page);
+    await quiet();
     const elements = await page.evaluate(readElements);
     const { height, sideScroll } = await page.evaluate(() => {
       window.scrollTo(50, 0);
@@ -96,10 +134,14 @@ const visit = async (browser, base, item, width, allowedHosts) => {
       return { height: document.documentElement.scrollHeight, sideScroll: moved };
     });
     return { status: answer.status(), elements, height, sideScroll, blocked: [...blocked], consoleErrors: [...new Set(consoleErrors)], failed: [...new Set(failed)] };
+  };
+
+  try {
+    return await withLimit(work(), VIEW_LIMIT_MS, `no result in ${VIEW_LIMIT_MS / 1000} s`);
   } catch (error) {
     return { error: error.message.split("\n")[0], elements: [], blocked: [...blocked], consoleErrors, failed };
   } finally {
-    await context.close();
+    if (context) await closeQuietly(context);
   }
 };
 
@@ -175,18 +217,33 @@ const compareView = (item, width, a, b) => {
 
 const compareLayout = async (items, options, onProgress) => {
   const allowedHosts = [...new Set([new URL(options.a).hostname, new URL(options.b).hostname, new URL(options.siteUrl).hostname, ...ALLOWED_HOSTS])];
-  const { browser, channel } = await launch(allowedHosts);
+  let current = launch(allowedHosts);
+  // The browser itself can go down: the next view gets a new one
+  const liveBrowser = async () => {
+    const used = current;
+    const { browser } = await used;
+    // Several views can notice it at once: only the first one starts a new browser
+    if (!browser.isConnected() && current === used) current = launch(allowedHosts);
+    return (await current).browser;
+  };
+  const { browser: first, channel } = await current;
+  const version = first.version();
   try {
-    const jobs = items.flatMap(item => options.widths.map(width => ({ item, width })));
+    // The unknown address shows an error answer of the hosting: level 1 compares it
+    const jobs = items.filter(({ expectMissing }) => !expectMissing).flatMap(item => options.widths.map(width => ({ item, width })));
     let done = 0;
     const views = await pool(jobs, options.browsers, async ({ item, width }) => {
+      const started = Date.now();
+      const browser = await liveBrowser();
       const [a, b] = await Promise.all([options.a, options.b].map(base => visit(browser, base, item, width, allowedHosts)));
-      onProgress(++done, jobs.length);
-      return compareView(item, width, a, b);
+      const view = compareView(item, width, a, b);
+      const verdict = a.error || b.error ? "NOT OPENED" : view.problems.length ? "different" : "same";
+      onProgress(++done, jobs.length, `${item.address} ${width} px: ${verdict}, ${((Date.now() - started) / 1000).toFixed(1)} s`);
+      return view;
     });
-    return { browser: `${channel} ${browser.version()}`, views };
+    return { browser: `${channel} ${version}`, views };
   } finally {
-    await browser.close();
+    await current.then(({ browser }) => closeQuietly(browser), () => {});
   }
 };
 

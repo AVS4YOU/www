@@ -57,8 +57,12 @@ const readOptions = () => {
   };
 };
 
-const progress = what => (done, total) => {
-  if (process.stderr.isTTY) process.stderr.write(`\r${what}: ${done} of ${total}${done === total ? "\n" : ""}`);
+// On stderr, so that the summary on stdout stays clean. "note" describes the item that is done: with it
+// every item gets a line; without it there is a counter, or a line for every hundred in a file or a pipe.
+const progress = what => (done, total, note) => {
+  if (note) process.stderr.write(`${what} ${done} of ${total}: ${note}\n`);
+  else if (!process.stderr.isTTY) { if (done % 100 === 0 || done === total) process.stderr.write(`${what}: ${done} of ${total}\n`); }
+  else process.stderr.write(`\r${what}: ${done} of ${total}${done === total ? "\n" : ""}`);
 };
 
 const main = async () => {
@@ -82,7 +86,11 @@ const main = async () => {
   return report.ok ? 0 : 1;
 };
 
-main().then(code => { process.exitCode = code; }, error => {
+// An explicit exit: whatever a broken browser has left open must not keep the process alive. Playwright
+// kills its browser when the process exits.
+const exit = code => process.stdout.write("", () => process.exit(code));
+
+main().then(exit, error => {
   console.error(`Error: ${error.message}\n\nnode compare.js --help shows the options`);
-  process.exitCode = 2;
+  exit(2);
 });

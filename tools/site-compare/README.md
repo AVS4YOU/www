@@ -92,6 +92,12 @@ heading, paragraph, list item, `span`, label, link, picture, button, form field 
 Also compared: page height, horizontal scrollbar, console errors (React hydration errors #418, #423
 and the like are marked), failed requests. For the last two only what is new in B counts.
 
+A view that crashes, hangs or gets no page has a limit of 60 s; it is reported as "not opened" with the
+reason, counts as a difference, and the run goes on. While the browser works, stderr gets a line for
+every finished view. All 59 pages in one locale at both widths take about 4 minutes, 3 minutes with
+`--browsers 6`. The address that does not exist is left to level 1: a hosting may answer it with
+an XML error, which is no page to measure.
+
 `setInterval` of 0.9 s and longer, transitions and animations are switched off, so that carousels and
 countdowns stand still on the same slide.
 
