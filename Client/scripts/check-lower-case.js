@@ -4,9 +4,9 @@ const fs = require("fs");
 const path = require("path");
 
 const out = path.resolve(__dirname, "../out");
-// Files of static/ that have capital letters today. They do not open on the site either; give a
+// The file of static/ that has capital letters today. It does not open on the site either; give a
 // new file a lower-case name instead of adding it here.
-const ALLOWED = ["pads/en/Paths.docx", "pads/icons/Thumbs.db", "pads/screenshots/Thumbs.db"];
+const ALLOWED = ["pads/en/Paths.docx"];
 
 const files = fs.readdirSync(out, { recursive: true, withFileTypes: true })
   .filter(entry => entry.isFile())
