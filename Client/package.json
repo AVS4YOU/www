@@ -9,7 +9,10 @@
     "build": "npm run generate && next build --webpack && node scripts/finish-export.js && node scripts/build-sitemaps.js && npm run check-output",
     "check-output": "node scripts/check-lower-case.js",
     "serve": "node scripts/serve.js 3101",
-    "check-i18n": "node scripts/check-i18n.js"
+    "check-i18n": "node scripts/check-i18n.js",
+    "storybook": "npm run storybook-prepare && storybook dev -p 6006 --no-open",
+    "storybook-build": "npm run storybook-prepare && storybook build",
+    "storybook-prepare": "node scripts/build-css.js && node scripts/build-pictures.js"
   },
   "engines": {
     "node": "24.x"
@@ -39,8 +42,11 @@
     "universal-cookie": "4.0.4"
   },
   "devDependencies": {
+    "@storybook/nextjs-vite": "11.1.0",
     "sass": "1.109.0",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "storybook": "11.1.0",
+    "vite": "8.4.6"
   },
   "repository": {
     "type": "git",

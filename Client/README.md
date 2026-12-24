@@ -334,5 +334,31 @@ build is tested with. `deploy.sh` prints `node -v` at the start of the build log
 
 ## Storybook
 
-The folders `stories/` and `.storybook/` belong to the old project. Its packages and scripts are not in
-`package.json`, so Storybook does not run at the moment; it is not part of the site build.
+Storybook 11 shows components one by one, outside the pages. It is a tool for work on the site and not part of
+the site build.
+
+```sh
+npm run storybook         # http://localhost:6006/ , rebuilds when a component or a story is saved
+npm run storybook-build   # writes storybook-static/ : the same as static files (not in git)
+```
+
+Both first write `generated/site.css` and the pictures of `ImageGQL`, as the site build does. Restart
+`npm run storybook` after a change in a style file of `src/styles/`.
+
+The stories are in `stories/`, one `<component>.stories.js` per component; a new file appears by itself. The
+panel under a story changes the properties of the component, the globe in the toolbar the locale. A story
+gets what a page gives to its components: `t` and `pageContext` are in the second argument of `render`:
+
+```js
+export const Base = { render: (args, { t, pageContext }) => <Footer t={t} /> };
+```
+
+| File of `.storybook/` | What it does |
+|---|---|
+| `main.mjs` | The framework, `@storybook/nextjs-vite`, and what Vite needs to know about this site. Not `@storybook/nextjs`: that one brings an old `domutils` with known vulnerabilities |
+| `preview.js` | What every page has: the stylesheet of the site, `withI18next`, the page context. All of it is the code of the site |
+| `texts.js` | Loads the texts of the chosen locale |
+| `site-react.mjs` | Keeps React 18 of the site. Without it the stories would run on the React 19 that is inside Next |
+| `commonjs-sources.mjs` | Lets Vite read the CommonJS files of `src/` and `lib/` (`locale-list.js` and others) |
+
+Storybook builds with Vite, not with `next.config.js`: a new webpack rule there has no effect on the stories.

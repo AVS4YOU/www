@@ -1,26 +1,32 @@
-import React from 'react';
-import { storiesOf } from '@storybook/react';
-import Button from '../src/components/button';
-import { withKnobs, number, color, select, text, boolean } from '@storybook/addon-knobs/react';
-import Section from '../.storybook/decorators/section';
+import React from "react";
+import { fn } from "storybook/test";
+import Button from "../src/components/button";
 
-const colors = ['blue', 'orange'];
+export default {
+  title: "Components/Button",
+  component: Button,
+  args: {
+    children: "Button text",
+    backgroundColor: "blue",
+    color: "#ffffff",
+    background: true,
+    padding: "20px 25px",
+    href: "https://avs4you.com",
+  },
+  argTypes: {
+    backgroundColor: { control: "select", options: ["blue", "orange", "white", "none"] },
+    color: { control: "color" },
+  },
+};
 
-storiesOf('Components|Button', module)
-    .addDecorator(withKnobs)
-    .add('base', () => {
-        return(
-            <Section>
-                <Button 
-                    backgroundColor={select("backgroundColor",colors, "blue")}
-                    color={text("color", "#ffffff")}
-                    background={boolean("background", true)}
-                    padding={text("padding", "20px 25px")}
-                    href={text("href", "https://avs4you.com")}
-                >
-                    Button text
-                </Button>
-            </Section>
-        ); 
-    });
- 
+export const Base = { name: "base" };
+
+export const Emoji = {
+  name: "emoji",
+  args: {
+    children: <span role="img" aria-label="so cool">😀 😎 👍 💯</span>,
+    href: undefined,
+    onClick: fn(),
+  },
+  argTypes: { children: { control: false } },
+};
