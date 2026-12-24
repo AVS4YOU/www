@@ -2,12 +2,13 @@ import React from 'react';
 import styled from 'styled-components';
 import Text from '../text';
 import CheckMarkIcon from '../../images/common/icons/check-mark-icon.svg';
+import tokens from "../../styles/tokens";
 
 const StyledPopupWrapper = styled.div`
     padding: 50px 0;
 
     h4{
-        font-size: 24px;
+        font-size: ${tokens.fontSize24};
         text-align: center;
         padding:15px 0;
     }
@@ -22,13 +23,13 @@ const StyledPopupWrapper = styled.div`
         margin: auto;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
         padding:0;
         margin: auto;
         max-width: 290px;
 
         h4{
-            font-size: 20px;
+            font-size: ${tokens.fontSize20};
             text-align: center;
             padding:15px 0;
         }

@@ -29,8 +29,8 @@ class padFiles extends React.PureComponent {
             <Layout getDevice={this.getDevice}
                     pageContext={this.props.pageContext}
                     t={this.props.t}
-                    title={this.props.t("AVS4YOU®  Programs Pad Files")}
-                    metaDescription={this.props.t("AVS4YOU: information from Affiliate program")}
+                    title={this.props.t("padfilesMetaTitle")}
+                    metaDescription={this.props.t("padfilesMetaDescription")}
                     metaKeywords={this.props.t("")}
             >
                 <div className="header">

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import tokens from "../../../styles/tokens";
 
 export const FeaturesSectionStyled = styled.section`
   padding: 112px 40px;
@@ -7,11 +8,11 @@ export const FeaturesSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 88px 40px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 16px;
   }
 `
@@ -24,11 +25,11 @@ export const FeaturesSectionContainer = styled.div`
   flex-direction: column;
   gap: 88px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 48px;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 32px;
   }
 `
@@ -38,18 +39,18 @@ export const FeaturesSectionTitle = styled.h2`
 
   color: var(--text-black, #1E272E);
   text-align: center;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
-  @media screen and (max-width: 500px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bp500}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
 export const FeaturesSectionTitleElement = styled.span`
-  color: #FE9235;
+  color: ${tokens.brandOrange};
 `
 
 export const FeaturesSectionList = styled.ul`
@@ -60,11 +61,11 @@ export const FeaturesSectionList = styled.ul`
   flex-direction: column;
   gap: 224px;
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     gap: 112px;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 64px;
   }
 `
@@ -89,15 +90,15 @@ export const FeaturesSectionItem = styled.li`
     }
   }
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     flex-direction: column;
   }
 `
 
 export const FeaturesSectionItemImg = styled.img`
-  border-radius: 3px;
+  border-radius: ${tokens.radiusSm};
 
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     height: auto;
     max-width: 560px;
     width: 100%;
@@ -105,9 +106,9 @@ export const FeaturesSectionItemImg = styled.img`
 `
 
 export const FeaturesSectionItemCard = styled.div`
-  border-radius: 16px;
+  border-radius: ${tokens.radius15};
   background: rgba(255, 255, 255, 0.56);
-  box-shadow: 0px 0px 8px 0px #FFF inset, 0px 8px 24px 0px rgba(0, 0, 0, 0.08);
+  box-shadow: ${tokens.shadowGlass};
   backdrop-filter: blur(4px);
 
   padding: 48px;
@@ -117,13 +118,13 @@ export const FeaturesSectionItemCard = styled.div`
 
   color: var(--text-black, #1E272E);
   
-  @media screen and (max-width: 1100px) {
+  @media screen and (max-width: ${tokens.bp1100}) {
     margin-bottom: -32px;
     max-width: 496px;
     width: 100%;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     margin-bottom: -16px;
     
     padding: 32px;
@@ -132,24 +133,24 @@ export const FeaturesSectionItemCard = styled.div`
 
 export const FeaturesSectionItemTitle = styled.h3`
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 500px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bp500}) {
+    font-size: ${tokens.fontSize16};
   }
 `
 
 export const FeaturesSectionItemDesc = styled.p`
   margin: 0;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
 
-  @media screen and (max-width: 500px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bp500}) {
+    font-size: ${tokens.fontSize14};
   }
 `

@@ -46,11 +46,12 @@ import ChromakeyPic from "../../images/avs-video-editor-final/cinema-slider/fram
 import AnimCaptionsPic from "../../images/avs-video-editor-final/cinema-slider/frame/Text&Graphics.svg";
 import TiltShiftPic from "../../images/editor-screen-recorder/svg/tilt_shift_pic.svg";
 import SlowMotionPic from "../../images/editor-screen-recorder/svg/slow_motion_pic.svg";
+import tokens from "../../styles/tokens";
 
 
 
 const SliderStyle = styled.div`
-max-width: 1180px;
+max-width: ${tokens.containerContent};
 max-height: 100%;
 margin: 0 auto;
 
@@ -58,7 +59,7 @@ margin: 0 auto;
   margin-left: auto;
   margin-right: auto;
   width: 696px;
-  background-color: #fff; 
+  background-color: ${tokens.surfaceWhite}; 
   height: 385px; 
 }
 
@@ -114,9 +115,9 @@ margin: 0 auto;
 
 .description-text-screen{
   max-width: 454px;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   line-height: 28px;
-  color: #32393E;
+  color: ${tokens.textSlate};
   padding-bottom: 21px;
 }
 
@@ -124,9 +125,9 @@ margin: 0 auto;
   max-width: 454px;
   font-size: 25px;
   line-height: 38px;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   padding-bottom: 20px;
-  color: #32393E;
+  color: ${tokens.textSlate};
 }
 
 #scrollLinksWrapperRR{
@@ -162,11 +163,11 @@ margin: 0 auto;
     background-size: 36px;
     border: 1px solid rgba(50, 57, 62, 0.15);
     box-sizing: border-box;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background-position: 50% 15px;
     p{
-      font-size: 11px;
-      color: #32393E;
+      font-size: ${tokens.fontSize11};
+      color: ${tokens.textSlate};
       height: 38px;
       max-width: 95px;
       vertical-align: middle;
@@ -312,7 +313,7 @@ export class ScreenRecorderSlider extends Component {
  
 return (
   <div className="main-screen-slider">
-  <Text align="center" className="screen-recorder-header-slider" as="h5" color="#32393e" fontWeight={700} fontSize={32} >{this.props.headerDescription}</Text>
+  <Text align="center" className="screen-recorder-header-slider" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={32} >{this.props.headerDescription}</Text>
   <SliderStyle>
 
 

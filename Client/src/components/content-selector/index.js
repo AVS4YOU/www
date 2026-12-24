@@ -5,6 +5,7 @@ import CategorySelectorComponent from '../category-selector-component';
 
 import LeftArrow from '../../images/common/icons/arrow-left.svg';
 import RightArrow from '../../images/common/icons/arrow-right.svg';
+import tokens from "../../styles/tokens";
 
 const StyledContentSelector = styled.div`
     position:relative;
@@ -34,14 +35,14 @@ const StyledContentSelector = styled.div`
         top: 200px;
         margin: auto;
         left:0;
-        background-color:#EEEEEE;
+        background-color:${tokens.surfaceGreyS};
         cursor:pointer;
         background-repeat:no-repeat;
     }
 
     .previous-button{
-        border-top-right-radius: 50px;
-        border-bottom-right-radius: 50px;
+        border-top-right-radius: ${tokens.radius50};
+        border-bottom-right-radius: ${tokens.radius50};
         background-image: url(${LeftArrow});   
         background-position: 35% 50%;  
     }
@@ -49,8 +50,8 @@ const StyledContentSelector = styled.div`
     .next-button{
         right:0;
         left:auto;
-        border-top-left-radius: 50px;
-        border-bottom-left-radius: 50px;
+        border-top-left-radius: ${tokens.radius50};
+        border-bottom-left-radius: ${tokens.radius50};
         background-image: url(${RightArrow}); 
         background-position: 65% 50%;
     }

@@ -2,7 +2,8 @@ import React from "react";
 
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
-import {FeaturesSection, ReviewsSection, HeroSection} from "../screens/avs-video-editor-imovie";
+import ReviewsSection from "../components/reviewsSection";
+import {FeaturesSection, HeroSection} from "../screens/avs-video-editor-imovie";
 
 const AvsVideoEditorImovie = ({pageContext, t}) => {
     return (
@@ -10,8 +11,8 @@ const AvsVideoEditorImovie = ({pageContext, t}) => {
             className="avs-video-editor"
             pageContext={pageContext}
             t={t}
-            title="AVS Video Editor"
-            metaDescription=""
+            title={t("imovieAlternativeMetaTitle")}
+            metaDescription={t("imovieAlternativeMetaDescription")}
             metaKeywords=""
             isTinyFooter
             showBanner={false}
@@ -19,7 +20,7 @@ const AvsVideoEditorImovie = ({pageContext, t}) => {
         >
             <HeroSection t={t}/>
             <FeaturesSection t={t}/>
-            <ReviewsSection t={t}/>
+            <ReviewsSection t={t} look="light" heading="Our customers say"/>
         </Layout>
     )
 }

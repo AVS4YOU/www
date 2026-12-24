@@ -1,6 +1,7 @@
 import React from 'react';
 import styled, {css} from 'styled-components';
 import PropTypes from "prop-types";
+import tokens from "../../styles/tokens";
 
 const mobileStyles = css`
     visibility: visible;
@@ -23,9 +24,9 @@ const mobileStyles = css`
 `;
 
 const StyledMenuDropdown = styled.div`
-    background-color: #fff;
+    background-color: ${tokens.surfaceWhite};
     box-sizing: border-box;
-    box-shadow: 0px 3px 12px #00000029;
+    box-shadow: ${tokens.shadowDropdown};
     width: max-content;
     opacity: ${props => props.visibly ? 1 : 0 };
     visibility: ${props => props.visibly ? "visible" : "hidden" };
@@ -41,7 +42,7 @@ const StyledMenuDropdown = styled.div`
         min-width:100%;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         ${mobileStyles}
         right: ${props => props.submenuOpen ? "0" : "-105%"};
         

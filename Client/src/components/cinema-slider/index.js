@@ -25,12 +25,13 @@ import Transformation from "../../images/avs-video-editor-final/cinema-slider/ci
 import Transitions from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/transitions.png";
 import VideoOderlay from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-overlay.png";
 import VideoStabilization from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-stab.png";
+import tokens from "../../styles/tokens";
 
 
 const remy = px => `${px / 16}rem`
 const Card = styled.article`
 outline: none;
-background-color: #fff;
+background-color: ${tokens.surfaceWhite};
   width: 340px;
   height: 210px;
   overflow: hidden;
@@ -41,10 +42,10 @@ background-color: #fff;
   perspective: 1000px;
   margin:10px;
   padding: 10px;
-  border: 1px solid #f5f5f5;
-  border-radius: 5px;
+  border: 1px solid ${tokens.surfaceGreyXs};
+  border-radius: ${tokens.radiusMd};
   box-shadow: 5px 5px 30px rgba(0,0,0,0.25);
-  font-family: 'Open Sans',sans-serif,Arial;
+  font-family: ${tokens.fontSans};
 `;
 const CardSide = css`
   position: absolute;
@@ -77,8 +78,8 @@ const CardTitle = styled.div`
     padding-left:15px;
     width: 90%;
     word-wrap: break-word;
-    font-size: 20px;
-    font-weight: 700;
+    font-size: ${tokens.fontSize20};
+    font-weight: ${tokens.fontWeightBold};
     font-family: ''Open Sans',sans-serif,Arial';
 `
 const CardDescription = styled.div`
@@ -87,13 +88,13 @@ const CardDescription = styled.div`
  padding-bottom:10px;
  width: 90%;
  word-wrap: break-word;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-family: ''Open Sans',sans-serif,Arial';
 `
 const CinemaSliderStyle = styled.div`
 .CCinemaSlider{
   position: center center;
-  background: #fff;
+  background: ${tokens.surfaceWhite};
   overflow: none; 
   padding-top: 45px;
   font-family: ''Open Sans',sans-serif,Arial';
@@ -102,7 +103,7 @@ const CinemaSliderStyle = styled.div`
   margin-left: auto;
   margin-right: auto;
   width: 1000px;
-background-color: #fff; 
+background-color: ${tokens.surfaceWhite}; 
   height: 410px; 
   .effectsSliderItem{
     outline: none;
@@ -148,7 +149,7 @@ background-color: #fff;
   .affilSlider{
     outline:none;
       position: center center;
-      background: #fff;
+      background: ${tokens.surfaceWhite};
       overflow: none; 
       padding-top: 25px;
       margin-left: auto;
@@ -166,20 +167,20 @@ background-color: #fff;
           .scrollToSlideText{
             outline:none;
             width: 108px;
-            font-size:12px;
-            font-family: 'Open Sans',sans-serif,Arial;
+            font-size:${tokens.fontSize12};
+            font-family: ${tokens.fontSans};
         }
       }  
   }
 
 
   .slick-slider .slick-dots li.slick-active button:before {
-      color: #FC4B15;
+      color: ${tokens.orangeRed};
       } 
   @media (max-width: 1080px) {
         .affilSlider{
           position: center center;
-          background: #fff;
+          background: ${tokens.surfaceWhite};
           overflow: none; 
           padding-top: 10px;
           margin-left: auto;
@@ -211,7 +212,7 @@ const ButtonSliderStyle = styled.div`
       display: inline-block;
       width: 30px;
       height: 30px;
-      border-radius: 50%;
+      border-radius: ${tokens.radiusRound};
       border: none;
       box-shadow: 0 0 2px rgba(0,0,0,.15);
     }
@@ -220,9 +221,9 @@ const ButtonSliderStyle = styled.div`
     }
 .btnPrevArrow{
   outline: none;
-  font-size: 15px;
+  font-size: ${tokens.fontSize15};
   background-image:url(${ArrowStl});
-  background-color: #fff;
+  background-color: ${tokens.surfaceWhite};
   background-repeat: no-repeat;
   vertical-align: middle;
   text-align: center;
@@ -231,10 +232,10 @@ const ButtonSliderStyle = styled.div`
 }
   .btnNextArrow{
   outline: none;
-  font-size: 15px;
+  font-size: ${tokens.fontSize15};
   background-image:url(${ArrowStl});
   transform: rotate(180deg);
-  background-color: #fff;
+  background-color: ${tokens.surfaceWhite};
   background-repeat: no-repeat;
   vertical-align: middle;
   text-align: center;
@@ -392,7 +393,7 @@ export class CinemaSlider extends Component {
         affilateImageSlider.map((num, index) => (
           <div className="affilSliderItem">
             <div aria-hidden="true" onClick={() => this.state.nav1.slickGoTo(num.id)} style={{backgroundImage: `url(${num.imgBck})`/*, paddingTop: `${num.id === 4 || num.id === 6 || num.id === 8 ? '72px' :''}`*/}} className="scrollToButton">
-                <Text className="scrollToSlideText" color="#666666" align="center" fontWeight={300} fontSize={14}>{num.nameAffilate}</Text>
+                <Text className="scrollToSlideText" color={tokens.textMuted} align="center" fontWeight={300} fontSize={14}>{num.nameAffilate}</Text>
             </div>
           </div>    
         ));  
@@ -426,8 +427,8 @@ export class CinemaSlider extends Component {
 return (
   <CinemaSliderStyle>
     <div style={{paddingTop:"40px"}}>
-        <Text align="center" className="headerDescription" as="h5" color="#32393e" fontWeight={700} fontSize={28} >{this.props.headerDescription}</Text>
-        <Text align="center" className="headerDescriptionSlider" as="h5" color="#32393e" fontSize={16} paddingLeft="25%" paddingRight="25%" >{this.props.headerDescriptionSlider}</Text>      
+        <Text align="center" className="headerDescription" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={28} >{this.props.headerDescription}</Text>
+        <Text align="center" className="headerDescriptionSlider" as="h5" color={tokens.textSlate} fontSize={16} paddingLeft="25%" paddingRight="25%" >{this.props.headerDescriptionSlider}</Text>      
     </div>
         <div className="CCinemaSlider">
           <Slider

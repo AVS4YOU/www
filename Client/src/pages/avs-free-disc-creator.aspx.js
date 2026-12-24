@@ -1,24 +1,15 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Link from '../components/link';
-import {Link as ScrollLink} from "react-scroll";
 import Text from '../components/text';
 import Layout from "../components/layout";
 import PageContentWrapper from "../components/page-content-wrapper";
 import ContentRowItem from '../components/content-row-item';
 import ReviewScreen from '../components/review-screen';
+import { freeProgramReviews } from '../components/review-screen/reviews';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
-import HeaderDownloadButtons from '../components/header-download-buttons';
-import DownloadScrollButton from '../components/download-scroll-button';
-import ImageGQL from '../components/image-gql';
-import ScrollUpButton from '../components/scroll-up-button';
-import Button from '../components/button';
-import Star from '../images/main-page/icons/star.svg';
-
-import AvatarChenWang from '../images/common/review-carousel/chen_wang.png';
-import AvatarAndyStephens from '../images/common/review-carousel/quote_2.png';
-import AvatarWilliamHolmes from '../images/common/review-carousel/quote_1.png';
+import { ProductHeader, ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 
 class avsFreeDiscCreator extends React.PureComponent {
 
@@ -47,54 +38,18 @@ class avsFreeDiscCreator extends React.PureComponent {
                 metaKeywords={this.props.t("copy dvd, Free Disc Creator, blu-ray")}
             >
                 <ProductPagesWrapper imageName="aquamarine_background_main.jpg">
-                    <div className="headerBackground">
-                        <ImageGQL className="headerBackgroundImage" imageName="aquamarine_background_main.png"
-                                  style={{position: "absolute"}}/>
-                        <PageContentWrapper>
-                            <div id="headerContentWrapper" className="headerContentWrapper">
-                                <Text as="span" className="flagBackground header">{this.props.t("Free")}
-                                    <div></div>
-                                </Text>
-                                <Text color="#ffffff" align="center" className="headerText" lineHeight="65px"
-                                      fontSize={68} fontWeight={600}
-                                      as="h1">{this.props.t("Free AVS Disc Creator")}</Text>
-                                <Text color="#ffffff" align="center" className="headerDescription" as="h5"
-                                      fontSize={24}>{this.props.t("Burn audio, video, images easily with Free AVS Disc Creator")}</Text>
-                                <HeaderDownloadButtons
-                                    t={this.props.t}
-                                    mainHref="https://downloads.avs4you.com/distributives/AVSDiscCreator.exe"
-                                    secondaryText="Windows 11/10/8/7/Vista/XP"
-                                    backgroundColor="orange"
-                                    mainPadding="12px 37px"
-                                    margin="auto"
-                                    id="download-now1_avs-free-disc-creator"
-                                />
-                            </div>
-                        </PageContentWrapper>
-                        <ImageGQL className="headerImage" imageName="disc_creator_header.png"
-                                  style={{maxWidth: "1564px"}} alt="header-image"/>
-                        <ImageGQL className="headerImage mobile" imageName="disc_creator_header.png"
-                                  style={{maxWidth: "1564px"}} alt="header-image-mobile"/>
-                    </div>
-                    <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain"/>
-                    <div className="scrollLinksWrapper">
-                        <ScrollLink id="scroll-to-overview_avs-free-disc-creator" to="overview" spy={true} smooth={true} offset={-70} duration={500}
-                                    className="scrollToButton overview">
-                            <Text color="#666666" align="center">{this.props.t("Overview")}</Text>
-                        </ScrollLink>
-                        <ScrollLink id="scroll-to-reviews_avs-free-disc-creator" to="reviews" spy={true} smooth={true} offset={0} duration={600}
-                                    className="scrollToButton reviews">
-                            <Text color="#666666" align="center">{this.props.t("Reviews")}</Text>
-                        </ScrollLink>
-                        <ScrollLink id="scroll-to-screenshots-carousel_avs-free-disc-creator" to="screenshotsCarousel" spy={true} smooth={true} offset={0} duration={700}
-                                    className="scrollToButton screentour">
-                            <Text color="#666666" align="center">{this.props.t("Screentour")}</Text>
-                        </ScrollLink>
-                        <ScrollLink id="scroll-to-download-button_avs-free-disc-creator" to="downloadButton" spy={true} smooth={true} offset={0} duration={700}
-                                    className="scrollToButton download">
-                            <Text color="#666666" align="center">{this.props.t("Download")}</Text>
-                        </ScrollLink>
-                    </div>
+                    <ProductHeader
+                        t={this.props.t}
+                        flag={<Text as="span" className="flagBackground header">{this.props.t("Free")}<div></div></Text>}
+                        title={this.props.t("Free AVS Disc Creator")}
+                        description={this.props.t("Burn audio, video, images easily with Free AVS Disc Creator")}
+                        backgroundImage="aquamarine_background_main.png"
+                        image="disc_creator_header.png"
+                        downloadHref="https://downloads.avs4you.com/distributives/AVSDiscCreator.exe"
+                        downloadId="download-now1_avs-free-disc-creator"
+                        windows="Windows 11/10/8/7/Vista/XP"
+                    />
+                    <ScrollLinks t={this.props.t} page="avs-free-disc-creator"/>
 
                     <PageContentWrapper>
                         <ContentRowItem
@@ -151,37 +106,8 @@ class avsFreeDiscCreator extends React.PureComponent {
 
                     </PageContentWrapper>
                     <div id="reviews" className="backgroundWrapper">
-                        <ReviewScreen
-                            reviewsData={
-                                [
-                                    {
-                                        name: "Chen Wang",
-                                        avatar: AvatarChenWang,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("For the price, this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent, easy to use with quality results")
-                                    },
-                                    {
-                                        name: "Andy Stephens",
-                                        avatar: AvatarAndyStephens,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("The product is super easy to download and use Anyone can do this in just minutes The company is always supportive I highly recommend")
-                                    },
-                                    {
-                                        name: "William Holmes",
-                                        avatar: AvatarWilliamHolmes,
-                                        revHeader: this.props.t("Our customers say"),
-                                        revText: this.props.t("I have been using AVS for several years and can say for sure that it is very convenient user friendly and functional")
-                                    }
-                                ]
-                            }
-                        />
-                        <Button className="trustButton" style={{margin: "auto", display: "table"}}
-                                href="https://www.trustpilot.com/review/www.avs4you.com"
-                                id="review_avs-free-disc-creator"
-                                color="#fff">
-                            {this.props.t("Review us on")} <img src={Star} alt="star"
-                                                                style={{filter: "brightness(5)"}}/> Trustpilot
-                        </Button>
+                        <ReviewScreen reviews={freeProgramReviews} />
+                        <TrustpilotButton t={this.props.t} id="review_avs-free-disc-creator"/>
                     </div>
                     <Text id="screenshotsCarousel" className="carouselHeader"
                           as="h2">{this.props.t("Free AVS Disc Creator")}</Text>
@@ -192,152 +118,41 @@ class avsFreeDiscCreator extends React.PureComponent {
 
                     />
                     <PageContentWrapper>
-                        <div className="downloadInfoWrapper">
-                            <div className="downloadInfoRow">
-                                <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
-                                      align="right">{this.props.t("File Size")}</Text>
-                                <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
-                                      align="left">114.06 MB</Text>
-                            </div>
-
-                            <div className="downloadInfoRow">
-                                <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
-                                      align="right">{this.props.t("Current Version")}</Text>
-                                <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
-                                      align="left">6.3.4.568</Text>
-                            </div>
-
-                            <div className="downloadInfoRow">
-                                <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
-                                      align="right">{this.props.t("Platforms")}</Text>
-                                <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
-                                      align="left">Windows 11, 10, 8.1, 8, 7, Vista,
-                                    XP {this.props.t("(no Mac OS/ Linux support)")}</Text>
-                            </div>
-                        </div>
-                        <DownloadScrollButton 
-                            id="download-now2_avs-free-disc-creator" 
-                            className="buttonWrapper"
+                        <DownloadInfo
+                            t={this.props.t}
+                            size="114.06 MB"
+                            version="6.3.4.568"
+                            platforms="Windows 11, 10, 8.1, 8, 7, Vista, XP"
+                        />
+                        <ProductDownloadButton
+                            t={this.props.t}
+                            id="download-now2_avs-free-disc-creator"
                             href="https://downloads.avs4you.com/distributives/AVSDiscCreator.exe"
-                            to="headerContentWrapper" 
-                            textDownload={this.props.t("download now")}
-                            textGetCoupon={this.props.t("get 5 coupon code")}
-                            textClicking={this.props.t("By clicking the Download button you agree to")}
-                            textLink={this.props.t("our End User License Agreement")}
-                            idLink="license-agreement_avs-free-disc-creator" 
-                            toLink="/license-agreement.aspx"
+                            licenseId="license-agreement_avs-free-disc-creator"
                         />
                     </PageContentWrapper>
-                    <div className="technicalSpecificationWrapper">
-                        <PageContentWrapper>
-                            <Text className="headerSpecification" color="#000000" fontSize={32} align="center"
-                                  fontWeight={600}>{this.props.t("Technical specification")}</Text>
-                            <div className="specificationGrid">
-                                <div>
-                                    <Text className="requirementsHeader" fontSize={18} color="#000000"
-                                          fontWeight={600}>{this.props.t("MINIMUM SYSTEM REQUIREMENTS")}</Text>
-
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("Processor")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("AMD Intel Core 2 Duo compatible at 3 GHz or higher")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("RAM")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("2 GB or higher")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("Sound")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("Windows compatible sound card")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("Display")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("32-bit color depth")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("CD recorder")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("32-bit color depth")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("DVD recorder")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("for importing from DVD and creating Video DVD")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700}
-                                              align="right">{this.props.t("Video capture device")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("required for capturing")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700}
-                                              align="right">{this.props.t("Windows Media Player")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("11 or higher for WMV video playback")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("DirectX")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("Microsoft DirectX 90c or later")}</Text>
-                                    </div>
-                                </div>
-                                <div>
-                                    <Text className="requirementsHeader" fontSize={18} color="#000000"
-                                          fontWeight={600}>{this.props.t("RECOMMENDED SYSTEM REQUIREMENTS")}</Text>
-
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("Operating system")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("Windows 11/Windows 10/Windows 8.x/Windows 7")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("Processor")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("AMD Intel Core 2 Quad compatible at 24 GHz or higher")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("RAM")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("2 GB or higher")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("Video")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("Windows 10/Windows 8x/Windows 7 compatible video card")}</Text>
-                                    </div>
-                                    <div className="systemWrapper">
-                                        <Text className="pcComponents" as="span" color="#000000" fontSize={16}
-                                              fontWeight={700} align="right">{this.props.t("Sound")}</Text>
-                                        <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                              align="left">{this.props.t("Windows 10/Windows 8x/Windows 7 compatible sound card")}</Text>
-                                    </div>
-                                </div>
-                            </div>
-                            <Text className="systemInfo" color="#000000" fontSize={16}
-                                  fontWeight={500}>*{this.props.t("Administrative permissions for program installation and Internet connection for activation")}</Text>
-                            <div className="attentionBlock">
-                                <Text fontSize={16}
-                                      fontWeight={500}>{this.props.t("Please note that AVS4YOU programs do not allow you to copy protected material You may use this software in copying material in which you own the copyright or have obtained permission to copy from the copyright owner")}.</Text>
-                            </div>
-                        </PageContentWrapper>
-                    </div>
+                    <TechnicalSpecification
+                        t={this.props.t}
+                        minimum={[
+                            [this.props.t("Processor"), this.props.t("AMD Intel Core 2 Duo compatible at 3 GHz or higher")],
+                            [this.props.t("RAM"), this.props.t("2 GB or higher")],
+                            [this.props.t("Sound"), this.props.t("Windows compatible sound card")],
+                            [this.props.t("Display"), this.props.t("32-bit color depth")],
+                            [this.props.t("CD recorder"), this.props.t("32-bit color depth")],
+                            [this.props.t("DVD recorder"), this.props.t("for importing from DVD and creating Video DVD")],
+                            [this.props.t("Video capture device"), this.props.t("required for capturing")],
+                            [this.props.t("Windows Media Player"), this.props.t("11 or higher for WMV video playback")],
+                            [this.props.t("DirectX"), this.props.t("Microsoft DirectX 90c or later")],
+                        ]}
+                        recommended={[
+                            [this.props.t("Operating system"), this.props.t("Windows 11/Windows 10/Windows 8.x/Windows 7")],
+                            [this.props.t("Processor"), this.props.t("AMD Intel Core 2 Quad compatible at 24 GHz or higher")],
+                            [this.props.t("RAM"), this.props.t("2 GB or higher")],
+                            [this.props.t("Video"), this.props.t("Windows 10/Windows 8x/Windows 7 compatible video card")],
+                            [this.props.t("Sound"), this.props.t("Windows 10/Windows 8x/Windows 7 compatible sound card")],
+                        ]}
+                        warningEnd="."
+                    />
                 </ProductPagesWrapper>
             </Layout>
         );

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Text from '../text';
 import { Link } from "react-scroll";
 import Button from '../button';
@@ -10,7 +10,99 @@ import bgOrange from '../../images/main-page/back_picture_orange.svg';
 import UAParser from 'ua-parser-js';
 import Cookies from 'universal-cookie';
 import Marker from '../../images/avs-video-editor-final/file-02 2.svg';
+import tokens from "../../styles/tokens";
 const formSended = new Cookies().get("formSended");
+
+// The text column of the row and its list, also used by the page avs-video-screen-recorder.
+export const headerRowTextStyles = css`
+  .flexWrapper{
+      display: table-cell;
+      vertical-align: middle;
+      margin: auto;
+      padding-top: 25px;
+      padding-bottom: 25px;
+      width:60%;
+      font-family:${tokens.fontSans};
+      .tableWrapper{
+          display: table;
+          margin: auto;
+          width: 95%;
+          margin-left:18%;
+          padding-top:15px;
+          .tableWrapperHeader{
+              display: inline-table;
+              width: 90%;
+              height: 45%;
+              padding: 20px;
+              z-index: 1;
+              background-color: ${tokens.surfaceWhite};
+              .headerText{
+                  width: 85%;
+              }
+          }
+          .tableWrapperHeader35{
+              display: inline-table;
+              width: 100%;
+              height: 45%;
+              padding: 20px;
+              z-index: 1;
+              background-color: ${tokens.surfaceWhite};
+          }
+      }
+  }
+
+  .ListItem{
+      padding-left: 30px;
+      padding-bottom: 10px;
+      position:relative;
+      color:${tokens.textBody};
+      font-weight: ${tokens.fontWeightMedium};
+      list-style-type: none;
+      font-family:${tokens.fontSans};
+      font-size:${tokens.fontSize14};
+      &>span{
+          display:block;
+          font-weight:bold;
+          font-size:19px;
+      }
+
+      &:before{
+          content: '';
+          width: 20px;
+          height: 20px;
+          background-image: url(${Marker});
+          background-repeat: no-repeat;
+          position: absolute;
+          left:0;
+          top: 0;
+      }
+
+      &.LinkItem{
+          text-decoration:none;
+          color: ${tokens.brandBlueLink};
+          font-weight: ${tokens.fontWeightMedium};   
+          font-size: ${tokens.fontSize18};
+
+          &:before{
+              content: none;
+          }
+
+          &:hover{
+              text-decoration:underline;
+          }
+
+      }
+
+      &.footnote{
+          font-size:${tokens.fontSize14};
+          font-weight:${tokens.fontWeightMedium};
+
+          &:before{
+              content: none;
+          }
+      }
+  }
+`;
 
 const RowContent = styled.div`
     display:table;
@@ -90,93 +182,7 @@ const RowContent = styled.div`
         max-width: 450px;  
     }
 
-    .flexWrapper{
-        display: table-cell;
-        vertical-align: middle;
-        margin: auto;
-        padding-top: 25px;
-        padding-bottom: 25px;
-        width:60%;
-        font-family:'Open Sans',sans-serif,Arial;
-        .tableWrapper{
-            display: table;
-            margin: auto;
-            width: 95%;
-            margin-left:18%;
-            padding-top:15px;
-            .tableWrapperHeader{
-                display: inline-table;
-                width: 90%;
-                height: 45%;
-                padding: 20px;
-                z-index: 1;
-                background-color: #fff;
-                .headerText{
-                    width: 85%;
-                }
-            }
-            .tableWrapperHeader35{
-                display: inline-table;
-                width: 100%;
-                height: 45%;
-                padding: 20px;
-                z-index: 1;
-                background-color: #fff;
-            }
-        }
-    }
-
-    .ListItem{
-        padding-left: 30px;
-        padding-bottom: 10px;
-        position:relative;
-        color:#555555;
-        font-weight: 500;
-        list-style-type: none;
-        font-family:'Open Sans',sans-serif,Arial;
-        font-size:14px;
-        &>span{
-            display:block;
-            font-weight:bold;
-            font-size:19px;
-        }
-
-        &:before{
-            content: '';
-            width: 20px;
-            height: 20px;
-            background-image: url(${Marker});
-            background-repeat: no-repeat;
-            position: absolute;
-            left:0;
-            top: 0;
-        }
-
-        &.LinkItem{
-            text-decoration:none;
-            color: #1E72D2;
-            font-weight: 500;   
-            font-size: 18px;
-
-            &:before{
-                content: none;
-            }
-
-            &:hover{
-                text-decoration:underline;
-            }
-
-        }
-
-        &.footnote{
-            font-size:14px;
-            font-weight:500;
-
-            &:before{
-                content: none;
-            }
-        }
-    }
+    ${headerRowTextStyles}
     .HeaderListItemTable{
         display:inline-flex;
         padding-top: 10px; 
@@ -184,27 +190,27 @@ const RowContent = styled.div`
         padding-left: 40px;
         display: table-column;
         align-items: center;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
     }
     .HeaderListItem35{
         display: table-column;
         align-items: center;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
     }
         
     }
     .headerText{
         padding-left:15px;
-        font-family:'Open Sans',sans-serif,Arial;
+        font-family:${tokens.fontSans};
     }
     .headerDescription{
         padding-left:15px;
-        font-family:'Open Sans',sans-serif,Arial;
+        font-family:${tokens.fontSans};
         padding-bottom: 3px;
     }
     .headerButtonsWrapper{
         padding-top: 30px;
-        font-family:'Open Sans',sans-serif,Arial;
+        font-family:${tokens.fontSans};
     }
     .buttonsWrapper{
         display: table;
@@ -213,16 +219,16 @@ const RowContent = styled.div`
         padding-bottom: 5px;
         padding-top: 20px;
         .secondaryButton{
-            color:#333333;
+            color:${tokens.textInk};
             display: block;
             margin-left: 50px;
             &.mobileSended{
-                background-color: #fff;
-                color: #333;
-                border-radius: 5px;
+                background-color: ${tokens.surfaceWhite};
+                color: ${tokens.textInk};
+                border-radius: ${tokens.radiusMd};
                 border: 1px solid #333;
                 p{
-                    color: #333;
+                    color: ${tokens.textInk};
                 }
             }
 
@@ -233,22 +239,22 @@ const RowContent = styled.div`
 
         .mainButton{
             display: table-cell;
-            background-color: #FC4B15;
+            background-color: ${tokens.orangeRed};
         }
         .secondaryButton{
             display: block;
             margin-left:-25px;
-            background-color: #FFFFFF;
-            color: #333;
+            background-color: ${tokens.surfaceWhite};
+            color: ${tokens.textInk};
             border: 1px solid #333;
             p{
-                color: #333;
-                font-weight: 700;
+                color: ${tokens.textInk};
+                font-weight: ${tokens.fontWeightBold};
             }
         }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         grid-gap: 65px;
         padding-top: 25px;
         .headerButtonsWrapper{
@@ -302,7 +308,7 @@ const RowContent = styled.div`
         } 
     }
 
-    @media (max-width: 1400px) {
+    @media (max-width: ${tokens.bpDesktop}) {
         .headerButtonsWrapper{
             padding-top: 30px;
         }
@@ -409,7 +415,7 @@ const RowContent = styled.div`
                 margin-left: 10%;
                 .rightTableWrapper{
                 .headerText{
-                    font-size:32px;
+                    font-size:${tokens.fontSize32};
                 }
             }
             }
@@ -427,7 +433,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         .headerButtonsWrapper{
             padding-top: 30px;
         }
@@ -448,20 +454,20 @@ const RowContent = styled.div`
         }
 
         .ListItem{
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
         }
 
         .HeaderListItem{
             display: table-column;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: ${tokens.fontSize15};
+            font-weight: ${tokens.fontWeightSemibold};
             padding: 0;
             padding-top:10px;
         }
         .HeaderListItem35{
             display: table-column;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: ${tokens.fontSize15};
+            font-weight: ${tokens.fontWeightSemibold};
             padding: 0;
             padding-top:10px;
             #hdlist{
@@ -490,7 +496,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: ${tokens.bp800}) {
         .headerButtonsWrapper{
             padding-top: 30px;
         }
@@ -505,7 +511,7 @@ const RowContent = styled.div`
         }
 
         .freeTextMobile{
-            font-size: 24px;
+            font-size: ${tokens.fontSize24};
         }
 
         .HeaderListItem{
@@ -513,15 +519,15 @@ const RowContent = styled.div`
 
             &.mobile{
                 display:block;
-                font-weight: 700;
+                font-weight: ${tokens.fontWeightBold};
                 text-align: center;
                 padding-bottom: 0;
-                font-size: 24px;
+                font-size: ${tokens.fontSize24};
 
                 .mobileFreeInfo{
                     font-size: inherit;
                     font-weight: inherit;
-                    color: #FB8A29;
+                    color: ${tokens.orangeDeep};
                     text-transform: uppercase;
                 }
             }
@@ -532,15 +538,15 @@ const RowContent = styled.div`
 
             &.mobile{
                 display:block;
-                font-weight: 700;
+                font-weight: ${tokens.fontWeightBold};
                 text-align: center;
                 padding-bottom: 0;
-                font-size: 24px;
+                font-size: ${tokens.fontSize24};
 
                 .mobileFreeInfo{
                     font-size: inherit;
                     font-weight: inherit;
-                    color: #FB8A29;
+                    color: ${tokens.orangeDeep};
                     text-transform: uppercase;
                 }
             }
@@ -597,7 +603,7 @@ const RowContent = styled.div`
 const HeaderMobile = (props) =>
 {
     return(
-        <Text className="HeaderListItem mobile" as="h3" color="#000000" fontSize={28}>
+        <Text className="HeaderListItem mobile" as="h3" color={tokens.textBlack} fontSize={28}>
             <Text className="mobileFreeInfo" as="span">{props.free && "Free"} </Text> {props.headerText} 
         </Text>
     )
@@ -609,7 +615,7 @@ const TextContent = (props, touchDevice) =>
         <div className="flexWrapper">
             <div className={`${props.imgLeft ? 'leftTableWrapper':'rightTableWrapper'}`}>
             <div className="tableWrapper">
-                <Text className="HeaderListItem35" as="h3" color="#000000" fontSize={28}>
+                <Text className="HeaderListItem35" as="h3" color={tokens.textBlack} fontSize={28}>
                     {props.headerText} 
                     {props.free && <Text as="span" className="flagBackground">Free</Text>}
                 </Text>
@@ -624,13 +630,13 @@ const TextContent = (props, touchDevice) =>
                                 </Link>
                             }
                             {props.smallButtonLink && !formSended 
-                                ? <Button className="secondaryButton" href={props.smallButtonLink} color="#333333" background={false}>Download now</Button>
+                                ? <Button className="secondaryButton" href={props.smallButtonLink} color={tokens.textInk} background={false}>Download now</Button>
                                 : ''}
                         </div>  
                     :
                         <div className="buttonsWrapper">
                             {props.blueButtonLink && <Button className="mainButton" fontSize={18} padding="9px 35px" href={props.blueButtonLink}>Download now</Button>}
-                            {props.smallButtonLink && <Button className="secondaryButton" href={props.smallButtonLink} color="#333333" background={false}>Download now</Button>}
+                            {props.smallButtonLink && <Button className="secondaryButton" href={props.smallButtonLink} color={tokens.textInk} background={false}>Download now</Button>}
                         </div>  
                 }
                 </div>

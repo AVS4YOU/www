@@ -2,9 +2,10 @@ import React from 'react';
 import styled from 'styled-components';
 import Text from '../text';
 import Link from '../link';
+import tokens from "../../styles/tokens";
 
 const StyledDropdownElement = styled.div`
-    background-color: #fff;
+    background-color: ${tokens.surfaceWhite};
     box-sizing: border-box;
     padding: 0 24px;
     width: auto;
@@ -13,7 +14,7 @@ const StyledDropdownElement = styled.div`
     text-decoration: none;
 
     &:hover span {
-        color: #fda050; 
+        color: ${tokens.orangeSoft}; 
         text-decoration: underline;
     }
 
@@ -21,13 +22,13 @@ const StyledDropdownElement = styled.div`
         text-decoration: none;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         width: max-content;
         margin: auto;
         margin-bottom: 15px;
 
         .selected{
-            color: #FDA050;
+            color: ${tokens.orangeSoft};
         }
     }
 `;
@@ -40,7 +41,7 @@ const DropdownElement = props => {
             ?
                 <Link to={props.path} langChange={props.langChange} id={props.id}>
                     {props.headerText !== undefined ? <Text className={props.headerTextClass} as="span" lineHeight="1.5" fontWeight={600} fontSize={16}>{props.headerText}</Text> : ""}
-                    {props.descriptionText !== undefined && !props.isMobile ? <Text fontSize={14} color="#666">{props.descriptionText}</Text> : ""}
+                    {props.descriptionText !== undefined && !props.isMobile ? <Text fontSize={14} color={tokens.textMuted}>{props.descriptionText}</Text> : ""}
                 </Link>
 
             :
@@ -49,7 +50,7 @@ const DropdownElement = props => {
 
                 <a href={props.href} id={props.id}>
                     {props.headerText !== undefined ? <Text className={props.headerTextClass} as="span" lineHeight="1.5" fontWeight={600} fontSize={16}>{props.headerText}</Text> : ""}
-                    {props.descriptionText !== undefined && !props.isMobile ? <Text fontSize={14} color="#666">{props.descriptionText}</Text> : ""}
+                    {props.descriptionText !== undefined && !props.isMobile ? <Text fontSize={14} color={tokens.textMuted}>{props.descriptionText}</Text> : ""}
                 </a>
             }
             

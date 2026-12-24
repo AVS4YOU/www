@@ -1,6 +1,7 @@
 import React from 'react';
 import styled, {css} from 'styled-components';
 import PropTypes from "prop-types";
+import tokens from "../../styles/tokens";
 
 const arrowStyle = css`
 
@@ -22,7 +23,7 @@ const arrowStyle = css`
 `;
 
 const StyledText = styled.p`
-    font-family: 'Open Sans',sans-serif,Arial;
+    font-family: ${tokens.fontSans};
     font-size: ${props => props.fontSize}px;
     color: ${props => props.color};
     font-weight: ${props => props.fontWeight};
@@ -55,12 +56,12 @@ Text.propTypes = {
 
 Text.defaultProps = {
     fontSize: 18,
-    color: "#333333",
+    color: tokens.textInk,
     fontWeight: 500,
     textTransform: "none",
     lineHeight: "normal",
     arrow: false,
-    arrowColor: "#ffffff",
+    arrowColor: tokens.textOnDark,
     arrowDeg: 135
 };
 

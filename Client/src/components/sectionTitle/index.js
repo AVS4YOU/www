@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import PropTypes from "prop-types";
+import tokens from "../../styles/tokens";
 
 const SectionTitleStyled = styled.div`
   display: flex;
@@ -10,36 +11,36 @@ const SectionTitleStyled = styled.div`
   gap: 32px;
   max-width: ${({maxWidth}) => maxWidth};
   margin: 0 auto;
-  color: #fff;
+  color: ${tokens.textOnDark};
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     gap: 24px;
   }
 `
 
 const SectionTitleComponent = styled.h2`
   margin: 0;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   text-align: center;
   
-  @media screen and (max-width: 700px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bpTabletS}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
 const SectionTitleDesc = styled.p`
   margin: 0;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   text-align: center;
 
-  @media screen and (max-width: 700px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bpTabletS}) {
+    font-size: ${tokens.fontSize14};
   }
 `
 

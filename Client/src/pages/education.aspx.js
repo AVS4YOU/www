@@ -12,6 +12,7 @@ import ContentSelector from '../components/content-selector';
 import ContentRowItem from '../components/content-row-item';
 import ScrollUpButton from '../components/scroll-up-button';
 import styled from 'styled-components';
+import tokens from "../styles/tokens";
 
 const StyledBlock = styled.div`
 
@@ -49,7 +50,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title={this.props.t("AVS4YOU special Offer for educational institutions")}
-        metaDescription="AVS4YOU: educational Software"
+        metaDescription={this.props.t("educationMetaDescription")}
         metaKeywords=""
       >
         <div id="headerContentWrapper" className="header">
@@ -133,7 +134,7 @@ render(){
                   headerText={this.props.t("Create classroom video projects and presentations")}
                   free={false}
                 >
-                  <Text className="education__ListItem" color="#555555" fontWeight={500}>{this.props.t("Easily edit webcam footage, add audio and image overlays, stickers, visual effects, change background, and more")}</Text>
+                  <Text className="education__ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Easily edit webcam footage, add audio and image overlays, stickers, visual effects, change background, and more")}</Text>
                 </ContentRowItem>
 
                 <ContentRowItem 
@@ -142,7 +143,7 @@ render(){
                     headerText={this.props.t("Make a big saving on the software")}
                     free={false}   
                 >
-                  <Text className="education__ListItem" color="#555555" fontWeight={500}>{this.props.t("Get an extra 30% discount by sending your request at")} <a id="sales1_education" href="mailto:sales@avs4you.com">sales@avs4you.com</a>.
+                  <Text className="education__ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Get an extra 30% discount by sending your request at")} <a id="sales1_education" href="mailto:sales@avs4you.com">sales@avs4you.com</a>.
                   {this.props.t("A copy of school ID for pupils and a confirmation of official enrolment for college students serve as sufficient proof")}</Text>
                 </ContentRowItem>
               </div>
@@ -154,7 +155,7 @@ render(){
                   headerText={this.props.t("Explain new topics and difficult concepts through video")}
                   free={false}
                 >
-                  <Text className="education__ListItem" color="#555555" fontWeight={500}>{this.props.t("Add callouts, captions, and arrows, use pan and zoom effects")}</Text>
+                  <Text className="education__ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Add callouts, captions, and arrows, use pan and zoom effects")}</Text>
                 </ContentRowItem>
 
                 <ContentRowItem 
@@ -163,7 +164,7 @@ render(){
                     headerText={this.props.t("Record lectures and webinars")}
                     free={false}   
                 >
-                  <Text className="education__ListItem" color="#555555" fontWeight={500}>{this.props.t("Use visuals to grab students' attention and engage them")}</Text>
+                  <Text className="education__ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Use visuals to grab students' attention and engage them")}</Text>
                 </ContentRowItem>
 
                 <ContentRowItem
@@ -172,7 +173,7 @@ render(){
                   headerText={this.props.t("Make video tutorials to reach even remote students")}
                   free={false}
                 >
-                  <Text className="education__ListItem" color="#555555" fontWeight={500}>{this.props.t("Record your screen, highlight keyboard and mouse actions")}</Text>
+                  <Text className="education__ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Record your screen, highlight keyboard and mouse actions")}</Text>
                 </ContentRowItem>
                 <div className="content-button-wrapper">
                   <Button 
@@ -212,6 +213,7 @@ render(){
                  formComment = {this.props.t("Give us a brief description of your specific needs")}
                  formButton = {this.props.t("Send your request")}
                  formButtonId="send-your-request_education"
+                 sendErrorText = {this.props.t("formSendError")}
                  formAgreeTermsWrapper = {this.props.t("By clicking this button, you agree to our")}
                  formAgreeLink = {this.props.t("Terms of Service")}
                  id="terms_education"

@@ -16,6 +16,7 @@ import supportIcon from '../images/avs-special-offer/support-icon.png'
 import customersIcon from '../images/avs-special-offer/customers-icon.png'
 import marketIcon from '../images/avs-special-offer/market-icon.png'
 import updatesIcon from '../images/avs-special-offer/updates-icon.png'
+import tokens from "../styles/tokens";
 
 const StyledTable = styled.div`
 
@@ -29,13 +30,13 @@ const StyledTable = styled.div`
 
     h3 {
         color: #6332A0;
-        font-weight: 700;
-        font-family: Montserrat;
+        font-weight: ${tokens.fontWeightBold};
+        font-family: ${tokens.fontSans};
     }
 
     .HeaderListItem {
         padding-bottom: 0px;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .ListTitle {
@@ -44,8 +45,8 @@ const StyledTable = styled.div`
     }
 
     p {
-        font-family: Montserrat;
-        color: #444444;
+        font-family: ${tokens.fontSans};
+        color: ${tokens.textInk};
     }
 
     .ListItem {
@@ -57,16 +58,16 @@ const StyledTable = styled.div`
     }
 
     .mainButton {
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         background: radial-gradient(65.92% 91.38% at 50% 50%, #A45AFF 0%, #943FFE 20.83%, #8D3DF0 57.29%, #542D85 93.23%);
         background-color: #943FFE;
         padding: 20px 25px !important;
 
         p {
-            color: #FFF;
+            color: ${tokens.textOnDark};
             text-transform: uppercase;
-            font-weight: 500;
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
             width: 209px;
             text-align: center;
 
@@ -76,12 +77,12 @@ const StyledTable = styled.div`
         }
 
         &:hover {
-          border-radius: 5px;
+          border-radius: ${tokens.radiusMd};
           background: #943FFE;
           transition: background 2s;
       }
     }
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         .ListTitle {
             padding: 14px 0;
             line-height: 22px;
@@ -96,10 +97,10 @@ const StyledTable = styled.div`
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: ${tokens.bp768}) {
         padding: 0px !important;
         .imgLeft {
-            background-color: #F9F9F9;
+            background-color: ${tokens.surfaceGreyXs};
         }
     }
 `;
@@ -111,11 +112,11 @@ padding: 5px 0;
     padding: 0px;
     max-width: 242px;
     text-align: center;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background: var(--Halloween, radial-gradient(63.83% 93.1% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%));
 
     &:hover {
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         background: radial-gradient(94.56% 137.93% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%);
     }
 `;
@@ -146,11 +147,10 @@ render(){
         className="special-offer"
         pageContext={this.props.pageContext}
         t={this.props.t}
-        title="AVS4YOU Special offer"
-        metaDescription=""
+        title={this.props.t("specialOfferMetaTitle")}
+        metaDescription={this.props.t("specialOfferMetaDescription")}
         metaKeywords=""
       >
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap" rel="stylesheet"></link>
 
 <div className="headerSpecialOfferHalloween">
 <div className="web-halloween"></div>
@@ -167,21 +167,21 @@ render(){
       <div className="avs-logo logo-halloween-offer"></div>
           <div className="text-grab">
           <div className="logo-halloween"></div>
-          <Text fontSize={34} fontWeight={700} color="#fff" className="textSpecial">Special Offer</Text>
+          <Text fontSize={34} fontWeight={700} color={tokens.textOnDark} className="textSpecial">Special Offer</Text>
             <SaleWrapper className="bodyOff">
-            <Text fontSize={64} fontWeight={700} color="#fff" className="bodyGrab">Grab</Text>
-            <Text fontSize={130} fontWeight={700} fontFamily={'Montserrat'} color="#ffffff" className="precent-off">70</Text>
+            <Text fontSize={64} fontWeight={700} color={tokens.textOnDark} className="bodyGrab">Grab</Text>
+            <Text fontSize={130} fontWeight={700} color={tokens.textOnDark} className="precent-off">70</Text>
               <SaleWrapper className="precent">
-                <Text fontSize={46} fontWeight={700} color="#ffffff" className="text-off">%</Text>
-                <Text fontSize={46} fontWeight={700} color="#ffffff" className="letter-off">ff</Text>
+                <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="text-off">%</Text>
+                <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="letter-off">ff</Text>
               </SaleWrapper>
             </SaleWrapper>
             <div className="text-avs">
-              <Text fontSize={24} fontWeight={700} color="#fff" className="text-header-avs">on</Text>
+              <Text fontSize={24} fontWeight={700} color={tokens.textOnDark} className="text-header-avs">on</Text>
               <Text fontSize={46} fontWeight={700} className="textHeader-halloween">AVS4YOU</Text>
             </div>
             <div className="ghost-five"></div>
-            <Text fontSize={46} fontWeight={700} color="#fff" className="textMultiHeader-halloween">Multimedia Suite</Text>
+            <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="textMultiHeader-halloween">Multimedia Suite</Text>
             <div className="button-block">
               <div className="blockButton"></div>
               <BuyButton className="headerButtonHalloween"
@@ -226,12 +226,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
                           translateButtonLinkId="download-avs-special-offer-halloween_avs-special-offer-halloween"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>Powerful video editing program for Windows with basic and pro editing tools.</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Make stunning videos with music and effects</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Record video or capture screen</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Turn your photos into vivid slideshows</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Enhance the quality of your video</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Create engaging video projects, tutorials and demos</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>Powerful video editing program for Windows with basic and pro editing tools.</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Make stunning videos with music and effects</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Record video or capture screen</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Turn your photos into vivid slideshows</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Enhance the quality of your video</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create engaging video projects, tutorials and demos</Text>
                       </ContentRowItem>
 
                       <ContentRowItem
@@ -242,12 +242,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"
                           translateButtonLinkId="download-avs-audio-editor_avs-special-offer-halloween"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>Professional level audio editing and recording software.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Record audio from microphone, Line In, Vinyl records</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Create an amazing audio mix</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Improve your sound quality</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Remove noise, apply 20+ special effects and filters</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Multitrack audio editing</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>Professional level audio editing and recording software.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Record audio from microphone, Line In, Vinyl records</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create an amazing audio mix</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Improve your sound quality</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Remove noise, apply 20+ special effects and filters</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Multitrack audio editing</Text>
                       </ContentRowItem>
 
                       <ContentRowItem
@@ -258,12 +258,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
                           translateButtonLinkId="download-avs-video-converter_avs-special-offer-halloween"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>All-in-one video converter with basic editing features.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Convert and compress all key video formats</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Use ready conversion presets for modern gadgets</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Cut, trim, merge video files together</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Export audio from video in MP3/WAV</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Adjust aspect ratio, apply effects</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>All-in-one video converter with basic editing features.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Convert and compress all key video formats</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Use ready conversion presets for modern gadgets</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Cut, trim, merge video files together</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Export audio from video in MP3/WAV</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Adjust aspect ratio, apply effects</Text>
                       </ContentRowItem>
 
                       <ContentRowItem
@@ -274,12 +274,12 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe"
                           translateButtonLinkId="download-avs-audio-converter_avs-special-offer-halloween"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>Feature-rich audio conversion program for Windows.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Convert audio files to MP3, WAV, WMA, M4A, FLAC, OGG, etc.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Grab audio from CD disks to store soundtracks on your pc</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Edit audio tags to update metadata and enable tracks grouping</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Create your own audiobooks</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Make customized ringtones for iPhone</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>Feature-rich audio conversion program for Windows.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Convert audio files to MP3, WAV, WMA, M4A, FLAC, OGG, etc.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Grab audio from CD disks to store soundtracks on your pc</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Edit audio tags to update metadata and enable tracks grouping</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create your own audiobooks</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Make customized ringtones for iPhone</Text>
                       </ContentRowItem>
 
                       <ContentRowItem
@@ -290,11 +290,11 @@ render(){
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe"
                           translateButtonLinkId="download-avs-video-remaker_avs-special-offer-halloween"
                       >
-                        <Text  className="ListTitle" color="#555555" fontWeight={600} fontSize={24}>A fast video editor to make edits without changing the original video file format.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Cut and delete unnecessary parts</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Change scene sequence in all popular video formats</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Transfer video from camcorders and video cameras to hard drive</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={400} fontSize={19}>Create home video DVDs or Blu-ray discs</Text>
+                        <Text  className="ListTitle" color={tokens.textBody} fontWeight={600} fontSize={24}>A fast video editor to make edits without changing the original video file format.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Cut and delete unnecessary parts</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Change scene sequence in all popular video formats</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Transfer video from camcorders and video cameras to hard drive</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create home video DVDs or Blu-ray discs</Text>
                       </ContentRowItem>
                 </StyledTable>
             </PageContentWrapper>
@@ -303,11 +303,11 @@ render(){
                     <Text fontSize={46} fontWeight={800} className="bodyHeader whyHalloween" as="h1">Why Choose AVS4YOU</Text>
                     <div className="block-choose">
                       <div className="list-choose">
-                        <div className="choose-item"><img className="icon-mobile" src={secureIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>100% Secure</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={supportIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>Free support</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={updatesIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>Free updates</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={marketIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>15+ years on the market</Text></div>
-                        <div className="choose-item"><img className="icon-mobile" src={customersIcon}/><Text className="awards-text" color="#555555" fontSize={24} fontWeight={600}>20M happy customers</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={secureIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>100% Secure</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={supportIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>Free support</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={updatesIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>Free updates</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={marketIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>15+ years on the market</Text></div>
+                        <div className="choose-item"><img className="icon-mobile" src={customersIcon}/><Text className="awards-text" color={tokens.textBody} fontSize={24} fontWeight={600}>20M happy customers</Text></div>
                       </div>
                       </div>
                   </div>

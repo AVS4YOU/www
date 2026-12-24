@@ -22,6 +22,7 @@ import ChromaKeyIcon from '../../images/video-editing/icons/chromaKey.png'
 import ColourCorrectionKeyIcon from '../../images/video-editing/icons/colourCorrectionKey.png'
 import FreezeFrameIcon from '../../images/video-editing/icons/freeze.png'
 import PlaybackSpeedIcon from '../../images/video-editing/icons/playbackSpeed.png'
+import tokens from "../../styles/tokens";
 
 
 
@@ -49,12 +50,12 @@ const MakeVideSectionCarouselStyled = styled.div`
       }
 
       button:before {
-        font-size: 11px;
-        color: #9A9997;
+        font-size: ${tokens.fontSize11};
+        color: ${tokens.controlDot};
       }
 
       &.slick-active button:before {
-        color: #FE9235;
+        color: ${tokens.brandOrange};
       }
     }
 
@@ -64,7 +65,7 @@ const MakeVideSectionCarouselStyled = styled.div`
   }
 
   .slick-current a {
-    background-color: #FFF;
+    background-color: ${tokens.surfaceWhite};
     filter: drop-shadow(0px 5px 20px rgba(0, 0, 0, 0.25));
   }
 
@@ -91,7 +92,7 @@ const MakeVideSectionCarouselStyled = styled.div`
   }
 
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     .slider1 {
       .slick-list {
         padding-bottom: 150px;
@@ -100,7 +101,7 @@ const MakeVideSectionCarouselStyled = styled.div`
     }
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slider2 {
       max-width: 700px;
       margin: 0 auto;
@@ -115,7 +116,7 @@ const MakeVideSectionCarouselStyled = styled.div`
     }
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     .slider2 {
       max-width: 100%;
 
@@ -129,7 +130,7 @@ const MakeVideSectionCarouselStyled = styled.div`
     }
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     .slider1 {
       .slick-list {
         padding-bottom: 200px;
@@ -145,38 +146,38 @@ const MakeVideSectionCarouselItem = styled.div`
 const MakeVideSectionCarouselImg = styled.img`
   margin: 0 210px 0 auto;
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     margin: 0 auto;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     width: 100%;
   }
 `
 
 const MakeVideSectionCarouselTitle = styled.h3`
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 700px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bpTabletS}) {
+    font-size: ${tokens.fontSize16};
   }
 `
 
 const MakeVideSectionCarouselDesc = styled.p`
   margin: 0 0 16px 0;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
-  color: #000;
+  color: ${tokens.textBlack};
   max-width: 284px;
 
-  @media screen and (max-width: 700px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bpTabletS}) {
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `
@@ -192,9 +193,9 @@ const CarouselPageStyled = styled.a`
   gap: 16px;
   align-items: center;
   text-decoration: none;
-  color: #000;
+  color: ${tokens.textBlack};
   min-height: 98px;
-  border-radius: 5px;
+  border-radius: ${tokens.radiusMd};
   margin: 0 14px;
   cursor: pointer;
 
@@ -202,7 +203,7 @@ const CarouselPageStyled = styled.a`
     text-decoration: none;
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     max-width: 120px;
   }
 `
@@ -210,20 +211,20 @@ const CarouselPageStyled = styled.a`
 const CarouselPageText = styled.p`
   margin: 0;
   text-align: center;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
 `
 
 const MakeVideSectionCarouselBox = styled.div`
   position: absolute;
-  border-radius: 16px;
+  border-radius: ${tokens.radius15};
   background: rgba(255, 255, 255, 0.56);
-  box-shadow: 0 0 8px 0 #FFF inset, 0 8px 24px 0 rgba(0, 0, 0, 0.08);
+  box-shadow: ${tokens.shadowGlass};
   backdrop-filter: blur(4px);
   padding: 30px 32px 15px 33px;
-  color: #000;
+  color: ${tokens.textBlack};
   max-width: 348px;
   width: 100%;
   overflow: hidden;
@@ -235,24 +236,24 @@ const MakeVideSectionCarouselBox = styled.div`
   top: 58px;
   left: calc(50% - 470px);
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     left: auto;
     right: 815px;
   }
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     right: calc(50% - 174px);
     top: 260px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     gap: 12px;
 
     bottom: -95px;
     top: auto;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     bottom: -160px;
   }
 
@@ -286,7 +287,7 @@ const ArrowStyled = styled.a`
     left: calc(50% - 305px);
   }
   
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     &.slick-prev {
       left: auto;
       right: 1050px;
@@ -298,7 +299,7 @@ const ArrowStyled = styled.a`
     }
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     &.slick-prev {
       top: auto;
       bottom: -60px;
@@ -320,10 +321,10 @@ const CarouselIndex = styled.div`
   z-index: 11;
   display: flex;
   gap: 5px;
-  color: #555;
-  font-size: 16px;
+  color: ${tokens.textBody};
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
 
   bottom: 46px;
@@ -331,15 +332,15 @@ const CarouselIndex = styled.div`
 
   .carousel-index-bold {
     margin: 0;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     right: 980px;
     left: auto;
   }
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     right: auto;
     left: calc(50% - 40px);
     bottom: 0;

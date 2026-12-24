@@ -15,6 +15,7 @@ import IconClose from "../../images/black-friday-2026/bf-icon-close.svg";
 import SoundSpin from "../../images/black-friday-2026/bf-spin.mp3";
 import SoundClick from "../../images/black-friday-2026/bf-click.mp3";
 import SoundWin from "../../images/black-friday-2026/bf-win.mp3";
+import tokens from "../../styles/tokens";
 
 // One spin per visitor per day: the won sector is kept until the next local midnight.
 const RESULT_COOKIE = "bfWheel2026";
@@ -37,7 +38,7 @@ position: relative;
 height: 932px;
 overflow: hidden;
 background: #000000;
-color: #FFFFFF;
+color: ${tokens.textOnDark};
 
 .bf-lines {
     position: absolute;
@@ -65,7 +66,7 @@ color: #FFFFFF;
     height: 38px;
     padding: 7px;
     border: 0;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background: rgba(255, 255, 255, 0.15);
     cursor: pointer;
     transition: background-color 0.2s;
@@ -155,15 +156,15 @@ color: #FFFFFF;
 
 .bf-text {
     max-width: 708px;
-    font-family: "Open Sans", sans-serif;
-    font-size: 32px;
-    font-weight: 400;
+    font-family: ${tokens.fontSans};
+    font-size: ${tokens.fontSize32};
+    font-weight: ${tokens.fontWeightRegular};
     line-height: 40px;
     letter-spacing: -0.64px;
-    color: #BBBBBB;
+    color: ${tokens.greyLight};
 
     b {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         color: #F1F341;
     }
 }
@@ -173,12 +174,12 @@ color: #FFFFFF;
     box-sizing: border-box;
     padding: 16px 32px;
     border: 0;
-    border-radius: 3px;
+    border-radius: ${tokens.radiusSm};
     background: linear-gradient(180deg, #BFC7CF 0%, #E5EBF0 47%, #D0D8DF 100%);
     filter: drop-shadow(0 0 10px rgba(191, 201, 210, 0.17));
-    font-family: "Open Sans", sans-serif;
-    font-size: 18px;
-    font-weight: 600;
+    font-family: ${tokens.fontSans};
+    font-size: ${tokens.fontSize18};
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     text-transform: uppercase;
     text-decoration: none;
@@ -201,12 +202,12 @@ color: #FFFFFF;
 
 .bf-note {
     width: 100%;
-    font-family: "Open Sans", sans-serif;
-    font-size: 16px;
-    font-weight: 400;
+    font-family: ${tokens.fontSans};
+    font-size: ${tokens.fontSize16};
+    font-weight: ${tokens.fontWeightRegular};
     line-height: 25px;
     letter-spacing: -0.2px;
-    color: #BBBBBB;
+    color: ${tokens.greyLight};
     opacity: 0.7;
 }
 
@@ -230,21 +231,21 @@ color: #FFFFFF;
 
 .bf-result-text {
     max-width: 700px;
-    font-family: "Open Sans", sans-serif;
-    font-size: 28px;
-    font-weight: 400;
+    font-family: ${tokens.fontSans};
+    font-size: ${tokens.fontSize28};
+    font-weight: ${tokens.fontWeightRegular};
     line-height: 40px;
     letter-spacing: -0.56px;
     color: #CED3D1;
 
     b {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         letter-spacing: -0.32px;
-        color: #FFFFFF;
+        color: ${tokens.textOnDark};
     }
 
     .bf-coupon {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         letter-spacing: normal;
         color: #F1F341;
     }
@@ -280,24 +281,24 @@ color: #FFFFFF;
     }
 
     .bf-title-light {
-        font-size: 46px;
+        font-size: ${tokens.fontSize46};
         line-height: 68px;
         letter-spacing: -1.2px;
     }
 
     .bf-text {
-        font-size: 26px;
+        font-size: ${tokens.fontSize26};
         line-height: 34px;
         letter-spacing: -0.52px;
     }
 
     .bf-result-title {
-        font-size: 46px;
+        font-size: ${tokens.fontSize46};
         line-height: 52px;
     }
 
     .bf-result-text {
-        font-size: 24px;
+        font-size: ${tokens.fontSize24};
         line-height: 34px;
     }
 }
@@ -326,34 +327,34 @@ color: #FFFFFF;
     }
 
     .bf-title-accent {
-        font-size: 48px;
+        font-size: ${tokens.fontSize48};
         line-height: 52px;
         letter-spacing: -0.5px;
     }
 
     .bf-title-light {
-        font-size: 38px;
+        font-size: ${tokens.fontSize38};
         line-height: 54px;
         letter-spacing: -1px;
     }
 
     .bf-text {
-        font-size: 22px;
+        font-size: ${tokens.fontSize22};
         line-height: 30px;
         letter-spacing: -0.44px;
     }
 
     .bf-button {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
     }
 
     .bf-note {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         line-height: 22px;
     }
 
     .bf-result-title {
-        font-size: 38px;
+        font-size: ${tokens.fontSize38};
         line-height: 44px;
     }
 
@@ -367,7 +368,7 @@ color: #FFFFFF;
     }
 }
 
-@media (max-width: 1049px) {
+@media (max-width: ${tokens.bpTablet}) {
     height: auto;
 
     .bf-container {

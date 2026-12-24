@@ -1,3 +1,5 @@
+@import (reference) "tokens.less";
+
 .privacy{
     .body-privacy{
         max-width:900px;
@@ -15,10 +17,10 @@
         line-height: 1.6;
 
         b{
-            font-weight: 600;
+            font-weight: @font-weight-semibold;
             display:block;
             padding-bottom: 10px;
-            font-size: 20px;
+            font-size: @font-size-20;
         }
 
         &.paragraph{
@@ -35,17 +37,17 @@
             content: "";
             width: 5px;
             height: 5px;
-            border-radius: 3px;
+            border-radius: @radius-sm;
             position: absolute;
             left: 20px;
             top: 13px;
-            background-color: #1E72D2;
+            background-color: @brand-blue-link;
         }
     }
 
     .subHeader{
-        font-weight: 700;
-        font-size: 22px;
+        font-weight: @font-weight-bold;
+        font-size: @font-size-22;
         padding-bottom: 16px;
     }
 }
@@ -59,19 +61,19 @@
     
         .common__heading{
             padding-bottom: 32px;
-            font-size: 28px;
+            font-size: @font-size-28;
         }
     
         .body-privacy__text{
-            font-size: 16px;
+            font-size: @font-size-16;
     
             b{
-                font-size: 18px;
+                font-size: @font-size-18;
             }
         }
     
         .paragraph-text{
-            font-size: 16px;
+            font-size: @font-size-16;
             padding-left: 22px;
     
             &:before{
@@ -81,12 +83,12 @@
         }
     
         .subHeader{
-          font-size: 20px;
+          font-size: @font-size-20;
         }
     }
 }
 
-@media (max-width: 620px) {
+@media (max-width: @bp-phone-l) {
     .privacy{
 
       

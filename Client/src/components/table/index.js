@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import Text from '../text';
 
 import Img from '../../images/avs-video-editor-final/cinema-slider/download_icon.svg';
+import tokens from "../../styles/tokens";
 
 const TableStyled = styled.div`
 table { 
@@ -10,11 +11,11 @@ table {
 	width: 907px; 
   border-collapse: collapse; 
   margin:50px auto;
-  box-shadow: 0 5px 7px rgba(0, 0, 0, .2);
+  box-shadow: ${tokens.shadowTable};
 	}
   
 tr { 
-  background: #fff;
+  background: ${tokens.surfaceWhite};
   height: 180px; 
   }
   .tableTitle{
@@ -28,8 +29,8 @@ tr {
     width:25%;
     text-align: center;
     vertical-align:middle;
-    font-size: 22px;
-    font-weight: 700;
+    font-size: ${tokens.fontSize22};
+    font-weight: ${tokens.fontWeightBold};
   }
   .tableDwn{
     width:25%;
@@ -46,23 +47,23 @@ tr {
   }
 th { 
 	background: #3498db; 
-	color: white; 
+	color: ${tokens.textOnDark}; 
 	font-weight: bold; 
 	}
   .hDataTitle{
     padding-top: 10px;
-    font-size: 22px;
-    color: #333;
+    font-size: ${tokens.fontSize22};
+    color: ${tokens.textInk};
   }
   .tableTitle a :hover{
     text-decoration: underline;
-    text-decoration-color: #333;
+    text-decoration-color: ${tokens.textInk};
   }
 td, th { 
 	padding: 10px; 
 	/*border: 1px solid #ccc; */
 	text-align: left; 
-	font-size: 16px;
+	font-size: ${tokens.fontSize16};
   }
   .hrfTableTitle{
     text-decoration: none;
@@ -73,9 +74,9 @@ td, th {
   }
   tr:first-child td{
     image-rendering: none;
-    font-size: 22px;
-    color: #000; 
-    background-color: #E8E8E8;
+    font-size: ${tokens.fontSize22};
+    color: ${tokens.textBlack}; 
+    background-color: ${tokens.surfaceGreyTable};
     vertical-align:middle;
   }
 
@@ -85,43 +86,43 @@ td, th {
 
   tr:first-child td a{
     text-decoration: none;
-    color: #000; 
+    color: ${tokens.textBlack}; 
   }
 
   tr:first-child .tableDwn{
     text-align: left;
     padding-left: 5%;
     font-weight: 0;  
-    border-radius: 0px 5px 5px 0px;
+    border-radius: 0px ${tokens.radiusMd} ${tokens.radiusMd} 0px;
   }
   tr:first-child .tableId{
     text-align: center; 
-    font-weight: 500;
-    border-radius: 5px 0px 0px 5px;
+    font-weight: ${tokens.fontWeightMedium};
+    border-radius: ${tokens.radiusMd} 0px 0px ${tokens.radiusMd};
   }
   tr:first-child .hDataTitle{
     text-align: left;
     padding-top: 0px;
-    font-weight: 500;
+    font-weight: ${tokens.fontWeightMedium};
     text-decoration: none;
   }
 
   .TextTable{
     width: 904px;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     margin:50px auto;
   }
 
   .headerTable{
     width: 90%;
-    font-size: 48px;
+    font-size: ${tokens.fontSize48};
     margin:50px auto;
     text-align: center;
   }
 
 @media 
 only screen and (max-width: 760px),
-(min-device-width: 768px) and (max-device-width: 1024px)  {
+(min-device-width: ${tokens.bp768}) and (max-device-width: ${tokens.bp1024})  {
 
 	table { 
 	  	width: 90%; 
@@ -135,12 +136,12 @@ only screen and (max-width: 760px),
   }
 
 	th, td, tr { 
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
 	}
 	
 	td { 
     position: cover;
-    font-size: 14px;
+    font-size: ${tokens.fontSize14};
   }
 
 	td:before { 
@@ -148,17 +149,17 @@ only screen and (max-width: 760px),
 		width: 20%; 
 		white-space: nowrap;
 		content: attr(data-column);
-		color: #000;
+		color: ${tokens.textBlack};
 		font-weight: bold;
 	}
 
 }
 
-@media only screen and (max-device-width: 600px) {
+@media only screen and (max-device-width: ${tokens.bpPhoneL}) {
   .headerTable{
     text-align: center;
     font-size:25px;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     width: 90%;
 }
 .TextTable{
@@ -172,34 +173,34 @@ only screen and (max-width: 760px),
 }
 
 th, td, tr { 
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
 }
 
 td { 
   position: relative;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   padding-left: 5px;
 }
 
 .hDataTitle{
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   width: 85%;
 }
 .tableTitleDesc{
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
 }
 .tableId{
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
   width: 5%;
 }
 .tableDwn{
   width: 10%;
-  font-size: 14px;
+  font-size: ${tokens.fontSize14};
 }
 tr:first-child td{
   image-rendering: none;
-  font-size: 14px;
-  color: #000; 
+  font-size: ${tokens.fontSize14};
+  color: ${tokens.textBlack}; 
   vertical-align:middle;
 }
 }

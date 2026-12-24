@@ -1,7 +1,6 @@
 import React from "react";
 import Link from '../components/link';
 import { Trans } from "react-i18next";
-import {Link as ScrollLink} from "react-scroll";
 import Text from '../components/text';
 import FreeFlag from '../components/free-flag';
 import PageContentWrapper from "../components/page-content-wrapper";
@@ -9,6 +8,7 @@ import PanelCollapse from "../components/panel-collapse";
 import ContentRowItem from '../components/content-row-item';
 import AiPluginsBlock from '../components/ai-plugins-block';
 import ReviewScreen from '../components/review-screen';
+import { videoConverterReviews } from '../components/review-screen/reviews';
 import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import HeaderDownloadButtons from '../components/header-download-buttons';
@@ -16,14 +16,9 @@ import DownloadScrollButton from '../components/download-scroll-button';
 import ImageGQL from '../components/image-gql';
 import {VideoConverter, shortVersion} from '../../static/products-info';
 import ScrollUpButton from '../components/scroll-up-button';
+import { ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 import "../styles/avs-video-converter.less";
-import Button from '../components/button';
-import Star from '../images/main-page/icons/star.svg';
 import styled from 'styled-components';
-
-import AvatarGayle from '../images/avs-free-video-converter/gayle_hibbert.png';
-import AvatarTerrance from '../images/avs-free-video-converter/terrance_jenkins.png';
-import AvatarLawrence from '../images/avs-free-video-converter/lawrence_thompson.png';
 
 import awardChip from '../images/main-page/awards/award-chip.png'
 import awardSoft from '../images/main-page/awards/softonic-award.png'
@@ -35,6 +30,7 @@ import awardFilecluster from '../images/avs-free-video-converter/award-fileclust
 import awardTops from '../images/avs-free-video-converter/award-topshareware.png'
 import awardTucows from '../images/avs-free-video-converter/award-tucows.png'
 import awardFDM from '../images/avs-free-video-converter/award-fdm-video-converter.png'
+import tokens from "../styles/tokens";
 
 const StyledContent = styled.div`
   .ListItem {
@@ -50,15 +46,15 @@ export const AvsVideoConverterOtherContent = (props) => (
             <PageContentWrapper>
                 <div id="headerContentWrapper" className="headerContentWrapper">
                     <FreeFlag>{props.t("Free")}</FreeFlag>
-                    <Text color="#ffffff" align="center" className="headerText" lineHeight="65px" fontSize={68}
+                    <Text color={tokens.textOnDark} align="center" className="headerText" lineHeight="65px" fontSize={68}
                           fontWeight={600} as="h1"
                           style={{paddingBottom: "0px"}}>{props.t("AVS Video Converter")}</Text>
-                    <Text color="#ffffff" align="center" className="headerDescription" as="h5" fontSize={28}
+                    <Text color={tokens.textOnDark} align="center" className="headerDescription" as="h5" fontSize={28}
                           style={{paddingBottom: "60px"}}>{props.t("Free Video Converter for Windows")}</Text>
-                    <Text color="#ffffff" align="center" className="headerDescription" as={props.t("h2")} fontSize={24}
+                    <Text color={tokens.textOnDark} align="center" className="headerDescription" as={props.t("h2")} fontSize={24}
                           fontWeight={400}
                           style={{paddingBottom: "20px"}}>{props.t("Convert to from video formats MP4, DVD, AVI, WMV,MOV, MPEG4, VOB, FLV, MKV, MTS, 2K QHD, 4K UHD and DCI 4K etc fast and easily")}</Text>
-                    <Text color="#ffffff" align="center" className="headerDescription" as={props.t("h2")} fontSize={24}
+                    <Text color={tokens.textOnDark} align="center" className="headerDescription" as={props.t("h2")} fontSize={24}
                           fontWeight={400}>{props.t("Convert videos for iPhone, iPad, Android, Samsung, YouTube, Facebook, etc")}</Text>
                     <HeaderDownloadButtons
                         t={props.t}
@@ -77,24 +73,7 @@ export const AvsVideoConverterOtherContent = (props) => (
                       style={{maxWidth: "366px"}} alt="header-image-mobile"/>
         </div>
         <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain"/>
-        <div className="scrollLinksWrapper">
-            <ScrollLink id="scroll-to-overview_avs-free-video-converter" to="overview" spy={true} smooth={true} offset={-70} duration={500}
-                        className="scrollToButton overview">
-                <Text color="#666666" align="center">{props.t("Overview")}</Text>
-            </ScrollLink>
-            <ScrollLink id="scroll-to-reviews_avs-free-video-converter" to="reviews" spy={true} smooth={true} offset={0} duration={600}
-                        className="scrollToButton reviews">
-                <Text color="#666666" align="center">{props.t("Reviews")}</Text>
-            </ScrollLink>
-            <ScrollLink id="scroll-to-screenshots-carousel_avs-free-video-converter" to="screenshotsCarousel" spy={true} smooth={true} offset={0} duration={700}
-                        className="scrollToButton screentour">
-                <Text color="#666666" align="center">{props.t("Screentour")}</Text>
-            </ScrollLink>
-            <ScrollLink id="scroll-to-download-button_avs-free-video-converter" to="downloadButton" spy={true} smooth={true} offset={0} duration={700}
-                        className="scrollToButton download">
-                <Text color="#666666" align="center">{props.t("Download")}</Text>
-            </ScrollLink>
-        </div>
+        <ScrollLinks t={props.t} page="avs-free-video-converter"/>
 
         <PageContentWrapper className="videoConverter">
             <AiPluginsBlock
@@ -137,7 +116,7 @@ export const AvsVideoConverterOtherContent = (props) => (
                     <a target="_blank" rel="noreferrer noopener"
                        id="supported-formats_avs-free-video-converter"
                        href={props.t("avs-free-video-converter-onlinehelp-avs4you")}>
-                        <Text className="ListItem LinkItem" color="#1E72D2" fontWeight={500}
+                        <Text className="ListItem LinkItem" color={tokens.brandBlueLink} fontWeight={500}
                               fontSize={20}>{props.t("See a full list of all supported formats")}</Text>
                     </a></StyledContent>
             </ContentRowItem>
@@ -215,7 +194,7 @@ export const AvsVideoConverterOtherContent = (props) => (
 
         <div className="block-awards" style={{maxWidth: "100%"}}>
             <Text className="awards-title awardsProductPage" fontSize={28} fontWeight={600}
-                  color="#000000">{props.t("Reviewed and highly rated by")}</Text>
+                  color={tokens.textBlack}>{props.t("Reviewed and highly rated by")}</Text>
             <div className="list-awards listAwardsConverter">
                 <div className="awards-product-converter" style={{verticalAlign: "middle"}}><img src={awardSoft}/></div>
                 <div className="awards-product-converter" style={{verticalAlign: "middle"}}><img src={awardCritical}/>
@@ -311,175 +290,46 @@ export const AvsVideoConverterOtherContent = (props) => (
 
         />
         <PageContentWrapper>
-            <div className="downloadInfoWrapper">
-                <div className="downloadInfoRow">
-                    <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
-                          align="right">{props.t("File Size")}</Text>
-                    <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
-                          align="left">{VideoConverter.size} MB</Text>
-                </div>
-
-                <div className="downloadInfoRow">
-                    <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
-                          align="right">{props.t("Current Version")}</Text>
-                    <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500}
-                          align="left">{VideoConverter.version}</Text>
-                </div>
-
-                <div className="downloadInfoRow">
-                    <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700}
-                          align="right">{props.t("Platforms")}</Text>
-                    <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500} align="left">Windows
-                        11, 10, 8.1, 8, 7 {props.t("(no Mac OS/ Linux support)")}</Text>
-                </div>
-
-                <div className="downloadInfoRow">
-                  <Text className="downloadInfoParam" color="#000000" fontSize={16} fontWeight={700} align="right"></Text>
-                  <Text className="downloadInfoText" color="#000000" fontSize={16} fontWeight={500} align="left"><Link id="xp-vista-downloads_avs-free-video-converter" to="/downloads.aspx">Windows XP / Vista</Link> — {props.t("dwn_col_xp_note")}</Text>
-                </div>
-            </div>
-            <DownloadScrollButton
+            <DownloadInfo
+                t={props.t}
+                size={<>{VideoConverter.size} MB</>}
+                version={VideoConverter.version}
+                xpLink={<Link id="xp-vista-downloads_avs-free-video-converter" to="/downloads.aspx">Windows XP / Vista</Link>}
+            />
+            <ProductDownloadButton
+                t={props.t}
                 id="download-now2_avs-free-video-converter"
-                className="buttonWrapper"
                 href="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
-                to="headerContentWrapper" 
-                textDownload={props.t("download now")}
-                textGetCoupon={props.t("get 5 coupon code")}
-                textClicking={props.t("By clicking the Download button you agree to")}
-                textLink={props.t("our End User License Agreement")}
-                idLink="license-agreement_avs-free-video-converter" 
-                toLink="/license-agreement.aspx"
+                licenseId="license-agreement_avs-free-video-converter"
             />
         </PageContentWrapper>
-        <div className="technicalSpecificationWrapper" style={{backgroundColor: "#f9f9f9"}}>
-            <PageContentWrapper>
-                <Text as={props.t("h3")} className="headerSpecification" color="#000000" fontSize={32} align="center"
-                      fontWeight={600}>{props.t("Technical specification")}</Text>
-                <div className="specificationGrid">
-                    <div>
-                        <Text className="requirementsHeader" fontSize={18} color="#000000"
-                              fontWeight={600}>{props.t("MINIMUM SYSTEM REQUIREMENTS")}</Text>
-
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Processor")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("AMD / Intel Core 2 Duo compatible at 3 GHz or higher")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("RAM")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("2 GB or higher")} </Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Video")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("Intel HD Graphics, NVIDIA GeForce, AMD Radeon Graphics")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Sound")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("Windows compatible sound card")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("DVD recorder")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("for importing from DVD and creating Video DVD")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Windows Media Player")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("11 or higher for WMV video playback")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("DirectX")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("Microsoft DirectX 90c or later")}</Text>
-                        </div>
-                    </div>
-                    <div>
-                        <Text className="requirementsHeader" fontSize={18} color="#000000"
-                              fontWeight={600}>{props.t("RECOMMENDED SYSTEM REQUIREMENTS")}</Text>
-
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Operating system")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("Windows 11/Windows 10/Windows 8.x/Windows 7")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Processor")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("Quad core (Intel Core i5 series or AMD equivalent)")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("RAM")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("4 GB or higher")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Video")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("Intel HD Graphics, NVIDIA GeForce recommended for hardware acceleration")}</Text>
-                        </div>
-                        <div className="systemWrapper">
-                            <Text className="pcComponents" as="span" color="#000000" fontSize={16} fontWeight={700}
-                                  align="right">{props.t("Sound")}</Text>
-                            <Text as="span" color="#000000" fontSize={16} fontWeight={500}
-                                  align="left">{props.t("Windows 10/Windows 8x/Windows 7 compatible sound card")}</Text>
-                        </div>
-                    </div>
-                </div>
-                <Text className="systemInfo" color="#000000" fontSize={16}
-                      fontWeight={500}>* {props.t("Administrative permissions for program installation and Internet connection for activation")}</Text>
-                <div className="attentionBlock">
-                    <Text fontSize={16}
-                          fontWeight={500}>{props.t("Please note that AVS4YOU programs do not allow you to copy protected material You may use this software in copying material in which you own the copyright or have obtained permission to copy from the copyright owner")}</Text>
-                </div>
-            </PageContentWrapper>
-        </div>
+        <TechnicalSpecification
+            t={props.t}
+            headingAs={props.t("h3")}
+            style={{backgroundColor: tokens.surfaceGreyXs}}
+            minimum={[
+                [props.t("Processor"), props.t("AMD / Intel Core 2 Duo compatible at 3 GHz or higher")],
+                [props.t("RAM"), props.t("2 GB or higher")],
+                [props.t("Video"), props.t("Intel HD Graphics, NVIDIA GeForce, AMD Radeon Graphics")],
+                [props.t("Sound"), props.t("Windows compatible sound card")],
+                [props.t("DVD recorder"), props.t("for importing from DVD and creating Video DVD")],
+                [props.t("Windows Media Player"), props.t("11 or higher for WMV video playback")],
+                [props.t("DirectX"), props.t("Microsoft DirectX 90c or later")],
+            ]}
+            recommended={[
+                [props.t("Operating system"), props.t("Windows 11/Windows 10/Windows 8.x/Windows 7")],
+                [props.t("Processor"), props.t("Quad core (Intel Core i5 series or AMD equivalent)")],
+                [props.t("RAM"), props.t("4 GB or higher")],
+                [props.t("Video"), props.t("Intel HD Graphics, NVIDIA GeForce recommended for hardware acceleration")],
+                [props.t("Sound"), props.t("Windows 10/Windows 8x/Windows 7 compatible sound card")],
+            ]}
+            noteMark="* "
+        />
 
         <div id="reviews" className="backgroundWrap" style={{marginTop: "0px;"}}>
 
-            <ReviewScreen
-                reviewsData={
-                    [
-                        {
-                            name: "Gayle Hibbert",
-                            avatar: AvatarGayle,
-                            revHeader: props.t("Our customers say"),
-                            revText: props.t("For the price this is certainly great value for money I mostly use AVS Video Editor and Video Converter and I find them to be both excellent easy to use with quality results Would certainly recommend to anyone who wants good video software at a reasonable price")
-                        },
-                        {
-                            name: "Terrance Jenkins",
-                            avatar: AvatarTerrance,
-                            revHeader: props.t("Our customers say"),
-                            revText: props.t("The product is super easy to download and use Anyone can do this in just minutes The company is always supportive I highly recommend")
-                        },
-                        {
-                            name: "Lawrence Thompson",
-                            avatar: AvatarLawrence,
-                            revHeader: props.t("Our customers say"),
-                            revText: props.t("I have been using AVS for several years and can say for sure that it is very convenient user friendly and functional")
-                        }
-                    ]
-                }
-            />
-            <Button className="trustButton" style={{margin: "auto", display: "table"}}
-                    href="https://www.trustpilot.com/review/www.avs4you.com"
-                    id="review_avs-free-video-converter"
-                    color="#fff">
-                {props.t("Review us on")} <img src={Star} alt="star" style={{filter: "brightness(5)"}}/> Trustpilot
-            </Button>
+            <ReviewScreen reviews={videoConverterReviews} />
+            <TrustpilotButton t={props.t} id="review_avs-free-video-converter"/>
         </div>
     </ProductPagesWrapper>
 );

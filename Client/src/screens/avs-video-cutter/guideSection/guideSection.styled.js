@@ -1,18 +1,19 @@
 import styled from "styled-components";
+import tokens from "../../../styles/tokens";
 
 export const GuideSectionStyled = styled.section`
   padding: 112px 40px;
-  background: #F9F9F9;
+  background: ${tokens.surfaceGreyXs};
 
   * {
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 88px 40px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 48px 16px;
   }
 `
@@ -26,22 +27,22 @@ export const GuideSectionContainer = styled.div`
   align-items: center;
   gap: 48px;
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 40px;
   }
 `
 
 export const GuideSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -72,7 +73,7 @@ export const GuideSectionStepsLineSegment = styled.span`
   transition: background-color 50ms ease-in-out;
 
   &.active {
-    background: #157BF2;
+    background: ${tokens.brandBlueAccent};
   }
 `
 
@@ -88,7 +89,7 @@ export const GuideSectionStepsList = styled.ol`
 export const GuideSectionStepsItem = styled.li`
   position: relative;
   z-index: 1;
-  background: #F9F9F9;
+  background: ${tokens.surfaceGreyXs};
 
   padding: 0 16px;
   display: flex;
@@ -105,17 +106,17 @@ export const GuideSectionStepsItem = styled.li`
 export const GuideSectionStepsItemBox = styled.div`
   width: 48px;
   height: 48px;
-  background-color: #BBB;
+  background-color: ${tokens.greyLight};
 
   transition: background-color 50ms ease-in-out;
 
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 28px;
+  font-size: ${tokens.fontSize28};
   font-style: normal;
   font-weight: 800;
   line-height: normal;
-  border-radius: 50%;
+  border-radius: ${tokens.radiusRound};
   cursor: pointer;
 
   display: flex;
@@ -123,7 +124,7 @@ export const GuideSectionStepsItemBox = styled.div`
   justify-content: center;
 
   &.active {
-    background-color: #157BF2;
+    background-color: ${tokens.brandBlueAccent};
   }
 `
 
@@ -138,22 +139,22 @@ export const GuideSectionCard = styled.div`
     display: flex;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     gap: 16px;
   }
 `
 
 export const GuideSectionCardTitle = styled.h3`
   margin: 0;
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   text-align: center;
-  font-size: 22px;
+  font-size: ${tokens.fontSize22};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   
-  @media screen and (max-width: 400px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize16};
     line-height: 24px;
   }
 `

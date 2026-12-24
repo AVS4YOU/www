@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.0.129 (23.12.2026)
+### New
+* `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
+
+### Fixes
+* `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `summer-sale.aspx`: the page title is shown translated instead of in English; the cutter, iMovie and video maker pages have a longer title that says what the page offers
+* `summer-sale.aspx`, `education.aspx`, `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the meta description is shown translated instead of in English; the one-line descriptions of the education and register pages are rewritten
+* Stray spaces and a line break are removed from the page title of `support.aspx` (NL) and `about-us.aspx` (DA) and from the meta descriptions of `avs-free-image-converter.aspx` and `avs-free-video-converter.aspx` (DE)
+* `padfiles.aspx`: the page title and meta description, and `avs-slideshow-maker.aspx` and `video-editing.aspx`: the meta description, are shown translated instead of in English
+* Translations: 45 missing PT texts of the AVS Video Editor, AVS Video Converter and AVS Video ReMaker pages
+* Translations: 38 missing PT texts of the Affiliates, Privacy Policy and Installed pages
+* Translations: 35 missing PT texts of the AI plugins blocks (AVS Video Editor and AVS Video Converter pages)
+* `avs-video-screen-recorder.aspx`: 45 PT texts that were shown in English are translated
+* Translations: 47 PT texts that were shown in English are translated on the landing and special offer pages (`video-editor.aspx`, `avs-special-offer.aspx`)
+* Translations: missing texts are added and texts that were shown in English are translated: DA 262, KO 256, NL 259, PL 244, ES 129, JP 110, ZH 963, IT 76, FR 47, DE 31 texts
+* Footer: the "Follow Us:" label above the social network icons is shown again in every language (it was empty)
+* `partners.aspx`: the heading above the form is shown again and the meta description is no longer cut at the colon
+* `upgrade-now.aspx`, `support.aspx`: the page title and three texts of `upgrade-now.aspx` are shown translated instead of in English
+* The 404 page, `moneyback.aspx` and `privacy.aspx` have a page title and a meta description in all 12 languages (both were empty, so the browser tab and search results showed no title)
+* `support.aspx`, `upgrade-now.aspx`: the meta description is added in all 12 languages (it was empty)
+* `mov-video-editor.aspx`, `powerful-video-maker.aspx`, `precise-video-cutting-tools.aspx`, `youtube-video-editor.aspx`, `youtube-video-editor-2.aspx`: page title and meta description in all 12 languages (the title was missing, the description empty)
+* `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-remaker-giveaway.aspx`, `video-editor.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`: meta description in all 12 languages (it was empty or missing)
+* `avs-video-screen-recorder.aspx`, `video-editing-software.aspx`: the page title is shown translated instead of in English
+* All pages: the language links in the page head (hreflang) use the valid code `ja` for Japanese instead of `jp-JA`, list the Chinese copy (`zh`) and add `x-default` (the English page); the canonical and hreflang links take the site address from one place
+* `robots.txt`: the Chinese (`/zh/`) copies of `advent-calendar.aspx`, `mov-video-editor.aspx`, `powerful-video-maker.aspx`, `precise-video-cutting-tools.aspx`, `installed.aspx` and `summer-sale.aspx` are disallowed like the copies in the other languages
+* `robots.txt`: the Disallow lines of the 11 non-English locales start with a slash (`/de/summer-sale.aspx` instead of `de/summer-sale.aspx`), the only form robots.txt allows
+* `robots.txt` names the sitemap of the blog (`https://www.avs4you.com/blog/sitemap_index.xml`) as well as `sitemap.xml`
+* `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `uninstall-offer.aspx` and the seven `installed*.aspx` pages: meta description in all 12 languages (it was empty)
+* Fonts: pages no longer load Google Fonts families, styles and stylesheets that nothing on the site uses; the pages look the same
+* Colours that differed by a shade are now one colour on all pages. What can be noticed: borders of the fields in the forms of `education.aspx`, `partners.aspx`, `support.aspx` and `avs-video-remaker-giveaway.aspx` and thin dividing lines are a little darker; the dark grey text of the `installed-*` pages, `uninstall-offer.aspx`, `upgrade-now.aspx`, `summer-sale.aspx`, `avs-special-offer-autumn.aspx` and `avs-special-offer-halloween.aspx` is a little darker; the blue of links and buttons on `installed-audio-converter.aspx` and `installed-video-converter.aspx` is the blue of the other pages
+* Windows of some widths get the layout of the neighbouring size, because close breakpoints are now one. Phones 451-470px wide: the narrow phone layout on `support.aspx`, `education.aspx`, `partners.aspx`, `moneyback.aspx`, `avs-slideshow-maker.aspx`, the three register pages and the home page. 601-620px: the tablet layout on `about-us.aspx`, `downloads.aspx`, `education.aspx`, `partners.aspx`, `support.aspx`, `moneyback.aspx` (on `affiliates.aspx` only the shared blocks). 781-800px: product rows with the picture under the title on the home, product and offer pages. 801-850px: the wide layout on `support.aspx`, `education.aspx`, `partners.aspx`, `moneyback.aspx`, `avs-video-maker.aspx`, `avs-slideshow-maker.aspx`
+* `installed.aspx`, `installed-audio-converter.aspx`, `installed-video-converter.aspx`, `installed-audio-editor.aspx`, `installed-video-editor.aspx`, `installed-video-remaker.aspx`, `installed-pack.aspx`, `uninstall-offer.aspx`, `upgrade-now.aspx`, `avs-video-remaker-giveaway.aspx`, `summer-sale.aspx`: subtitles and prices written in 29px are 28px, about one pixel smaller
+* Corners of cards and buttons are 1-2px rounder or squarer on `video-editing.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-slideshow-maker.aspx`, `advent-calendar.aspx`, `summer-sale.aspx`, `installed-audio-converter.aspx` and `installed-video-converter.aspx`
+* The soft shadow is now the same around the forms of `education.aspx`, `partners.aspx` and `support.aspx`, the price blocks of the three register pages and the questions on `support.aspx`, `avs-editor.aspx`, `avs-video-editor.aspx` and `avs-free-video-converter.aspx`
+* `summer-sale.aspx` and the cookie message: when the web font cannot load, the text uses a sans-serif font instead of a serif one
+* `summer-sale.aspx`, `special-offer.aspx`, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `avs-special-offer-autumn.aspx`, `avs-video-maker.aspx`, `avs-slideshow-maker.aspx`, `video-editing.aspx`: headings, buttons and texts written in Montserrat use Open Sans like the rest of the site. The letters are a little narrower, so some texts take one line less and buttons are a few pixels narrower. Montserrat is no longer loaded on any page
+* All pages: the page no longer asks the outside service `ipapi.co` for the visitor's country on the first page of a visit; no page used the answer
+* The "70% OFF" pop-up shown when the mouse leaves the page is no longer shown after a visit to `register.aspx` in the 11 non-English languages, nor after `register-ac.aspx` and `register-vc.aspx` in any language (only the English `register.aspx` switched it off)
+* Forms of `education.aspx`, `partners.aspx`, `support.aspx`, `avs-video-remaker-giveaway.aspx` and the coupon form of the program pages (phones): when the request is not accepted (the server answers with an error or cannot be reached), a message under the button says that the request was not sent, in all 12 languages, and the form stays filled in. Before, `education.aspx`, `partners.aspx` and `avs-video-remaker-giveaway.aspx` said the request was sent whatever the server answered, and the other two forms showed nothing
+* `support.aspx`: the request is sent only after its files are uploaded. Before, both went at the same time, so on a slow connection a request with files could be refused, and it was sent even when the upload failed; now a failed upload shows the message that the request was not sent. The button also works again after a file dialog is closed without choosing a file
+* `upgrade-now.aspx`: the line "Offer prices valid till ..." shows the last day of the current month in the language of the page, as the register pages do (it showed the number of the weekday instead of the day, with the month in English, and the first of the two lines was in English in every language); the month in the heading "In ... only!" is translated too
+* `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`: a visitor who came from an affiliate (cookie `Site_Tracing`) gets the buy links with the affiliate id, in every language; on these pages the links stayed the ordinary store links. The other `installed*.aspx` pages and `uninstall-offer.aspx` already did this and work as before
+* All pages: small pictures are no longer embedded into the HTML of every page, they are loaded as separate files. The HTML of a page is about 300 KB instead of about 1 MB; the pages look the same
+
+### Removed
+* `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
+* Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `layout.js` switches it, the code stays for the next Halloween
+
 ## 1.0.128 (22.12.2026)
 ### New
 * Changed products info: version 26.1.2.8, date 21.12.2026 and sizes of the `_x64` / `_x86` installers and the installation package

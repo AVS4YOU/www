@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import tokens from "../../styles/tokens";
 
 export const ReviewsCarouselWrapper = styled.div`
   width: 100%;
@@ -20,7 +21,7 @@ export const ReviewsCarouselWrapper = styled.div`
     transform: rotateZ(180deg);
   }
   
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 34px 18px;
     .quotes {
       width: 62px;
@@ -41,15 +42,15 @@ export const ReviewsCarouselBox = styled.div`
         &:before {
           content: none;
         }
-        background: #9A9997;
+        background: ${tokens.controlDot};
         height: 12px;
         width: 12px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 
     .slick-active button {
-      background: #FE9235;
+      background: ${tokens.brandOrange};
     }
     
     li:not(:last-child) {

@@ -9,10 +9,10 @@ import HeaderRowImage from '../images/avs-video-editing-software/header-back-ima
 import Sliders from '../components/slider-screen-recorder';
 import styled from 'styled-components';
 import Button from '../components/button';
+import { headerRowTextStyles } from '../components/header-row-item';
 
-import BackGroundImage from '../images/avs-video-editing-software/fon_image.png';
-import HeaderBackgroundImage from '../images/avs-video-editing-software/back_ground_image_final.jpg';
-import Marker from '../images/avs-video-editor-final/file-02 2.svg';
+import BackGroundImage from '../images/avs-video-editor-final/fonImage.png';
+import HeaderBackgroundImage from '../images/avs-video-editor-final/backGroundImageFinal.jpg';
 
 import EffectSnapshots from '../images/editor-screen-recorder/svg/effect_i_snapshots.svg';
 import RealTime from '../images/editor-screen-recorder/svg/real-time-draw.svg';
@@ -23,11 +23,12 @@ import SHTD from '../images/avs-video-editor-final/cinema-slider/cards-frame/Fra
 import SaveDisc from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame6.svg';
 import SaveWeb from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame7.svg';
 import Devices from '../images/avs-video-editor-final/cinema-slider/cards-frame/Frame8.svg';
+import tokens from "../styles/tokens";
 
 
 const HeaderMain = styled.div`
 .headerAVSVScrRec{
-  max-width:1180px;
+  max-width:${tokens.containerContent};
   margin: 0 auto;
     padding-top: 45px;
     padding-bottom: 125px;
@@ -43,96 +44,10 @@ const HeaderMain = styled.div`
     min-width: 710px;
     min-height: 480px;
     margin: 38px;
-    background-color: #ffffff;
+    background-color: ${tokens.surfaceWhite};
     position: absolute;
 }
-.flexWrapper{
-  display: table-cell;
-  vertical-align: middle;
-  margin: auto;
-  padding-top: 25px;
-  padding-bottom: 25px;
-  width:60%;
-  font-family:'Open Sans',sans-serif,Arial;
-  .tableWrapper{
-      display: table;
-      margin: auto;
-      width: 95%;
-      margin-left:18%;
-      padding-top:15px;
-      .tableWrapperHeader{
-          display: inline-table;
-          width: 90%;
-          height: 45%;
-          padding: 20px;
-          z-index: 1;
-          background-color: #fff;
-          .headerText{
-              width: 85%;
-          }
-      }
-      .tableWrapperHeader35{
-          display: inline-table;
-          width: 100%;
-          height: 45%;
-          padding: 20px;
-          z-index: 1;
-          background-color: #fff;
-      }
-  }
-}
-
-.ListItem{
-  padding-left: 30px;
-  padding-bottom: 10px;
-  position:relative;
-  color:#555555;
-  font-weight: 500;
-  list-style-type: none;
-  font-family:'Open Sans',sans-serif,Arial;
-  font-size:14px;
-  &>span{
-      display:block;
-      font-weight:bold;
-      font-size:19px;
-  }
-
-  &:before{
-      content: '';
-      width: 20px;
-      height: 20px;
-      background-image: url(${Marker});
-      background-repeat: no-repeat;
-      position: absolute;
-      left:0;
-      top: 0;
-  }
-
-  &.LinkItem{
-      text-decoration:none;
-      color: #1E72D2;
-      font-weight: 500;   
-      font-size: 18px;
-
-      &:before{
-          content: none;
-      }
-
-      &:hover{
-          text-decoration:underline;
-      }
-
-  }
-
-  &.footnote{
-      font-size:14px;
-      font-weight:500;
-
-      &:before{
-          content: none;
-      }
-  }
-}
+${headerRowTextStyles}
 .HeaderListItemTable{
   display:inline-flex;
   padding-top: 10px; 
@@ -141,26 +56,26 @@ const HeaderMain = styled.div`
 .HeaderListItem{
   padding-left: 40px;
   align-items: center;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
 }
 .HeaderListItem35{
   align-items: center;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
 }
   
 }
 .headerText{
   padding-left:15px;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
 }
 .headerDescription{
   padding-left:15px;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
   padding-bottom: 3px;
 }
 .headerButtonsWrapper{
   padding-top: 30px;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-family:${tokens.fontSans};
 }
 .buttonsWrapper{
   display: table;
@@ -169,16 +84,16 @@ const HeaderMain = styled.div`
   padding-bottom: 5px;
   padding-top: 20px;
   .secondaryButton{
-      color:#333333;
+      color:${tokens.textInk};
       display: block;
       margin-left: 50px;
       &.mobileSended{
-          background-color: #fff;
-          color: #333
+          background-color: ${tokens.surfaceWhite};
+          color: ${tokens.textInk}
           border-radius: 5px;
           border: 1px solid #333;
           p{
-              color: #333;
+              color: ${tokens.textInk};
           }
       }
 
@@ -189,17 +104,17 @@ const HeaderMain = styled.div`
 
   .mainButton{
       display: table-cell;
-      background-color: #FC4B15;
+      background-color: ${tokens.orangeRed};
   }
   .secondaryButton{
       display: block;
       margin-left:-25px;
-      background-color: #FFFFFF;
-      color: #333;
+      background-color: ${tokens.surfaceWhite};
+      color: ${tokens.textInk};
       border: 1px solid #333;
       p{
-          color: #333;
-          font-weight: 700;
+          color: ${tokens.textInk};
+          font-weight: ${tokens.fontWeightBold};
       }
   }
 }
@@ -225,7 +140,7 @@ const MainPageWrapper = styled.div`
   .headerContentWrapper{
     max-width: 400px;
     padding-left:45%;
-    font-family:'Open Sans',sans-serif,Arial;
+    font-family:${tokens.fontSans};
   }
 
   .headerBackground{
@@ -235,7 +150,7 @@ const MainPageWrapper = styled.div`
 
   .headerDescription{
     padding-top:15px;
-    font-family:'Open Sans',sans-serif,Arial;
+    font-family:${tokens.fontSans};
   }
 
   .buttonsWrapper{
@@ -261,7 +176,7 @@ const MainPageWrapper = styled.div`
   }
 
 
-  @media (max-width: 1050px) {
+  @media (max-width: ${tokens.bpTablet}) {
     .headerBackground {
       background-image: none;
       background-position: 0 0;
@@ -330,7 +245,7 @@ const CardInfo = styled.div`
         max-width: 472px;
         border: 1px solid rgba(50, 57, 62, 0.15);
         box-sizing: border-box;
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         padding: 30px;
         
         &:nth-child(1):before{
@@ -366,16 +281,16 @@ const CardInfo = styled.div`
         }
 
         p{
-          font-size: 14px;
+          font-size: ${tokens.fontSize14};
         }
 
 
         h4{
           font-weight: bold;
-          font-size: 18px;
+          font-size: ${tokens.fontSize18};
           line-height: 24px;
           text-align: left;
-          color: #32393E;
+          color: ${tokens.textSlate};
           margin-left: 95px;
           padding-top: 16px;
           margin-bottom: 10px;
@@ -384,14 +299,14 @@ const CardInfo = styled.div`
         h2{
           font-style: normal;
           font-weight: bold;
-          font-size: 32px;
+          font-size: ${tokens.fontSize32};
           line-height: 38px;
-          color: #32393E;
+          color: ${tokens.textSlate};
         }
     }
 
     .body-reseller__button-text{
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         text-transform: uppercase;
     }
 
@@ -408,10 +323,10 @@ const CardInfoFooter = styled.div`
   .common__heading_recorder{
       font-style: normal;
       font-weight: bold;
-      font-size: 30px;
+      font-size: ${tokens.fontSize30};
       line-height: 50px;
       text-align: center;
-      color: #32393E;
+      color: ${tokens.textSlate};
       margin-bottom: 20px;
     }
     .common__heading_recorder_p{
@@ -419,10 +334,10 @@ const CardInfoFooter = styled.div`
       margin: 0 auto;
       font-style: normal;
       font-weight: normal;
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       line-height: 28px;    
       text-align: center;
-      color: #32393E;
+      color: ${tokens.textSlate};
       margin-bottom: 10px;
     }
   
@@ -437,7 +352,7 @@ const CardInfoFooter = styled.div`
   }
 }
 .body-reseller{
-  max-width: 1180px;
+  max-width: ${tokens.containerContent};
   width: 100%;
   margin: auto;
   box-sizing: border-box;
@@ -497,24 +412,24 @@ const CardInfoFooter = styled.div`
       }
 
       p{
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         text-align: center;
-        color: #32393E;
+        color: ${tokens.textSlate};
       }
 
       h4{
         font-weight: bold;
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         line-height: 24px;
         text-align: center;
-        color: #32393E;
+        color: ${tokens.textSlate};
         margin-top: 75px;
         padding-bottom: 10px;
       }
   }
 
   .body-reseller__button-text{
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       text-transform: uppercase;
   }
 
@@ -548,8 +463,8 @@ render(){
         getDevice={this.getDevice} 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title={this.props.t("AVS Video-Editor Screen Recorder")}
-        metaDescription=""
+        title={this.props.t("screenRecorderMetaTitle")}
+        metaDescription={this.props.t("screenRecorderMetaDescription")}
         metaKeywords=""
       >    
         <ProductPagesWrapper>  
@@ -562,8 +477,8 @@ render(){
               <div className="headerAVSVScrRec">
               <div className="tableWrapperHeader">
                 <div className="headerTextInfo">
-                <Text align="left" className="headerDescription" as="h5" color="#32393e" fontSize={28} fontWeight={700}>AVS Video Editor</Text>
-                  <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="43px" color="#32393e" fontSize={42} fontWeight={600} as="h1">{this.props.t("Record your PC screen")}<br/> {this.props.t("and create engaging videos like clockwork")}</Text>
+                <Text align="left" className="headerDescription" as="h5" color={tokens.textSlate} fontSize={28} fontWeight={700}>AVS Video Editor</Text>
+                  <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="43px" color={tokens.textSlate} fontSize={42} fontWeight={600} as="h1">{this.props.t("Record your PC screen")}<br/> {this.props.t("and create engaging videos like clockwork")}</Text>
                   <div className="HeaderListItemTable" style={{paddingLeft:"15px", paddingBottom:"10px"}}>
                     <div className="HeaderListItem35">
                       <Text className="ListItem">{this.props.t("All-in-one editor and recorder")}</Text>
@@ -733,13 +648,13 @@ render(){
         </div> 
           <PageContentWrapper>
             <div id="headerCoupon" className="headerContentWrapper">   
-              <Text align="left" color="#32393e" fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}</Text>
+              <Text align="left" color={tokens.textSlate} fontWeight={600} className="headerDescription" as="h5" fontSize={30}>{this.props.t("Become an expert in video editing right now")}</Text>
               <div className="buttonsWrapper">
                   <Button
                     className="mainButton" 
                     fontSize={18} 
                     padding="16px 43px"
-                    style={{backgroundColor:"#FC4B15"}}
+                    style={{backgroundColor:tokens.orangeRed}}
                     textTransform="uppercase"
                     id="download-now2_avs-video-screen-recorder"
                     href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">

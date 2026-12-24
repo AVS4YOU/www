@@ -5,6 +5,7 @@ import ImageGQL from '../components/image-gql';
 import { ScrollLink } from "react-scroll";
 import Slider from "react-slick";
 import Layout from "../components/layout";
+import Testimonials from "../components/testimonials";
 import Link from "../components/link";
 
 const date = new Date();
@@ -84,7 +85,8 @@ render(){
       className="youtube-video-editor" 
       pageContext={this.props.pageContext} 
       t={this.props.t}
-      metaDescription=""
+      metaDescription={this.props.t("youtubeEditorMetaDescription")}
+      title={this.props.t("youtubeEditorMetaTitle")}
       metaKeywords=""
     > 
           <header className="Youtubeheader">
@@ -173,49 +175,7 @@ render(){
 
                     </div>
                     <div id="testimonials">
-                        
-    
-
-<div className="testimonials" id="to_testimonials">
-    <div className="lfb_ocs">Our customers say</div>
-    <div className="lfb_stars">
-        <div className="lfb_star"></div>
-        <div className="lfb_star"></div>
-        <div className="lfb_star"></div>
-        <div className="lfb_star"></div>
-        <div className="lfb_star"></div>
-    </div>
-    <div className="lfb_carousel">
-        <div className="slick-reviews slick-initialized slick-slider">
-            <div aria-live="polite" className="slick-list draggable"><div className="slick-track"><div className="item slick-slide slick-active" data-slick-index="0" aria-hidden="false">
-                <div className="lfb_av lfb_av_as"></div>
-                <div className="lfb_profile">
-                    <div className="lfb_name">Andy Stephens</div>
-                    <div className="lfb_vb">Video blogger</div>
-                </div>
-                <div className="lfb_rev">I love the editor and all your apps which have helped me create nearly 2000 YouTube vids!</div>
-            </div><div className="item slick-slide slick-active" data-slick-index="1" aria-hidden="false">
-                <div className="lfb_av lfb_av_wh"></div>
-                <div className="lfb_profile">
-                    <div className="lfb_name">William Holmes</div>
-                    <div className="lfb_vb">Video blogger</div>
-                </div>
-                <div className="lfb_rev">I've been using AVS Video Editor for more than 10 years and it is an excellent product, in my opinion.</div>
-            </div><div className="item slick-slide slick-active" data-slick-index="2" aria-hidden="false">
-                <div className="lfb_av lfb_av_os"></div>
-                <div className="lfb_profile">
-                    <div className="lfb_name">Olivia Seltzer</div>
-                    <div className="lfb_vb">Video blogger</div>
-                </div>
-                <div className="lfb_rev">In spite of being a person who did not have a formal computer training, I was able to edit 40 hours of video into 4 hours. I have been constantly using AVS Video Editor for the past two and half years. I am thrilled with the results</div>
-            </div></div></div>
-            
-            
-        </div>
-    </div>
-</div>
-    
-
+                        <Testimonials/>
 <div className="lfb_perf_sln">
     <div className="lfb_psln">
         <div className="lfb_ps_h">Perfect solution for video bloggers</div>

@@ -8,15 +8,6 @@ import { AvsVideoEditorOtherContent } from '../containers/avs-video-editor-other
 
 const lang = ['de','en','es','fr','it','jp']
 
-const isSomeLang = (currentLang) => {
-    let isSomeLang = false;
-    for(let i = 0; i<lang.length; i++) {
-        if(lang[i] === currentLang) isSomeLang = true;
-    }
-
-    return isSomeLang;
-}
-
 class AvsVideoEditor extends React.PureComponent {
 
   constructor(props) {
@@ -43,7 +34,7 @@ render(){
         metaDescription={this.props.t("AVS Video Editor is an easy video editing program Create, edit video, capture video make a video slideshow cut, merge, trim video files save to any format")}
         metaKeywords={this.props.t("video editor, video editing software, video editing, download video editor, avs video editor, avs editor, avs movie editor, video editing tips,  windows movie maker, video editor app, edit video, edit video on iphone, cut video, download edit video, video edit software, mp4 editor, movie maker software, create video slideshow")}
       >
-         {isSomeLang(this.props.locale)
+         {lang.includes(this.props.locale)
           ? <AvsVideoEditorOtherContent t={this.props.t} locale={this.props.locale} /> 
           : <AvsVideoEditorCommonContent t={this.props.t} locale={this.props.locale} />
         }

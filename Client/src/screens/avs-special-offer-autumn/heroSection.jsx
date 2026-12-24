@@ -13,11 +13,11 @@ import desc2 from '../../images/avs-special-offer-autumn/multimediaSuite.png'
 import leaf3 from "../../images/avs-special-offer-autumn/leaf3.png";
 import leaf4 from "../../images/avs-special-offer-autumn/leaf4.png";
 import leaf5 from "../../images/avs-special-offer-autumn/leaf5.png";
-import leaf6 from "../../images/avs-special-offer-autumn/leaf6.png";
 import leaf7 from "../../images/avs-special-offer-autumn/leaf7.png";
 import leaf8 from "../../images/avs-special-offer-autumn/leaf8.png";
 import leaf9 from "../../images/avs-special-offer-autumn/leaf9.png";
 import leaf10 from "../../images/avs-special-offer-autumn/leaf10.png";
+import tokens from "../../styles/tokens";
 
 const SpecialOfferLeaf = styled.img`
   position: absolute;
@@ -180,10 +180,10 @@ const HeroSectionBox = styled.div`
 
 const HeroSectionDesc1 = styled.span`
   color: #A8240F;
-  font-family: Montserrat, sans-serif;
-  font-size: 32px;
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 38px; /* 118.75% */
   text-transform: uppercase;
   margin-bottom: 29px;
@@ -200,15 +200,15 @@ const HeroSectionSale = styled.div`
   
   .buy-now {
     text-decoration-line: none;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background: #A8240F;
     box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.25);
     padding: 10px 72px;
-    color: #FFF;
+    color: ${tokens.textOnDark};
     text-align: center;
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     font-style: normal;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     line-height: 38px; /* 190% */
     text-transform: uppercase;
     display: block;
@@ -220,7 +220,7 @@ const HeroSectionSale = styled.div`
     }
   }
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     padding: 52px 65px 73px 65px;
   }
 `
@@ -311,7 +311,7 @@ export const HeroSection = () => {
             <SpecialOfferLeaf className="leaf3" src={leaf3}/>
             <SpecialOfferLeaf className="leaf4" src={leaf4}/>
             <SpecialOfferLeaf className="leaf5" src={leaf5}/>
-            <SpecialOfferLeaf className="leaf6" src={leaf6}/>
+            <SpecialOfferLeaf className="leaf6" src={leaf3}/>
             <SpecialOfferLeaf className="leaf7" src={leaf7}/>
             <SpecialOfferLeaf className="leaf8" src={leaf8}/>
             <SpecialOfferLeaf className="leaf9" src={leaf9}/>

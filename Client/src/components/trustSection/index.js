@@ -3,21 +3,21 @@ import styled from "styled-components";
 import { Star} from "../../images/video-editing/icons";
 import users from '../../images/video-editing/users.png'
 import Text from "../text";
-import '../../screens//video-editing/fonts.css'
 import {TrustSectionCarousel} from "../trustSectionCarousel";
+import tokens from "../../styles/tokens";
 
 
 
 const TrustSectionStyled = styled.section`
-  background-color: #32393E;
+  background-color: ${tokens.surfaceHeader};
   
   * {
     box-sizing: border-box;
   }
 
-  @media screen and (max-width: 1050px) {
+  @media screen and (max-width: ${tokens.bpTablet}) {
     .trust-section__title {
-      font-size: 20px;
+      font-size: ${tokens.fontSize20};
     }
   }
 `
@@ -32,21 +32,21 @@ const TrustSectionContainer = styled.div`
   align-items: center;
   gap: 16px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 0;
     padding: 80px 0;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     gap: 16px;
     padding: 48px 16px 68px;
     
     .trust-section__title {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
     }
 
     .trust-section__reviews {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       margin-bottom: 24px;
     }
   }
@@ -58,11 +58,11 @@ const TrustSectionUsers = styled.div`
   align-items: center;
   gap: 24px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     margin-bottom: 13px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     margin-bottom: 0;
     gap: 16px;
   }
@@ -75,11 +75,11 @@ const TrustSectionStars = styled.div`
 `
 const TrustSectionImg = styled.img`
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     margin-bottom: 2px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     margin-bottom: 0;
   }
 `
@@ -102,21 +102,21 @@ export const TrustSection = () => {
                             display="inline"
                             fontSize={24}
                             fontWeight={700}
-                            color="#FFF"
+                            color={tokens.textOnDark}
                             className="trust-section__title"
                         >Trusted by </Text>
                         <Text
                             display="inline"
                             fontSize={24}
                             fontWeight={700}
-                            color="#FE9235"
+                            color={tokens.brandOrange}
                             className="trust-section__title"
                         >20,000,000 </Text>
                         <Text
                             display="inline"
                             fontSize={24}
                             fontWeight={700}
-                            color="#FFF"
+                            color={tokens.textOnDark}
                             className="trust-section__title"
                         >happy users</Text>
                     </div>
@@ -125,7 +125,7 @@ export const TrustSection = () => {
                 <Text
                     fontSize={18}
                     fontWeight={600}
-                    color="#666666"
+                    color={tokens.textMuted}
                     className="trust-section__reviews"
                 >421937 Reviews</Text>
                 <TrustSectionCarousel />

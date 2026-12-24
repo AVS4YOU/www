@@ -12,6 +12,7 @@ import ContentRowItem from '../components/content-row-item';
 import summerSaleBottom from '../images/summer-sale/summer_bottom.png'
 import summerSaleHero from '../images/summer-sale/summer_hero.png'
 import summerYear from '../images/summer-sale/2025.png';
+import tokens from "../styles/tokens";
 
 const StyledTable = styled.div`
   scroll-margin-top: 100px;
@@ -46,16 +47,16 @@ const StyledTable = styled.div`
     }
 
     h3 {
-        color: #333333;
-        font-weight: 700;
-        font-family: Montserrat;
+        color: ${tokens.textInk};
+        font-weight: ${tokens.fontWeightBold};
+        font-family: ${tokens.fontSans};
         padding-bottom: 32px !important;
-        font-size: 32px;
+        font-size: ${tokens.fontSize32};
     }
 
     .HeaderListItem {
         padding-bottom: 0px;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .ListTitle {
@@ -64,24 +65,24 @@ const StyledTable = styled.div`
     }
 
     p {
-        color: #555555;
-        font-family: "Open Sans";
-        font-size: 22px;
+        color: ${tokens.textBody};
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize22};
     }
 
     .ListItem {
         margin: 32px 0 16px;
-        color: #555555;
-        font-family: Montserrat;
-        font-size: 24px;
+        color: ${tokens.textBody};
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize24};
         font-style: normal;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
 
         &.one {
           margin: 0px;
-          font-family: "Open Sans";
-          font-size: 22px;
-          font-weight: 400;
+          font-family: ${tokens.fontSans};
+          font-size: ${tokens.fontSize22};
+          font-weight: ${tokens.fontWeightRegular};
           padding-bottom: 16px;
         }
     }
@@ -101,17 +102,17 @@ const StyledTable = styled.div`
       }
 
       .red {
-        border-radius: 4px;
+        border-radius: ${tokens.radiusSm};
         background: rgba(238, 0, 0, 0.10);
         padding: 4px 12px;
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
       }
 
       .blue {
-        border-radius: 4px;
+        border-radius: ${tokens.radiusSm};
         background: #EAF8FF;
         padding: 4px 12px;
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
 
         &.dark {
           background: #D4F1FF;
@@ -126,19 +127,19 @@ const StyledTable = styled.div`
 
       .new {
         color: #005BD0;
-        font-family: Montserrat;
-        font-size: 42px;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize42};
         font-style: normal;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         line-height: normal;
       }
 
       .old {
         color: #646161;
-        font-family: Montserrat;
-        font-size: 28px;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize28};
         font-style: normal;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: normal;
         text-decoration-line: line-through;
       }
@@ -150,16 +151,16 @@ const StyledTable = styled.div`
     }
 
     .mainButton {
-        border-radius: 8px;
+        border-radius: ${tokens.radius10};
         background: var(--button, linear-gradient(0deg, #0084D0 -0.81%, #00CDD0 105.65%));
 
         p {
-            color: #FFF;
+            color: ${tokens.textOnDark};
             text-transform: uppercase;
-            font-weight: 500;
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
             text-align: center;
-            font-family: "Open Sans";
+            font-family: ${tokens.fontSans};
 
             a {
               padding: 13px 44px !important;
@@ -168,43 +169,43 @@ const StyledTable = styled.div`
         }
 
         &:hover {
-          border-radius: 8px;
+          border-radius: ${tokens.radius10};
           background: linear-gradient(0deg, #0093E7 -0.81%, #02E9ED 105.65%);
           transition: background 2s;
       }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
       .buttonsWrapper .mainButton {
           margin: 0;
       }
 
       .HeaderListItem {
-          font-size: 22px;
+          font-size: ${tokens.fontSize22};
       }
 
       .ListItem {
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         margin: 24px 0 0px;
       }
 
       p {
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
       }
 
       .priceList {
         padding-top: 32px;
 
         .new {
-          font-size: 28px;
+          font-size: ${tokens.fontSize28};
         }
         .old {
-          font-size: 22px;
+          font-size: ${tokens.fontSize22};
         }
       }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         .ListTitle {
             padding: 14px 0;
             line-height: 22px;
@@ -219,7 +220,7 @@ const StyledTable = styled.div`
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: ${tokens.bp768}) {
       .buttonsWrapper .mainButton {
           margin: auto;
       }
@@ -229,7 +230,7 @@ const StyledTable = styled.div`
       }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: ${tokens.bp500}) {
      .bg {
         margin: 0px 16px;
 
@@ -243,12 +244,12 @@ const StyledTable = styled.div`
       }
 
       p {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
       }
 
       .HeaderListItem.mobile {
         padding: 0 16px 18px !important;
-        font-size: 18px !important;
+        font-size: ${tokens.fontSize18} !important;
         padding-bottom: 0 !important;
       }
 
@@ -257,45 +258,45 @@ const StyledTable = styled.div`
         gap: 12px;
 
         .red, .blue {
-          font-size: 12px;
+          font-size: ${tokens.fontSize12};
         }
       }
     }
 `;
 
 const BuyButton = styled(Button) `
-      color: #FFF;
-      border-radius: 8px;
+      color: ${tokens.textOnDark};
+      border-radius: ${tokens.radius10};
       background: var(--button, linear-gradient(0deg, #0084D0 -0.81%, #00CDD0 105.65%));
       padding: 13px 72px;
 
         p {
             text-transform: uppercase;
-            font-weight: 500;
-            font-size: 18px;
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
             text-align: center;
-            font-family: "Open Sans";
+            font-family: ${tokens.fontSans};
 
             a {
-              color: #FFFFFF;
+              color: ${tokens.textOnDark};
               padding: 13px 44px;
               text-decoration: none;
             }
         }
 
         &:hover {
-          border-radius: 8px;
+          border-radius: ${tokens.radius10};
           background: linear-gradient(0deg, #0093E7 -0.81%, #02E9ED 105.65%);
           transition: background 2s;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
       padding: 8px 44px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
       p {
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
       }
     }
   `
@@ -328,20 +329,20 @@ const StyledHero = styled.div`
 
       h1 {
         padding: 0;
-        color: #333;
-        font-family: Montserrat;
+        color: ${tokens.textInk};
+        font-family: ${tokens.fontSans};
         font-size: 92px;
         font-weight: 800;
         line-height: normal;
       }
 
       h2 {
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         padding: 0 0 58px;
         color: #005BD0;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         font-size: 72px;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         line-height: normal;
       }
 
@@ -349,9 +350,9 @@ const StyledHero = styled.div`
       h4 {
         color: #005BD0;
         padding: 0 0 32px;
-        font-family: Montserrat;
-        font-size: 26px;
-        font-weight: 700;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize26};
+        font-weight: ${tokens.fontWeightBold};
         line-height: 36px;
         max-width: 688px;
       }
@@ -359,18 +360,18 @@ const StyledHero = styled.div`
       h5 {
         color: #D14200;
         padding: 0 0 58px;
-        font-family: Montserrat;
-        font-size: 26px;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize26};
         font-style: normal;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: 36px; 
       }
 
       .style-button {
-        font-family: Montserrat;
-        font-size: 29px;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize28};
         font-style: normal;
-        font-weight: 600;
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: 38px;
       }
 
@@ -392,19 +393,19 @@ const StyledHero = styled.div`
         text-align: center;
         
         h3 {
-          background: linear-gradient(180deg, #055ABC 0%, #0076FF 1.74%, #005ECC 4.47%, #157BF2 95.83%, #055ABC 100%);
+          background: linear-gradient(180deg, #055ABC 0%, #0076FF 1.74%, #005ECC 4.47%, ${tokens.brandBlueAccent} 95.83%, #055ABC 100%);
           background-clip: text;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          font-family: Montserrat;
+          font-family: ${tokens.fontSans};
         }
 
         h4 {
           color: #D14200;
-          font-family: Montserrat;
-          font-size: 42px;
+          font-family: ${tokens.fontSans};
+          font-size: ${tokens.fontSize42};
           font-style: normal;
-          font-weight: 700;
+          font-weight: ${tokens.fontWeightBold};
           line-height: normal;
           padding: 0;
         }
@@ -417,13 +418,13 @@ const StyledHero = styled.div`
           bottom: -34px;
 
           h3, h4 {
-            font-size: 26px;
+            font-size: ${tokens.fontSize26};
             white-space: nowrap;
           }
         }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
       width: 100%;
       text-align: left;
       min-height: 632px;
@@ -442,27 +443,27 @@ const StyledHero = styled.div`
       }
 
       h2 {
-        font-size: 48px;
+        font-size: ${tokens.fontSize48};
         padding: 0 0 32px;
       }
 
       h4 {
         max-width: 327px;
-        font-size: 18px;
+        font-size: ${tokens.fontSize18};
         line-height: 26px;
       }
 
       h5 {
-        font-size: 20px;
+        font-size: ${tokens.fontSize20};
         padding: 0 0 32px;
       }
 
       .style-button {
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
       }
     }
 
-    @media (max-width: 600px) { 
+    @media (max-width: ${tokens.bpPhoneL}) { 
       min-height: 522px;
       text-align: center;
       background-position-x: 50%;
@@ -483,28 +484,28 @@ const StyledHero = styled.div`
       }
 
       h1 {
-        font-size: 32px;
+        font-size: ${tokens.fontSize32};
       }
 
       h2 {
-        font-size: 26px;
+        font-size: ${tokens.fontSize26};
         padding: 0 0 18px;
       }
 
       h4 {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         line-height: 22px;
         max-width: 100%;
         padding: 0 0 12px;
       }
 
       h5 {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
         padding: 0 0 24px;
       }
 
       .style-button {
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
       }
 
       .enjoy {
@@ -513,7 +514,7 @@ const StyledHero = styled.div`
           bottom: -22px;
 
           h3, h4 {
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
           }
         }
     }  
@@ -531,19 +532,19 @@ const StyledBottom = styled.div`
         padding: 170px 40px 0;
         max-width: 1029px;
         margin: auto;
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         line-height: 52px;
       }
 
       h2 {
-        font-family: Montserrat;
+        font-family: ${tokens.fontSans};
         padding: 0 40px 44px;
         max-width: 1029px;
         margin: auto;
         line-height: 52px;
       }
 
-      @media (max-width: 1024px) {
+      @media (max-width: ${tokens.bp1024}) {
         min-height: 350px;
         max-height: 350px;
         background-position-x: 50%;
@@ -551,30 +552,30 @@ const StyledBottom = styled.div`
 
         h1 {
           padding: 75px 40px 0;
-          font-size: 26px;
+          font-size: ${tokens.fontSize26};
           line-height: 34px;
         }
 
         h2 {
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
           line-height: 34px;
           padding: 0 40px 32px;
         }
       } 
 
-      @media (max-width: 600px) { 
+      @media (max-width: ${tokens.bpPhoneL}) { 
         min-height: 240px;
         max-height: 240px;
         margin-top: 60px;
 
         h1 {
           padding: 24px 16px 0;
-          font-size: 16px !important;
+          font-size: ${tokens.fontSize16} !important;
           line-height: 24px;
         }
 
         h2 {
-          font-size: 12px !important;
+          font-size: ${tokens.fontSize12} !important;
           line-height: 24px;
           padding: 0 16px 18px;
         }
@@ -603,11 +604,10 @@ render(){
         className="summer-sale"
         pageContext={this.props.pageContext}
         t={this.props.t}
-        title="AVS4YOU Summer Sale"
-        metaDescription="Make your summer projects shine with AVS4YOU. Choose your favourite bundle and save up to 30% on our bestsellers."
+        title={this.props.t("summerSaleMetaTitle")}
+        metaDescription={this.props.t("summerSaleMetaDescription")}
         metaKeywords=""
       >
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap" rel="stylesheet"></link>
 
               <StyledHero className="summer-first-block">
                 <div>
@@ -638,13 +638,13 @@ render(){
                           getButtonLinkId="get-it-now-ve_summer-sale"
                       >
                         <div className="blockList oneBlock">
-                          <Text className="blue dark" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="blue dark" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Make stunning videos with music and effects</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Record video or capture screen</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Turn your photos into vivid slideshows</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Enhance the quality of your video</Text>
-                          <Text className="ListItem one" color="#555555" fontWeight={400}>Create engaging video projects, tutorials and demos</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Make stunning videos with music and effects</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Record video or capture screen</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Turn your photos into vivid slideshows</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Enhance the quality of your video</Text>
+                          <Text className="ListItem one" color={tokens.textBody} fontWeight={400}>Create engaging video projects, tutorials and demos</Text>
                           <div className="priceList">
                             <Text className="new" color="#005BD0">$55.30</Text>
                             <Text className="old" color="#646161">$ 79.00</Text>
@@ -661,13 +661,13 @@ render(){
                           buyButtonLinkId="buy-ae-ve_summer-sale"
                       >
                         <div className="blockList">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Most popular</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Most popular</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Video Editor </Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>All-in-one video editing and recording software! Craft stunning videos with precision and style without special skills. Record, capture screen, trim, merge, apply effects, add audio and text overlays.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={700}>AVS Audio Editor</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>A complete audio toolkit for clear, polished sound! Cut, merge, and enhance audio with ease. Apply filters, remove noise, and fine-tune tracks for podcasts, music, or voiceovers.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Editor </Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>All-in-one video editing and recording software! Craft stunning videos with precision and style without special skills. Record, capture screen, trim, merge, apply effects, add audio and text overlays.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700}>AVS Audio Editor</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>A complete audio toolkit for clear, polished sound! Cut, merge, and enhance audio with ease. Apply filters, remove noise, and fine-tune tracks for podcasts, music, or voiceovers.</Text>
                           <div className="priceList">
                             <Text className="new" color="#005BD0">$59.00</Text>
                             <Text className="old" color="#646161">$ 179.00</Text>
@@ -683,13 +683,13 @@ render(){
                           buyButtonLinkId="buy-vc-ve_summer-sale"
                       >
                         <div className="blockList">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Video Suite</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Video Suite</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Video Converter</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Convert, compress, resize, basic editing, over 100 formats, including 5K/6K/8K videos. Fast batch processing.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Video Editor</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Edit, enhance, create video! Trim, merge, add 300+ visual effects, smooth transitions, text, and green screen. Enjoy 4K/HD support and ultra-fast rendering.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Converter</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Convert, compress, resize, basic editing, over 100 formats, including 5K/6K/8K videos. Fast batch processing.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Video Editor</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Edit, enhance, create video! Trim, merge, add 300+ visual effects, smooth transitions, text, and green screen. Enjoy 4K/HD support and ultra-fast rendering.</Text>
                           <div className="priceList">
                             <Text className="new" color="#005BD0">$59.00</Text>
                             <Text className="old" color="#646161">$ 179.00</Text>
@@ -705,13 +705,13 @@ render(){
                           buyButtonLinkId="buy-ac-ae_summer-sale"
                       >
                         <div className="blockList">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Audio Suite</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Audio Suite</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Audio Editor</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Record audio from any input source, create audio mixes, remove noise, polish your recordings with special effects and filters, and more.</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={700} fontSize={24}>AVS Audio Converter</Text>
-                          <Text color="#555555" fontWeight={400} fontSize={22}>Convert, compress, edit audio tags, create your audio books. Batch processing.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Audio Editor</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Record audio from any input source, create audio mixes, remove noise, polish your recordings with special effects and filters, and more.</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={700} fontSize={24}>AVS Audio Converter</Text>
+                          <Text color={tokens.textBody} fontWeight={400} fontSize={22}>Convert, compress, edit audio tags, create your audio books. Batch processing.</Text>
                         <div className="priceList">
                           <Text className="new" color="#005BD0">$55.30</Text>
                           <Text className="old" color="#646161">$ 79.00</Text>
@@ -727,10 +727,10 @@ render(){
                           buyButtonLinkId="buy-ac-vc_summer-sale"
                       >
                         <div className="blockList oneBlock">
-                          <Text className="red" color="#444444" fontSize={16} fontWeight={700}>Ultimate converter bundle</Text>
-                          <Text className="blue" color="#444444" fontSize={16} fontWeight={700}>Unlimited license</Text>
+                          <Text className="red" color={tokens.textInk} fontSize={16} fontWeight={700}>Ultimate converter bundle</Text>
+                          <Text className="blue" color={tokens.textInk} fontSize={16} fontWeight={700}>Unlimited license</Text>
                         </div>
-                        <Text color="#555555" fontWeight={400} fontSize={22}>All you need to make your audio and video files compatible with mobile devices, gadgets, popular video platforms and social media.</Text>
+                        <Text color={tokens.textBody} fontWeight={400} fontSize={22}>All you need to make your audio and video files compatible with mobile devices, gadgets, popular video platforms and social media.</Text>
                         <div className="priceList">
                           <Text className="new" color="#005BD0">$55.30</Text>
                           <Text className="old" color="#646161">$ 79.00</Text>

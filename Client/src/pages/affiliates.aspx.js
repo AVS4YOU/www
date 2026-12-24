@@ -8,15 +8,6 @@ import { AffiliatesNew } from '../containers/affiliates-content-new';
 
 const lang = ['en']
 
-const isSomeLang = (currentLang) => {
-    let isSomeLang = false;
-    for(let i = 0; i<lang.length; i++) {
-        if(lang[i] === currentLang) isSomeLang = true;
-    }
-
-    return isSomeLang;
-}
-
 class Affiliates extends React.PureComponent {
 
   constructor(props) {
@@ -63,7 +54,7 @@ render(){
         metaDescription={this.props.t("AVS4YOU affiliate program earn money with Links")}
         metaKeywords=""
       >
-         {isSomeLang(this.props.locale)
+         {lang.includes(this.props.locale)
           ? <AffiliatesNew t={this.props.t} locale={this.props.locale} openModal={this.openModal} closeModal={this.closeModal} isModalOpen={this.state.isModalOpen} hrefButton={this.state.hrefButton} /> 
           : <AffiliatesPage t={this.props.t} locale={this.props.locale} openModal={this.openModal} closeModal={this.closeModal} isModalOpen={this.state.isModalOpen} hrefButton={this.state.hrefButton} />
         }

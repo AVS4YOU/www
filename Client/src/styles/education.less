@@ -1,3 +1,5 @@
+@import (reference) "tokens.less";
+
 .education{
 
     .header{
@@ -43,18 +45,18 @@
     }
 
     .education-solution{
-        background-color:#FFF9F1;
+        background-color:@surface-cream;
     }
 
     .scrollToForm{
         display:table;
-        background-color: #1373E2;
+        background-color: @brand-blue;
         padding: 20px 35px;
-        border-radius: 5px;
+        border-radius: @radius-md;
         cursor: pointer;
 
         &>p{
-            color:#ffffff;
+            color:@text-on-dark;
         }
     }
 
@@ -107,7 +109,7 @@
                 &:nth-child(2){ 
 
                     .itemContent{
-                        background-image: url(../images/education/education_discounts.svg);
+                        background-image: url(../images/affiliates/commission.svg);
                     }
                 }
                 &:nth-child(3){ 
@@ -145,7 +147,7 @@
     }
 
     .form{
-        background-color: #FFF9F1;
+        background-color: @surface-cream;
 
         &>img{
             display: block;
@@ -155,13 +157,13 @@
     }
 
     .contact-us-text{
-        font-size: 16px;
+        font-size: @font-size-16;
         padding-top:40px;
 
     }
 }
 
-@media (max-width: 850px) {
+@media (max-width: @bp-800) {
     .education{ 
 
         .choose-solution__content-wrapper{
@@ -169,7 +171,7 @@
                 padding: 0 25px;
 
                 &>p{
-                    font-size: 14px;
+                    font-size: @font-size-14;
                     line-height: 35px;
                 }
             }
@@ -216,7 +218,7 @@
             }
 
             .body-education__button-text{
-                font-size: 14px;
+                font-size: @font-size-14;
             }
 
             .common-info-block{
@@ -229,7 +231,7 @@
     }
 }
 
-@media (max-width: 780px) {
+@media (max-width: @bp-800) {
     .education{ 
         .content-button-wrapper{
             margin-top: 40px;
@@ -239,13 +241,13 @@
             }
 
             p{
-                font-size: 16px;
+                font-size: @font-size-16;
             }
         }
     }
 }
 
-@media (max-width: 620px) {
+@media (max-width: @bp-phone-l) {
     .education{ 
         .scrollToForm{
             margin: auto;
@@ -308,7 +310,7 @@
     }
 }
 
-@media (max-width: 460px) {
+@media (max-width: @bp-phone) {
     .education{ 
 
         .content-button-wrapper{
@@ -318,14 +320,14 @@
             }
 
             p{
-                font-size: 14px;
+                font-size: @font-size-14;
             }
         }
 
         .contact-us-text{
             padding-left:15px;
             padding-right:15px;
-            font-size:14px;
+            font-size:@font-size-14;
             text-align: center;
         }
 
@@ -338,7 +340,7 @@
             background-position: calc(100% + 452px);
 
             .header__background-gradient{
-                background: radial-gradient(closest-side at 52% 52%, #000000CC 0%, #131313AB 173%, #54545400 362%) 0% 0% no-repeat padding-box;
+                background: radial-gradient(closest-side at 52% 52%, @overlay-header-from 0%, @overlay-header-via 173%, @overlay-header-to 362%) 0% 0% no-repeat padding-box;
             }
         }
         
@@ -384,7 +386,7 @@
                 max-width: 155px;
 
                 &>p{
-                    font-size: 13px;
+                    font-size: @font-size-13;
                     line-height: 21px;
                 }
              }

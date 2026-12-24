@@ -11,6 +11,24 @@ function getLastDayOfMonth(year, month) {
   const currentMounth = date.getMonth();
   const currentYear = date.getFullYear();
   
+  const en_mounth = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ];
+
+  // English name of the current month, which is also its locale key
+  export const currentMonth = en_mounth[currentMounth];
+
   const de_mounth = [
     "Januar",
     "Februar",
@@ -188,6 +206,7 @@ const zh_mounth = [
 ];
 
 
+  let EN_MText = "till " + currentMonth + " " + getLastDayOfMonth(currentYear, currentMounth) + ", " +  currentYear;
   let DE_MText = "nur bis "  + getLastDayOfMonth(currentYear, currentMounth) + ". " + de_mounth[currentMounth] + " "  +  currentYear + " gültig";
   let FR_MText = "valide jusqu’à " + getLastDayOfMonth(currentYear, currentMounth) + " " + fr_mounth[currentMounth] + " "  +  currentYear;
   let IT_MText = "prezzo valido fino al " + getLastDayOfMonth(currentYear, currentMounth) + " " + it_mounth[currentMounth] + " "  +  currentYear;
@@ -200,27 +219,32 @@ const zh_mounth = [
   let PT_MText = "válidos até " + getLastDayOfMonth(currentYear, currentMounth) + " de " + pt_mounth[currentMounth] + " de " + currentYear;
   let ZH_MText = "价格有效期至" + currentYear + "年" + zh_mounth[currentMounth] + getLastDayOfMonth(currentYear, currentMounth) + "日";
 
+const LAST_DAY_TEXT = {
+    en: EN_MText,
+    de: DE_MText,
+    fr: FR_MText,
+    it: IT_MText,
+    jp: JP_MText,
+    es: ES_MText,
+    pl: PL_MText,
+    ko: KR_MText,
+    da: DK_MText,
+    nl: NL_MText,
+    pt: PT_MText,
+    zh: ZH_MText,
+};
+
+// "till December 31, 2026" in the language of the page: the last day of the current month, with the
+// words that lead to it. The page writes t("Time limited offer") before it.
+export const lastDayText = (locale) => LAST_DAY_TEXT[locale] || "";
+
 function AvsLinkHref(props){
     return(
         <PageContext.Consumer>  
             {(pageContext) => (
                  
             <Text className="limited-offer-text last">
-                {
-                pageContext.locale === "en" ? props.MText : 
-                pageContext.locale === "de" ? DE_MText: 
-                pageContext.locale === "fr" ? FR_MText : 
-                pageContext.locale === "it" ? IT_MText : 
-                pageContext.locale === "jp" ? JP_MText : 
-                pageContext.locale === "es" ? ES_MText :
-                pageContext.locale === "pl" ? PL_MText :
-                pageContext.locale === "ko" ? KR_MText :
-                pageContext.locale === "da" ? DK_MText :
-                pageContext.locale === "nl" ? NL_MText :
-                pageContext.locale === "pt" ? PT_MText :
-                pageContext.locale === "zh" ? ZH_MText :
-                ""
-                }
+                {lastDayText(pageContext.locale)}
                 {props.children}
             </Text>
 

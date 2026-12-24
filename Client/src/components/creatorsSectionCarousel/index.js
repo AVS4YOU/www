@@ -7,6 +7,7 @@ import Image1 from '../../images/video-editing/pic1.2.png'
 import Image3 from '../../images/video-editing/pic1.3.png'
 import Elements from '../../images/video-editing/carousel-elements.png'
 import {ChevronLeftDisabled, ChevronRight} from "../../images/video-editing/icons";
+import tokens from "../../styles/tokens";
 
 
 const CreatorsSectionCarouselStyled = styled.div`
@@ -27,12 +28,12 @@ const CreatorsSectionCarouselStyled = styled.div`
       }
 
       button:before {
-        font-size: 11px;
-        color: #9A9997;
+        font-size: ${tokens.fontSize11};
+        color: ${tokens.controlDot};
       }
 
       &.slick-active button:before {
-        color: #FE9235;
+        color: ${tokens.brandOrange};
       }
     }
   }
@@ -49,13 +50,13 @@ const CreatorsSectionCarouselStyled = styled.div`
     z-index: 3 !important;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slider1 {
       margin-bottom: 90px;
       padding-bottom: 32px;
     }
   }
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     .slider1 {
       max-width: 100%;
       margin-bottom: 55px;
@@ -66,7 +67,7 @@ const CreatorsSectionCarouselStyled = styled.div`
 
 const CreatorsSectionCarouselWrapper = styled.div`
   padding: 48px 0;
-  background-color: #EEEFF0;
+  background-color: ${tokens.surfaceGreyS};
   background-image: url("${Elements}"), url("${Elements}");
   background-repeat: no-repeat, no-repeat;
   background-position: center calc(100% - 17px), center 17px;
@@ -76,11 +77,11 @@ const CreatorsSectionCarouselWrapper = styled.div`
     background-size: 100% 15px;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 54px 0;
   }
 
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 32px 0;
     background-position: center calc(100% - 8px), center 8px;
     background-size: auto 8px;
@@ -93,32 +94,32 @@ const CreatorsSectionCarouselItem = styled.div`
 
 const CreatorsSectionCarouselItemTitle = styled.h3`
   margin: 0 0 16px 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 500px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bp500}) {
+    font-size: ${tokens.fontSize16};
     line-height: 30px;
   }
 `
 
 const CreatorsSectionCarouselItemDesc = styled.p`
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
-  font-family: 'Montserrat';
-  font-size: 16px;
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px;
   max-width: calc(100% - 70px);
   margin: 0 auto;
 
-  @media screen and (max-width: 600px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `
@@ -177,7 +178,7 @@ const ArrowStyled = styled.a`
     }
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     &.slick-next {
       transform: translate(-10px, -32px);
     }

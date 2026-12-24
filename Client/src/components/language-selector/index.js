@@ -22,6 +22,7 @@ import ItIcon from '../../images/common/languages/italy.svg';
 import JpIcon from '../../images/common/languages/japan.svg';
 import PtIcon from '../../images/common/languages/portugal-flag.svg';
 import ZhIcon from '../../images/common/languages/china.svg';
+import tokens from "../../styles/tokens";
 
 const BackSubmenuButtonShow = css`
   opacity: 1;
@@ -30,7 +31,7 @@ const BackSubmenuButtonShow = css`
 `;
 
 const BackSubmenuButton = styled.div`
-  color: #333;
+  color: ${tokens.textInk};
   position: absolute;
   top: 85px;
   left: 10px;
@@ -73,7 +74,7 @@ const StyledLanguageSelector = styled.div`
     align-items: center;
 
     span {
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     &:before {
@@ -147,7 +148,7 @@ const StyledLanguageSelector = styled.div`
     }
   }
 
-  @media (max-width: 1050px) {
+  @media (max-width: ${tokens.bpTablet}) {
     .mobileBlock {
       display: block;
     }
@@ -196,7 +197,7 @@ const LanguageSelectorWrapperMobile = styled.div`
   width: max-content;
   display: block;
   cursor: pointer;
-  background-color: #fff;
+  background-color: ${tokens.surfaceWhite};
   margin: auto;
 `;
 
@@ -272,7 +273,7 @@ class LanguageSelector extends React.PureComponent {
                     <StyledLanguageSelector {...this.props}>
                         <div className="mobileBlock">
                             <LanguageSelectorWrapperMobile onClick={this.toggleSubmenu}>
-                                <Text className="languageSelector" arrow arrowColor="#333" fontSize={14}
+                                <Text className="languageSelector" arrow arrowColor={tokens.textInk} fontSize={14}
                                       fontWeight={600} textTransform="uppercase">{this.props.menuItemText}</Text>
                             </LanguageSelectorWrapperMobile>
                             <MenuDropdown submenuOpen={this.state.open}>

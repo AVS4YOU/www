@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import newsLetter from '../../images/common/icons/newsletter.svg';
 import closeIcon from '../../images/common/icons/close-popup.svg'
 import Text from '../text';
+import tokens from "../../styles/tokens";
 
 const StyledPopupWrapper = styled.div`
 
@@ -23,10 +24,10 @@ const StyledPopupWrapper = styled.div`
     .infoPopup{
         background-image: url(${newsLetter});
         background-position: 50% 35px;
-        border-radius: 5px;
+        border-radius: ${tokens.radiusMd};
         position: fixed;
         background-repeat: no-repeat;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
         top: 25%;
         padding: 40px;
         padding-top: 125px;
@@ -65,7 +66,7 @@ const InfoPopup = (props) =>{
             <div onClick={undefined} className="infoPopup" aria-hidden="true">
                 <div onClick={props.closePopupFunction} className="closeButton" aria-hidden="true"></div>
                 <Text 
-                    color="#000000"
+                    color={tokens.textBlack}
                     fontSize={20}
                     align="center"
                     fontWeight={600}

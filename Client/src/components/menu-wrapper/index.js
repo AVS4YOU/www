@@ -5,11 +5,12 @@ import LogoBlack from '../../images/common/logo-black.svg'
 import BurgerButton from '../burger-button'
 import LanguageSelector from '../language-selector'
 import LinkL from '../link';
+import tokens from "../../styles/tokens";
 
 const StyledMenuWrapper = styled.div`
     width: 100%;
     height:60px;
-    background-color: ${({isTransparentHeader, customBackgroundColor}) => isTransparentHeader ? 'transparent' : customBackgroundColor || '#32393e'};
+    background-color: ${({isTransparentHeader, customBackgroundColor}) => isTransparentHeader ? 'transparent' : customBackgroundColor || tokens.surfaceHeader};
     // stays on screen while the page scrolls
     position: sticky;
     top: 0;
@@ -25,8 +26,8 @@ const StyledMenuWrapper = styled.div`
 `;
 
 const CloseMobileMenu = styled.div`
-    color: #333;
-    font-size: 46px;
+    color: ${tokens.textInk};
+    font-size: ${tokens.fontSize46};
     line-height: 1em;
     font-weight: 300;
     cursor: pointer;
@@ -45,7 +46,7 @@ const StyledMenuGrid = styled.div`
     grid-template-columns: auto 1fr auto;
     -ms-grid-rows: 1fr;
     grid-template-rows: 1fr;
-    max-width: 1550px;
+    max-width: ${tokens.containerMenu};
     margin: auto;
     padding: 0 18px;
     box-sizing: border-box;
@@ -73,11 +74,11 @@ const StyledMenuGrid = styled.div`
         display:none;
     }
 
-    @media (max-width: 1400px){
+    @media (max-width: ${tokens.bpDesktop}){
         max-width: 1200;
     }
 
-    @media (max-width: 1050px){
+    @media (max-width: ${tokens.bpTablet}){
         display:block;
         
         .mobileBlock{
@@ -100,9 +101,9 @@ const MenuItemsWrapper = styled.div`
         text-decoration: none;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         padding: 0;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
         min-height: 100px;
         height: 100vh;
         margin: 0;
@@ -111,7 +112,7 @@ const MenuItemsWrapper = styled.div`
         top: 0;
         overflow: auto;
         text-align: center;
-        font-size: 16px;
+        font-size: ${tokens.fontSize16};
         transition: right .5s;
         width: 100%;
         z-index: 5;
@@ -180,7 +181,7 @@ class MenuWrapper extends React.PureComponent {
     updateWindowDimensions() {
 
         this.setState({
-            isTablet: window.innerWidth < 1050,
+            isTablet: window.innerWidth <= 1050,
         })
     }
 

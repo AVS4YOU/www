@@ -17,33 +17,8 @@ import audioIcon from '../images/main-page/icons/audio_icon_grey.svg'
 import audioIconWhite from '../images/main-page/icons/audio_icon_white.svg'
 import allSoftIcon from '../images/upgrade-now/all-software.svg'
 import discountIcon from '../images/upgrade-now/icon-discount.svg'
-
-/*function getLastDayOfMonth(year, month) {
-  let date = new Date(year, month + 1, 0);
-  return date.getDate();
-}
-
-const regExp = /=regnow:(.*):/;*/
-
-const date = new Date();
-const currentMounth = date.getMonth();
-const currentYear = date.getFullYear();
-const currentDay = date.getDay();
-const mounth = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December"
-];
-
+import { currentMonth, lastDayText } from "../components/last-day";
+import tokens from "../styles/tokens";
 
 const LogoWrapper = styled.div`
     width: 69px;
@@ -122,7 +97,7 @@ const LogoWrapper = styled.div`
                 background-image: url(${videoIconWhite});
             }
           }
-            @media (max-width: 1300px) {
+            @media (max-width: ${tokens.bp1300}) {
           .selectorText:before{
           display: none;
           }
@@ -138,6 +113,40 @@ const productId = {
 }
 
 const scrollToRef = (ref) => window.scrollTo(0, ref.current.offsetTop) 
+
+const upgradeHref = "https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360";
+
+const Check = () => <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>;
+const Cross = () => <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>;
+
+// What the free and the full version of a program can do. A row is [feature, free, full].
+const ProgramTable = ({ t, name, rows, downloadId, downloadHref, upgradeId }) => (
+  <>
+    <Text as="h2" className="common__heading__table">{name}</Text>
+    <table className="tableProgram">
+      <tr>
+        <th><Text className="choose-program__list"><b>{t("Features")}</b></Text></th>
+        <th><Text className="choose-program__list"><center><b>{t("Free Version")}</b></center></Text></th>
+        <th><Text className="choose-program__list"><center><b>{t("Full Version")}</b></center></Text></th>
+      </tr>
+      {rows.map(([feature, free, full], i) => (
+        <tr key={i}>
+          <td><Text className="choose-program__list">{feature}</Text></td>
+          {free ? <Check /> : <Cross />}
+          {full ? <Check /> : <Cross />}
+        </tr>
+      ))}
+    </table>
+    <div className="choose-program__buttons-wrapper">
+      <Button id={downloadId} href={downloadHref} textClassName="choose-program__button-text" className="choose-program__button-white">
+        {t("Download now")}
+      </Button>
+      <Button id={upgradeId} href={upgradeHref} textClassName="choose-program__button-text" className="choose-program__button-blue">
+        {t("Upgrade now")}
+      </Button>
+    </div>
+  </>
+);
 
 class upgradeNow extends React.PureComponent {
  
@@ -175,13 +184,116 @@ render(){
     scrollToRef(this.myRef)
   }
 
+    const videoConverter = (
+      <ProgramTable
+        t={this.props.t}
+        name="AVS Video Converter"
+        downloadId="download-now-vc_upgrade-now"
+        downloadHref="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
+        upgradeId="upgrade-now-vc_upgrade-now"
+        rows={[
+          [this.props.t("Convert all key video formats, Full HD, 2K QHD and 4K UHD"), true, true],
+          [this.props.t("Cut, trim, apply video and audio effects"), false, true],
+          [this.props.t("Merge video files"), false, true],
+          [this.props.t("Split videos by length, size, chapters"), false, true],
+          [this.props.t("Correct aspect ratio. Crop scale"), false, true],
+          [this.props.t("Create stylish DVD/Blu-ray menus"), false, true],
+          [this.props.t("Export audio from video in MP3"), false, true],
+          [this.props.t("Command-line conversion"), false, true],
+          [this.props.t("Watermark in output videos with edits"), true, false],
+        ]}
+      />
+    );
+
+    const audioConverter = (
+      <ProgramTable
+        t={this.props.t}
+        name="AVS Audio Converter"
+        downloadId="download-now-ac_upgrade-now"
+        downloadHref="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe"
+        upgradeId="upgrade-now-ac_upgrade-now"
+        rows={[
+          [this.props.t("Convert all key audio formats"), true, true],
+          [this.props.t("Cut, trim, apply audio effects"), false, true],
+          [this.props.t("Merge audio files"), false, true],
+          [this.props.t("Use multi-thread conversion"), false, true],
+          [this.props.t("Create audiobooks"), false, true],
+          [this.props.t("Create ringtones"), true, true],
+          [this.props.t("Command-line conversion"), false, true],
+          [this.props.t("Voice logo in output audio with edits"), true, false],
+        ]}
+      />
+    );
+
+    const videoEditor = (
+      <ProgramTable
+        t={this.props.t}
+        name="AVS Video Editor"
+        downloadId="download-now-ve_upgrade-now"
+        downloadHref="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
+        upgradeId="upgrade-now-ve_upgrade-now"
+        rows={[
+          [this.props.t("Edit all key video formats, Full HD, 2K QHD and 4K UHD"), true, true],
+          [this.props.t("Screen capture and record video"), true, true],
+          [this.props.t("Trim, crop, split and join videos"), true, true],
+          [this.props.t("Apply effects, transitions, overlay"), true, true],
+          [this.props.t("Video stabilization"), true, true],
+          [this.props.t("Chroma key"), true, true],
+          [this.props.t("Colour correction"), true, true],
+          [this.props.t("Freeze frame. Playback speed"), true, true],
+          [this.props.t("Rotate, shift, mirror or zoom"), true, true],
+          [this.props.t("Create stylish DVD/Blu-ray menus"), true, true],
+          [this.props.t("Save to HDD, devices, for web"), true, true],
+          [this.props.t("Watermark in output videos with edits"), true, false],
+        ]}
+      />
+    );
+
+    const audioEditor = (
+      <ProgramTable
+        t={this.props.t}
+        name="AVS Audio Editor"
+        downloadId="download-now-ae_upgrade-now"
+        downloadHref="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"
+        upgradeId="upgrade-now-ae_upgrade-now"
+        rows={[
+          [this.props.t("Edit all key audio formats"), true, true],
+          [this.props.t("Record audio"), true, true],
+          [this.props.t("Cut, trim, join, mix"), true, true],
+          [this.props.t("Apply audio effects/filters"), true, true],
+          [this.props.t("Generate sounds"), true, true],
+          [this.props.t("Multitrack editing"), true, true],
+          [this.props.t("Voice logo in output audio with edits"), true, false],
+        ]}
+      />
+    );
+
+    const videoRemaker = (
+      <ProgramTable
+        t={this.props.t}
+        name="AVS Video ReMaker"
+        downloadId="download-now-vr_upgrade-now"
+        downloadHref="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe"
+        upgradeId="upgrade-now-vr_upgrade-now"
+        rows={[
+          [this.props.t("Edit all key video formats without changing the original format"), true, true],
+          [this.props.t("Capture screen and record video"), true, true],
+          [this.props.t("Cut, trim, split and merge videos"), true, true],
+          [this.props.t("Add transitions"), true, true],
+          [this.props.t("Change clip sequence"), true, true],
+          [this.props.t("Create DVD/Blu-ray menus"), true, true],
+          [this.props.t("Watermark in output videos with edits"), true, false],
+        ]}
+      />
+    );
+
     return (
       <Layout 
         className="upgrade-now-page" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title={this.props.t("AVS4YOU is the home of ultimate multimedia editing family. Learn more about our company, its history, who we are and what we value.")}
-        metaDescription=""
+        metaDescription={this.props.t("upgradeNowMetaDescription")}
         metaKeywords=""
       >
         <div className="header">
@@ -196,7 +308,7 @@ render(){
             <ImageGQL className="upgradeImageHeader" imageName="upgrade-now.png" style={{position: "absolute"}}/> 
               <div className="header__text"><Text as="h2" className="header__heading upgrade"> {this.props.t("Upgrade now")} </Text>
               <Text as="h2" className="header__heading get">{this.props.t("and get access to all AVS4YOU programs")} </Text>
-              <Button id="upgrade-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="upgrade-now-buttom-text" className="upgrade-now-buttom">
+              <Button id="upgrade-now1_upgrade-now" href={upgradeHref} textClassName="upgrade-now-buttom-text" className="upgrade-now-buttom">
               {this.props.t("Upgrade now")}
                     </Button></div>
 
@@ -210,886 +322,17 @@ render(){
                 buttonNames={[this.props.t("All softaware"),this.props.t("Video Converter"),this.props.t("Audio Converter"),this.props.t("Video Editor"),this.props.t("Audio Editor"),this.props.t("Video ReMaker")]}
             >
                 <div className="choose-program__item">
-                  <Text as="h2" className="common__heading__table">
-                  AVS Video Converter
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Convert all key video formats, Full HD, 2K QHD and 4K UHD")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, apply video and audio effects")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Merge video files")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Split videos by length, size, chapters")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Correct aspect ratio. Crop scale")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create stylish DVD/Blu-ray menus")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Export audio from video in MP3")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Command-line conversion")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Watermark in output videos with edits")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-vc_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-vc_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                     {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
-                  <Text as="h2" className="common__heading__table">
-                  AVS Audio Converter
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Convert all key audio formats")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, apply audio effects")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Merge audio files")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Use multi-thread conversion")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create audiobooks")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create ringtones")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Command-line conversion")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Voice logo in output audio with edits")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-ac_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-ac_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
-                  <Text as="h2" className="common__heading__table">
-                  AVS Video Editor
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Edit all key video formats, Full HD, 2K QHD and 4K UHD")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Screen capture and record video")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Trim, crop, split and join videos")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Apply effects, transitions, overlay")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Video stabilization")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Chroma key")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Colour correction")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Freeze frame. Playback speed")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Rotate, shift, mirror or zoom")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create stylish DVD/Blu-ray menus")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Save to HDD, devices, for web")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Watermark in output videos with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-ve_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-ve_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                     {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
-                  <Text as="h2" className="common__heading__table">
-                  AVS Audio Editor
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Edit all key audio formats")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Record audio")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, join, mix")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Apply audio effects/filters")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Generate sounds")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Multitrack editing")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Voice logo in output audio with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-ae_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-ae_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
-                  <Text as="h2" className="common__heading__table">
-                  AVS Video ReMaker
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Edit all key video formats without changing the original format")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Capture screen and record video")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, split and merge videos")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Add transitions")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Change clip sequence")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create DVD/Blu-ray menus")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Watermark in output videos with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-vr_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-vr_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
+                  {videoConverter}
+                  {audioConverter}
+                  {videoEditor}
+                  {audioEditor}
+                  {videoRemaker}
                 </div>
-
-
-                <div className="choose-program__item">
-                <Text as="h2" className="common__heading__table">
-                  AVS Video Converter
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Convert all key video formats, Full HD, 2K QHD and 4K UHD")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, apply video and audio effects")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Merge video files")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Split videos by length, size, chapters")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Correct aspect ratio. Crop scale")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create stylish DVD/Blu-ray menus")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Export audio from video in MP3")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Command-line conversion")}
-                    </Text></td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Watermark in output videos with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-vc_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-vc_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="choose-program__item">
-                <Text as="h2" className="common__heading__table">
-                  AVS Audio Converter
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Convert all key audio formats")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, apply audio effects")}
-                    </Text></td>
-                    <td><Text className="choose-program__list">
-                    <div><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></div>
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Merge audio files")}
-                    </Text></td>
-                    <td><Text className="choose-program__list">
-                    <div><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></div>
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Use multi-thread conversion")}
-                    </Text></td>
-                    <td><Text className="choose-program__list">
-                    <div><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></div>
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create audiobooks")}
-                    </Text></td>
-                    <td><Text className="choose-program__list">
-                    <div><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></div>
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create ringtones")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Command-line conversion")}
-                    </Text></td>
-                    <td><Text className="choose-program__list">
-                    <div><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></div>
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Voice logo in output audio with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><Text className="choose-program__list">
-                  <div><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></div>
-                    </Text></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-ac_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-ac_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
-                </div>
-
-                <div className="choose-program__item">
-                <Text as="h2" className="common__heading__table">
-                  AVS Video Editor
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Edit all key video formats, Full HD, 2K QHD and 4K UHD")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Screen capture and record video")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Trim, crop, split and join videos")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Apply effects, transitions, overlay")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Video stabilization")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Chroma key")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Colour correction")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Freeze frame. Playback speed")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Rotate, shift, mirror or zoom")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create stylish DVD/Blu-ray menus")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Save to HDD, devices, for web")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Watermark in output videos with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-ve_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-ve_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-                  
-                  </div>
-
-                  <div className="choose-program__item">
-                  <Text as="h2" className="common__heading__table">
-                  AVS Audio Editor
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Edit all key audio formats")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Record audio")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, join, mix")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Apply audio effects/filters")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Generate sounds")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Multitrack editing")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Voice logo in output audio with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-ae_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-ae_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
-                  </div>
-
-                  <div className="choose-program__item">
-                  <Text as="h2" className="common__heading__table">
-                  AVS Video ReMaker
-                  </Text>
-                  <table className="tableProgram">
-                  <tr>
-                  <th><Text className="choose-program__list">
-                  <b>{this.props.t("Features")}</b>
-                  </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Free Version")}</b></center>
-                    </Text></th>
-                  <th><Text className="choose-program__list">
-                  <center><b>{this.props.t("Full Version")}</b></center>
-                    </Text></th>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Edit all key video formats without changing the original format")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Capture screen and record video")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Cut, trim, split and merge videos")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Add transitions")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Change clip sequence")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Create DVD/Blu-ray menus")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  </tr>
-                  <tr>
-                  <td><Text className="choose-program__list">
-                  {this.props.t("Watermark in output videos with edits")}
-                    </Text></td>
-                    <td><center><img src={IndicatorCheck} className="checkIndicator" alt=""/> </center> </td>
-                  <td><center><img src={IndicatorCross} className="indicatorCross" alt=""/> </center></td>
-                  </tr>
-                  </table>
-                  <div className="choose-program__buttons-wrapper">
-                    <Button id="download-now-vr_upgrade-now" href="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe" textClassName="choose-program__button-text" className="choose-program__button-white">
-                    {this.props.t("Download now")}
-                    </Button>
-                    <Button id="upgrade-now-vr_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" textClassName="choose-program__button-text" className="choose-program__button-blue">
-                    {this.props.t("Upgrade now")}
-                    </Button>
-                  </div>
-
-                  </div>
+                <div className="choose-program__item">{videoConverter}</div>
+                <div className="choose-program__item">{audioConverter}</div>
+                <div className="choose-program__item">{videoEditor}</div>
+                <div className="choose-program__item">{audioEditor}</div>
+                <div className="choose-program__item">{videoRemaker}</div>
             </ContentSelector>
             </StyledMainContentWrapper>
 
@@ -1097,7 +340,7 @@ render(){
           <img  src={discountIcon} alt=""/>
         </div>
 
-            <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Buy now at the")} <span className="title-discover-orange">{this.props.t("best price")}!</span> <br />{this.props.t("In")} {mounth[currentMounth]} {this.props.t("only")}!</Text></div>
+            <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Buy now at the")} <span className="title-discover-orange">{this.props.t("best price")}!</span> <br />{this.props.t("In")} {this.props.t(currentMonth)} {this.props.t("only")}!</Text></div>
                 <div className="landing-block"><div className="landing-one-offer-block">
                 <Text className="text-landing-box">{this.props.t("1 year")}</Text>
                 <Text className="text-landing-sub">{this.props.t("subscription")}</Text>
@@ -1105,8 +348,8 @@ render(){
                 <Text className="text-landing-now-for">{this.props.t("Subscribe now for")}</Text>
                 <Text className="text-landing-old-price">$69.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>39.00</Text>
-                <Text className="text-landing-limited">{this.props.t("Time limited offer prices valid till ")}{mounth[currentMounth]} {currentDay}, {currentYear}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604110&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" style={{color: "#fff"}}>{this.props.t("Buy now")}</a></Text></table>
+                <Text className="text-landing-limited">{this.props.t("Time limited offer")} {lastDayText(this.props.pageContext.locale)}</Text>
+                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604110&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table>
                 </div>
                 <div className="landing-two-offer-block"><div className="landing-bestseller">
                 <Text className="text-bestseller">{this.props.t("Bestseller")}
@@ -1116,8 +359,8 @@ render(){
                 <Text className="text-landing-now-for">{this.props.t("Subscribe now for")}</Text>
                 <Text className="text-landing-old-price">$199.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>59.00</Text>
-                <Text className="text-landing-limited">{this.props.t("Time limited offer prices valid till")} {mounth[currentMounth]} {currentDay}, {currentYear}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now2_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.143321461.1567942970.1598170647-942264271.1594810360" style={{color: "#fff"}}>{this.props.t("Buy now")}</a></Text></table></div></div>
+                <Text className="text-landing-limited">{this.props.t("Time limited offer")} {lastDayText(this.props.pageContext.locale)}</Text>
+                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now2_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.143321461.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table></div></div>
 
                 <div className="availableCarts">
             <ImageGQL imageName="register-available-carts.png"/>
@@ -1127,9 +370,9 @@ render(){
         <div className="want-to-get-container">
             <div className="full-for-free"></div>
           <div className="spread-text"> {this.props.t("Spread the word and get a free license key for AVS Video Editor or AVS Video ReMaker 1 year subscription. To do it,")}
-                <li style={{color: "#1E72D2"}}><span style={{color: "#555555"}}>{this.props.t("Write an article about AVS4YOU programs, publish it in your blog or website, or")}</span></li>
-                <li style={{color: "#1E72D2"}}><span style={{color: "#555555"}}>{this.props.t("Make a video and post it on your YouTube channel, or")}</span></li>
-                <li style={{color: "#1E72D2"}}><span style={{color: "#555555"}}>{this.props.t("Share AVS4YOUcom in 3 different social networks")}.</span></li>
+                <li style={{color: tokens.brandBlueLink}}><span style={{color: tokens.textBody}}>{this.props.t("Write an article about AVS4YOU programs, publish it in your blog or website, or")}</span></li>
+                <li style={{color: tokens.brandBlueLink}}><span style={{color: tokens.textBody}}>{this.props.t("Make a video and post it on your YouTube channel, or")}</span></li>
+                <li style={{color: tokens.brandBlueLink}}><span style={{color: tokens.textBody}}>{this.props.t("Share AVS4YOUcom in 3 different social networks")}.</span></li>
              {this.props.t("Once done, contact us at")} <a id="sales_upgrade-now" href="mailto:sales@avs4you.com">sales@avs4you.com</a> {this.props.t("with links provided")}.
              <br />{this.props.t("The free license key gives you an annual access to the chosen program with all paid features included")}.</div>
     </div>

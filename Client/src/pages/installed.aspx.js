@@ -6,22 +6,17 @@ import Layout from "../components/layout";
 import styled from 'styled-components';
 import Slider from "react-slick";
 import Link from "../components/link";
-import Cookies from 'universal-cookie';
+import affiliateHref from "../affiliate-href";
 
 import uploadMediaFiles from "../images/installed/04.svg";
 import cutOrTrim        from "../images/installed/02.svg";
 import applyEffects     from "../images/installed/03.svg";
 import addBackground    from "../images/installed/01.svg";
-import saveMovie        from "../images/installed/05.svg"; 
-
-
-const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
-
+import saveMovie        from "../images/installed/05.svg";
+import tokens from "../styles/tokens"; 
 
 const date = new Date();
 const currentYear = date.getFullYear();
-const regExp = /=regnow:(.*):/;
-
 
 const StyledFooter = styled.div`
 a {
@@ -34,7 +29,7 @@ a:hover {
     position: relative;
     }
     .landing-first-block {
-    background: #fff url(https://imgs.avs4you.com/en/images/landing/upon-installation/header-bg.jpg) no-repeat 50% 0;
+    background: ${tokens.surfaceWhite} url(https://imgs.avs4you.com/en/images/landing/upon-installation/header-bg.jpg) no-repeat 50% 0;
     background-size: cover;
     height: 490px;
     }
@@ -65,7 +60,7 @@ a:hover {
     text-decoration: none;
     }
         .landing-first-block-narrow h1 {
-        font-size: 42px;
+        font-size: ${tokens.fontSize42};
         padding: 50px 0 0 50px;
         text-transform: none;
         text-align: left;
@@ -75,11 +70,11 @@ a:hover {
     color: #0f5b59;
     text-shadow: 0px 1px 0px rgba(255, 255, 255, 1);
     text-align: left;
-    font-weight: 400;
+    font-weight: ${tokens.fontWeightRegular};
     margin: 0;
     }
         .landing-first-block-narrow h1 span {
-        font-size: 29px;
+        font-size: ${tokens.fontSize28};
         display: block;
         color: #1c1c1c;
         }
@@ -91,14 +86,14 @@ a:hover {
     width: 910px;
     height: 66px;
     font-size: 25px;
-    color: #fff;
+    color: ${tokens.textOnDark};
     text-transform: uppercase;
     text-align: center;
     padding: 0;
     
     }
         .lfb-offer a {
-        color: #fff;
+        color: ${tokens.textOnDark};
         text-decoration: none;
         width: 670px;
         height: 53px;
@@ -124,7 +119,7 @@ a:hover {
     height: 385px;
     z-index: 120;
     padding: 55px 0 0 405px;
-    font-size: 24px;
+    font-size: ${tokens.fontSize24};
     color: #1c1c1c;
     }
     .lohbn-text {
@@ -147,7 +142,7 @@ a:hover {
     line-height: 1.3em;
     }
     .lohbn-regular-price {
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     color: #1c1c1c;
     position: absolute;
     left: 640px;
@@ -166,16 +161,16 @@ a:hover {
         left: -5px;
         }
     .lohbn-rp {
-    font-size: 38px;
+    font-size: ${tokens.fontSize38};
     vertical-align: top;
     line-height: 1em;
     padding: 0;
     margin: 0;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     display: block;
     }
     .lohbn-time-note {
-    font-size: 12px;
+    font-size: ${tokens.fontSize12};
     color: #d94242;
     display: block;
     margin: 5px 0 0;
@@ -191,13 +186,13 @@ a:hover {
     }
     .landing-second-block-narrow h2 {
     color: #525252;
-    font-size: 34px;
+    font-size: ${tokens.fontSize34};
     padding-bottom: 40px;
     padding-top: 40px;
     }
         .landing-second-block-narrow h2 b {
         color: #296c31;
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         }
     .lsbn-subheader {
     font-size: 27px;
@@ -206,15 +201,15 @@ a:hover {
 
     }
         .lsbn-subheader b {
-        color: #fff;
+        color: ${tokens.textOnDark};
         display: inline-block;
         padding: 0;
         width: 50px;
         height: 50px;
-        font-size: 34px;
+        font-size: ${tokens.fontSize34};
         background-color: #D94242;
         border-radius: 100%;
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         text-align: center;
         vertical-align: middle;
         line-height: 1.4em;
@@ -268,34 +263,34 @@ a:hover {
         color: #1c1c1c;
         text-decoration: none;
         text-align: center;
-        font-weight: 600;
-        font-size: 16px;
+        font-weight: ${tokens.fontWeightSemibold};
+        font-size: ${tokens.fontSize16};
         }
             .llbn-ht-block a b {
-            font-weight: 600;
+            font-weight: ${tokens.fontWeightSemibold};
             color: #296c31;
             }
     
     
     .landing-footer {
     background-color: #30737C;
-    color: #fff;
+    color: ${tokens.textOnDark};
     }
     .landing-footer-narrow ul li,
     .landing-footer-narrow ul li a,
     .lfn-copyright,
     .lfn-copyright .blacklink {
-    color: #fff;
+    color: ${tokens.textOnDark};
     text-decoration: none;
     }
     .lohbn-buy-button {
         border: 2px #37818A solid;
-        color: #fff;
+        color: ${tokens.textOnDark};
         background-color: #43AABB;
     }
     .lohbn-buy-button:hover {
         color: #37818A;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
     }
     .lfn-social {
         padding-top: 30px;
@@ -309,7 +304,7 @@ a:hover {
     width: 100%;
     height: 490px;
     background-size: cover;
-    color: #fff;
+    color: ${tokens.textOnDark};
     min-width: 920px;
     }
     .landing-first-block-narrow {
@@ -331,11 +326,11 @@ a:hover {
     font-size: 27px;
     }
         .lfbnh b {
-        font-weight: 400;
-        font-size: 40px;
+        font-weight: ${tokens.fontWeightRegular};
+        font-size: ${tokens.fontSize40};
         }
     .lfbn-subheader {
-    font-size: 29px;
+    font-size: ${tokens.fontSize28};
     padding: 10px 0 50px;
     }
     .lfbn-overlay {
@@ -359,7 +354,7 @@ a:hover {
     text-align: center;
     }
     .lfbd-header {
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     padding: 0 0 20px;
     }
     .lfbdl-block {
@@ -389,10 +384,10 @@ a:hover {
         height: 38px;
         width: 212px;
         text-align: center;
-        color: #fff;
+        color: ${tokens.textOnDark};
         text-decoration: none;
-        font-size: 20px;
-        font-weight: 400;
+        font-size: ${tokens.fontSize20};
+        font-weight: ${tokens.fontWeightRegular};
     }
     .download-button {
         background-color: #5aa5cc;
@@ -416,7 +411,7 @@ a:hover {
     position: relative;
     }
         .landing-second-block-narrow h2 {
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         margin: 0;
         text-transform: uppercase;
         }
@@ -428,13 +423,13 @@ a:hover {
     width: 79px;
     height: 10px;
     padding: 105px 0 20px;
-    font-size: 13px;
+    font-size: ${tokens.fontSize13};
     color: #85594D;
     background-repeat: no-repeat;
     background-position: 50% 0;
     cursor: pointer;
     text-align: center;
-    border-bottom: solid 1px #cdcdcd;
+    border-bottom: solid 1px ${tokens.borderControl};
     white-space: nowrap;
     }
     .lsbna-rotate-nav {
@@ -444,7 +439,7 @@ a:hover {
    
     
     .lsbnar-description {
-    background-color: #fff;
+    background-color: ${tokens.surfaceWhite};
     background-position: 610px 50%;
     background-repeat: no-repeat;
     min-height: 263px;
@@ -453,20 +448,20 @@ a:hover {
     }
     
     .lsbnard-header {
-    font-size: 30px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize30};
+    font-weight: ${tokens.fontWeightRegular};
     color: #11577b;
     padding: 20px 0;
     }
     .lsbnard-text {
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     color: #222;
     line-height: 1.7em;
     padding: 0 0 30px;
     }
     .lsbnard-more {
     color: #11577b;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
     text-decoration: none;
     }
     
@@ -475,7 +470,7 @@ a:hover {
     width: 100%;
     background: #1D1E29 url(https://imgs.avs4you.com/en/images/landing/bundle/back2.jpg) no-repeat 50% 0;
     background-size: cover;
-    color: #fff;
+    color: ${tokens.textOnDark};
     min-width: 920px;
     }
         .landing-third-block-narrow h2 {
@@ -483,7 +478,7 @@ a:hover {
         font-size: 50px;
         margin: 0;
         padding: 60px 0 0;
-        color: #fff;
+        color: ${tokens.textOnDark};
         }
     .ltbn-price-button {
     padding: 20px 0 0;
@@ -500,7 +495,7 @@ a:hover {
     margin-right: 30px;
     }
         .ltbn-price .ltbn-usual-price {
-        font-size: 15px;
+        font-size: ${tokens.fontSize15};
         display: block;
         text-decoration: line-through;
         }
@@ -527,7 +522,7 @@ a:hover {
     ul.top-menu li {
     display: inline-block;
     color: #222;
-    font-size: 15px;
+    font-size: ${tokens.fontSize15};
     margin: 0;
     padding: 0 0 0 12px;
     }
@@ -535,7 +530,7 @@ a:hover {
         content: '|';
         display: inline-block;
         margin: 0 0 0 12px;
-        color: #fff;
+        color: ${tokens.textOnDark};
         }
         ul.top-menu li:after {
             content: '|';
@@ -550,7 +545,7 @@ a:hover {
     .lfn-copyright {
     display: inline-flex;
     padding: 0 0 30px 12px;
-    font-size: 12px;
+    font-size: ${tokens.fontSize12};
     }    
       
 `;
@@ -582,7 +577,7 @@ padding-top:50px;
         }
             .slick-dots li:hover,
             .slick-dots li.slick-active {
-            background-color: #EBEBEB;
+            background-color: ${tokens.surfaceGreyS};
             }
             .slick-dots li button {
             color: transparent;
@@ -600,8 +595,8 @@ padding-top:50px;
             display: block;
             height: 40px;
             color: #1c1c1c;
-            font-size: 18px;
-            font-weight: 400;
+            font-size: ${tokens.fontSize18};
+            font-weight: ${tokens.fontWeightRegular};
             position: absolute;
             left: 85px;
             top: 11px;
@@ -658,15 +653,15 @@ padding-top:50px;
     padding-top: 10px;
     padding-left: 20%;
     text-align: left;
-    font-size: 18px;
+    font-size: ${tokens.fontSize18};
 }
 
 .slick-dots li button:after {
     display: block;
     height: 40px;
     color: #1c1c1c;
-    font-size: 18px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize18};
+    font-weight: ${tokens.fontWeightRegular};
     position: absolute;
     left: 85px;
     top: 11px;
@@ -677,25 +672,20 @@ padding-top:50px;
 class Installed extends React.PureComponent {
     constructor(props) {
         super(props);
-        this.cookies = new Cookies();
-
-        this.affiliateID = "";
-        this.siteTrasingCookie = this.cookies.get("Site_Tracing"); 
-
-        if(this.siteTrasingCookie){
-            this.affiliateID = this.siteTrasingCookie.match(regExp)[1];
-        };
         this.play = this.play.bind(this);
         this.pause = this.pause.bind(this);
 
         this.state = {
-            hrefUnlim: this.cookies.get("Site_Tracing") ? shareItHrefUnlim + `&languageid=1&currency=USD&affiliate=${this.affiliateID}` : this.props.t("defaultHrefUnlim") + `&SRC=ThanksInstallation_VE_${this.props.t("en")}`,
+            hrefUnlim: this.props.t("defaultHrefUnlim") + `&SRC=ThanksInstallation_VE_${this.props.t("en")}`,
             documentLoaded: false,
           };
       }
 
       componentDidMount(){  
+        // The cookies are read after the first render: the built page has the links for everybody, and React
+        // changes a link of the built page only when the state changes
         this.setState({
+         hrefUnlim: affiliateHref(this.state.hrefUnlim),
          documentLoaded: true
        })
       }
@@ -751,7 +741,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title={this.props.t("AVS4YOU best software for processing video audio image")}
-        metaDescription=""
+        metaDescription={this.props.t("installedMetaDescription")}
         metaKeywords=""
       >
           
@@ -769,8 +759,8 @@ render(){
                 </div>
                 <div className="lfb-header-title">
                     <h1>{this.props.t("Thank you")} <span>{this.props.t("for installing")} <b>{this.props.t("AVS Video Editor!")}</b></span>
-                    <span style={{fontSize:"29px"}}>{this.props.t("JP for installing")}</span>
-                    <span style={{fontSize:"55px", color:"#0f5b59"}}>{this.props.t("JP Thank you")}</span>
+                    <span style={{fontSize:tokens.fontSize28}}>{this.props.t("JP for installing")}</span>
+                    <span style={{fontSize:tokens.fontSize55, color:"#0f5b59"}}>{this.props.t("JP Thank you")}</span>
                     </h1>
                 </div>
                 <span>
@@ -840,7 +830,7 @@ render(){
                     <li><Link id="eula_installed" to="/license-agreement.aspx">{this.props.t("EULA")}</Link></li>
                     <li><Link id="privacy_installed" to="/privacy.aspx">{this.props.t("Privacy")}</Link></li>
                 </ul>
-                <div className="lfn-copyright" style={{paddingLeft: "15px;"}}><Link id="home-footer_installed" to="/" ><Text color="#fff" fontSize={16}>{this.props.t("Ascensio System SIA")}</Text></Link>&nbsp;&nbsp;&nbsp;<Text color="#fff" fontSize={16}> {currentYear} {this.props.t("All rights reserved")}</Text></div>
+                <div className="lfn-copyright" style={{paddingLeft: "15px;"}}><Link id="home-footer_installed" to="/" ><Text color={tokens.textOnDark} fontSize={16}>{this.props.t("Ascensio System SIA")}</Text></Link>&nbsp;&nbsp;&nbsp;<Text color={tokens.textOnDark} fontSize={16}> {currentYear} {this.props.t("All rights reserved")}</Text></div>
             </div>
         </div>
         </div>

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import tokens from "../../../styles/tokens";
 
 export const FeaturesSectionStyled = styled.section`
   * {
@@ -7,11 +8,11 @@ export const FeaturesSectionStyled = styled.section`
 
   padding: 112px 40px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 80px 40px;
   }
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 48px 16px;
   }
 `
@@ -25,7 +26,7 @@ export const FeaturesSectionContainer = styled.div`
   align-items: center;
   gap: 72px;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 32px;
   }
 `
@@ -37,33 +38,33 @@ export const FeaturesSectionTitleWrapper = styled.div`
   max-width: 673px;
   text-align: center;
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 24px;
   }
 `
 
 export const FeaturesSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
-  font-size: 32px;
+  color: ${tokens.textBlack};
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 400px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
 export const FeaturesSectionDesc = styled.p`
   margin: 0;
-  color: #000;
-  font-size: 18px;
+  color: ${tokens.textBlack};
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
 
-  @media screen and (max-width: 400px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize16};
   }
 `

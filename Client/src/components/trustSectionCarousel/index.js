@@ -2,6 +2,16 @@ import React from "react";
 import Carousel from "react-slick";
 import styled from "styled-components";
 import {Quote} from "../../images/video-editing/icons";
+import GartnerSnippet from "../gartner-snippet";
+import tokens from "../../styles/tokens";
+
+const snippetIds = [
+    "f874b544-5ae9-42cf-8ebf-25d6d502589a",
+    "f572df8e-bfe8-493c-9008-576bd92c714b",
+    "e4458b86-a269-43ad-b26c-53c53841abe3",
+    "a74bc47b-9070-4fcb-9b89-f2c8a41d8428",
+    "50e36bf2-5045-4643-ac6d-c81dc415afc1",
+]
 
 const TrustSectionCarouselStyled = styled.div`
   position: relative;
@@ -35,12 +45,12 @@ const TrustSectionCarouselStyled = styled.div`
     }
 
     button:before {
-      font-size: 15px;
-      color: #9A9997;
+      font-size: ${tokens.fontSize15};
+      color: ${tokens.controlDot};
     }
 
     &.slick-active button:before {
-      color: #FE9235;
+      color: ${tokens.brandOrange};
     }
   }
 
@@ -49,11 +59,11 @@ const TrustSectionCarouselStyled = styled.div`
     margin: 0 25px;
   }
 
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     max-width: 620px;
   }
 
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     padding: 0;
     max-width: 100%;
     .quote {
@@ -99,51 +109,20 @@ export const TrustSectionCarousel = () => {
             <Quote className="quote"/>
             <Quote className="quote"/>
             <Carousel {...settings}>
-                <TrustSectionCarouselItem>
-                    <iframe
-                        title="review1"
-                        id='gdm-vp-snippet-quotations_f874b544-5ae9-42cf-8ebf-25d6d502589a'
-                            src='https://datainsights-cdn.dm.aws.gartner.com/vp/snippet/f874b544-5ae9-42cf-8ebf-25d6d502589a'
-                            frameBorder='0'
-                            style={style}
-                            scrolling='no' height='100%'></iframe>
-                </TrustSectionCarouselItem>
-                <TrustSectionCarouselItem>
-                    <iframe
-                        title="review2"
-                        id='gdm-vp-snippet-quotations_f572df8e-bfe8-493c-9008-576bd92c714b'
-                            src='https://datainsights-cdn.dm.aws.gartner.com/vp/snippet/f572df8e-bfe8-493c-9008-576bd92c714b'
-                            frameBorder='0'
-                            style={style}
-                            scrolling='no' height='100%'></iframe>
-                </TrustSectionCarouselItem>
-                <TrustSectionCarouselItem>
-                    <iframe
-                        title="review3"
-                        id='gdm-vp-snippet-quotations_e4458b86-a269-43ad-b26c-53c53841abe3'
-                            src='https://datainsights-cdn.dm.aws.gartner.com/vp/snippet/e4458b86-a269-43ad-b26c-53c53841abe3'
-                            frameBorder='0'
-                            style={style}
-                            scrolling='no' height='100%'></iframe>
-                </TrustSectionCarouselItem>
-                <TrustSectionCarouselItem>
-                    <iframe
-                        title="review4"
-                        id='gdm-vp-snippet-quotations_a74bc47b-9070-4fcb-9b89-f2c8a41d8428'
-                            src='https://datainsights-cdn.dm.aws.gartner.com/vp/snippet/a74bc47b-9070-4fcb-9b89-f2c8a41d8428'
-                            frameBorder='0'
-                            style={style}
-                            scrolling='no' height='100%'></iframe>
-                </TrustSectionCarouselItem>
-                <TrustSectionCarouselItem>
-                    <iframe
-                        title="review5"
-                        id='gdm-vp-snippet-quotations_50e36bf2-5045-4643-ac6d-c81dc415afc1'
-                            src='https://datainsights-cdn.dm.aws.gartner.com/vp/snippet/50e36bf2-5045-4643-ac6d-c81dc415afc1'
-                            frameBorder='0'
-                            style={style}
-                            scrolling='no' height='100%'></iframe>
-                </TrustSectionCarouselItem>
+                {
+                    snippetIds.map((snippetId, index) => (
+                        <TrustSectionCarouselItem key={snippetId}>
+                            <GartnerSnippet
+                                title={`review${index + 1}`}
+                                snippetId={snippetId}
+                                frameBorder="0"
+                                style={style}
+                                scrolling="no"
+                                height="100%"
+                            />
+                        </TrustSectionCarouselItem>
+                    ))
+                }
             </Carousel>
         </TrustSectionCarouselStyled>
     )

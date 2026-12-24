@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import bg from '../../../images/avs-video-maker/power-section-bg.png'
+import tokens from "../../../styles/tokens";
 
 export const PowerSectionStyled = styled.section`
   padding: 112px 0 0 0;
@@ -12,22 +13,22 @@ export const PowerSectionStyled = styled.section`
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   overflow: hidden;
   
   * {
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 48px 0 0 0;
   }
   
-  @media screen and (max-width: 600px) {
-    border-radius: 20px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    border-radius: ${tokens.radius20};
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 48px 0 0;
     gap: 32px;
   }
@@ -43,31 +44,31 @@ export const PowerSectionContainer = styled.div`
   flex-direction: column;
   gap: 72px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     gap: 32px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 0 16px;
   }
 `
 
 export const PowerSectionTitle = styled.h2`
-  color: var(--text-black, #000);
+  color: var(--text-black, ${tokens.textBlack});
   margin: 0;
   text-align: center;
-  font-family: "Montserrat", sans-serif;
-  font-size: 36px;
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   
-  @media screen and (max-width: 800px) {
-    font-size: 32px;
+  @media screen and (max-width: ${tokens.bp800}) {
+    font-size: ${tokens.fontSize32};
   }
   
-  @media screen and (max-width: 400px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -102,15 +103,15 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
           content: none;
         }
 
-        background: #9A9997;
+        background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 
     .slick-active button {
-      background: #FE9235;
+      background: ${tokens.brandOrange};
     }
   }
 
@@ -118,7 +119,7 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
     width: 38px;
     height: 38px;
     box-shadow: 0px 3px 8px 0px rgba(34, 60, 80, 0.2);
-    border-radius: 50%;
+    border-radius: ${tokens.radiusRound};
     position: static;
     transform: none;
 
@@ -139,20 +140,20 @@ export const PowerSectionMiniCarouselWrapper = styled.div`
     }
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     .slick-slider {
       row-gap: 44px;
     }
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     .slick-slider {
       grid-template-areas: "list" "dots";
       padding: 0 16px;
     }
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     .slick-slider {
       row-gap: 40px;
     }
@@ -166,39 +167,39 @@ export const PowerSectionMiniCarouselItemBox = styled.div`
   display: flex;
   flex-direction: column;
   gap: 32px;
-  font-family: "Montserrat", sans-serif;
-  color: var(--text-black, #000);
+  font-family: ${tokens.fontSans};
+  color: var(--text-black, ${tokens.textBlack});
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     gap: 16px;
   }
 `
 
 export const PowerSectionMiniCarouselItemTitle = styled.h3`
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   margin: 0;
 
 
-  @media screen and (max-width: 400px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize16};
     line-height: 30px;
   }
 `
 
 export const PowerSectionMiniCarouselItemDesc = styled.p`
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px; /* 175% */
   margin: 0;
 
-  @media screen and (max-width: 400px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bp400}) {
+    font-size: ${tokens.fontSize14};
     line-height: normal;
   }
 `
@@ -208,7 +209,7 @@ export const PowerSectionLargeCarouselWrapper = styled.div`
     margin: 0 -16px;
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     .slick-list {
       margin: 0;
     }
@@ -218,7 +219,7 @@ export const PowerSectionLargeCarouselItem = styled.div`
   padding: 0 16px;
   display: flex !important;
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 0 42px;
   }
 `
@@ -226,12 +227,12 @@ export const PowerSectionLargeCarouselItem = styled.div`
 export const PowerSectionLargeCarouselItemImg = styled.img`
   width: 100%;
   object-fit: cover;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   overflow: hidden;
   height: 488px;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     height: 312px;
-    border-radius: 20px;
+    border-radius: ${tokens.radius20};
   }
 `
