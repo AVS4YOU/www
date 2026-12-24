@@ -1,0 +1,233 @@
+@use "../../styles/tokens" as *;
+
+.cinemaSlider {
+    :global(.headerDescriptionSlider) {
+        margin-left: 30%;
+        margin-right: 30%;
+        font-family: $font-sans;
+    }
+
+    :global(.headerTitleSlider) {
+        font-weight: $font-weight-bold;
+        padding-bottom: 1%;
+        font-family: $font-sans;
+    }
+
+    :global(.slick-slider) {
+        margin: 30px auto 10px;
+        padding-top: 50px;
+        padding-bottom: 35px;
+        background-image: url("../../images/avs-video-editor-final/cinema-slider/mask-group.png");
+        background-size: contain;
+        background-position-x: center;
+        height: auto;
+        max-width: 2000px;
+    }
+
+    :global(.slick-slide) > div {
+        margin: 0 20px;
+        max-height: 710px;
+        max-width: 900px;
+        padding-top: 5px;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    :global(.slick-list) {
+        margin: 0 -10px;
+    }
+
+    :global(.slick-slide) *:focus {
+        outline: none;
+    }
+
+    :global(.slick-slide)[aria-hidden="true"] {
+        opacity: 0.5;
+    }
+
+    :global(.scrollSlideTrim) {
+        :global(.scrollToButton) {
+            background-size: auto;
+            background-position-y: 10px;
+            width: 88px;
+            padding-top: 86px;
+
+            p {
+                font-family: $font-sans;
+            }
+        }
+    }
+
+    :global(.scrollSlideCrop) {
+        :global(.scrollToButton) {
+            background-size: auto;
+            background-position-y: 7px;
+            width: 88px;
+            padding-top: 86px;
+
+            p {
+                font-family: $font-sans;
+            }
+        }
+    }
+
+    :global(.scrollSlideSplit) {
+        :global(.scrollToButton) {
+            background-size: auto;
+            width: 88px;
+            padding-top: 86px;
+
+            p {
+                font-family: $font-sans;
+            }
+        }
+    }
+
+    :global(.scrollSlideJoin) {
+        :global(.scrollToButton) {
+            background-size: auto;
+            width: 88px;
+            padding-top: 86px;
+
+            p {
+                font-family: $font-sans;
+            }
+        }
+    }
+
+    :global(.scrollLinksWrapper) {
+        border-spacing: 20px 0px;
+        padding: 0;
+        display: flex;
+        display: -webkit-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (max-width: 1280px) {
+        :global(.container) {
+            margin: 0 3px;
+
+            :global(.slick-slider) {
+                margin: 10px auto 5px;
+                padding-top: 30px;
+                padding-bottom: 20px;
+                height: auto;
+            }
+
+            :global(.slick-slide) > div {
+                margin: 0 5px;
+                max-height: 717px;
+                max-width: 900px;
+            }
+        }
+    }
+
+    @media (max-width: 1560px) {
+        :global(.slick-slider) {
+            padding-top: 20px;
+            padding-bottom: 15px;
+        }
+
+        :global(.headerDescriptionSlider) {
+            margin-left: 18%;
+            margin-right: 18%;
+        }
+
+        :global(.headerTitleSlider) {
+            font-weight: $font-weight-bold;
+            margin-left: 30%;
+            margin-right: 30%;
+        }
+
+        :global(.slick-slide) > div {
+            margin: 5px 10px;
+            max-height: 490px;
+            padding-top: 10px;
+        }
+    }
+
+    @media (max-width: 2560) {
+        :global(.headerDescriptionSlider) {
+            margin-left: 35%;
+            margin-right: 35%;
+        }
+
+        :global(.container) {
+            margin: 0 3px;
+
+            :global(.slick-slider) {
+                padding-top: 30px;
+                padding-bottom: 20px;
+                height: auto;
+
+                imgpad {
+                    width: 50%;
+                }
+            }
+
+            :global(.slick-slide) {
+                margin: 0 5px;
+                width: 900px;
+            }
+        }
+    }
+
+    @media (max-width: 1080px) {
+        :global(.headerDescriptionSlider) {
+            margin-left: 15%;
+            margin-right: 15%;
+            font-size: $font-size-16;
+        }
+
+        :global(.headerTitleSlider) {
+            font-weight: $font-weight-semibold;
+            font-size: $font-size-18;
+        }
+
+        :global(.container) {
+            margin: 0 1px;
+
+            :global(.slick-slider) {
+                margin: 7px auto 3px;
+                padding-top: 20px;
+                padding-bottom: 10px;
+                height: auto;
+            }
+
+            :global(.slick-slide) > div {
+                margin: 0 5px;
+                max-height: 390px;
+            }
+        }
+    }
+
+    @media (max-width: 900px) {
+        :global(.headerDescriptionSlider) {
+            margin-left: 10%;
+            margin-right: 10%;
+            font-size: $font-size-14;
+        }
+
+        :global(.headerTitleSlider) {
+            font-weight: $font-weight-medium;
+            font-size: $font-size-16;
+        }
+
+        :global(.container) {
+            margin: 0 1px;
+
+            :global(.slick-slider) {
+                margin: 5px auto 1px;
+                padding-top: 15px;
+                padding-bottom: 10px;
+                height: auto;
+            }
+
+            :global(.slick-slide) > div {
+                margin: 0 5px;
+                max-height: 210px;
+            }
+        }
+    }
+}

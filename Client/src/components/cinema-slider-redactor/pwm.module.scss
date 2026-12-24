@@ -1,0 +1,41 @@
+@use "../../styles/tokens" as *;
+@use "tools-slider" as *;
+
+.cinemaSlider {
+    :global(.slick-list) {
+        padding-left: 120px;
+    }
+
+    :global(.slick-slide) {
+        width: 860px;
+    }
+
+    :global(.slick-slide) > div {
+        padding-bottom: 80px;
+        margin: 0 15px;
+        width: 850px;
+        padding-left: 70px;
+    }
+
+    @include tools-slider(70px);
+
+    @media screen and (max-width: 1130px) {
+        :global(.slick-slide) {
+            width: 760px;
+        }
+
+        :global(.slick-slide) > div {
+            padding: 40px;
+            width: 450px;
+        }
+
+        :global(.slick-list) {
+            margin: auto;
+            width: 560px;
+        }
+
+        :global(.velfb_description_Text) {
+            font-size: $font-size-14;
+        }
+    }
+}

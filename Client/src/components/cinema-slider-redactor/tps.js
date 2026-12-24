@@ -1,8 +1,7 @@
 import React from "react";
-import styled from 'styled-components';
+
 import Text from '../text';
-import ToolsSlider, { toolsSliderStyles } from "./tools-slider";
-import tokens from "../../styles/tokens";
+import ToolsSlider from "./tools-slider";
 
 import img1 from "../../images/avs-video-editor-tools/slider-powerful/color_tun.svg";
 import img2 from "../../images/avs-video-editor-tools/slider-powerful/green_screen.svg";
@@ -21,51 +20,7 @@ import Img2 from "../../images/avs-video-editor-tools/slider-powerful/green.webp
 import Img3 from "../../images/avs-video-editor-tools/slider-powerful/speed.webp";
 import Img4 from "../../images/avs-video-editor-tools/slider-powerful/stab.webp";
 import Img5 from "../../images/avs-video-editor-tools/slider-powerful/text.webp";
-
-const CinemaSliderStyle = styled.div`
-.velfb_description_Text{
-  font-size: ${tokens.fontSize24};
-}
-.slick-list{
-  margin: 0 150px;
-  width: 850px;
-  padding: 0;
-}
-.slick-slide {
-    width: 1000px;
-    margin-left: 0px;
-    margin-right: 0px;
-
-    overflow: hidden;
-}
-.slick-slide > div {
-  padding-bottom: 80px;
-  width: 100%;
-  margin: 0;
-  }
-  .slick-active{
-    z-index: 10;
-  }
-  ${toolsSliderStyles("50px")}
-@media screen and (max-width: 1130px) {
-  .slick-list{
-    margin:auto;
-  }
-}
-
-@media screen and (max-width: 900px) {
-  .slick-list{
-    margin:auto;
-    width: 560px;
-  }
-  .velfb_description{
-    height: 60px;
-  }
-  .velfb_description_Text{
-    font-size: ${tokens.fontSize14};
-  }
-}
-`;
+import styles from "./tps.module.scss";
 
 const images = [Img1, Img2, Img3, Img4, Img5];
 
@@ -83,7 +38,7 @@ const PowerfulSlider = (props) => {
       <div className="video_vel_narrow">
         <Text fontSize={40} className="TextH2">{props.SHeader}</Text>
         <div className="vel_features_block">
-          <CinemaSliderStyle>
+          <div className={styles.cinemaSlider}>
             <ToolsSlider
               buttons={buttons}
               images={images}
@@ -91,7 +46,7 @@ const PowerfulSlider = (props) => {
               slideClassName="slickActiveSlider"
               settings={{ speed: 700 }}
             />
-          </CinemaSliderStyle>
+          </div>
         </div>
       </div>
     </div>
