@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.0.129 (24.12.2026)
+## 1.0.129 (25.12.2026)
 ### New
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
+* All pages load lighter: the HTML of a page is about 50 KB on average, and the texts of a language are downloaded once for all pages
 
 ### Fixes
 * `upgrade-now.aspx`: the page fits phones and tablets (narrower than 1050px): the header, the program tabs, the comparison tables, the two price boxes and the block about a free key are no longer cut off on the right
@@ -49,10 +50,14 @@
 * `upgrade-now.aspx`: the line "Offer prices valid till ..." shows the last day of the current month in the language of the page, as the register pages do (it showed the number of the weekday instead of the day, with the month in English, and the first of the two lines was in English in every language); the month in the heading "In ... only!" is translated too
 * `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`: a visitor who came from an affiliate (cookie `Site_Tracing`) gets the buy links with the affiliate id, in every language; on these pages the links stayed the ordinary store links. The other `installed*.aspx` pages and `uninstall-offer.aspx` already did this and work as before
 * All pages: small pictures are no longer embedded into the HTML of every page, they are loaded as separate files. The HTML of a page is about 300 KB instead of about 1 MB; the pages look the same
+* `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-maker.aspx` (phones), `video-editing.aspx`, `video-editing-software.aspx`: the carousels stand in the right place also when the page is opened by its address or reloaded; before, the slides were shifted to the side
+* Home page, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `partners.aspx`, `moneyback.aspx`, `padfiles.aspx`: buttons no longer stand inside a second, empty link; they look the same and lead to the same addresses
+* `robots.txt`: the lines `/static` and `/page-data` are replaced by `/_next/data`: the first two folders do not exist any more
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
 * Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `layout.js` switches it, the code stays for the next Halloween
+* `pads/en/Paths.docx`, `pads/icons/Thumbs.db`, `pads/screenshots/Thumbs.db`: working files that were on the site by mistake
 
 ## 1.0.128 (22.12.2026)
 ### New
