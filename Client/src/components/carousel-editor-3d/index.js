@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import Slider from "react-slick";
-import StyledSlider from "./styled-slide";
 import Img1 from "../../images/avs-audio-editor-3d/1.png";
 import Img2 from "../../images/avs-audio-editor-3d/2.png";
 import Img3 from "../../images/avs-audio-editor-3d/3.png";
@@ -17,6 +16,7 @@ import Imgbtn5 from "../../images/avs-audio-editor-3d/group_5.svg";
 import Imgbtn6 from "../../images/avs-audio-editor-3d/group_6.svg";
 import Imgbtn7 from "../../images/avs-audio-editor-3d/group_7.svg";
 import Imgbtn8 from "../../images/avs-audio-editor-3d/group_8.svg";
+import styles from "./carousel-editor-3d.module.scss";
 
 const ItemButton = [
     { src: Imgbtn8, text: "Normalize" },
@@ -112,14 +112,14 @@ const Carousel = () => {
     );
 
     return (
-        <StyledSlider>
+        <div className={styles.slider}>
             <Slider
                 ref={sliderRef}
                 {...settings}
             >
                 {Carousel}
             </Slider>
-        </StyledSlider>
+        </div>
     );
 }
 
