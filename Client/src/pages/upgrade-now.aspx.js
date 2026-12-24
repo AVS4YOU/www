@@ -1,6 +1,7 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
+import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
 import "../styles/upgrade-now.less";
@@ -124,18 +125,20 @@ const ProgramTable = ({ t, name, rows, downloadId, downloadHref, upgradeId }) =>
   <>
     <Text as="h2" className="common__heading__table">{name}</Text>
     <table className="tableProgram">
-      <tr>
-        <th><Text className="choose-program__list"><b>{t("Features")}</b></Text></th>
-        <th><Text className="choose-program__list"><center><b>{t("Free Version")}</b></center></Text></th>
-        <th><Text className="choose-program__list"><center><b>{t("Full Version")}</b></center></Text></th>
-      </tr>
-      {rows.map(([feature, free, full], i) => (
-        <tr key={i}>
-          <td><Text className="choose-program__list">{feature}</Text></td>
-          {free ? <Check /> : <Cross />}
-          {full ? <Check /> : <Cross />}
+      <tbody>
+        <tr>
+          <th><Text className="choose-program__list"><b>{t("Features")}</b></Text></th>
+          <th><Text className="choose-program__list" style={{textAlign: 'center'}}><b>{t("Free Version")}</b></Text></th>
+          <th><Text className="choose-program__list" style={{textAlign: 'center'}}><b>{t("Full Version")}</b></Text></th>
         </tr>
-      ))}
+        {rows.map(([feature, free, full], i) => (
+          <tr key={i}>
+            <td><Text className="choose-program__list">{feature}</Text></td>
+            {free ? <Check /> : <Cross />}
+            {full ? <Check /> : <Cross />}
+          </tr>
+        ))}
+      </tbody>
     </table>
     <div className="choose-program__buttons-wrapper">
       <Button id={downloadId} href={downloadHref} textClassName="choose-program__button-text" className="choose-program__button-white">
@@ -349,7 +352,7 @@ render(){
                 <Text className="text-landing-old-price">$69.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>39.00</Text>
                 <Text className="text-landing-limited">{this.props.t("Time limited offer")} {lastDayText(this.props.pageContext.locale)}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604110&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table>
+                <table className="header__buy__gray"><SingleCell><Text as="h2" className="header__buy__now"><a id="buy-now1_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604110&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.190376299.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></SingleCell></table>
                 </div>
                 <div className="landing-two-offer-block"><div className="landing-bestseller">
                 <Text className="text-bestseller">{this.props.t("Bestseller")}
@@ -360,7 +363,7 @@ render(){
                 <Text className="text-landing-old-price">$199.00</Text>
                 <Text className="text-landing-new-price"><sup>$</sup>59.00</Text>
                 <Text className="text-landing-limited">{this.props.t("Time limited offer")} {lastDayText(this.props.pageContext.locale)}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a id="buy-now2_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.143321461.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></table></div></div>
+                <table className="header__buy__gray"><SingleCell><Text as="h2" className="header__buy__now"><a id="buy-now2_upgrade-now" href="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CURRENCY=USD&DCURRENCY=USD&LANG=en&LANGUAGES=en,de,fr,es,it,ja,nl,da,ko,pl,zh&CART=1&CARD=2&CLEAN_CART=ALL&SHORT_FORM=1&AUTO_PREFILL=1&_ga=2.143321461.1567942970.1598170647-942264271.1594810360" style={{color: tokens.textOnDark}}>{this.props.t("Buy now")}</a></Text></SingleCell></table></div></div>
 
                 <div className="availableCarts">
             <ImageGQL imageName="register-available-carts.png"/>
