@@ -2,7 +2,6 @@
 // this file right after the global styles, so these rules come before the module of any page or other component,
 // which can then change a Text or a Button with a class of its own. A component stands after the ones it uses.
 import "../components/text/text.module.scss";
-import "../components/text/text.module.scss";
 import "../components/button/button.module.scss";
 import "../components/page-content-wrapper/page-content-wrapper.module.scss";
 import "../components/free-flag/free-flag.module.scss";
