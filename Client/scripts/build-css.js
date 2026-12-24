@@ -1,4 +1,4 @@
-// Writes generated/site.css: every style file that the pages and components of ../Client
+// Writes generated/site.css: every style file that the pages and components
 // import, in one stylesheet. Gatsby does the same: it joins the styles of all pages and puts the
 // result into every page, so a rule written for one page also reaches the others (the home page
 // on a phone takes the size of its heading from avs-special-offer.less). The order below is the
@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const less = require("less");
 
-const client = path.resolve(__dirname, "../../Client/src");
+const client = path.resolve(__dirname, "../src");
 const slick = path.dirname(require.resolve("slick-carousel/slick/slick.css"));
 const outDir = path.resolve(__dirname, "../generated");
 const files = [

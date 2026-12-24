@@ -1,13 +1,10 @@
-// The site is built from the page files, components, styles, texts and pictures of ../Client as they
-// are. Only what depends on Gatsby is replaced, through the aliases below (see README.md).
+// The site is a static export: files for S3. How it is built: README.md
 const path = require("path");
 const { execSync } = require("child_process");
 const webpack = require("next/dist/compiled/webpack/webpack-lib");
 const PicturesPlugin = require("./lib/pictures-plugin");
 
-const CLIENT = path.resolve(__dirname, "../Client");
 const shim = name => path.resolve(__dirname, "shims", name);
-const FROM_CLIENT = /[\\/]Client[\\/](src|static)[\\/]/;
 
 // The site lowercases the path of a request before it looks the file up in S3, where names are
 // case-sensitive, so a file with a capital letter in its path never opens. Every picture, font or
@@ -18,7 +15,7 @@ const lowerCaseMediaName = ({ filename }) => {
 };
 
 module.exports = {
-  // Static files for S3, laid out as the Gatsby build does it: out/downloads.aspx/index.html
+  // out/downloads.aspx/index.html: the addresses of the site have no other form in S3
   output: "export",
   trailingSlash: true,
   // Next's own id is a random string with capital letters, and it is a folder name in the output. The
@@ -34,30 +31,23 @@ module.exports = {
   devIndicators: false,
   // `next dev` would write an AGENTS.md into this folder
   agentRules: false, // and experimental.agentUpgrade
-  images: { unoptimized: true },
+  // `import pic from "../images/x.png"` gives the address of the file (the rule below), not Next's object
+  images: { unoptimized: true, disableStaticImages: true },
   compiler: { styledComponents: true },
   experimental: {
     agentUpgrade: false,
-    // The sources are outside this folder
-    externalDir: true,
     // Report every page that fails, not only the first one
     prerenderEarlyExit: false,
   },
-  // The libraries of the sources must come from this project
-  bundlePagesRouterDependencies: true,
 
   webpack(config, { isServer }) {
-    // A library asked for by a file of ../Client is taken from ClientNext/node_modules, never from
-    // Client/node_modules (React 16 lives there)
-    config.resolve.modules = [path.resolve(__dirname, "node_modules"), "node_modules"];
     config.resolve.alias = {
       ...config.resolve.alias,
-      "@client": CLIENT,
       gatsby$: shim("gatsby.js"),
       "gatsby-i18n$": shim("gatsby-i18n.js"),
       "react-helmet$": shim("react-helmet.js"),
     };
-    // ImageGQL is a Gatsby GraphQL query: this project has its own component with the same props
+    // ImageGQL is a Gatsby GraphQL query: a component with the same props takes its place
     config.plugins.push(
       new webpack.NormalModuleReplacementPlugin(/(^|[\\/])image-gql$/, shim("image-gql.js"))
     );
@@ -65,10 +55,6 @@ module.exports = {
     if (!isServer) config.plugins.push(new PicturesPlugin(__dirname));
 
     config.module.generator = { ...config.module.generator, asset: { filename: lowerCaseMediaName } };
-
-    // Next turns an imported picture into { src, width, height }. The files of ../Client expect the
-    // address of the file, so Next's picture rule is dropped and the rule below is used.
-    config.module.rules = config.module.rules.filter(rule => !rule || rule.loader !== "next-image-loader");
 
     const oneOf = config.module.rules.find(rule => Array.isArray(rule.oneOf)).oneOf;
     oneOf.unshift(
@@ -81,8 +67,7 @@ module.exports = {
       },
       // The pages and layout.js import their LESS and CSS themselves. Next takes global styles only
       // from pages/_app.js, so these imports are emptied: _app.js imports all of them as one file.
-      { test: /\.(less|css)$/, issuer: FROM_CLIENT, use: path.resolve(__dirname, "loaders/empty.js") },
-      // `import pic from "../images/x.svg"` gives the address of the file, as in Gatsby
+      { test: /\.(less|css)$/, issuer: path.resolve(__dirname, "src"), use: path.resolve(__dirname, "loaders/empty.js") },
       {
         test: /\.(png|jpe?g|gif|svg|webp|ico|mp3|wav|mp4|webm)$/i,
         issuer: { not: /\.(css|scss|sass)$/ },

@@ -1,154 +1,116 @@
 # AVS4YOU site (client)
 
-The static marketing site www.avs4you.com, built with Gatsby 2 and React 16.
-Every page in `src/pages` is generated once per locale: English at the root
-(`/video-editor.aspx/`) and the other 11 locales under a prefix
-(`/de/video-editor.aspx/`). See `gatsby-node.js`; the locale texts are in
-`src/locales/<locale>/common.json`.
+The marketing site www.avs4you.com: a static site built with Next 16 (Pages Router, static export) and
+React 18. Every page in `src/pages` is built once per locale: English at the root (`/video-editor.aspx`) and
+the other 11 locales under a prefix (`/de/video-editor.aspx`). The locales are listed in
+`src/locale-list.js`, their texts are in `src/locales/<locale>/common.json`.
 
 ## Requirements
 
-- **Node.js 16.20.2**, the version in [`.nvmrc`](.nvmrc): the last 16.x and the
-  newest Node that builds the site without a workaround. The `engines` field
-  of `package.json` allows Node 16.x only, and yarn refuses to install or run
-  scripts on any other version. The build machine of the deploy runs 16.20.2
-  by default (`node -v` there, checked on 23.12.2026). Node 14 built the same
-  site and was allowed until that was known; Node 12 never worked
-  (`gatsby-source-filesystem` 4.x needs Node 14.15 or later). Node 18 and later cannot build
-  the site as it is (webpack 4 in Gatsby 2 fails with
-  `error:0308010C:digital envelope routines::unsupported`); for local work on
-  them see [Local work on Node 18 and later](#local-work-on-node-18-and-later-not-for-deploy).
-- On Linux, zlib 1.2.9 or later (Debian 10, Ubuntu 18.04 or newer). The
-  prebuilt `mozjpeg` binary needs it; on older systems `yarn install` tries
-  to compile mozjpeg from source and fails unless `nasm` is installed.
-- **Yarn 1** (classic, tested with 1.22.19). `yarn.lock` is the only lock file;
-  do not use npm.
-- Git. Nothing else needs to be installed globally (no global `gatsby-cli`).
+**Node.js 24**, the version in [`.nvmrc`](.nvmrc) and in `engines` of `package.json`, with the npm that
+comes with it. `package-lock.json` is the only lock file; do not use Yarn. Nothing is installed globally.
 
-Switch to the pinned version before installing, for example:
+## Commands
 
 ```sh
 cd Client
-nvm install && nvm use    # nvm reads .nvmrc
-fnm install && fnm use    # so does fnm
+npm ci            # once, and after a change of package-lock.json
+npm run dev       # http://localhost:3100/ , rebuilds when a file of src/ is saved
+npm run build     # writes out/ : the static files for the hosting
+npm run serve     # http://localhost:3101/ , serves out/ the way S3 + CloudFront do
 ```
 
-With nvm-windows, which does not read `.nvmrc`, run
-`nvm install 16.20.2` and `nvm use 16.20.2`. If that Node has no `yarn`,
-install it for that version: `npm install -g yarn@1.22.19`.
+`dev` and `build` first run `npm run generate` (below). Restart `dev` after adding or deleting a page, after a
+change in a LESS or CSS file, and after giving `ImageGQL` a new picture name: those lists are written once,
+at the start.
 
-## Local work on Node 18 and later (not for deploy)
+The first build takes about a minute on a 24-core machine, because it makes the smaller copies of the
+pictures; the next ones take about 30 seconds, because the copies are kept in `.cache/`. Keep that folder
+between builds on a build machine; it can be deleted at any time.
 
-If you only have a newer Node, you can still install, run and build the site
-locally with a workaround. Verified (install and build) with Node 18.20.8 on
-Linux after the dependency refresh of `yarn.lock`; before it, also with Node
-20.20.2, 22.24.0 and 24.24.0 on Linux and with Node 24.22.1 on Windows
-(install, build and `yarn develop`).
+`out/` has about 4,200 files, 630 MB: 252 MB of pictures, video and sound that the code imports, 180 MB of
+`ImageGQL` pictures, 140 MB from `static/`, 50 MB of HTML, 3 MB of texts.
 
-Webpack 4 in Gatsby 2 hashes with MD4, which OpenSSL 3 in Node 17+ disables
-unless Node runs with `--openssl-legacy-provider`; without that flag the build
-fails with `error:0308010C:digital envelope routines::unsupported`.
-`--ignore-engines` is needed because `engines` does not list these versions.
+**After the old Gatsby build.** If `Client/` still has the folder `public/` of that build, `npm run dev` and
+`npm run build` stop with a message: delete `public/`, `.cache/` and `node_modules/` and run `npm ci`.
 
-PowerShell:
+## How the build works
 
-```powershell
-cd Client
-yarn install --frozen-lockfile --ignore-engines
-$env:NODE_OPTIONS = "--openssl-legacy-provider"
-yarn --ignore-engines develop
-yarn --ignore-engines build
-Remove-Item Env:NODE_OPTIONS    # before switching back to the pinned Node
-```
+Nothing in this table is in git; `npm run generate` writes it before every `dev` and `build`.
 
-bash:
+| Written | By | What it is |
+|---|---|---|
+| `pages/*.js`, `pages/[locale]/*.js` | `scripts/build-routes.js` | The routes, two small files for every file of `src/pages`. Only `_app.js` and `_document.js` are written by hand |
+| `public` | `scripts/link-static.js` | A link (on Windows a junction) to `static/`: Next takes the files of the site root only from a folder of that name |
+| `generated/site.css` | `scripts/build-css.js` | All styles of the site in one file. A style file that the script does not know stops the build |
+| `generated/pictures.js`, `.cache/pictures/` | `scripts/build-pictures.js` | The hash and size of every picture that `ImageGQL` can ask for by name, and its smaller copies |
 
-```sh
-cd Client
-yarn install --frozen-lockfile --ignore-engines
-NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines develop
-NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines build
-```
+After the export `npm run build` runs `scripts/finish-export.js` (names, the 404 pages),
+`scripts/build-sitemaps.js` and `scripts/check-lower-case.js`.
 
-Limits:
+**Why there are two folders of pages.** `src/pages` has the pages that people write, one file per page.
+`pages/` has the routes that Next reads. Next makes one address of one file and has no locales in a static
+export (its `i18n` setting does not work with `output: "export"`), so every page needs a second file under
+`pages/[locale]/` for the 11 prefixed addresses. The files say only which page to show and at which path, so
+a script writes them. Next ignores `src/pages` when there is a folder `pages`, so nothing in it needs to know
+about routes. A new page appears by itself, a deleted one disappears.
 
-- Never set the flag with the pinned version. Node 16 refuses to
-  start with it (`--openssl-legacy-provider is not allowed in NODE_OPTIONS`).
-- `engines` stays `16.x` on purpose, so that Jenkins stops at
-  `yarn` with a clear error instead of failing later in the build when its
-  Node is wrong.
-- Do not deploy a build made on Windows. A case-insensitive file system merges
-  two pictures of the same content whose names differ only in case (such a pair,
-  `ve.png` and `VE.png`, was removed in December 2026; none is left), and S3 is
-  case-sensitive, so a merged file would make one of the two URLs return 404.
-  Never add a picture whose name differs from another one only in case.
-- The translation check needs neither the flag nor `--ignore-engines` when you
-  run it as `node scripts/check-i18n.js` (see
-  [Check the translations](#check-the-translations)).
+**Texts.** A page does not carry the texts of its locale. Each `common.json` becomes one script,
+`_next/static/texts/<locale>.<hash>.js` (about 50 KB gzip, 80 for Japanese), that the browser downloads
+once and keeps for all pages. It is loaded before the scripts of Next, and `pages/_app.js` gives the texts to
+the page. A click that leads to another locale without a reload loads its texts first (`lib/texts.js`).
 
-## Install
+**Pictures.** `import pic from "../images/x.png"` gives the address of the file. `ImageGQL` finds a picture by
+its file name and shows a copy that fits the screen: 480, 960, 1920, 2880 or 3840 px, none wider than the
+source, or the source's own width; quality 90. The rules are in `lib/picture-sizes.js`. After a change in how
+a copy is made, raise `SETTINGS` in `scripts/build-pictures.js`. A name without a picture shows nothing and is
+reported by the build.
 
-```sh
-cd Client
-yarn install --frozen-lockfile
-```
+**Why one stylesheet.** Rules written for one page also reach others: the heading of the home page on a phone
+takes its size from `avs-special-offer.less`. Styles can be split by page only after such leaks are found.
 
-`--frozen-lockfile` installs exactly what `yarn.lock` records and fails instead
-of changing it. A clean install takes about 2-3 minutes. The peer dependency
-warnings it prints are known and harmless.
+**The not-found page.** `404.js` is served at `/404` and `/404.html` in every locale; the hosting shows
+the second one for an unknown address.
 
-## Run the development server
+### Lower-case names
 
-```sh
-yarn develop
-```
+The site lowercases the path of a request before it looks the file up in S3, where names are case-sensitive.
+A file with a capital letter in its path never opens (403). So:
 
-The site is at http://localhost:8000/ (GraphiQL at
-http://localhost:8000/___graphql). Pages rebuild when you save a file.
+- the build id, a folder name in `out/_next`, is the hash of the commit;
+- pictures and sound get lower-case names whatever the source file is called (`next.config.js`);
+- `scripts/finish-export.js` renames two files that Next always calls `_buildManifest.js` and
+  `_ssgManifest.js`, and corrects their addresses in the pages;
+- `scripts/check-lower-case.js` ends every build and fails it when a capital letter is left. Its list of
+  exceptions holds three old files of `static/`.
 
-## Build
+`npm run serve` compares names the same way, also on Windows.
 
-```sh
-yarn build
-```
+### Libraries that are held back
 
-The site is written to `Client/public/`: about 4,940 files, 1.5 GB, including
-734 HTML files (60 page files x 12 locales, the 404 pages, and the HTML files
-copied from `static/`). Files in `static/` are copied to `public/` as they
-are. `public/` and `.cache/` are not committed; delete both to build from
-scratch.
+- **React 18.3.1**, not 19: 19 ignores `defaultProps` of function components.
+- **react-slick 0.29.0**, not older: before it a carousel with `responsive` settings differs from the ready
+  HTML, and React 18 then throws the whole HTML away and draws the page again.
 
-Pictures are never put into the code as base64: `onCreateWebpackConfig` in
-`gatsby-node.js` sets the limit of Gatsby's `url-loader` to one byte. With
-Gatsby's default (10,000 bytes) every small background picture of the site was
-repeated in the HTML of every page, because the whole CSS is inlined there: a
-page was about 1 MB of HTML instead of about 300 KB.
-
-A clean build took about 2.5 minutes on a 24-core machine. Most of that time
-goes to generating 2,887 image thumbnails with sharp, so expect it to take
-longer on fewer cores. Two warnings are expected and do not fail the build:
-`Plugin gatsby-source-filesystem is not compatible with your gatsby version`
-and `` `isModuleDeclaration` has been deprecated, please migrate to
-`isImportOrExportDeclaration` `` (a Babel notice from a build plugin).
-
-To check the result locally, run `yarn gatsby serve` after the build: it
-serves `public/` at http://localhost:9000/.
+`.npmrc` sets `legacy-peer-deps`, because these packages name other versions as the only ones they accept:
+`react-cookie-consent`, `react-scrollmagic`, `react-swipeable` (React 16 or 17), `react-i18next` (i18next 17,
+the site has 15), `slick-carousel` (jQuery, which the site does not need: it uses only the CSS).
 
 ### Sitemap and robots.txt
 
-`public/sitemap.xml` is a sitemap index of two files. `sitemap-pages.xml` is written by the build
-(`onPostBuild` in `gatsby-node.js`): every page in every locale with its hreflang links, without
+`out/sitemap.xml` is a sitemap index of two files. `sitemap-pages.xml` is written by the build
+(`scripts/build-sitemaps.js`): every page in every locale with its hreflang links, without
 the 404 pages and the paths that `robots-txt.config.js` disallows. `sitemap-guides.xml` is the list
 of the `/guides/` addresses, which this site does not build; it is kept by hand in
-`static/sitemap-guides.xml` (change `GUIDES_SITEMAP_LASTMOD` in `gatsby-node.js` when you change
+`static/sitemap-guides.xml` (change `GUIDES_SITEMAP_LASTMOD` in `scripts/build-sitemaps.js` when you change
 it). The blog is WordPress and keeps its own sitemap, `/blog/sitemap_index.xml`; `robots.txt`
 (generated from `robots-txt.config.js`) names both `sitemap.xml` and that one.
 
 ## Check the translations
 
 ```sh
-yarn check-i18n                       # on the pinned Node
-node scripts/check-i18n.js            # on any Node from 12 to 24, no install needed
+npm run check-i18n
+node scripts/check-i18n.js            # the same, no install needed
 node scripts/check-i18n.js --locale de,fr
 node scripts/check-i18n.js --strict   # ignore the baseline, list every problem
 node scripts/check-i18n.js --json     # machine-readable, e.g. the list of missing keys per locale
@@ -254,6 +216,8 @@ their uses, so a committed copy would be out of date after the next change.
 
 ## Pull request check
 
+> This section still describes the Gatsby build. The workflow and the deploy are moved to Next in a later step.
+
 [`.github/workflows/pull-request-check.yml`](../.github/workflows/pull-request-check.yml)
 runs on every pull request into `develop`, `test.teststatic`, `production.avs4you` and
 `master`, and again on every push to it. It shows as three checks on the pull request:
@@ -352,6 +316,8 @@ Summary page of every run lists the real times and sizes.
 
 ## Deploy
 
+> This section still describes the Gatsby build. The workflow and the deploy are moved to Next in a later step.
+
 Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and
 `yarn build` in this folder for the branches `test.new`, `test.teststatic` and
 `production.avs4you`, then uploads `public/` to S3 behind CloudFront. The
@@ -361,5 +327,5 @@ build is tested with. `deploy.sh` prints `node -v` at the start of the build log
 
 ## Storybook
 
-`package.json` also has `storybook` and `build-storybook` scripts for the
-components in `stories/`. They are not part of the site build.
+The folders `stories/` and `.storybook/` belong to the old project. Its packages and scripts are not in
+`package.json`, so Storybook does not run at the moment; it is not part of the site build.

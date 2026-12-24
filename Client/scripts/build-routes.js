@@ -1,11 +1,11 @@
-// Writes the route files of Next: for every file of Client/src/pages a thin file in pages/ (English, at
+// Writes the route files of Next: for every file of src/pages a thin file in pages/ (English, at
 // the root) and one in pages/[locale]/ (the other locales). The page component is imported, not copied.
-// Runs before every `dev` and `build`, so a page added to Client/src/pages gets its addresses, and a
+// Runs before every `dev` and `build`, so a page added to src/pages gets its addresses, and a
 // deleted one loses them, without a change here.
 const fs = require("fs");
 const path = require("path");
 
-const source = path.resolve(__dirname, "../../Client/src/pages");
+const source = path.resolve(__dirname, "../src/pages");
 const target = path.resolve(__dirname, "../pages");
 const HAND_WRITTEN = ["_app.js", "_document.js"];
 
@@ -16,8 +16,8 @@ const routes = new Map();
 const add = (route, page, originalPath, inLocales) => {
   const lib = (inLocales ? "../" : "") + "../lib/page-context";
   routes.set((inLocales ? "[locale]/" : "") + route + ".js", [
-    `// Written by scripts/build-routes.js from Client/src/pages/${page}.js: do not edit`,
-    `import Page from "@client/src/pages/${page}";`,
+    `// Written by scripts/build-routes.js from src/pages/${page}.js: do not edit`,
+    `import Page from "${inLocales ? "../" : ""}../src/pages/${page}";`,
     `import { ${inLocales ? "localePages" : "rootPage"} } from "${lib}";`,
     ``,
     `export default Page;`,

@@ -1,4 +1,4 @@
-// Runs after `next build` and puts right two things that Next has no setting for.
+// Runs after `next build` and puts right three things that Next has no setting for.
 //
 // 1. Next always calls two of its own files _buildManifest.js and _ssgManifest.js.
 // The site lowercases the path of a request and S3 does not, so under those names they would never open:
@@ -7,11 +7,16 @@
 // 2. The not-found page is served at /404 and /404.html in every locale, the second as a file of that name
 // (404.html, de/404.html): the hosting shows it for an unknown address. Next writes a folder 404.html/ with
 // index.html in it for a locale and only 404/index.html for English.
+//
+// 3. Next still copies a folder called static/ to out/static/, as it did before it had public/. Our static/ is
+// in out/ already, at the root (scripts/link-static.js), so the second copy is deleted.
 const fs = require("fs");
 const path = require("path");
 
 const out = path.resolve(__dirname, "../out");
 const NEXT_FILES = /_next\/static\/[^"'\/\\]+\/_[A-Za-z]+Manifest\.js/g;
+
+fs.rmSync(path.join(out, "static"), { recursive: true, force: true });
 
 const built = path.join(out, "_next/static");
 fs.readdirSync(built, { withFileTypes: true }).filter(entry => entry.isDirectory()).forEach(({ name: dir }) => {

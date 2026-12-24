@@ -1,4 +1,4 @@
-// ImageGQL finds a picture by its file name among all of Client/src/images (the first file with
+// ImageGQL finds a picture by its file name among all of src/images (the first file with
 // that name wins, as in Gatsby). Some names are in the code, some come from the texts of a locale
 // ("slider video editor jpg" has its own picture per language). This script collects every picture name
 // that the code or a locale file mentions and
@@ -20,7 +20,7 @@ if (!process.env.UV_THREADPOOL_SIZE) {
   process.exit(spawnSync(process.execPath, [__filename], { stdio: "inherit", env: { ...process.env, UV_THREADPOOL_SIZE: threads } }).status ?? 1);
 }
 
-const client = path.resolve(__dirname, "../../Client");
+const client = path.resolve(__dirname, "..");
 const generated = path.resolve(__dirname, "../generated");
 const cache = path.resolve(__dirname, "../.cache");
 

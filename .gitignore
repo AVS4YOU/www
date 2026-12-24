@@ -1,5 +1,15 @@
 /Client/node_modules
+# Build output and caches of Next
+/Client/.next
+/Client/out
 /Client/.cache
+/Client/next-env.d.ts
+# Written before every `npm run dev` and `npm run build` (npm run generate)
+/Client/generated
+/Client/pages/*
+!/Client/pages/_app.js
+!/Client/pages/_document.js
+# A link to Client/static, made by the same command
 /Client/public
 /Client/design-system.html
 /Server/.vs

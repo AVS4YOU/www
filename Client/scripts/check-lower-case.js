@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const out = path.resolve(__dirname, "../out");
-// Files of Client/static that have capital letters today. They do not open on the site either; give a
+// Files of static/ that have capital letters today. They do not open on the site either; give a
 // new file a lower-case name instead of adding it here.
 const ALLOWED = ["pads/en/Paths.docx", "pads/icons/Thumbs.db", "pads/screenshots/Thumbs.db"];
 

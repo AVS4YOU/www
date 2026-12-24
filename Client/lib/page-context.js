@@ -1,8 +1,8 @@
-// What gatsby-node.js (onCreatePage) puts into the context of every page, made for Next.
+// The page context: what every page knows about its locale and address.
 // Runs only while the pages are built (getStaticProps, getStaticPaths), never in the browser.
 // The texts of the locale ("data") are added in pages/_app.js, so that they are not in every page.
-const { availableLocales, defaultLocale } = require("../../Client/src/locale-list");
-const { siteUrl } = require("../../Client/gatsby-config").siteMetadata;
+const { availableLocales, defaultLocale } = require("../src/locale-list");
+const { siteUrl } = require("../src/site-url");
 
 const pageProps = (locale, originalPath) => ({
   props: {

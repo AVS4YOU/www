@@ -1,4 +1,4 @@
-// Stands in for the "gatsby" package in the files of ../Client (alias in next.config.js)
+// Stands in for the "gatsby" package in the files of src/ (alias in next.config.js)
 import React from "react";
 import NextLink from "next/link";
 

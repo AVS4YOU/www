@@ -1,11 +1,11 @@
 // Writes sitemap.xml, sitemap-pages.xml and robots.txt into out/ after the export. What is in them is
-// decided in ../Client, for both builds: the sitemaps are written by onPostBuild of gatsby-node.js, which
+// decided elsewhere: the sitemaps are written by onPostBuild of gatsby-node.js, which
 // gets here the pages it would get from Gatsby, and robots.txt comes from robots-txt.config.js.
-// sitemap-guides.xml is a file of Client/static and is in out/ already.
+// sitemap-guides.xml is a file of static/ and is in out/ already.
 const fs = require("fs");
 const path = require("path");
 
-const client = path.resolve(__dirname, "../../Client");
+const client = path.resolve(__dirname, "..");
 const out = path.resolve(__dirname, "../out");
 const work = path.resolve(__dirname, "../.cache/sitemaps");
 

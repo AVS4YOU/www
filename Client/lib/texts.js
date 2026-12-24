@@ -1,9 +1,9 @@
-// The texts of a locale (Client/src/locales/<locale>/common.json) are not repeated in every page: each
+// The texts of a locale (src/locales/<locale>/common.json) are not repeated in every page: each
 // locale is one script of its own, which the browser downloads once and keeps. pages/_document.js puts it
 // before the scripts of Next, so the texts are there when React takes over the page.
 
 // ./de/common.json -> address of the script that loaders/locale-texts.js makes of it (next.config.js)
-const scripts = require.context("../../Client/src/locales", true, /^\.\/\w+\/common\.json$/);
+const scripts = require.context("../src/locales", true, /^\.\/\w+\/common\.json$/);
 
 export const textsScript = locale => scripts(`./${locale}/common.json`);
 
