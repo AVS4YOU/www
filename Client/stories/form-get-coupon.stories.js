@@ -18,4 +18,6 @@ export const Empty = { ...formStates.Empty, ...onPhone };
 
 export const Errors = { ...formStates.Errors, ...onPhone };
 
+export const WrongAddress = { ...formStates.WrongAddress, ...onPhone };
+
 export const NotAccepted = { ...formStates.NotAccepted, ...onPhone };

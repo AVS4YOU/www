@@ -17,6 +17,13 @@ const fillAndSend = async ({ canvasElement }) => {
 export const formStates = {
   Empty: { beforeEach: formsAnswer(200) },
   Errors: { beforeEach: formsAnswer(200), play: ({ canvasElement }) => userEvent.click(sendButton(canvasElement)) },
+  WrongAddress: {
+    beforeEach: formsAnswer(200),
+    play: async ({ canvasElement }) => {
+      await userEvent.type(canvasElement.querySelector("[name=email]"), "jane@");
+      await userEvent.click(sendButton(canvasElement));
+    },
+  },
   Sent: { beforeEach: formsAnswer(200), play: fillAndSend },
   NotAccepted: { beforeEach: formsAnswer(500), play: fillAndSend },
   Phone: { beforeEach: formsAnswer(200), ...onPhone },

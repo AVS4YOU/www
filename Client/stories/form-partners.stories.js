@@ -23,6 +23,8 @@ export const Empty = formStates.Empty;
 
 export const Errors = formStates.Errors;
 
+export const WrongAddress = formStates.WrongAddress;
+
 export const Sent = formStates.Sent;
 
 export const NotAccepted = formStates.NotAccepted;
