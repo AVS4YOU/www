@@ -30,7 +30,8 @@
     margin: 0 auto;
     width: max-content;
     background: $surface-white;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 3%, rgba(255, 255, 255, 1) 1%, rgba(255, 255, 255, 1) 97%, rgba(255, 255, 255, 0) 100%);
+    // calc() keeps the minifier from rewriting the stops
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 3%, rgba(255, 255, 255, 1) #{"calc(1%)"}, rgba(255, 255, 255, 1) 97%, rgba(255, 255, 255, 0) #{"calc(100%)"});
     position: relative;
     z-index: 2;
     padding: 0 25px;

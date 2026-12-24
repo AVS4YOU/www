@@ -2,7 +2,8 @@
 
 .reviewsSection {
     padding: 110px 0;
-    background: radial-gradient(116.94% 116.94% at 50% -52.7%, #A33B00 0%, $surface-header 100%);
+    // calc() keeps the minifier from rewriting the stop
+    background: radial-gradient(116.94% 116.94% at 50% -52.7%, #A33B00 #{"calc(0%)"}, $surface-header 100%);
 
     * {
         box-sizing: border-box;

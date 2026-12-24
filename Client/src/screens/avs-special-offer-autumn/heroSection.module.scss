@@ -122,7 +122,8 @@
 }
 
 .heroSection {
-    background: radial-gradient(50.32% 72.07% at 49.06% 50.15%, #E5AA49 0%, #D6672B 100%);
+    // calc() keeps the minifier from rewriting the stop
+    background: radial-gradient(50.32% 72.07% at 49.06% 50.15%, #E5AA49 #{"calc(0%)"}, #D6672B 100%);
     position: relative;
 
     * {

@@ -136,7 +136,8 @@
 }
 
 .productsHeadingTitle {
-    background: var(--1, linear-gradient(180deg, #EA1313 0%, #AF0B0E 65.1%));
+    // calc() keeps the minifier from rewriting the stop
+    background: var(--1, linear-gradient(180deg, #EA1313 #{"calc(0%)"}, #AF0B0E 65.1%));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -170,7 +171,7 @@
 }
 
 .productsHeadingDesc2 {
-    background: var(--1, linear-gradient(180deg, #EA1313 0%, #AF0B0E 65.1%));
+    background: var(--1, linear-gradient(180deg, #EA1313 #{"calc(0%)"}, #AF0B0E 65.1%));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

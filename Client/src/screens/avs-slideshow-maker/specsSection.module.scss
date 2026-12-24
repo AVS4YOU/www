@@ -2,7 +2,8 @@
 
 .specsSection {
     padding: 112px 40px;
-    background: radial-gradient(85.54% 178.24% at 50% 224.2%, $brand-blue-accent 0%, $surface-header 100%);
+    // calc() keeps the minifier from rewriting the stop
+    background: radial-gradient(85.54% 178.24% at 50% 224.2%, $brand-blue-accent #{"calc(0%)"}, $surface-header 100%);
 
     @media screen and (max-width: $bp-800) {
         padding-bottom: 80px;
