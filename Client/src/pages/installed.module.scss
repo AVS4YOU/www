@@ -1,0 +1,749 @@
+@use "../styles/tokens" as *;
+
+.footer {
+    a {
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: none;
+    }
+
+    :global(.centerall) {
+        position: relative;
+    }
+
+    :global(.landing-first-block) {
+        background: $surface-white url("https://imgs.avs4you.com/en/images/landing/upon-installation/header-bg.jpg") no-repeat 50% 0;
+        background-size: cover;
+        height: 490px;
+    }
+
+    :global(.lohbn-image-block) {
+        max-width: 250px;
+        left: 50px;
+        top: 75px;
+    }
+
+    :global(.landing-first-block-narrow) {
+        width: 910px;
+        height: 490px;
+        background: transparent url("https://imgs.avs4you.com/en/images/landing/upon-installation/boy.png") no-repeat 50% 0;
+    }
+
+    :global(.lfb-logo) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/upon-installation/logo.png");
+    }
+
+    :global(.lfb-language) {
+        text-align: right;
+    }
+
+    ul:global(.top-menu) {
+        text-align: right;
+    }
+
+    ul:global(.top-menu) li {
+        color: #1c1c1c;
+    }
+
+    ul:global(.top-menu) li a {
+        color: #1c1c1c;
+        text-decoration: none;
+    }
+
+    :global(.landing-first-block-narrow) h1 {
+        font-size: $font-size-42;
+        padding: 50px 0 0 50px;
+        text-transform: none;
+        text-align: left;
+    }
+
+    :global(.landing-first-block-narrow) h1 {
+        font-size: 90px;
+        color: #0f5b59;
+        text-shadow: 0px 1px 0px rgba(255, 255, 255, 1);
+        text-align: left;
+        font-weight: $font-weight-regular;
+        margin: 0;
+    }
+
+    :global(.landing-first-block-narrow) h1 span {
+        font-size: $font-size-28;
+        display: block;
+        color: #1c1c1c;
+    }
+
+    :global(.lfb-offer) {
+        position: relative;
+        top: 110px;
+        left: 0;
+        bottom: 0;
+        width: 910px;
+        height: 66px;
+        font-size: 25px;
+        color: $text-on-dark;
+        text-transform: uppercase;
+        text-align: center;
+        padding: 0;
+    }
+
+    :global(.lfb-offer) a {
+        color: $text-on-dark;
+        text-decoration: none;
+        width: 670px;
+        height: 53px;
+        padding: 10px 0px 0px;
+        margin: 0 auto;
+        display: block;
+    }
+
+    :global(.landing-one-half-block) {
+        height: 334px;
+        position: relative;
+        padding-bottom: 25px;
+    }
+
+    :global(.landing-one-half-block-narrow) {
+        width: 920px;
+        margin: 0 auto;
+        position: relative;
+        height: 334px;
+    }
+
+    :global(.lohbn-text-block) {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 385px;
+        z-index: 120;
+        padding: 55px 0 0 405px;
+        font-size: $font-size-24;
+        color: #1c1c1c;
+    }
+
+    :global(.lohbn-text) {
+        padding: 0 0 130px;
+    }
+
+    :global(.lohbn-price) {
+        font-size: 90px;
+        color: #1c1c1c;
+        vertical-align: top;
+        line-height: 1em;
+        padding: 0;
+        margin: 0;
+        position: absolute;
+        left: 405px;
+        top: 184px;
+    }
+
+    :global(.price-currency) {
+        font-size: 0.6em;
+        vertical-align: top;
+        line-height: 1.3em;
+    }
+
+    :global(.lohbn-regular-price) {
+        font-size: $font-size-20;
+        color: #1c1c1c;
+        position: absolute;
+        left: 640px;
+        top: 172px;
+        margin-left: 80px;
+        width: 260px;
+    }
+
+    :global(.lohbn-regular-price):after {
+        content: '';
+        display: block;
+        width: 107px;
+        height: 57px;
+        background: url("https://imgs.avs4you.com/en/images/landing/upon-installation/price.png") 0 0 no-repeat;
+        position: absolute;
+        top: 5px;
+        left: -5px;
+    }
+
+    :global(.lohbn-rp) {
+        font-size: $font-size-38;
+        vertical-align: top;
+        line-height: 1em;
+        padding: 0;
+        margin: 0;
+        font-weight: $font-weight-semibold;
+        display: block;
+    }
+
+    :global(.lohbn-time-note) {
+        font-size: $font-size-12;
+        color: #d94242;
+        display: block;
+        margin: 5px 0 0;
+    }
+
+    :global(.landing-second-block) {
+        background-repeat: no-repeat;
+        background-position: 50% 0;
+        background-image: url("https://imgs.avs4you.com/en/images/landing/upon-installation/bg1.png");
+        background-size: 100% 461px;
+        min-width: 920px;
+        padding-top: 80px;
+        z-index: 20;
+    }
+
+    :global(.landing-second-block-narrow) h2 {
+        color: #525252;
+        font-size: $font-size-34;
+        padding-bottom: 40px;
+        padding-top: 40px;
+    }
+
+    :global(.landing-second-block-narrow) h2 b {
+        color: #296c31;
+        font-weight: $font-weight-regular;
+    }
+
+    :global(.lsbn-subheader) {
+        font-size: 27px;
+        color: #525252;
+        text-transform: uppercase;
+    }
+
+    :global(.lsbn-subheader) b {
+        color: $text-on-dark;
+        display: inline-block;
+        padding: 0;
+        width: 50px;
+        height: 50px;
+        font-size: $font-size-34;
+        background-color: #D94242;
+        border-radius: 100%;
+        font-weight: $font-weight-regular;
+        text-align: center;
+        vertical-align: middle;
+        line-height: 1.4em;
+    }
+
+    :global(.lsbn-editor-feature) {
+        text-align: right;
+    }
+
+    :global(.landing-last-block) {
+        position: relative;
+        z-index: 10;
+        top: -130px;
+        background-repeat: no-repeat;
+        background-position: 50% 0;
+        background-image: url("https://imgs.avs4you.com/en/images/landing/upon-installation/bg2.png");
+        background-size: 100% 462px;
+        min-width: 920px;
+        padding: 150px 0 10px;
+    }
+
+    :global(.landing-last-block-narrow) {
+        width: 920px;
+        margin: 0 auto;
+        text-align: center;
+        vertical-align: top;
+    }
+
+    :global(.llbn-ht-block) {
+        display: inline-block;
+        width: 250px;
+        padding: 137px 80px 0;
+        margin: 0 20px 75px;
+        background-repeat: no-repeat;
+        background-position: 50% 0;
+        background-color: transparent;
+        position: relative;
+        z-index: 20;
+        vertical-align: top;
+    }
+
+    :global(.llbn-ht-block):global(.llbnht-block1) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/upon-installation/icons/howto_1.png");
+    }
+
+    :global(.llbn-ht-block):global(.llbnht-block2) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/upon-installation/icons/howto_2.png");
+    }
+
+    :global(.llbn-ht-block):global(.llbnht-block3) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/upon-installation/icons/howto_3.png");
+    }
+
+    :global(.llbn-ht-block):global(.llbnht-block4) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/upon-installation/icons/howto_4.png");
+    }
+
+    :global(.llbn-ht-block) a {
+        padding: 137px 0 0;
+        color: #1c1c1c;
+        text-decoration: none;
+        text-align: center;
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-16;
+    }
+
+    :global(.llbn-ht-block) a b {
+        font-weight: $font-weight-semibold;
+        color: #296c31;
+    }
+
+    :global(.landing-footer) {
+        background-color: #30737C;
+        color: $text-on-dark;
+    }
+
+    :global(.landing-footer-narrow) ul li,
+    :global(.landing-footer-narrow) ul li a,
+    :global(.lfn-copyright),
+    :global(.lfn-copyright) :global(.blacklink) {
+        color: $text-on-dark;
+        text-decoration: none;
+    }
+
+    :global(.lohbn-buy-button) {
+        border: 2px #37818A solid;
+        color: $text-on-dark;
+        background-color: #43AABB;
+    }
+
+    :global(.lohbn-buy-button):hover {
+        color: #37818A;
+        background-color: $surface-white;
+    }
+
+    :global(.lfn-social) {
+        padding-top: 30px;
+        width: 30%;
+    }
+
+    :global(.lfns-button) {
+        height: 2vw;
+        width: 2vw;
+    }
+
+    :global(.landing-first-block) {
+        width: 100%;
+        height: 490px;
+        background-size: cover;
+        color: $text-on-dark;
+        min-width: 920px;
+    }
+
+    :global(.landing-first-block-narrow) {
+        width: 920px;
+        margin: 0 auto;
+        height: 490px;
+        text-align: center;
+        position: relative;
+    }
+
+    :global(.lfbn-highlighted) {
+        padding: 10px 0;
+    }
+
+    :global(.lfbnh) {
+        display: inline-block;
+        background-color: #5CA33C;
+        text-transform: uppercase;
+        padding: 10px 60px;
+        line-height: 1em;
+        font-size: 27px;
+    }
+
+    :global(.lfbnh) b {
+        font-weight: $font-weight-regular;
+        font-size: $font-size-40;
+    }
+
+    :global(.lfbn-subheader) {
+        font-size: $font-size-28;
+        padding: 10px 0 50px;
+    }
+
+    :global(.lfbn-overlay) {
+        width: 321px;
+        height: 351px;
+        position: absolute;
+        bottom: -31px;
+        left: -200px;
+        background: url("https://imgs.avs4you.com/en/images/landing/bundle/box.png") no-repeat 0 0;
+    }
+
+    :global(.lfb-logo) {
+        display: block;
+        position: absolute;
+        top: 18px;
+        left: 5px;
+        width: 161px;
+        height: 36px;
+    }
+
+    :global(.landing-first-block-descriptions) {
+        padding: 0 0 20px;
+        text-align: center;
+    }
+
+    :global(.lfbd-header) {
+        font-size: $font-size-20;
+        padding: 0 0 20px;
+    }
+
+    :global(.lfbdl-block) {
+        display: inline-block;
+        width: 120px;
+        margin: 0;
+        padding: 90px 40px 0;
+        vertical-align: top;
+        background-repeat: no-repeat;
+        background-position: 50% 0;
+    }
+
+    :global(.lfbdl-block1) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/bundle/icons/1.png");
+    }
+
+    :global(.lfbdl-block2) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/bundle/icons/2.png");
+    }
+
+    :global(.lfbdl-block3) {
+        background-image: url("https://imgs.avs4you.com/en/images/landing/bundle/icons/3.png");
+    }
+
+    :global(.lfbd-buttons) {
+        padding: 50px 0 0;
+    }
+
+    :global(.download-button),
+    :global(.buynow-button),
+    :global(.pickdiscount-button),
+    :global(.lohbn-buy-button) {
+        display: inline-block;
+        padding: 12px 0 0;
+        height: 38px;
+        width: 212px;
+        text-align: center;
+        color: $text-on-dark;
+        text-decoration: none;
+        font-size: $font-size-20;
+        font-weight: $font-weight-regular;
+    }
+
+    :global(.download-button) {
+        background-color: #5aa5cc;
+        margin-right: 8px;
+    }
+
+    :global(.download-button):hover {
+        background-color: #4c93b9;
+    }
+
+    :global(.download-button)::-moz-focus-inner {
+        background-color: #4c93b9;
+    }
+
+    :global(.download-button):focus {
+        background-color: #4c93b9;
+    }
+
+    :global(.landing-second-block-narrow),
+    :global(.landing-third-block-narrow),
+    :global(.landing-footer-narrow) {
+        width: 920px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+    }
+
+    :global(.landing-second-block-narrow) h2 {
+        font-weight: $font-weight-regular;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    :global(.lsbn-apps) {
+        padding: 50px 0 0;
+    }
+
+    :global(.lsbnarn) {
+        width: 79px;
+        height: 10px;
+        padding: 105px 0 20px;
+        font-size: $font-size-13;
+        color: #85594D;
+        background-repeat: no-repeat;
+        background-position: 50% 0;
+        cursor: pointer;
+        text-align: center;
+        border-bottom: solid 1px $border-control;
+        white-space: nowrap;
+    }
+
+    :global(.lsbna-rotate-nav) {
+        padding: 0 40px;
+        position: relative;
+    }
+
+    :global(.lsbnar-description) {
+        background-color: $surface-white;
+        background-position: 610px 50%;
+        background-repeat: no-repeat;
+        min-height: 263px;
+        padding: 52px 380px 52px 48px;
+        text-align: left;
+    }
+
+    :global(.lsbnard-header) {
+        font-size: $font-size-30;
+        font-weight: $font-weight-regular;
+        color: #11577b;
+        padding: 20px 0;
+    }
+
+    :global(.lsbnard-text) {
+        font-size: $font-size-16;
+        color: #222;
+        line-height: 1.7em;
+        padding: 0 0 30px;
+    }
+
+    :global(.lsbnard-more) {
+        color: #11577b;
+        font-size: $font-size-16;
+        text-decoration: none;
+    }
+
+    :global(.landing-third-block) {
+        height: 305px;
+        width: 100%;
+        background: #1D1E29 url("https://imgs.avs4you.com/en/images/landing/bundle/back2.jpg") no-repeat 50% 0;
+        background-size: cover;
+        color: $text-on-dark;
+        min-width: 920px;
+    }
+
+    :global(.landing-third-block-narrow) h2 {
+        font-weight: 300;
+        font-size: 50px;
+        margin: 0;
+        padding: 60px 0 0;
+        color: $text-on-dark;
+    }
+
+    :global(.ltbn-price-button) {
+        padding: 20px 0 0;
+    }
+
+    :global(.ltbn-price),
+    :global(.ltbn-button) {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    :global(.ltbn-price) {
+        font-size: 85px;
+        font-weight: 300;
+        line-height: .6em;
+        text-align: center;
+        margin-right: 30px;
+    }
+
+    :global(.ltbn-price) :global(.ltbn-usual-price) {
+        font-size: $font-size-15;
+        display: block;
+        text-decoration: line-through;
+    }
+
+    :global(.ltbn-price) :global(.currency) {
+        font-size: 64px;
+    }
+
+    :global(.ltbn-button) {
+        padding: 30px 0 0;
+        margin-left: 30px;
+    }
+
+    :global(.landing-footer-narrow) {
+        width: 1020px;
+        text-align: left;
+    }
+
+    :global(.landing-footer-narrow) ul,
+    ul:global(.top-menu) {
+        display: inline-block;
+        list-style-type: none;
+        text-align: left;
+        margin: 0;
+        padding: 40px 0;
+    }
+
+    :global(.landing-footer-narrow) ul li,
+    ul:global(.top-menu) li {
+        display: inline-block;
+        color: #222;
+        font-size: $font-size-15;
+        margin: 0;
+        padding: 0 0 0 12px;
+    }
+
+    :global(.landing-footer-narrow) ul li:after {
+        content: '|';
+        display: inline-block;
+        margin: 0 0 0 12px;
+        color: $text-on-dark;
+    }
+
+    ul:global(.top-menu) li:after {
+        content: '|';
+        display: inline-block;
+        margin: 0 0 0 12px;
+        color: #222;
+    }
+
+    :global(.landing-footer-narrow) ul li:last-of-type:after,
+    ul:global(.top-menu) li:last-of-type:after {
+        content: none;
+    }
+
+    :global(.lfn-copyright) {
+        display: inline-flex;
+        padding: 0 0 30px 12px;
+        font-size: $font-size-12;
+    }
+}
+
+.slider {
+    height: 500px;
+    padding-top: 50px;
+
+    :global(.slick-list) {
+        width: 577px;
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 50;
+    }
+
+    :global(.slick-dots) {
+        position: absolute;
+        width: 339px;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        left: 0;
+        top: 270px;
+        z-index: 50;
+    }
+
+    :global(.slick-dots) li {
+        width: 339px;
+        height: 70px;
+        margin: 0 0 20px;
+    }
+
+    :global(.slick-dots) li:hover,
+    :global(.slick-dots) li:global(.slick-active) {
+        background-color: $surface-grey-s;
+    }
+
+    :global(.slick-dots) li button {
+        color: transparent;
+        border: 0 none;
+        background-color: transparent;
+        width: 339px;
+        height: 70px;
+        cursor: pointer;
+        background-repeat: no-repeat;
+        background-position: 10px 50%;
+        position: relative;
+    }
+
+    :global(.slick-dots) li button:after {
+        display: block;
+        height: 40px;
+        color: #1c1c1c;
+        font-size: $font-size-18;
+        font-weight: $font-weight-regular;
+        position: absolute;
+        left: 85px;
+        top: 11px;
+        text-align: left;
+    }
+
+    :global(.slick-dots) li button {
+        color: none;
+        border: 0 none;
+        background-color: transparent;
+        width: 339px;
+        height: 70px;
+        cursor: pointer;
+        background-repeat: no-repeat;
+        background-position: 10px 50%;
+        position: relative;
+    }
+
+    :global(.slick-dots) li button::before {
+        width: 54px;
+        height: 54px;
+        margin: 5px 10px;
+    }
+
+    :global(.landing-soft-feature1) {
+        background-image: url("../images/installed/04.svg");
+        background-repeat: no-repeat;
+        background-position: 10px 50%;
+        height: 100%;
+    }
+
+    :global(.landing-soft-feature2) {
+        background-image: url("../images/installed/02.svg");
+        background-repeat: no-repeat;
+        background-position: 10px 50%;
+        height: 100%;
+    }
+
+    :global(.landing-soft-feature3) {
+        background-image: url("../images/installed/03.svg");
+        background-repeat: no-repeat;
+        background-position: 10px 50%;
+        height: 100%;
+    }
+
+    :global(.landing-soft-feature4) {
+        background-image: url("../images/installed/01.svg");
+        background-repeat: no-repeat;
+        background-position: 10px 50%;
+        height: 100%;
+    }
+
+    :global(.landing-soft-feature5) {
+        background-image: url("../images/installed/05.svg");
+        background-repeat: no-repeat;
+        background-position: 10px 50%;
+        height: 100%;
+    }
+
+    :global(.landing-soft-feature-text) {
+        height: 100%;
+        padding-top: 10px;
+        padding-left: 20%;
+        text-align: left;
+        font-size: $font-size-18;
+    }
+
+    :global(.slick-dots) li button:after {
+        display: block;
+        height: 40px;
+        color: #1c1c1c;
+        font-size: $font-size-18;
+        font-weight: $font-weight-regular;
+        position: absolute;
+        left: 85px;
+        top: 11px;
+        text-align: left;
+    }
+}
