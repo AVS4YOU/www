@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import styled from "styled-components";
+import classNames from "classnames";
 
 import { SECTORS } from "./prizes";
 
@@ -8,7 +8,7 @@ import WheelRim from "../../images/black-friday-2026/bf-wheel-rim.svg";
 import WheelSpectral from "../../images/black-friday-2026/bf-wheel-spectral.svg";
 import WheelLens from "../../images/black-friday-2026/bf-wheel-lens.svg";
 import WheelPointer from "../../images/black-friday-2026/bf-wheel-pointer.svg";
-import tokens from "../../styles/tokens";
+import styles from "./wheel.module.scss";
 
 // Motion from the Figma prototype ("MOTION SUPPORT / idle loop B" and
 // "AVS_blackfriday / SPIN 5.01s / fast start + slow outcome").
@@ -24,54 +24,6 @@ const mod360 = (angle) => ((angle % 360) + 360) % 360;
 
 // Rotation that brings the sector to the pointer at the top.
 const restAngle = (index) => mod360(-index * SECTOR_DEG);
-
-const StyledWheel = styled.div`
-position: relative;
-flex: none;
-width: 640px;
-height: 640px;
-
-.bf-rotor,
-.bf-spectral,
-.bf-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.bf-rotor,
-.bf-spectral {
-    transform-origin: 50% 50%;
-    will-change: transform;
-}
-
-.bf-layer {
-    display: block;
-    max-width: none;
-    margin: 0;
-    user-select: none;
-    pointer-events: none;
-}
-
-.bf-sector.is-dimmed {
-    opacity: 0.46;
-}
-
-.bf-labels {
-    overflow: visible;
-    filter: drop-shadow(0 1.624px 5.685px rgba(0, 0, 0, 0.46));
-}
-
-.bf-label {
-    font-family: "Sora", "Open Sans", sans-serif;
-    font-size: ${tokens.fontSize28};
-    font-weight: ${tokens.fontWeightBold};
-    letter-spacing: -0.3655px;
-    fill: ${tokens.textOnDark};
-}
-`;
 
 class Wheel extends React.PureComponent {
     constructor(props) {
@@ -180,7 +132,7 @@ class Wheel extends React.PureComponent {
         const hasResult = winIndex !== null;
 
         return (
-            <StyledWheel className={className} aria-hidden="true">
+            <div className={classNames(styles.wheel, className)} aria-hidden="true">
                 <div className="bf-rotor" ref={this.rotorRef}>
                     <img className="bf-layer" src={WheelRim} alt="" />
                     {SECTORS.map((sector, i) => (
@@ -212,7 +164,7 @@ class Wheel extends React.PureComponent {
                 </div>
                 <img className="bf-layer" src={WheelLens} alt="" />
                 <img className="bf-layer" src={WheelPointer} alt="" />
-            </StyledWheel>
+            </div>
         );
     }
 }

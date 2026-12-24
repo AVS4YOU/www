@@ -1,48 +1,8 @@
 import React from 'react';
-import styled from 'styled-components';
+import classNames from "classnames";
 import PropTypes from "prop-types";
 import { Swipeable } from 'react-swipeable';
-import tokens from "../../styles/tokens";
-
-const StyledCarousel = styled.div`
-    position: relative;
-    padding-top: 50px;
-    display: table;
-`;
-
-const StyledWrapper = styled.div`
-    position: relative;
-    left: ${props => props.marginLeft}px;
-    top:10px;
-    ${props => !props.disableAnimate && "transition: 0.3s;"}
-    display: flex;
-    vertical-align: middle;
-    align-items: center;
-    height: 370px;
-
-    .BenefitsCarouselItem.animateOff{
-        .carouselItem {
-            transition: 0s;
-        }
-    }
-`;
-
-const StyledButtonsWrapper = styled.div`
-    display:table;
-    margin:auto;
-    margin: -6px auto;
-    margin-top: 30px;
-`;
-
-const StyledCarouselButton = styled.div`
-    display:inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: ${tokens.radiusRound};
-    background-color: ${props => !props.active ? "#808080" : tokens.blueCyan};
-    margin: 6px;
-    cursor: pointer;
-`;
+import styles from "./benefits-carousel.module.scss";
 
 class BenefitsCarousel extends React.PureComponent{
 
@@ -173,7 +133,6 @@ class BenefitsCarousel extends React.PureComponent{
         let elementRefCreated = false;
         let valueOfChildren = children.length;
 
-
         if(this.props.infinity){
             children.forEach((item, index) => {
                 const key = index - valueOfChildren;
@@ -195,7 +154,6 @@ class BenefitsCarousel extends React.PureComponent{
                 )
             });
         }
-
 
         children.forEach((item, index) => {
             let itemClassName = index === currentIndex ? "BenefitsCarouselItem active" : "BenefitsCarouselItem";
@@ -281,8 +239,8 @@ class BenefitsCarousel extends React.PureComponent{
 
         children.forEach((item, index) => {
             CarouselButtons.push(
-                <StyledCarouselButton 
-                    active={index === this.state.currentIndex || index === this.state.currentIndex + this.props.children.length || index === this.state.currentIndex - this.props.children.length}
+                <div
+                    className={classNames(styles.carouselButton, (index === this.state.currentIndex || index === this.state.currentIndex + this.props.children.length || index === this.state.currentIndex - this.props.children.length) && styles.active)}
                     onClick = {this.onCarouselItemClick.bind(this, index)}
                 />
             )
@@ -290,14 +248,17 @@ class BenefitsCarousel extends React.PureComponent{
 
         return(
             <Swipeable onSwipedRight={this.onSwipedRight} onSwipedLeft={this.onSwipedLeft} {...carouselConfig}>
-                <StyledCarousel className={className}>
-                    <StyledWrapper marginLeft={this.state.marginLeft + this.props.marginOffset} disableAnimate={this.state.disableAnimate}>
+                <div className={classNames(styles.carousel, className)}>
+                    <div
+                        className={classNames(styles.wrapper, !this.state.disableAnimate && styles.animated)}
+                        style={{ "--carousel-left": `${this.state.marginLeft + this.props.marginOffset}px` }}
+                    >
                         {CarouselItems}
-                    </StyledWrapper>
-                </StyledCarousel>
-                <StyledButtonsWrapper>
+                    </div>
+                </div>
+                <div className={styles.buttonsWrapper}>
                     {CarouselButtons}
-                </StyledButtonsWrapper>   
+                </div>   
             </Swipeable>
         );
     };

@@ -1,0 +1,232 @@
+@use "../../styles/tokens" as *;
+
+.carouselWrapper {
+    --image-width: 722px;        // set by the prop maxWidth
+
+    :global(.slick-list) {
+        padding-bottom: 20px;
+    }
+
+    :global(.visibleSlider) {
+        max-width: 900px;
+        margin: 50px auto;
+    }
+
+    :global(.slick-prev),
+    :global(.slick-next),
+    :global(.slick-prev):focus {
+        width: 45px;
+        height: 45px;
+        background-color: #FAF7F2;
+        border-radius: 30px;
+        background-image: url("../../images/common/icons/arrow-left.svg");
+        background-repeat: no-repeat;
+        background-position: 45% 50%;
+        z-index: 3;
+        transition: linear 0.2s;
+
+        &:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,.1);
+            background-color: $surface-white;
+            background-image: url("../../images/common/icons/arrow-left.svg");
+            background-repeat: no-repeat;
+            background-position: 45% 50%;
+        }
+
+        &:before {
+            content: none;
+        }
+    }
+
+    :global(.slick-next),
+    :global(.slick-next):focus {
+        background-image: url("../../images/common/icons/arrow-right.svg");
+        background-position: 55% 50%;
+        background-color: #FAF7F2;
+        background-repeat: no-repeat;
+
+        &:hover {
+            background-image: url("../../images/common/icons/arrow-right.svg");
+            background-position: 55% 50%;
+            background-color: $surface-white;
+        }
+    }
+
+    :global(.slick-initialized) :global(.slick-slide):global(.slick-current) {
+        z-index: 3 !important;
+    }
+
+    :global(.title-image) {
+        font-weight: $font-weight-regular;
+        font-size: $font-size-48;
+        text-align: center;
+        margin-top: 80px;
+        margin-bottom: 30px;
+    }
+
+    :global(.description-image) {
+        font-weight: $font-weight-regular;
+        font-size: $font-size-24;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    :global(.carouselImage) {
+        max-width: var(--image-width);
+        display: block !important;
+        margin: auto;
+
+        &:global(.popup) {
+            img {
+                object-fit: contain !important;
+            }
+        }
+
+        &:global(.visible) {
+            cursor: pointer;
+            box-shadow: 0px 3px 6px #ffffff;
+            transition: 0.15s linear;
+            border: 1px solid $border-card;
+
+            &:hover {
+                box-shadow: 0px 3px 6px #00000029;
+            }
+        }
+    }
+
+    @media (max-width: $bp-1024) {
+        padding: 24px;
+        box-sizing: border-box;
+        padding-top: 0;
+
+        :global(.carouselImage):global(.visible) {
+            box-shadow: 0px 3px 6px #00000029;
+            width: 96% !important;
+        }
+    }
+
+    @media (max-width: $bp-750) {
+        padding: 0px;
+
+        :global(.carouselImage):global(.visible) {
+            width: 90% !important;
+            box-shadow: 0px 6px 30px #0000004D;
+
+            &:hover {
+                box-shadow: 0px 6px 30px #0000004D;
+            }
+        }
+
+        :global(.slick-list) {
+            padding-bottom: 40px;
+            padding-top: 30px;
+        }
+
+        :global(.visibleSlider) {
+            margin-top: 20px;
+        }
+    }
+
+    @media (max-width: $bp-500) {
+        :global(.title-image) {
+            margin-top: 10px;
+            font-size: $font-size-28;
+        }
+
+        :global(.description-image) {
+            font-size: $font-size-18;
+            max-width: 300px;
+            margin: auto;
+            margin-bottom: 30px;
+        }
+    }
+}
+
+.popupCarousel {
+    --popup-image-width: 1116px;        // set by the prop maxWidthPopup
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 5;
+    display: none;
+    background-color: rgba(51, 51, 51, 0.9);
+
+    &:where(.shown) {
+        display: block;
+    }
+
+    :global(.popupCarousel) {
+        margin: auto;
+        height: 100vh;
+        display: grid;
+        align-items: center;
+
+        :global(.carouselImage) {
+            max-width: var(--popup-image-width);
+            padding: 100px;
+            box-sizing: border-box;
+            height: 90vh;
+            max-height: 850px;
+            padding: 0;
+            width: auto !important;
+        }
+
+        :global(.slick-track) {
+            align-items: center;
+            display: flex;
+        }
+
+        :global(.slick-prev) {
+            left: 30px;
+            background-image: url("../../images/common/icons/slider_arrow_left.svg");
+        }
+
+        :global(.slick-next) {
+            right: 30px;
+            background-image: url("../../images/common/icons/slider_arrow_right.svg");
+        }
+
+        :global(.slick-prev),
+        :global(.slick-next) {
+            opacity: 0.7;
+            width: 40px;
+            height: 41px;
+            background-color: transparent;
+            transition: none;
+
+            &:hover {
+                opacity: 1;
+                background-color: transparent;
+                box-shadow: none;
+            }
+        }
+
+        :global(.slick-next):focus {
+            background-image: url("../../images/common/icons/slider_arrow_right.svg");
+            background-color: transparent;
+        }
+
+        :global(.slick-prev):focus {
+            background-image: url("../../images/common/icons/slider_arrow_left.svg");
+            background-color: transparent;
+        }
+    }
+
+    :global(.closeCarousel) {
+        background-image: url("../../images/common/icons/slider_close.svg");
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        top: 30px;
+        font-size: $font-size-36;
+        right: 30px;
+        text-align: center;
+        cursor: pointer;
+        opacity: 0.7;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+}

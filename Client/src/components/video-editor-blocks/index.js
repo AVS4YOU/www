@@ -1,5 +1,4 @@
 import React from "react";
-import { css } from 'styled-components';
 import Text from '../text';
 import PageContentWrapper from "../page-content-wrapper";
 import VideoEditorSlider from '../cinema-slider';
@@ -25,8 +24,9 @@ import Frame8Icon from '../../images/avs-video-editor-final/cinema-slider/cards-
 
 export const videoEditorDownloadHref = getDownloadLinks("AVSVideoEditor").x64;
 
-// Styles of the block with the download button at the end of the page
-export const mainPageStyles = (headerMarginBottom) => css`
+// The same rules as _main-page.scss, for the styled block of the page video-editing-software.
+// Delete together with that block.
+export const mainPageStyles = (headerMarginBottom) => `
   .bodyHeader{
     text-align: center; 
   }

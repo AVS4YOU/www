@@ -1,0 +1,299 @@
+@use "../../styles/tokens" as *;
+
+.pageWrapper {
+    :global(.headerBackground) {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: 100% 0;
+        position: relative;
+    }
+
+    :global(.headerBackgroundImage) {
+        width: 100%;
+        z-index: -1;
+        height: 100%;
+        top: 0;
+    }
+
+    :global(.headerContentWrapper) {
+        padding-top: 120px;
+        padding-bottom: 100px;
+        max-width: $container-hero-copy;
+        margin: auto;
+    }
+
+    :global(.headerText) {
+        padding-bottom: 35px;
+        line-height: normal;
+    }
+
+    :global(.topButton) {
+        margin-top: 30px;
+    }
+
+    :global(.buttonWrapper) {
+        margin: auto;
+        padding: 65px 0 100px;
+        display: table;
+        text-align: center;
+    }
+
+    :global(.headerImage) {
+        display: block;
+        margin: auto;
+        max-width: 100%;
+
+        &:global(.mobile) {
+            display: none;
+        }
+    }
+
+    :global(.scrollLinksWrapper) {
+        padding: 100px 0;
+        display: table;
+        margin: auto;
+        width: max-content;
+        border-spacing: 30px 0px;
+    }
+
+    :global(.backgroundWrapper) {
+        background-color: #FAF7F2;
+        margin-top: 100px;
+        padding-bottom: 100px;
+    }
+
+    :global(.backgroundWrap) {
+        background-color: #FAF7F2;
+        margin-top: 0px;
+        padding-bottom: 100px;
+    }
+
+    :global(.carouselHeader) {
+        padding-top: 100px;
+        font-weight: $font-weight-semibold;
+        color: $text-black;
+        font-size: $font-size-32;
+        text-align: center;
+    }
+
+    :global(.scrollToButton) {
+        display: table-cell;
+        min-width: 80px;
+        padding: 20px;
+        padding-top: 85px;
+        background-size: 42px;
+        background-position: 50% 20px;
+        background-repeat: no-repeat;
+        cursor: pointer;
+        border-radius: $radius-md;
+        box-shadow: 0px 3px 6px #ffffff;
+        transition: 0.15s linear;
+
+        &:hover {
+            box-shadow: 0px 3px 6px #00000029;
+            text-decoration: none;
+        }
+
+        &:global(.overview) {
+            background-image: url("../../images/common/icons/overview.svg");
+        }
+
+        &:global(.reviews) {
+            background-image: url("../../images/common/icons/reviews.svg");
+        }
+
+        &:global(.screentour) {
+            background-image: url("../../images/common/icons/screentour.svg");
+        }
+
+        &:global(.download) {
+            background-image: url("../../images/common/icons/download.svg");
+        }
+    }
+
+    :global(.downloadInfoWrapper) {
+        padding-top: 10px;
+        display: table;
+        margin: auto;
+        max-width: 600px;
+        border-spacing: 10px 10px;
+
+        :global(.downloadInfoRow) {
+            display: table-row;
+        }
+    }
+
+    :global(.downloadInfoParam) {
+        display: table-cell;
+        width: 50%;
+    }
+
+    :global(.downloadInfoText) {
+        display: table-cell;
+    }
+
+    :global(.licenseText) {
+        padding-top: 25px;
+
+        a {
+            color: $blue-label;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    :global(.technicalSpecificationWrapper) {
+        background-color: #FAF7F2;
+        padding: 100px 0;
+    }
+
+    :global(.requirementsHeader) {
+        padding-bottom: 10px;
+        border-bottom: 1px solid $border-control;
+        max-width: 407px;
+        margin-bottom: 10px;
+    }
+
+    :global(.specificationGrid) {
+        display: table;
+        padding-top: 50px;
+        padding-bottom: 10px;
+        width: 100%;
+
+        & > div {
+            display: table-cell;
+            width: 50%;
+
+            &:first-child {
+                padding-right: 40px;
+            }
+        }
+    }
+
+    :global(.pcComponents) {
+        padding-right: 10px;
+    }
+
+    :global(.systemWrapper) {
+        padding-bottom: 10px;
+    }
+
+    :global(.attentionBlock) {
+        background: url("../../images/common/icons/red_ring.svg") no-repeat;
+        background-color: $surface-white;
+        background-position: 20px 15px;
+        padding: 16px;
+        padding-left: 55px;
+        margin-top: 30px;
+    }
+
+    @media (max-width: $bp-1024) {
+        :global(.scrollLinksWrapper) {
+            display: none;
+        }
+
+        :global(.headerText) {
+            font-size: $font-size-48;
+            padding-bottom: 25px;
+        }
+
+        :global(.headerDescription) {
+            font-size: $font-size-18;
+            font-weight: 300;
+        }
+
+        :global(.headerContentWrapper) {
+            max-width: 540px;
+        }
+    }
+
+    @media (max-width: $bp-750) {
+        :global(.specificationGrid) > div {
+            display: block;
+            width: 100%;
+
+            &:first-child {
+                padding-right: 0;
+                margin-bottom: 45px;
+            }
+        }
+
+        :global(.headerContentWrapper) {
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        :global(.headerImage) {
+            display: none;
+
+            &:global(.mobile) {
+                display: block;
+                box-sizing: border-box;
+                border-radius: $radius-15;
+                margin: auto;
+                padding: 10px;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+        }
+
+        :global(.buttonWrapper) {
+            padding: 50px 0;
+        }
+
+        :global(.headerText) {
+            font-size: $font-size-34;
+        }
+
+        :global(.carouselHeader) {
+            font-size: $font-size-24;
+            padding-top: 50px;
+        }
+
+        :global(.licenseText) {
+            padding-bottom: 50px;
+        }
+
+        :global(.downloadInfoParam) {
+            font-size: $font-size-14;
+        }
+
+        :global(.downloadInfoText) {
+            font-size: $font-size-14;
+        }
+
+        :global(.headerSpecification) {
+            font-size: $font-size-24;
+        }
+
+        :global(.specificationGrid) {
+            grid-template-columns: 1fr;
+        }
+
+        :global(.requirementsHeader) {
+            font-size: $font-size-16;
+            max-width: none;
+            text-align: center;
+        }
+
+        :global(.systemWrapper) span {
+            font-size: $font-size-14;
+        }
+
+        :global(.attentionBlock) {
+            display: none;
+        }
+
+        :global(.systemInfo) {
+            font-size: $font-size-14;
+            font-style: italic;
+        }
+
+        :global(.technicalSpecificationWrapper) {
+            padding: 50px 0;
+        }
+    }
+}

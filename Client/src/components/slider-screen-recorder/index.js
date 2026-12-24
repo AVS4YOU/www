@@ -1,8 +1,7 @@
 import React, { Component } from "react";
 import Slider from "react-slick";
-import styled from "styled-components";
-import Text from '../text';
 
+import Text from '../text';
 
 /* */
 import Crop from "../../images/editor-screen-recorder/crop_pic.png";
@@ -14,13 +13,11 @@ import CropBtn from "../../images/editor-screen-recorder/svg/crop_pic.svg";
 import RotateBtn from "../../images/editor-screen-recorder/svg/rotate_pic.svg";
 import SplitBtn from "../../images/editor-screen-recorder/svg/split_pic.svg";
 
-
 /* */
 import AudioOverlayPic from "../../images/editor-screen-recorder/svg/audio-overlay-pic.svg";
 import VideoOverlayPic from "../../images/editor-screen-recorder/svg/video-overlay-pic.svg";
 import AudioOverlay from "../../images/editor-screen-recorder/audio-overlay-sl.png";
 import VideoOverlay from "../../images/editor-screen-recorder/video-overlay-sl.png";
-
 
 /* */
 import ColorCorPic from "../../images/editor-screen-recorder/svg/color_corr_pic.svg";
@@ -31,7 +28,6 @@ import ColorCor from "../../images/editor-screen-recorder/color_correction.png";
 import SpeedCtrl from "../../images/editor-screen-recorder/speed_cntl.png";
 import Stab from "../../images/editor-screen-recorder/stabilization_req.png";
 import SpecEffects from "../../images/editor-screen-recorder/spec_effects_req.png";
-
 
 /* */
 import PanZoom from "../../images/editor-screen-recorder/pan_and_zoom.png";
@@ -47,140 +43,7 @@ import AnimCaptionsPic from "../../images/avs-video-editor-final/cinema-slider/f
 import TiltShiftPic from "../../images/editor-screen-recorder/svg/tilt_shift_pic.svg";
 import SlowMotionPic from "../../images/editor-screen-recorder/svg/slow_motion_pic.svg";
 import tokens from "../../styles/tokens";
-
-
-
-const SliderStyle = styled.div`
-max-width: ${tokens.containerContent};
-max-height: 100%;
-margin: 0 auto;
-
-.image-screen-slider{
-  margin-left: auto;
-  margin-right: auto;
-  width: 696px;
-  background-color: ${tokens.surfaceWhite}; 
-  height: 385px; 
-}
-
-.screen-recorder-sliders{
-  display: -ms-flexbox;
-  display: grid;
-  grid-row: 1fr;
-  grid-template-rows: 1fr;
-  grid-template-columns: 1fr 1fr;
-  padding-bottom: 45px;
-  padding-top: 45px;
-  /********                 *****/
-  .screen-recorder-slider-left{
-      outline: none;
-      .img-slider{
-              .img-details{
-                  position: relative;
-                  display: inline-block;
-                  width: 696px;
-                  height: 385px; 
-                  z-index: 3;
-                  top: 0px;
-                  float: right;
-                  }
-        }  
-  }
-  .text-screen-left{
-    margin-left: 30px;
-  }
-
-  /********                 *****/
-  .screen-recorder-slider-right{
-    outline: none;
-    .img-slider{
-            .img-details{
-                position: relative;
-                display: inline-block;
-                width: 696px;
-                height: 385px; 
-                z-index: 3;
-                top: 0px;
-                float: right;
-                }
-      }  
-}
-.text-screen-right{
-  margin-left: 0px;
-}
-}
-
-
-
-
-.description-text-screen{
-  max-width: 454px;
-  font-size: ${tokens.fontSize16};
-  line-height: 28px;
-  color: ${tokens.textSlate};
-  padding-bottom: 21px;
-}
-
-.header-text-screen{
-  max-width: 454px;
-  font-size: 25px;
-  line-height: 38px;
-  font-weight: ${tokens.fontWeightBold};
-  padding-bottom: 20px;
-  color: ${tokens.textSlate};
-}
-
-#scrollLinksWrapperRR{
-   border-spacing: 0;
-   float: left;
-   div{
-    display: inline-grid;
-    display: -ms-inline-flexbox;
-   }
-   #scrollLinksBtn{
-    margin-right: 26px;
-   }
-}
-
-#containerRR{
-  #scrollLinksWrapperRR{
-    margin-top: 20px;
-  }
-}
-#text-screen-right-last{
-  width: 454px;
-  margin-right: 0px;
-}
-.scrollLinksWrapper {
-  padding: 0;
-  border-spacing: 26px 0px;
-  .scrollToButton {
-    display: table-cell;
-    min-width: 95px;
-    max-width: 95px;
-    padding: 5px;
-    padding-top: 50px;
-    background-size: 36px;
-    border: 1px solid rgba(50, 57, 62, 0.15);
-    box-sizing: border-box;
-    border-radius: ${tokens.radiusMd};
-    background-position: 50% 15px;
-    p{
-      font-size: ${tokens.fontSize11};
-      color: ${tokens.textSlate};
-      height: 38px;
-      max-width: 95px;
-      vertical-align: middle;
-      margin: 0 auto;
-    }
-  }
-}
-.scrollLinksWrapper> div:hover{
-  box-shadow: 0px 2px 4px rgba(0,0,0,0.2);
-}
-
-}`;
-
+import styles from "./slider-screen-recorder.module.scss";
 
 export class ScreenRecorderSlider extends Component {  
   
@@ -314,9 +177,7 @@ export class ScreenRecorderSlider extends Component {
 return (
   <div className="main-screen-slider">
   <Text align="center" className="screen-recorder-header-slider" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={32} >{this.props.headerDescription}</Text>
-  <SliderStyle>
-
-
+  <div className={styles.slider}>
 
     <div className="screen-recorder-sliders">
             <Slider
@@ -353,8 +214,6 @@ return (
             </div>
     </div>  
 
-
-
     <div className="screen-recorder-sliders">
             <div>
               <div className="text-screen-right">
@@ -384,7 +243,6 @@ return (
             </Slider>
     </div> 
     
-
 
     <div className="screen-recorder-sliders">
             <Slider
@@ -420,8 +278,6 @@ return (
               </div>
             </div>
     </div>  
-
-
 
     <div className="screen-recorder-sliders">
             <div id="text-screen-right-last">
@@ -465,8 +321,7 @@ return (
             </Slider>
     </div> 
 
-
-  </SliderStyle> 
+  </div> 
   </div>
 );
 }  
