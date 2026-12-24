@@ -17,7 +17,7 @@ import ScrollUpButton from '../components/scroll-up-button';
 import styled from 'styled-components';
 import ImageGQL from '../components/image-gql';
 import { ScrollLinks, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
-import { Link as GatsbyLink } from 'gatsby';
+import NextLink from 'next/link';
 import Logo from '../images/common/logo.svg';
 
 import awardCapterra from '../images/main-page/awards/award-capterra.png'
@@ -77,11 +77,11 @@ render(){
             <ImageGQL className="headerBackgroundImage" imageName="blue_background_main.jpg" style={{position: "absolute"}}/>
             <PageContentWrapper>
             <div className="avs-logo">
-          <GatsbyLink className="headerLogo" to="/">
+          <NextLink className="headerLogo" href="/" prefetch={false}>
               <LogoWrapper href="/">
                   <img src={Logo} alt="avs4you logo"/>
               </LogoWrapper>
-          </GatsbyLink>
+          </NextLink>
           </div>
               <div id="headerContentWrapper" className="headerContentWrapper" >
                 <Text color={tokens.textOnDark} align="center" className="headerText" lineHeight="65px" fontSize={68} fontWeight={600} as="h1">{this.props.t("AVS Video Editor")}</Text>

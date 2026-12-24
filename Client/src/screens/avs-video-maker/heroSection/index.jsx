@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from 'gatsby'
+import Link from 'next/link'
 
 import {
     HeroSectionContainer,
@@ -28,14 +28,14 @@ export const HeroSection = ({t}) => {
                         {t('Create engaging content effortlessly with no editing experience.')}
                     </HeroSectionContentSubtitle>
                     <HeroSectionContentLink>
-                        <Link id="donwload_avs-video-maker" to="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">
+                        <a id="donwload_avs-video-maker" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">
                             <span>
                                 {t('Download Video Maker')}
                             </span>
                             <span>
                                 {t('Windows 11/10/8/7')}
                             </span>
-                        </Link>
+                        </a>
                     </HeroSectionContentLink>
                 </HeroSectionContent>
                 <HeroSectionVideo  muted loop ref={(ref) => ref?.play()}>
@@ -46,7 +46,7 @@ export const HeroSection = ({t}) => {
                 </HeroSectionMobileVideo>
             </HeroSectionContainer>
             <HeroSectionLinkWrapper>
-                <Link id="main_avs-video-maker" to="/">
+                <Link id="main_avs-video-maker" href="/" prefetch={false}>
                     <img src={logo}/>
                 </Link>
             </HeroSectionLinkWrapper>

@@ -7,7 +7,7 @@ import { InstalledPage, HelpfulResources } from "../components/installed-page";
 import ScrollTools from '../components/scroll-tools';
 import "../styles/installed-pack.less";
 import BenefitsCarousel from '../components/benefits-carousel';
-import { Link as GatsbyLink } from 'gatsby';
+import NextLink from 'next/link';
 import styled from 'styled-components';
 import bg from '../images/installed-pack/button.png'
 import tokens from "../styles/tokens";
@@ -55,10 +55,10 @@ const installedPack = ({ t, pageContext }) => (
           <ImageGQL className="headerBackgroundImage" imageName="installed-pack-header.jpg" style={{position: "absolute", height: "665px"}}/>
             <div className="header__body">
             <div className="avs-logo">
-          <GatsbyLink className="headerLogo" to="/" id="main_installed-pack">
+          <NextLink className="headerLogo" href="/" prefetch={false} id="main_installed-pack">
               <LogoWrapper href="/">
               </LogoWrapper>
-          </GatsbyLink>
+          </NextLink>
           </div>
               <Text as="h1" className="header__heading installed">{t("Thank you for installing AVS4YOU Installation Package")}</Text>
                 <div className="landing-block"><div className="landing-one-offer-block"><Text className="text-landing-box-gray">{t("AVS4YOU Unlimited Subscription")}</Text>

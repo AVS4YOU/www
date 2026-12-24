@@ -9,7 +9,7 @@ import "../styles/avs-special-offer.less";
 import PageContentWrapper from '../components/page-content-wrapper';
 import Button from '../components/button';
 import Logo from '../images/common/logo.svg';
-import { Link as GatsbyLink } from 'gatsby';
+import NextLink from 'next/link';
 
 import ContentRowItem from '../components/content-row-item';
 
@@ -68,9 +68,9 @@ render(){
       >
         <div className="header-specail-offer">
             <LogoWrapper href="/">
-              <GatsbyLink className="headerLogo" to="/" id="home_special-offer">
+              <NextLink className="headerLogo" href="/" prefetch={false} id="home_special-offer">
                   <img src={Logo} alt="avs4you logo"/>
-                </GatsbyLink>
+                </NextLink>
             </LogoWrapper>
         </div>
 <div className="headerSpecialOfferSummer">

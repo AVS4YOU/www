@@ -1,6 +1,5 @@
 import React from "react";
 import { Helmet } from "react-helmet";
-import { withPrefix } from "gatsby";
 
 // Analytics and affiliate scripts of every page: Avangate affiliate check, gtag, Google Tag Manager,
 // Bing UET, Impact cookie. Their text and order are part of the tracking setup: do not reformat them.
@@ -36,7 +35,7 @@ const AnalyticsScripts = () => (
             `}
                     </script>
 
-                    <script src={withPrefix('impact-write-cookie.js')} type="text/javascript"/>
+                    <script src="/impact-write-cookie.js" type="text/javascript"/>
                 </Helmet>
 );
 

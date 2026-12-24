@@ -4,7 +4,7 @@ import Text from '../components/text';
 import Layout from "../components/layout";
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import styled from 'styled-components';
-import { Link as GatsbyLink } from 'gatsby';
+import NextLink from 'next/link';
 import Form from '../components/form-giveaway';
 import ImageGQL from '../components/image-gql';
 
@@ -203,7 +203,7 @@ class avsVideoRemakerGiveaway extends React.PureComponent {
         <StyledVideo>
           <ProductPagesWrapper>
             <div className="headerBackground">
-            <GatsbyLink id="home_avs-video-remaker-giveaway" className="avs-logo" to="/"></GatsbyLink>
+            <NextLink id="home_avs-video-remaker-giveaway" className="avs-logo" href="/" prefetch={false}></NextLink>
             <div className="headerMobile">
                     <Text className="headerText" color="#181C47" fontSize={54} fontWeight={900}>AVS Video ReMaker</Text>
                     <Text className="headerTextLine" color="#181C47" fontSize={54} fontWeight={900}>Giveaway</Text>

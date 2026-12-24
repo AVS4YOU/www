@@ -1,5 +1,5 @@
 import React from "react";
-import { Link as GatsbyLink } from "gatsby";
+import NextLink from "next/link";
 import styled, { createGlobalStyle, css } from "styled-components";
 import Text from "../text";
 import SingleCell from "../single-cell";
@@ -141,7 +141,7 @@ export const InstalledHeader = ({ t, name, hrefUnlim, backgroundImage, logoLinkI
         {!isLogoFirst && picture}
         <div className="avs-logo">
           {logoLinkId
-            ? <GatsbyLink className="headerLogo" to="/" id={logoLinkId}><InstalledLogo id={logoId}/></GatsbyLink>
+            ? <NextLink className="headerLogo" href="/" prefetch={false} id={logoLinkId}><InstalledLogo id={logoId}/></NextLink>
             : <InstalledLogo id={logoId}/>}
         </div>
         {isLogoFirst && picture}

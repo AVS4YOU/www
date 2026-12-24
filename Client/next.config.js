@@ -43,7 +43,6 @@ module.exports = {
   webpack(config, { isServer }) {
     config.resolve.alias = {
       ...config.resolve.alias,
-      gatsby$: shim("gatsby.js"),
       "gatsby-i18n$": shim("gatsby-i18n.js"),
       "react-helmet$": shim("react-helmet.js"),
     };

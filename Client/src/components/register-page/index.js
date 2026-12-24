@@ -1,6 +1,5 @@
 import React from "react";
 import { Helmet } from "react-helmet";
-import { withPrefix } from "gatsby";
 import Cookies from 'universal-cookie';
 import Text from '../text';
 import Layout from "../layout";
@@ -139,7 +138,7 @@ class RegisterPage extends React.PureComponent {
                   window.settings_timer=setTimeout(function () {_vwo_code.finish() },settings_tolerance);var a=d.createElement('style'),b=hide_element?hide_element+'{opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;}':'',h=d.getElementsByTagName('head')[0];a.setAttribute('id','_vis_opt_path_hides');a.setAttribute('type','text/css');if(a.styleSheet)a.styleSheet.cssText=b;else a.appendChild(d.createTextNode(b));h.appendChild(a);this.load('https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&f='+(+is_spa)+'&r='+Math.random());return settings_timer; }};window._vwo_settings_timer = code.init(); return code; }());
               `}
           </script>}
-          {this.state.documentLoaded && <script src={withPrefix('impact-affiliates-run.js')} type="text/javascript" />}
+          {this.state.documentLoaded && <script src="/impact-affiliates-run.js" type="text/javascript" />}
           <style>{upsellModalStyles(upsellModalPhoneTop)}</style>
           <script type='text/javascript' src='https://secure.2checkout.com/checkout/client/twoCoInlineCart.js' />
         </Helmet>

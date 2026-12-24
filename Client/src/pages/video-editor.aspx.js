@@ -6,7 +6,7 @@ import ProductPagesWrapper from '../components/product-pages-wrapper';
 import HeaderDownloadButtons from '../components/header-download-buttons';
 import styled from 'styled-components';
 import Star from '../images/main-page/icons/star.svg';
-import { Link as GatsbyLink } from 'gatsby';
+import NextLink from 'next/link';
 import Button from '../components/button';
 
 import awardCapterra from '../images/main-page/awards/award-capterra.png'
@@ -422,7 +422,7 @@ class avsVideoEditor extends React.PureComponent {
                 <div id="IDheaderContentWrapper" className="headerContentWrapper" >
                   <div className="textLanding">
                   <div className="headerBlock">
-                  <GatsbyLink id="home_video-editor" className="avs-logo" to="/"></GatsbyLink>
+                  <NextLink id="home_video-editor" className="avs-logo" href="/" prefetch={false}></NextLink>
                   <Text color={tokens.textBlack} align="left" className="headerText" id="IdheaderText" lineHeight="76px" fontSize={68} fontWeight={600} as="h1">{this.props.t("AVS Video Editor")}</Text>
                   <Text color={tokens.textBlack} align="left" className="headerDescription" lineHeight="32px" fontSize={24} fontWeight={400} as="h5">{this.props.t("Simple Video Editor for Windows")}</Text>
 

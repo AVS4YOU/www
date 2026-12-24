@@ -5,7 +5,6 @@ import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
 import "../styles/upgrade-now.less";
-import { Link as GatsbyLink } from 'gatsby';
 import styled from 'styled-components';
 import ContentSelector from '../components/content-selector';
 import Button from "../components/button";
@@ -300,10 +299,10 @@ render(){
         metaKeywords=""
       >
         <div className="header">
-          <GatsbyLink>
+          <a>
               <LogoWrapper>
               </LogoWrapper>
-          </GatsbyLink>
+          </a>
 
 
             <div className="header__body">
