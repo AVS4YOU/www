@@ -1,0 +1,113 @@
+@use "../../styles/tokens" as *;
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    z-index: 1000000;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 13px 20px 24px 20px;
+}
+
+.popup {
+    background: $surface-white;
+    box-shadow: 0 4px 9px 0 rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    max-width: 387px;
+    width: 100%;
+    font-family: $font-sans;
+
+    @media screen and (max-width: $bp-phone) {
+        width: calc(100% - 40px);
+    }
+}
+
+.closeButton {
+    margin: 0 0 7px auto;
+    padding: 0;
+    display: flex;
+    width: max-content;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.today {
+    margin: 7px 0 2px 0;
+    height: 38px;
+    color: #F07D1A;
+    font-size: $font-size-16;
+    font-weight: $font-weight-bold;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.link {
+    display: flex;
+    justify-content: center;
+
+    a {
+        background: #F07D1A;
+        width: 176px;
+        color: $text-on-dark;
+        text-align: center;
+        font-size: $font-size-16;
+        font-weight: $font-weight-regular;
+        text-decoration: none;
+        padding: 7.5px 0;
+    }
+}
+
+.offer {
+    min-height: 134px;
+    max-width: 256px;
+    display: flex;
+    flex-direction: column;
+    color: #232730;
+    margin-bottom: 12px;
+
+    @media screen and (max-width: $bp-phone-l) {
+        min-height: 90px;
+    }
+}
+
+.sale {
+    margin: 0;
+    text-align: center;
+    font-size: $font-size-48;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+    text-transform: uppercase;
+
+    @media screen and (max-width: $bp-phone-l) {
+        font-size: $font-size-40;
+    }
+}
+
+.saleDescription {
+    margin: 0;
+    font-size: $font-size-18;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+    text-align: center;
+}
+
+.picture {
+    margin-bottom: -3px;
+}

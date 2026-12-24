@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from "prop-types";
 import Header from "./header";
-import styled from 'styled-components';
 import Footer from "./footer";
 import {TinyFooter} from "./footer/tinyFooter";
 import {PageContext} from '../context/page-context';
@@ -21,10 +20,8 @@ import {
 import BlackFridayBanner from "./promo-banners/black-friday-banner";
 import AdventBanner from "./promo-banners/advent-banner";
 import ExitPopup from "./exit-popup";
-
-const StyledLayout = styled.div`
-  min-width: 300px;
-`;
+import classNames from "classnames";
+import styles from "./layout.module.scss";
 
 class Layout extends React.PureComponent {
 
@@ -250,11 +247,11 @@ class Layout extends React.PureComponent {
 
                 {!this.props.headerIsDisabled && <Header customBackgroundColor={this.props.customBackgroundColor} isTransparentHeader={this.props.isTransparentHeader} availableLocales={this.props.pageContext.availableLocales}
                                                          locale={this.props.pageContext.locale} t={this.props.t}/>}
-                <StyledLayout className={this.props.className}>
+                <div className={classNames(styles.content, this.props.className)}>
                 {/* <main>{this.props.children}</main> */}
                 {SHOW_BLACK_FRIDAY && this.state.showBlackFriday && !this.state.isMobile && BlackFriday ? <main><BlackFriday locale={this.props.pageContext.locale} t={this.props.t} onCloseBanner={this.onCloseBanner}/></main> : <main>{this.props.children}</main>}
 
-                </StyledLayout>
+                </div>
                 <CookieMessage onAcceptClick={this.onAcceptClick} />
                 {bannersAreAllowed && SHOW_HALLOWEEN_SIDE_BANNER &&
                     <HalloweenSideBanner

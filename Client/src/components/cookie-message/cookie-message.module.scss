@@ -1,0 +1,70 @@
+@use "../../styles/tokens" as *;
+
+.cookie {
+    a {
+        color: $blue-sky;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: $font-size-14;
+    }
+
+    :global(.CookieText) {
+        font-family: $font-sans;
+        color: $text-on-dark;
+        font-size: $font-size-14;
+    }
+
+    :global(.alert-warning) {
+        align-items: center;
+        background: $surface-header;
+        color: $text-on-dark;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        left: 0px;
+        position: fixed;
+        width: 100%;
+        z-index: 999;
+        bottom: 0px;
+        padding: 7px 0;
+    }
+
+    :global(.btn-primary) {
+        background: $control-neutral;
+        color: $text-on-dark;
+        border: 0px;
+        border-radius: 0px;
+        box-shadow: none;
+        cursor: pointer;
+        height: 36px;
+    }
+
+    :global(.btnWrapperClasses) {
+        position: relative;
+        margin-right: 16px;
+        color: $text-on-dark;
+    }
+
+    :global(.text-capitalize) {
+        position: relative;
+        padding: 0 16px;
+    }
+
+    @media only screen and (max-width: $bp-phone-l) {
+        :global(.CookieText) {
+            font-size: $font-size-12;
+        }
+
+        a {
+            font-size: $font-size-12;
+        }
+
+        :global(.btnWrapperClasses) {
+            position: relative;
+        }
+
+        :global(.text-capitalize) {
+            position: relative;
+        }
+    }
+}
