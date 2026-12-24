@@ -3,6 +3,7 @@
 const path = require("path");
 const { execSync } = require("child_process");
 const webpack = require("next/dist/compiled/webpack/webpack-lib");
+const PicturesPlugin = require("./lib/pictures-plugin");
 
 const CLIENT = path.resolve(__dirname, "../Client");
 const shim = name => path.resolve(__dirname, "shims", name);
@@ -45,7 +46,7 @@ module.exports = {
   // The libraries of the sources must come from this project
   bundlePagesRouterDependencies: true,
 
-  webpack(config) {
+  webpack(config, { isServer }) {
     // A library asked for by a file of ../Client is taken from ClientNext/node_modules, never from
     // Client/node_modules (React 16 lives there)
     config.resolve.modules = [path.resolve(__dirname, "node_modules"), "node_modules"];
@@ -60,6 +61,8 @@ module.exports = {
     config.plugins.push(
       new webpack.NormalModuleReplacementPlugin(/(^|[\\/])image-gql$/, shim("image-gql.js"))
     );
+
+    if (!isServer) config.plugins.push(new PicturesPlugin(__dirname));
 
     config.module.generator = { ...config.module.generator, asset: { filename: lowerCaseMediaName } };
 
@@ -84,6 +87,8 @@ module.exports = {
         test: /\.(png|jpe?g|gif|svg|webp|ico|mp3|wav|mp4|webm)$/i,
         issuer: { not: /\.(css|scss|sass)$/ },
         type: "asset/resource",
+        // A picture that is imported and never used is left out of the build
+        sideEffects: false,
       }
     );
     return config;

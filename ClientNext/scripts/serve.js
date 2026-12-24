@@ -1,9 +1,11 @@
 // Serves out/ the way S3 + CloudFront serve the site: the path of the request is lowercased and then
 // must match a file exactly, capitals included (Windows alone would forgive them); "/downloads.aspx" and
-// "/downloads.aspx/" both answer with downloads.aspx/index.html; an unknown address answers 404 with 404.html.
+// "/downloads.aspx/" both answer with downloads.aspx/index.html; an unknown address answers 404 with 404.html;
+// text, code and SVG go compressed, as CloudFront sends them, so that weights can be compared.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 
 const root = path.resolve(__dirname, "../out");
 const port = Number(process.argv[2]) || 3101;
@@ -46,6 +48,12 @@ http
       const end = Math.min(range[2] ? Number(range[2]) : size - 1, size - 1);
       response.writeHead(206, { ...headers, "Content-Length": end - start + 1, "Content-Range": `bytes ${start}-${end}/${size}` });
       fs.createReadStream(answer, { start, end }).pipe(response);
+      return;
+    }
+    if (/text|json|xml/.test(headers["Content-Type"]) && /gzip/.test(request.headers["accept-encoding"] || "")) {
+      response.writeHead(file ? 200 : 404, { "Content-Type": headers["Content-Type"], "Content-Encoding": "gzip", Vary: "Accept-Encoding" });
+      if (request.method === "HEAD") { response.end(); return; }
+      fs.createReadStream(answer).pipe(zlib.createGzip()).pipe(response);
       return;
     }
     response.writeHead(file ? 200 : 404, { ...headers, "Content-Length": size });
