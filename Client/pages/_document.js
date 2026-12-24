@@ -1,9 +1,10 @@
-// What gatsby-ssr.js, gatsby-plugin-google-fonts and gatsby-plugin-styled-components do in Gatsby
+// The parts of the HTML that are the same on every page: Open Sans, the styles of styled-components, the texts
+// of the locale and the <noscript> of Google Tag Manager
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import { ServerStyleSheet } from "styled-components";
 import { textsScript } from "../lib/texts";
 
-// The same address as gatsby-plugin-google-fonts writes. No "display=swap": with it the text is first
+// Open Sans, the font of the site. No "display=swap": with it the text is first
 // drawn in a fallback font and then jumps when Open Sans arrives.
 const FONTS = "https://fonts.googleapis.com/css?family=Open+Sans:200,300,400,400i,500,600,700,800";
 

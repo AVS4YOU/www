@@ -29,7 +29,7 @@ const add = (route, page, originalPath, inLocales) => {
 
 pages.forEach(page => {
   if (page === "404") {
-    // Gatsby serves the not-found page at two addresses in every locale: /404 and /404.html (the second
+    // The site serves the not-found page at two addresses in every locale: /404 and /404.html (the second
     // is what the hosting shows for an unknown address). In English both come from pages/404.js; the files
     // 404.html get their place in scripts/finish-export.js.
     add("404", page, "/404.html", false);
