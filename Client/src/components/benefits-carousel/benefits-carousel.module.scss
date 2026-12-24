@@ -1,0 +1,49 @@
+@use "../../styles/tokens" as *;
+
+.carousel {
+    position: relative;
+    padding-top: 50px;
+    display: table;
+}
+
+.wrapper {
+    --carousel-left: 0px;        // set by the component
+    position: relative;
+    left: var(--carousel-left);
+    top: 10px;
+    display: flex;
+    vertical-align: middle;
+    align-items: center;
+    height: 370px;
+
+    &:where(.animated) {
+        transition: 0.3s;
+    }
+
+    :global(.BenefitsCarouselItem):global(.animateOff) {
+        :global(.carouselItem) {
+            transition: 0s;
+        }
+    }
+}
+
+.buttonsWrapper {
+    display: table;
+    margin: auto;
+    margin: -6px auto;
+    margin-top: 30px;
+}
+
+.carouselButton {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-round;
+    background-color: #808080;
+    margin: 6px;
+    cursor: pointer;
+
+    &:where(.active) {
+        background-color: $blue-cyan;
+    }
+}
