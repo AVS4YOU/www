@@ -6,6 +6,7 @@
 
 ### Fixes
 * `upgrade-now.aspx`: the heading "In ... only!" is translated in full in every language, and the page has a title of its own in the browser tab instead of the "About us" sentence; in Polish the month in this heading is in the right form, also on the `register*.aspx` pages
+* `upgrade-now.aspx`, `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the line with the date the offer is valid till is worded correctly (no repeated words in IT, FR and ES; the month in KO, PL and ZH)
 * `partners.aspx`: the heading above the form is translated in the 11 non-English languages
 * `special-offer.aspx`, `avs-special-offer.aspx` (both buttons), `avs-special-offer-halloween.aspx`: the "download now" button downloads the installer in the 11 non-English languages too (its address started with the language code, e.g. `/dehttps://downloads.avs4you.com/...`)
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `summer-sale.aspx`: the page title is shown translated instead of in English; the cutter, iMovie and video maker pages have a longer title that says what the page offers
