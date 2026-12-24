@@ -1,0 +1,58 @@
+@use "../../styles/tokens" as *;
+
+.panel {
+    --panel-height: auto;
+    width: 100%;
+    background-color: $surface-white;
+    box-shadow: $shadow-panel;
+    border-radius: $radius-md;
+    position: relative;
+
+    &:hover {
+        :global(.panelName) {
+            color: $text-black;
+        }
+    }
+
+    :global(.panelName) {
+        color: $text-body;
+
+        &:before {
+            content: "";
+            position: absolute;
+            margin: auto;
+            background-image: url("../../images/common/icons/close-popup.svg");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    }
+
+    &:where(.open) :global(.panelName) {
+        color: $text-black;
+    }
+
+    // the cross turns only after the first closing, which shows no movement
+    &:where(.initialized) :global(.panelName):before {
+        transition: ease-out 0.2s;
+        transform: rotate(45deg);
+    }
+
+    &:where(.initialized.open) :global(.panelName):before {
+        transform: rotate(0deg);
+    }
+
+    :global(.panelContent) {
+        width: 100%;
+        overflow: hidden;
+        height: auto;
+    }
+
+    &:where(.initialized) :global(.panelContent) {
+        transition: ease-out 0.5s;
+        height: 0px;
+    }
+
+    &:where(.initialized.open) :global(.panelContent) {
+        height: var(--panel-height);
+    }
+}
