@@ -27,7 +27,7 @@ defaults:
     shell: bash
 
 env:
-  GATSBY_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:
   translations:
@@ -46,6 +46,24 @@ jobs:
       - name: Check the translation files
         working-directory: Client
         run: node scripts/check-i18n.js
+
+  tokens:
+    name: Design tokens
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: Client/.nvmrc
+
+      # tokens.js is up to date with tokens.scss, and the code uses no token that does not exist
+      - name: Check the design tokens
+        working-directory: Client
+        run: node scripts/design-tokens.js --check
 
   review:
     name: Branch review
@@ -96,7 +114,7 @@ jobs:
               labels_used="$labels_used $1"
             fi
           }
-          allow_for allow-dependencies Client/yarn.lock,Client/package.json
+          allow_for allow-dependencies Client/package-lock.json,Client/package.json
           allow_for allow-node-version Client/.nvmrc,Client/package.json
           allow_for allow-deploy-pipeline .jenkins/
           allow_for allow-server-config Server/Web.config,Server/AppSettings.config
@@ -145,29 +163,31 @@ jobs:
         with:
           persist-credentials: false
 
-      # The Node version of Client/.nvmrc (the one the deploy builds with) and the Yarn
-      # download cache, keyed by Client/yarn.lock.
+      # The Node version of Client/.nvmrc and the npm download cache, keyed by
+      # Client/package-lock.json.
       - uses: actions/setup-node@v7
         with:
           node-version-file: Client/.nvmrc
-          cache: yarn
-          cache-dependency-path: Client/yarn.lock
+          cache: npm
+          cache-dependency-path: Client/package-lock.json
 
       - name: Install
         working-directory: Client
         run: |
           start=$(date +%s)
-          yarn install --frozen-lockfile
+          npm ci
           echo "INSTALL_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
 
+      # `npm run build` ends with scripts/check-lower-case.js: a file whose path has a capital letter
+      # would not open on the site, so it fails the build.
       - name: Build the site
         working-directory: Client
         run: |
           start=$(date +%s)
-          yarn build
+          npm run build
           echo "BUILD_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
 
-      # Every page file becomes one HTML file per locale, so public/ cannot have fewer HTML
+      # Every page file becomes one HTML file per locale, so out/ cannot have fewer HTML
       # files than 12 times the page files of this very pull request (adding or removing a page
       # moves the floor with it). A lost locale or a page that stopped being created fails here.
       - name: Check the result
@@ -175,10 +195,10 @@ jobs:
         run: |
           pages=$(find src/pages -maxdepth 1 -name '*.js' | wc -l)
           floor=$(( pages * 12 ))
-          html=$(find public -name '*.html' -type f | wc -l)
-          echo "$html HTML files in public/; at least $floor expected ($pages page files x 12 locales)"
+          html=$(find out -name '*.html' -type f | wc -l)
+          echo "$html HTML files in out/; at least $floor expected ($pages page files x 12 locales)"
           if [ "$html" -lt "$floor" ]; then
-            echo "::error title=Build::public/ has $html HTML files, fewer than the $floor that $pages page files in 12 locales produce"
+            echo "::error title=Build::out/ has $html HTML files, fewer than the $floor that $pages page files in 12 locales produce"
             exit 1
           fi
 
@@ -191,10 +211,10 @@ jobs:
             echo
             echo "| | |"
             echo "|---|---|"
-            echo "| yarn install | ${INSTALL_SECONDS:-?} s |"
-            echo "| yarn build | ${BUILD_SECONDS:-?} s |"
-            echo "| HTML files in public/ | $(find public -name '*.html' -type f 2>/dev/null | wc -l) |"
-            echo "| public/ | $(du -sm public 2>/dev/null | cut -f1) MB |"
+            echo "| npm ci | ${INSTALL_SECONDS:-?} s |"
+            echo "| npm run build | ${BUILD_SECONDS:-?} s |"
+            echo "| HTML files in out/ | $(find out -name '*.html' -type f 2>/dev/null | wc -l) |"
+            echo "| out/ | $(du -sm out 2>/dev/null | cut -f1) MB |"
             echo "| .cache/ | $(du -sm .cache 2>/dev/null | cut -f1) MB |"
             echo "| node_modules/ | $(du -sm node_modules 2>/dev/null | cut -f1) MB |"
             echo "| free disk on / | $(df -m --output=avail / | tail -n 1 | tr -d ' ') MB |"
