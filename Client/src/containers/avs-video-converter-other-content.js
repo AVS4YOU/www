@@ -17,7 +17,6 @@ import ImageGQL from '../components/image-gql';
 import {VideoConverter, shortVersion} from '../../static/products-info';
 import ScrollUpButton from '../components/scroll-up-button';
 import { ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
-import styled from 'styled-components';
 
 import awardChip from '../images/main-page/awards/award-chip.png'
 import awardSoft from '../images/main-page/awards/softonic-award.png'
@@ -30,12 +29,7 @@ import awardTops from '../images/avs-free-video-converter/award-topshareware.png
 import awardTucows from '../images/avs-free-video-converter/award-tucows.png'
 import awardFDM from '../images/avs-free-video-converter/award-fdm-video-converter.png'
 import tokens from "../styles/tokens";
-
-const StyledContent = styled.div`
-  .ListItem {
-    padding-left: 15px;
-  }
-`;
+import styles from "./avs-video-converter-other-content.module.scss";
 
 export const AvsVideoConverterOtherContent = (props) => (
     <ProductPagesWrapper imageName="blue_background_main.jpg">
@@ -106,7 +100,7 @@ export const AvsVideoConverterOtherContent = (props) => (
                 imageName={props.t("video converter convert all key2 jpg")}
                 headerText={props.t("Сonvert all key video formats")}
             >
-                <StyledContent><Text
+                <div className={styles.content}><Text
                     className="ListItem">{props.t("Encode HD Video, AVI, MP4, DVD, VOB, WMV, Blu-ray, MPEG, MKV, FLV, H 264 codec, H 265 reading only and etc")}</Text>
                     <Text
                         className="ListItem">{props.t("Convert HD-camera recordings AVCHD, MPEG-2 HD, AVI HD, TOD/MOD, M2TS/MTS, etc")}</Text>
@@ -117,7 +111,7 @@ export const AvsVideoConverterOtherContent = (props) => (
                        href={props.t("avs-free-video-converter-onlinehelp-avs4you")}>
                         <Text className="ListItem LinkItem" color={tokens.brandBlueLink} fontWeight={500}
                               fontSize={20}>{props.t("See a full list of all supported formats")}</Text>
-                    </a></StyledContent>
+                    </a></div>
             </ContentRowItem>
 
             <ContentRowItem
@@ -278,7 +272,6 @@ export const AvsVideoConverterOtherContent = (props) => (
         </div>
 
         <Text id="screenshotsCarousel" className="carouselHeader" as="h2">AVS Video Converter {shortVersion(VideoConverter.version)}</Text>
-
 
         <ScreenshotsCarousel
             maxWidth={734}

@@ -1,0 +1,74 @@
+@use "../styles/tokens" as *;
+
+.arrow {
+    :global(.headerArrow) {
+        background-image: url("../images/common/icons/slider_arrow_right.svg");
+        transform: rotate(90deg);
+        background-repeat: no-repeat;
+        width: 45px;
+        max-width: 45px;
+        background-position-x: 50%;
+        cursor: pointer;
+        z-index: 0;
+        height: 45px;
+        display: table;
+        margin: auto;
+        margin-top: 200px;
+    }
+
+    @media (max-width: $bp-1024) {
+        :global(.headerArrow) {
+            display: none;
+        }
+    }
+}
+
+.video {
+    :global(.headerBackground) {
+        overflow: hidden;
+    }
+
+    video {
+        object-fit: fill;
+        height: auto;
+        width: 100%;
+    }
+
+    @media (max-width: 1920px) {
+        video {
+            width: auto;
+        }
+    }
+
+    @media (max-width: 1368px) {
+        :global(.headerBackground) {
+            max-height: auto !important;
+        }
+
+        video {
+            height: 100%;
+        }
+
+        :global(.visibleSlider) {
+            margin: 20px auto;
+        }
+    }
+
+    @media (max-width: $bp-1024) {
+        :global(.headerBackground) {
+            height: 732px !important;
+        }
+    }
+
+    @media (max-width: $bp-500) {
+        :global(.headerBackground) {
+            height: auto !important;
+            padding-bottom: 50px;
+        }
+
+        video {
+            height: 100%;
+            left: -50%;
+        }
+    }
+}
