@@ -1,0 +1,231 @@
+@use "../../../styles/tokens" as *;
+
+.carouselWrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+}
+
+.lgCarouselWrapper {
+    width: 100%;
+    position: relative;
+
+    @media screen and (max-width: $bp-800) {
+        :global(.slick-list) {
+            overflow: visible;
+        }
+    }
+
+    :global(.slick-arrow) {
+        width: 36px;
+        height: 36px;
+        border-radius: $radius-round;
+        z-index: 10;
+        bottom: -30px;
+        box-shadow: 1px -1px 8px 0px rgba(34,60,80,0.2);
+        top: auto;
+    }
+
+    :global(.slick-prev) {
+        left: calc(50% - 90px);
+    }
+
+    :global(.slick-next) {
+        right: calc(50% - 90px);
+    }
+}
+
+.lgCarouselItem {
+    width: 100%;
+}
+
+.lgCarouselItemBox {
+    position: relative;
+    max-width: 948px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+
+    @media screen and (max-width: $bp-800) {
+        flex-direction: column;
+        padding-bottom: 40px;
+    }
+}
+
+.lgCarouselItemCard {
+    position: absolute;
+    border-radius: $radius-15;
+    background: rgba(255, 255, 255, 0.56);
+    box-shadow: $shadow-glass;
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 348px;
+    padding: 22px;
+
+    @media screen and (max-width: $bp-1100) {
+        left: 20px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        position: static;
+        margin-top: -130px;
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        width: calc(100% - 60px);
+        margin-top: -20px;
+    }
+}
+
+.lgCarouselItemImg {
+    margin-left: auto;
+    width: 688px;
+
+    @media screen and (max-width: $bp-800) {
+        margin: 0 auto;
+        width: calc(100% - 80px);
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        width: calc(100% - 30px);
+    }
+}
+
+.lgCarouselItemTitle {
+    margin: 0;
+    color: $text-black;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+}
+
+.lgCarouselItemDesc {
+    margin: 0;
+    color: $text-black;
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 24px;
+    /* 150% */
+}
+
+.lgCarouselControl {
+    position: absolute;
+    bottom: -7px;
+    color: $text-body;
+    left: calc(50% - 33px);
+    align-items: center;
+    gap: 5px;
+    display: none;
+
+    @media screen and (max-width: $bp-800) {
+        display: flex;
+    }
+}
+
+.lgCarouselControlCount {
+    color: $text-body;
+    text-align: center;
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: 24px;
+}
+
+.lgCarouselControlDesc {
+    margin: 0;
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 24px;
+}
+
+.smCarouselWrapper {
+    width: 100%;
+    max-width: 1068px;
+
+    :global(.slick-list) {
+        overflow: visible;
+    }
+
+    :global(.slick-current) :global(.box) {
+        margin: 0 32px;
+        background: $surface-white;
+        box-shadow: 0px 5px 20px 0px rgba(0, 0, 0, 0.25);
+    }
+
+    :global(.slick-dots) {
+        bottom: -50px;
+
+        li {
+            width: max-content;
+            height: max-content;
+
+            button {
+                background: $control-dot;
+                height: 10px;
+                width: 10px;
+                border-radius: $radius-round;
+
+                &:before {
+                    content: none;
+                }
+            }
+        }
+
+        :global(.slick-active) button {
+            background: $brand-orange;
+        }
+
+        li:not(:last-child) {
+            margin-right: 7px;
+        }
+    }
+
+    @media screen and (max-width: $bp-1100) {
+        :global(.slick-current) :global(.box) {
+            margin: 0 5px;
+        }
+    }
+
+    @media screen and (max-width: 680px) {
+        padding-bottom: 50px;
+    }
+}
+
+.smCarouselItem {
+    height: 123px;
+
+    @media screen and (max-width: $bp-800) {
+        height: 135px;
+    }
+}
+
+.smCarouselItemBox {
+    height: 100%;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    svg {
+        width: 56px;
+    }
+}
+
+.smCarouselItemTitle {
+    margin: 0;
+    color: $text-black;
+    text-align: center;
+    font-size: $font-size-14;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: normal;
+}

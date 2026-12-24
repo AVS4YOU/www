@@ -1,15 +1,16 @@
 import React, {useState} from "react";
 import Slider from "react-slick";
+import classNames from "classnames";
 import SliderArrow from "../slider-arrow";
 
 // Two sliders that move together: a text slide for each program feature, and below it three
-// pictures of every feature. The look comes from the page: `styled` is its powerSection.styled.js.
+// pictures of every feature. The look comes from the page: `styles` is its powerSection.module.scss.
 //   powers           [{id, title, desc, img: [{id, md, lg}, three of them]}]; title and desc are locale keys
 //   imagesSettings   what the slider with the pictures has beside the common settings
 //   imageClassName   class of a picture slide
 //   children         shown under the pictures
 
-const PowerSectionTexts = ({t, styled, powers, imagesSlider, setTextsSlider}) => {
+const PowerSectionTexts = ({t, styles, powers, imagesSlider, setTextsSlider}) => {
     const settings = {
         infinite: true,
         slidesToShow: 1,
@@ -31,24 +32,24 @@ const PowerSectionTexts = ({t, styled, powers, imagesSlider, setTextsSlider}) =>
     }
 
     return (
-        <styled.PowerSectionMiniCarouselWrapper>
+        <div className={styles.powerSectionMiniCarouselWrapper}>
             <Slider {...settings} ref={setTextsSlider}>
                 {
                     powers.map(power => (
-                        <styled.PowerSectionMiniCarouselItem key={power.id}>
-                            <styled.PowerSectionMiniCarouselItemBox>
-                                <styled.PowerSectionMiniCarouselItemTitle>{t(power.title)}</styled.PowerSectionMiniCarouselItemTitle>
-                                <styled.PowerSectionMiniCarouselItemDesc>{t(power.desc)}</styled.PowerSectionMiniCarouselItemDesc>
-                            </styled.PowerSectionMiniCarouselItemBox>
-                        </styled.PowerSectionMiniCarouselItem>
+                        <div key={power.id}>
+                            <div className={styles.powerSectionMiniCarouselItemBox}>
+                                <h3 className={styles.powerSectionMiniCarouselItemTitle}>{t(power.title)}</h3>
+                                <p className={styles.powerSectionMiniCarouselItemDesc}>{t(power.desc)}</p>
+                            </div>
+                        </div>
                     ))
                 }
             </Slider>
-        </styled.PowerSectionMiniCarouselWrapper>
+        </div>
     )
 }
 
-const PowerSectionImages = ({styled, powers, textsSlider, setImagesSlider, imagesSettings, imageClassName}) => {
+const PowerSectionImages = ({styles, powers, textsSlider, setImagesSlider, imagesSettings, imageClassName}) => {
     const settings = {
         dots: false,
         arrows: false,
@@ -62,32 +63,32 @@ const PowerSectionImages = ({styled, powers, textsSlider, setImagesSlider, image
     }
 
     return (
-        <styled.PowerSectionLargeCarouselWrapper>
+        <div className={styles.powerSectionLargeCarouselWrapper}>
             <Slider className="imgCarousel" {...settings} ref={setImagesSlider}>
                 {
                     powers.map((power) => power.img.map(img => (
-                        <styled.PowerSectionLargeCarouselItem key={img.id} className={imageClassName}>
-                            <styled.PowerSectionLargeCarouselItemImg src={img.md} srcSet={`${img.lg} 2x`}/>
-                        </styled.PowerSectionLargeCarouselItem>
+                        <div key={img.id} className={classNames(styles.powerSectionLargeCarouselItem, imageClassName)}>
+                            <img src={img.md} srcSet={`${img.lg} 2x`} className={styles.powerSectionLargeCarouselItemImg}/>
+                        </div>
                     )))
                 }
             </Slider>
-        </styled.PowerSectionLargeCarouselWrapper>
+        </div>
     )
 }
 
-const PowerSection = ({t, styled, title, powers, imagesSettings, imageClassName, children}) => {
+const PowerSection = ({t, styles, title, powers, imagesSettings, imageClassName, children}) => {
     const [textsSlider, setTextsSlider] = useState(null)
     const [imagesSlider, setImagesSlider] = useState(null)
 
     return (
-        <styled.PowerSectionStyled>
-            <styled.PowerSectionContainer>
-                <styled.PowerSectionTitle>{title}</styled.PowerSectionTitle>
-                <PowerSectionTexts t={t} styled={styled} powers={powers} imagesSlider={imagesSlider} setTextsSlider={setTextsSlider}/>
-            </styled.PowerSectionContainer>
+        <section className={styles.powerSection}>
+            <div className={styles.powerSectionContainer}>
+                <h2 className={styles.powerSectionTitle}>{title}</h2>
+                <PowerSectionTexts t={t} styles={styles} powers={powers} imagesSlider={imagesSlider} setTextsSlider={setTextsSlider}/>
+            </div>
             <PowerSectionImages
-                styled={styled}
+                styles={styles}
                 powers={powers}
                 textsSlider={textsSlider}
                 setImagesSlider={setImagesSlider}
@@ -95,7 +96,7 @@ const PowerSection = ({t, styled, title, powers, imagesSettings, imageClassName,
                 imageClassName={imageClassName}
             />
             {children}
-        </styled.PowerSectionStyled>
+        </section>
     )
 }
 

@@ -1,12 +1,13 @@
 import React, {useState} from "react";
 import Slider from "react-slick";
+import classNames from "classnames";
 import {SliderLeftArrow, SliderRightArrow} from "../../images/icons";
 
 // A large slide for every feature and, under it, a row of small slides that switches it. The look
-// comes from the page: `styled` is the module with its styled blocks.
+// comes from the page: `styles` is its SCSS module with a class for every block.
 //   features                             [{id, title, desc, icon, img1x, img2x}]; title and desc are locale keys
 //   smallSlidesToShow, smallResponsive   how many small slides are shown, and the same per width
-const FeaturesCarousel = ({t, styled, features, smallSlidesToShow, smallResponsive}) => {
+const FeaturesCarousel = ({t, styles, features, smallSlidesToShow, smallResponsive}) => {
     const [sliderLg, setSliderLg] = useState(null)
     const [sliderSm, setSliderSm] = useState(null)
     const [slideIndex, setSlideIndex] = useState(1)
@@ -50,52 +51,52 @@ const FeaturesCarousel = ({t, styled, features, smallSlidesToShow, smallResponsi
     }
 
     return (
-        <styled.CarouselWrapper>
-            <styled.LgCarouselWrapper>
+        <div className={styles.carouselWrapper}>
+            <div className={styles.lgCarouselWrapper}>
                 <Slider {...settingsLg}>
                     {
                         features.map(feature => (
-                            <styled.LgCarouselItem key={feature.id} className={feature.title.toLowerCase().split(' ').join('-')}>
-                                <styled.LgCarouselItemBox>
-                                    <styled.LgCarouselItemImg src={feature.img1x} srcSet={`${feature.img2x} 2x`} />
-                                    <styled.LgCarouselItemCard>
+                            <div key={feature.id} className={classNames(styles.lgCarouselItem, feature.title.toLowerCase().split(' ').join('-'))}>
+                                <div className={styles.lgCarouselItemBox}>
+                                    <img src={feature.img1x} srcSet={`${feature.img2x} 2x`} className={styles.lgCarouselItemImg}/>
+                                    <div className={styles.lgCarouselItemCard}>
                                         {feature.icon}
-                                        <styled.LgCarouselItemTitle>
+                                        <h3 className={styles.lgCarouselItemTitle}>
                                             {t(feature.title)}
-                                        </styled.LgCarouselItemTitle>
-                                        <styled.LgCarouselItemDesc>
+                                        </h3>
+                                        <p className={styles.lgCarouselItemDesc}>
                                             {t(feature.desc)}
-                                        </styled.LgCarouselItemDesc>
-                                    </styled.LgCarouselItemCard>
-                                </styled.LgCarouselItemBox>
-                            </styled.LgCarouselItem>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
                         ))
                     }
                 </Slider>
-                <styled.LgCarouselControl>
-                    <styled.LgCarouselControlCount>{slideIndex}</styled.LgCarouselControlCount>
-                    <styled.LgCarouselControlDesc>
+                <div className={styles.lgCarouselControl}>
+                    <span className={styles.lgCarouselControlCount}>{slideIndex}</span>
+                    <p className={styles.lgCarouselControlDesc}>
                         {t("out of")} {features.length}
-                    </styled.LgCarouselControlDesc>
-                </styled.LgCarouselControl>
-            </styled.LgCarouselWrapper>
-            <styled.SmCarouselWrapper>
+                    </p>
+                </div>
+            </div>
+            <div className={styles.smCarouselWrapper}>
                 <Slider {...settingsSm}>
                     {
                         features.map(feature => (
-                            <styled.SmCarouselItem key={feature.id}>
-                                <styled.SmCarouselItemBox className="box">
+                            <div key={feature.id} className={styles.smCarouselItem}>
+                                <div className={`${styles.smCarouselItemBox} box`}>
                                     {feature.icon}
-                                    <styled.SmCarouselItemTitle>
+                                    <h3 className={styles.smCarouselItemTitle}>
                                         {t(feature.title)}
-                                    </styled.SmCarouselItemTitle>
-                                </styled.SmCarouselItemBox>
-                            </styled.SmCarouselItem>
+                                    </h3>
+                                </div>
+                            </div>
                         ))
                     }
                 </Slider>
-            </styled.SmCarouselWrapper>
-        </styled.CarouselWrapper>
+            </div>
+        </div>
     )
 }
 
