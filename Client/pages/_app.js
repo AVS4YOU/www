@@ -2,6 +2,7 @@ import React from "react";
 import { textsOf, loadTexts } from "../lib/texts";
 // Every style file of the site (src/styles/style-files.js) in one stylesheet, made by scripts/build-css.js
 import "../generated/site.css";
+import "../src/styles/base-modules";
 
 export default function App({ Component, pageProps }) {
   const { pageContext } = pageProps;

@@ -44,7 +44,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
             >
               <div className="tableWrapperHeader">
                 <Text align="left" className="headerDescription" as="h5" color={tokens.textSlate} fontSize={28} fontWeight={700}>AVS Video Editor</Text>
-                <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="45px" color={tokens.textSlate} fontSize={45} fontWeight={600} as="h1">{t("Create impressive videos - no experience required")}</Text>
+                <Text align="left" className="headerText headerTextSoftWare" lineHeight="45px" color={tokens.textSlate} fontSize={45} fontWeight={600} as="h1">{t("Create impressive videos - no experience required")}</Text>
                 <KeyFeatures t={t} style={{paddingLeft:"15px", paddingBottom:"10px"}} />
                 <div className="buttonsWrapper">
                   <Button

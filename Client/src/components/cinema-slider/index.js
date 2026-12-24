@@ -428,7 +428,7 @@ return (
   <CinemaSliderStyle>
     <div style={{paddingTop:"40px"}}>
         <Text align="center" className="headerDescription" as="h5" color={tokens.textSlate} fontWeight={700} fontSize={28} >{this.props.headerDescription}</Text>
-        <Text align="center" className="headerDescriptionSlider" as="h5" color={tokens.textSlate} fontSize={16} paddingLeft="25%" paddingRight="25%" >{this.props.headerDescriptionSlider}</Text>      
+        <Text align="center" className="headerDescriptionSlider" as="h5" color={tokens.textSlate} fontSize={16} >{this.props.headerDescriptionSlider}</Text>      
     </div>
         <div className="CCinemaSlider">
           <Slider

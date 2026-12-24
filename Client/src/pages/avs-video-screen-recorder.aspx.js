@@ -478,7 +478,7 @@ render(){
               <div className="tableWrapperHeader">
                 <div className="headerTextInfo">
                 <Text align="left" className="headerDescription" as="h5" color={tokens.textSlate} fontSize={28} fontWeight={700}>AVS Video Editor</Text>
-                  <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="43px" color={tokens.textSlate} fontSize={42} fontWeight={600} as="h1">{this.props.t("Record your PC screen")}<br/> {this.props.t("and create engaging videos like clockwork")}</Text>
+                  <Text align="left" className="headerText headerTextSoftWare" lineHeight="43px" color={tokens.textSlate} fontSize={42} fontWeight={600} as="h1">{this.props.t("Record your PC screen")}<br/> {this.props.t("and create engaging videos like clockwork")}</Text>
                   <div className="HeaderListItemTable" style={{paddingLeft:"15px", paddingBottom:"10px"}}>
                     <div className="HeaderListItem35">
                       <Text className="ListItem">{this.props.t("All-in-one editor and recorder")}</Text>
