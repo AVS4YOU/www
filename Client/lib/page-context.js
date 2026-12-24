@@ -10,7 +10,6 @@ const pageProps = (locale, originalPath) => ({
       availableLocales,
       siteUrl,
       locale,
-      routed: true,
       originalPath,
     },
   },

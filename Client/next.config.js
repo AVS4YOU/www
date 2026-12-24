@@ -3,8 +3,6 @@ const path = require("path");
 const { execSync } = require("child_process");
 const PicturesPlugin = require("./lib/pictures-plugin");
 
-const shim = name => path.resolve(__dirname, "shims", name);
-
 // The site lowercases the path of a request before it looks the file up in S3, where names are
 // case-sensitive, so a file with a capital letter in its path never opens. Every picture, font or
 // sound that webpack writes gets a lower-case name, whatever the source file is called.
@@ -40,11 +38,6 @@ module.exports = {
   },
 
   webpack(config, { isServer }) {
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      "gatsby-i18n$": shim("gatsby-i18n.js"),
-    };
-
     if (!isServer) config.plugins.push(new PicturesPlugin(__dirname));
 
     config.module.generator = { ...config.module.generator, asset: { filename: lowerCaseMediaName } };
