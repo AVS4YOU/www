@@ -1,0 +1,154 @@
+@use "../../../styles/tokens" as *;
+
+.usageSection {
+    padding: 112px 40px;
+    background: var(--bg-light-grey-xs, $surface-grey-xs);
+
+    @media screen and (max-width: $bp-800) {
+        padding: 88px 40px 88px 40px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        padding: 48px 16px 47px 16px;
+    }
+}
+
+.usageSectionContainer {
+    max-width: 1194px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 72px;
+    width: 100%;
+
+    :global(.download-link) {
+        text-decoration: none;
+        padding: 16px 32px;
+        border-radius: $radius-sm;
+        background: var(--Blue, $brand-blue-accent);
+        color: $text-on-dark;
+        text-align: center;
+        font-size: $font-size-18;
+        font-style: normal;
+        font-weight: $font-weight-semibold;
+        line-height: normal;
+        text-transform: uppercase;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        gap: 0;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        align-items: stretch;
+
+        :global(.download-link) {
+            padding: 14px 32px;
+            font-size: $font-size-16;
+        }
+    }
+}
+
+.usageSectionTitle {
+    margin: 0;
+    color: var(--text-black, $text-black);
+    text-align: center;
+    font-size: $font-size-32;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-800) {
+        margin-bottom: 40px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        font-size: $font-size-24;
+        opacity: 0.96;
+    }
+}
+
+.usageSectionList {
+    display: flex;
+    gap: 96px;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media screen and (max-width: $bp-1100) {
+        gap: 40px;
+    }
+
+    @media screen and (max-width: 900px) {
+        column-gap: 32px;
+        row-gap: 48px;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        margin-bottom: 48px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        flex-direction: column;
+        gap: 40px;
+        padding: 0 20px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        margin-bottom: 32px;
+    }
+}
+
+.usageSectionItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+    @media screen and (max-width: $bp-1100) {
+        max-width: 328px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        max-width: 290px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        max-width: 400px;
+    }
+}
+
+.usageSectionItemTitle {
+    margin: 48px 0 16px 0;
+    color: var(--text-black, $text-black);
+    text-align: center;
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: 30px;
+
+    @media screen and (max-width: $bp-400) {
+        margin: 24px 0 8px 0;
+        font-size: $font-size-14;
+        line-height: 26px;
+    }
+}
+
+.usageSectionItemDesc {
+    margin: 0;
+    color: var(--text-grey-m, $text-body);
+    text-align: center;
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 24px;
+
+    @media screen and (max-width: $bp-400) {
+        font-size: $font-size-14;
+        line-height: normal;
+    }
+}
