@@ -62,7 +62,7 @@ function parseTokens(text) {
 
 const readTokens = () => parseTokens(fs.readFileSync(SOURCE, 'utf8'));
 
-const renderJs = groups => `// Generated from tokens.less by scripts/design-tokens.js. Do not edit: change tokens.less and run the script.
+const renderJs = groups => `// Generated from tokens.scss by scripts/design-tokens.js. Do not edit: change tokens.scss and run the script.
 const tokens = {
 ${groups.map(({ title, tokens }) => `  // ${title}\n${tokens.map(t => `  ${t.jsName}: ${JSON.stringify(t.value)},\n`).join('')}`).join('\n')}};
 
