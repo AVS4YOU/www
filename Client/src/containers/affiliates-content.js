@@ -6,31 +6,7 @@ import ReviewScreen from '../components/review-screen';
 import ScrollUpButton from '../components/scroll-up-button';
 import PanelCollapse from "../components/panel-collapse";
 import ProductPagesWrapper from '../components/product-pages-wrapper';
-import styled from 'styled-components';
-
-const StyledBlock = styled.div`
- .common-info-block__headline {
-   text-align: center;
- }
-
- .common-info-block__text {
-  text-align: center;
- }
-
- .body-reasons {
-  position: relative;
- }
-
-.common-info-block:before {
-  content: "";
-  width: 100%;
-  height: 75px;
-  left: 0;
-  top: 0;
-  background-repeat: no-repeat;
-  background-position-x: 50%;
-}
-`;
+import styles from "./affiliates-content.module.scss";
 
 export const AffiliatesPage = (props) => (
   <ProductPagesWrapper>
@@ -49,7 +25,7 @@ export const AffiliatesPage = (props) => (
               </div>
             </div>
         </div>
-        <StyledBlock>
+        <div className={styles.block}>
         <div className="body-reasons screen-wrapper">
             <Text as="h2" className="common__heading">
             {props.t("More Reasons to Become")} <br />{props.t("an AVS4YOU Affiliate")}
@@ -112,7 +88,7 @@ export const AffiliatesPage = (props) => (
           </div>
                   
         </div>
-        </StyledBlock>
+        </div>
         <div className="choose-program screen-wrapper">
             <div className="choose-program__round-wrapper">
                 <Text as="h3" className="round-and-number">
