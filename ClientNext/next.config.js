@@ -31,9 +31,12 @@ module.exports = {
   },
   reactStrictMode: false,
   devIndicators: false,
+  // `next dev` would write an AGENTS.md into this folder
+  agentRules: false, // and experimental.agentUpgrade
   images: { unoptimized: true },
   compiler: { styledComponents: true },
   experimental: {
+    agentUpgrade: false,
     // The sources are outside this folder
     externalDir: true,
     // Report every page that fails, not only the first one
