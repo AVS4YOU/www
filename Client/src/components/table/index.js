@@ -14,6 +14,11 @@ table {
   box-shadow: ${tokens.shadowTable};
 	}
   
+/* a row group would centre its cells: keep them on the text line */
+tbody { 
+  vertical-align: baseline; 
+  }
+  
 tr { 
   background: ${tokens.surfaceWhite};
   height: 180px; 
@@ -219,7 +224,7 @@ tr:first-child td{
       </tr>
       );
       return (
-        <span>{row}</span>
+        <tbody>{row}</tbody>
       );
     }
   }
