@@ -1,7 +1,6 @@
 // The site is a static export: files for S3. How it is built: README.md
 const path = require("path");
 const { execSync } = require("child_process");
-const webpack = require("next/dist/compiled/webpack/webpack-lib");
 const PicturesPlugin = require("./lib/pictures-plugin");
 
 const shim = name => path.resolve(__dirname, "shims", name);
@@ -45,10 +44,6 @@ module.exports = {
       ...config.resolve.alias,
       "gatsby-i18n$": shim("gatsby-i18n.js"),
     };
-    // ImageGQL is a Gatsby GraphQL query: a component with the same props takes its place
-    config.plugins.push(
-      new webpack.NormalModuleReplacementPlugin(/(^|[\\/])image-gql$/, shim("image-gql.js"))
-    );
 
     if (!isServer) config.plugins.push(new PicturesPlugin(__dirname));
 

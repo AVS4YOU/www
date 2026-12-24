@@ -78,7 +78,7 @@ class Download extends React.PureComponent {
     return (
       <div className="dwn-card" key={product.id}>
         <div className="dwn-card__media">
-          <ImageGQL className="dwn-card__image" imageName={`${product.image}.png`} objectFit="contain" />
+          <ImageGQL className="dwn-card__image" imageName={`${product.image}.png`} />
           {product.badge &&
             <div className="dwn-card__badge-slot">
               {this.renderBadge(product.badge, "dwn-badge")}

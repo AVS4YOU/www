@@ -1,8 +1,8 @@
 // ImageGQL finds a picture by its file name among all of src/images (the first file with
-// that name wins, as in Gatsby). Some names are in the code, some come from the texts of a locale
+// that name wins). Some names are in the code, some come from the texts of a locale
 // ("slider video editor jpg" has its own picture per language). This script collects every picture name
 // that the code or a locale file mentions and
-//  - writes generated/pictures.js, the hash and size of each, where the stand-in for ImageGQL looks it up;
+//  - writes generated/pictures.js, the hash and size of each, where ImageGQL looks it up;
 //  - makes the smaller copies of each (lib/picture-sizes.js) in .cache/pictures/. A copy that is there
 //    already is not made again: the hash in its path covers the source file and the settings below;
 //  - writes generated/pictures.json, the list of the copies, for the plugin that puts them into the build.
@@ -28,7 +28,7 @@ const cache = path.resolve(__dirname, "../.cache");
 const SETTINGS = "1";
 const QUALITY = 90;
 // PNG: 256 colours take a third of the size. They are used when the picture stays this close to the
-// original (PSNR, dB); else it keeps all colours. Gatsby decides the same way, with pngquant.
+// original (PSNR, dB); else it keeps all colours.
 const MIN_PNG_LIKENESS = 36.5;
 
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =>

@@ -1,7 +1,6 @@
-// The copies of a picture that ImageGQL shows, and their addresses. The rules are those of the Gatsby
-// query: fluid(maxWidth: 1920), that is a quarter, half, one and a half and twice that width, none wider
-// than the source, and the source's own width. Used by scripts/build-pictures.js, which writes the files,
-// and by shims/image-gql.js, which names them in the page.
+// The copies of a picture that ImageGQL shows, and their addresses. The rules: 1920 px, a quarter,
+// half, one and a half and twice that width, none wider than the source, and the source's own width. Used by scripts/build-pictures.js, which writes the files,
+// and by src/components/image-gql, which names them in the page.
 const MAX_WIDTH = 1920;
 
 const copyWidths = width =>
