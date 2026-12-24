@@ -21,7 +21,7 @@ npm run serve     # http://localhost:3101/ , serves out/ the way S3 + CloudFront
 ```
 
 `dev` and `build` first run `npm run generate` (below). Restart `dev` after adding or deleting a page, after a
-change in a LESS or CSS file, and after giving `ImageGQL` a new picture name: those lists are written once,
+change in a SCSS or CSS file, and after giving `ImageGQL` a new picture name: those lists are written once,
 at the start.
 
 The first build takes about a minute on a 24-core machine, because it makes the smaller copies of the
@@ -66,11 +66,15 @@ source, or the source's own width; quality 90. The rules are in `lib/picture-siz
 a copy is made, raise `SETTINGS` in `scripts/build-pictures.js`. A name without a picture shows nothing and is
 reported by the build.
 
-**Styles.** LESS and CSS files of the site are listed in `src/styles/style-files.js`; a page or component does not
+**Styles.** SCSS and CSS files of the site are listed in `src/styles/style-files.js`; a page or component does not
 import them, because Next takes global styles only from `pages/_app.js`. A new file goes to the end of the list.
+`scripts/build-css.js` compiles them with the `sass` package, one by one, and joins them in that order. A file
+takes the tokens with `@use "tokens" as *;` and the mixins of the installed-* pages with
+`@use "installed-pages" as *;`. Keep the declarations of a rule above its nested rules: Sass writes each where
+it stands, so one that follows a nested rule becomes a second rule after it.
 
 **Why one stylesheet.** Rules written for one page also reach others: the heading of the home page on a phone
-takes its size from `avs-special-offer.less`. Styles can be split by page only after such leaks are found.
+takes its size from `avs-special-offer.scss`. Styles can be split by page only after such leaks are found.
 
 **The not-found page.** `404.js` is served at `/404` and `/404.html` in every locale; the hosting shows
 the second one for an unknown address.
@@ -179,21 +183,21 @@ duplicate keys now and the default mode exits 0; a key added twice to a file
 ## Design tokens
 
 The colours, fonts, font sizes, breakpoints, radii, shadows and widths the site
-shares are written once, in `src/styles/tokens.less`, each with a note on where
-it is used. LESS files import that file; styled-components and inline styles use
+shares are written once, in `src/styles/tokens.scss`, each with a note on where
+it is used. SCSS files use that file; styled-components and inline styles use
 `src/styles/tokens.js`, which a script generates from it:
 
 ```sh
-node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.less
+node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.scss
 node scripts/design-tokens.js --check   # fails if tokens.js is stale or the code uses an unknown token
 node scripts/design-system-page.js      # writes design-system.html, the page with all tokens
 ```
 
-In a LESS file of `src/styles/` (`reference` adds no CSS of its own):
+In a SCSS file of `src/styles/`:
 
-```less
-@import (reference) "tokens.less";
-.page { color: @text-body; @media (max-width: @bp-phone-l) { font-size: @font-size-16; } }
+```scss
+@use "tokens" as *;
+.page { color: $text-body; @media (max-width: $bp-phone-l) { font-size: $font-size-16; } }
 ```
 
 In a component (`text-body` is `textBody`, `font-size-16` is `fontSize16`):
@@ -203,7 +207,7 @@ import tokens from "../../styles/tokens";
 const Title = styled.p`color: ${tokens.textBody}; @media (max-width: ${tokens.bpPhoneL}) { font-size: ${tokens.fontSize16}; }`;
 ```
 
-- Commit `tokens.less` and `tokens.js` together; never edit `tokens.js` by hand.
+- Commit `tokens.scss` and `tokens.js` together; never edit `tokens.js` by hand.
 - Choose a token by its role, not only by its value: `text-on-dark` and
   `surface-white` are both white, but one is a text colour and the other a
   background.
