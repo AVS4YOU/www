@@ -2,10 +2,6 @@ import styled, { createGlobalStyle } from "styled-components";
 import tokens from "../../styles/tokens";
 
 export const GlobalStyles = createGlobalStyle`
-  .header-wrapper {
-    padding: 0 40px;
-  }
-
   .mobileBlock {
     right: 40px !important;
   }
@@ -13,10 +9,6 @@ export const GlobalStyles = createGlobalStyle`
   @media screen and (max-width: ${tokens.bp400}) {
     .mobileBlock {
       right: 16px !important;
-    }
-
-    .header-wrapper {
-      padding: 0 16px;
     }
   }
 `
