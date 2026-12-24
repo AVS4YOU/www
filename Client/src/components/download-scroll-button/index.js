@@ -32,7 +32,6 @@ const DownloadScrollButton = ({
     ...rest
 }) => {
     const props = { textDownload, textGetCoupon, textClicking, textLink, textTransform, ...rest };
-    console.log(props.id)
     const [touchDevice, setTouchDevice] = useState(false);
 
     useEffect(() => {
