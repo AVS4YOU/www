@@ -4,6 +4,7 @@ import withI18next from "../src/components/withI18next";
 import { PageContext } from "../src/context/page-context";
 import { availableLocales, defaultLocale } from "../src/locale-list";
 import { rootPage } from "../lib/page-context";
+import tokens from "../src/styles/tokens";
 import { loadTexts } from "./texts";
 // The styles in the order of pages/_app.js. site.css is all global styles in one file, made by scripts/build-css.js:
 // `npm run storybook` runs it first. The module of a component that is not in base-modules comes with its story.
@@ -38,10 +39,12 @@ export default {
       options: {
         phone: { name: "Phone", styles: { width: "375px", height: "812px" }, type: "mobile" },
         tablet: { name: "Tablet", styles: { width: "768px", height: "1024px" }, type: "tablet" },
+        // Here the header has the least room for its menu: one pixel less, and it is the burger menu
+        laptop: { name: "Narrowest with the menu", styles: { width: `${parseInt(tokens.bpTablet) + 1}px`, height: "800px" }, type: "desktop" },
       },
     },
     options: {
-      storySort: { order: ["Welcome", "Base", "Forms", "Navigation", "Page frame", "Product page", "Carousels", "Campaigns"] },
+      storySort: { order: ["Welcome", "Foundations", "Assets", "Base", "Forms", "Navigation", "Page frame", "Product page", "Carousels", "Campaigns", "Templates"] },
     },
   },
   globalTypes: {
@@ -53,9 +56,9 @@ export default {
   initialGlobals: { locale: defaultLocale },
   beforeEach: forgetVisitor,
   loaders: [
-    async ({ globals: { locale } }) => ({
+    async ({ globals: { locale }, parameters: { path = "/" } }) => ({
       pageContext: {
-        ...rootPage("/").getStaticProps().props.pageContext,
+        ...rootPage(path).getStaticProps().props.pageContext,
         locale,
         data: [{ ns: "common", content: await loadTexts(locale) }],
       },

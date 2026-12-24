@@ -191,7 +191,6 @@ take `src/styles/tokens.js`, which a script generates from it:
 ```sh
 node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.scss
 node scripts/design-tokens.js --check   # fails if tokens.js is stale or the code uses an unknown token
-node scripts/design-system-page.js      # writes design-system.html, the page with all tokens
 ```
 
 In a SCSS file of `src/styles/`:
@@ -218,10 +217,8 @@ import tokens from "../../styles/tokens";
 - The size props of `Text` and `Button` (`fontSize={18}`) are numbers and take
   no token.
 
-`design-system-page.js` shows every token with a sample, its value, its role and
-the files that use it most. Pass a path to write it somewhere else. The page is
-not part of the site and is in `.gitignore`: it repeats the tokens and counts
-their uses, so a committed copy would be out of date after the next change.
+Storybook shows every token with a sample, its value, its role and the files that use it most: the group
+Foundations (`npm run storybook`). It reads `tokens.scss` itself, so there is nothing to update there.
 
 ## Component styles
 
@@ -441,6 +438,11 @@ Every component of `src/components/` that more than one page or component uses h
 of these groups: Base, Forms, Navigation, Page frame, Product page, Carousels, Campaigns. A block of a single page
 has none. The panel under a story changes the properties of the component, the globe in the toolbar the locale.
 
+Three groups are not components. Foundations: the design tokens. Assets: the icons and logos that two or more files
+use, with their names and users; look there before you add a picture. Templates: one real page of each kind. The lists
+of the first two, and the pages named in "Page frame/Layout", are read from the code when Storybook starts
+(`site-data.mjs`): after a new use of a token or a picture restart it.
+
 **How to add a story.** Make `stories/<component>.stories.js`, named after the folder of the component; it appears
 by itself. A story gets what a page gives to its components: `t` and `pageContext` are in the second argument of
 `render`.
@@ -476,6 +478,7 @@ scripts and the review pages of Gartner are replaced (`stand-ins.mjs`).
 | `main.mjs` | The framework, `@storybook/nextjs-vite`, and what Vite needs to know about this site. Not `@storybook/nextjs`: that one brings an old `domutils` with known vulnerabilities |
 | `preview.js` | What every page has: the styles in the order of the site, `withI18next`, the page context, `<main>`. All of it is the code of the site |
 | `stand-ins.mjs`, `stand-ins/` | What stories get instead of reCAPTCHA, analytics and the pages of Gartner |
+| `site-data.mjs` | The lists of tokens, shared pictures and uses of `Layout`, read from the code |
 | `states.js` | States that do not come from properties: a phone, an answer of the API |
 | `texts.js` | Loads the texts of the chosen locale |
 | `site-react.mjs` | Keeps React 18 of the site. Without it the stories would run on the React 19 that is inside Next |

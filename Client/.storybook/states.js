@@ -2,6 +2,7 @@
 
 // A narrow screen: export const Phone = { ...Base, ...onPhone };
 export const onPhone = { globals: { viewport: { value: "phone", isRotated: false } } };
+export const onLaptop = { globals: { viewport: { value: "laptop", isRotated: false } } };
 export const onTablet = { globals: { viewport: { value: "tablet", isRotated: false } } };
 
 const PHONE_BROWSER = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";

@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import commonJsSources from "./commonjs-sources.mjs";
 import siteReact from "./site-react.mjs";
+import siteData from "./site-data.mjs";
 import standIns from "./stand-ins.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -61,7 +62,7 @@ export default {
   core: { disableTelemetry: true },
   previewHead: head => [`<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`, head, fontLink(), bannerFontsLink()].filter(Boolean).join("\n"),
   viteFinal: config => {
-    config.plugins = [siteReact(), standIns(root), commonJsSources(root), ...(config.plugins || [])];
+    config.plugins = [siteReact(), siteData(), standIns(root), commonJsSources(root), ...(config.plugins || [])];
     config.server = { ...config.server, watch: { ...config.server?.watch, ignored: [].concat(config.server?.watch?.ignored ?? [], isNotWatched) } };
     // The dev server looks through the sources for the libraries they use before it starts. If it cannot read
     // them, it finds the libraries one by one later and reloads the page with errors.
