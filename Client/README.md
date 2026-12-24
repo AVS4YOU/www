@@ -42,7 +42,7 @@ Nothing in this table is in git; `npm run generate` writes it before every `dev`
 |---|---|---|
 | `pages/*.js`, `pages/[locale]/*.js` | `scripts/build-routes.js` | The routes, two small files for every file of `src/pages`. Only `_app.js` and `_document.js` are written by hand |
 | `public` | `scripts/link-static.js` | A link (on Windows a junction) to `static/`: Next takes the files of the site root only from a folder of that name |
-| `generated/site.css` | `scripts/build-css.js` | All styles of the site in one file. A style file that the script does not know stops the build |
+| `generated/site.css` | `scripts/build-css.js` | All styles of the site in one file, in the order of `src/styles/style-files.js`. A style file that is missing in that list stops the build |
 | `generated/pictures.js`, `.cache/pictures/` | `scripts/build-pictures.js` | The hash and size of every picture that `ImageGQL` can ask for by name, and its smaller copies |
 
 After the export `npm run build` runs `scripts/finish-export.js` (names, the 404 pages),
@@ -65,6 +65,9 @@ its file name and shows a copy that fits the screen: 480, 960, 1920, 2880 or 384
 source, or the source's own width; quality 90. The rules are in `lib/picture-sizes.js`. After a change in how
 a copy is made, raise `SETTINGS` in `scripts/build-pictures.js`. A name without a picture shows nothing and is
 reported by the build.
+
+**Styles.** LESS and CSS files of the site are listed in `src/styles/style-files.js`; a page or component does not
+import them, because Next takes global styles only from `pages/_app.js`. A new file goes to the end of the list.
 
 **Why one stylesheet.** Rules written for one page also reach others: the heading of the home page on a phone
 takes its size from `avs-special-offer.less`. Styles can be split by page only after such leaks are found.

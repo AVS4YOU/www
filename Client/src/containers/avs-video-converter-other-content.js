@@ -17,7 +17,6 @@ import ImageGQL from '../components/image-gql';
 import {VideoConverter, shortVersion} from '../../static/products-info';
 import ScrollUpButton from '../components/scroll-up-button';
 import { ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
-import "../styles/avs-video-converter.less";
 import styled from 'styled-components';
 
 import awardChip from '../images/main-page/awards/award-chip.png'

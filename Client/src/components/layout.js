@@ -2,8 +2,6 @@ import React from 'react';
 import PropTypes from "prop-types";
 import Header from "./header";
 import styled from 'styled-components';
-import "./layout.css";
-import "../styles/common.less"
 import Footer from "./footer";
 import {TinyFooter} from "./footer/tinyFooter";
 import {PageContext} from '../context/page-context';

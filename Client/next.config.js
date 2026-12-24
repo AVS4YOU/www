@@ -51,9 +51,6 @@ module.exports = {
         use: path.resolve(__dirname, "loaders/locale-texts.js"),
         generator: { filename: ({ filename }) => `static/texts/${path.basename(path.dirname(filename))}.[contenthash:8].js` },
       },
-      // The pages and layout.js import their LESS and CSS themselves. Next takes global styles only
-      // from pages/_app.js, so these imports are emptied: _app.js imports all of them as one file.
-      { test: /\.(less|css)$/, issuer: path.resolve(__dirname, "src"), use: path.resolve(__dirname, "loaders/empty.js") },
       {
         test: /\.(png|jpe?g|gif|svg|webp|ico|mp3|wav|mp4|webm)$/i,
         issuer: { not: /\.(css|scss|sass)$/ },

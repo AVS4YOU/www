@@ -4,7 +4,6 @@ import Text from '../components/text';
 import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
-import "../styles/upgrade-now.less";
 import styled from 'styled-components';
 import ContentSelector from '../components/content-selector';
 import Button from "../components/button";

@@ -5,7 +5,6 @@ import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import { InstalledPage, HelpfulResources } from "../components/installed-page";
 import ScrollTools from '../components/scroll-tools';
-import "../styles/installed-pack.less";
 import BenefitsCarousel from '../components/benefits-carousel';
 import NextLink from 'next/link';
 import styled from 'styled-components';

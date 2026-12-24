@@ -6,7 +6,6 @@ import { withSoundCloudAudio } from "react-soundplayer/addons";
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
 import CalendarItem, { getDayStatus } from "../components/calendar-item";
-import "../styles/advent-calendar.less";
 
 import MusicIcon from "../images/advent-calendar/music.svg";
 import AudioCalendar from "../images/advent-calendar/christmas.wav";

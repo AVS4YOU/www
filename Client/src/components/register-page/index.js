@@ -13,7 +13,6 @@ import Link from '../link';
 import { UpsellModal, upsellModalStyles } from './upsell-modal';
 import affiliateHref, { ONE_YEAR } from "../../affiliate-href";
 import tokens from "../../styles/tokens";
-import "../../styles/register.less";
 
 import VideoIcon from '../../images/register/register-video-icon.svg';
 import GuaranteeIcon from '../../images/register/register-guarantee-icon.svg';

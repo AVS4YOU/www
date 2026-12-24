@@ -1,6 +1,5 @@
 import React from "react";
 import Text from '../components/text';
-import "../styles/affiliates.less";
 import Button from "../components/button";
 import ImageGQL from "../components/image-gql";
 import ScrollUpButton from '../components/scroll-up-button';

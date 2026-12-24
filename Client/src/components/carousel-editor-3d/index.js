@@ -1,7 +1,5 @@
 import React, { useRef } from "react";
 import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import StyledSlider from "./styled-slide";
 import Img1 from "../../images/avs-audio-editor-3d/1.png";
 import Img2 from "../../images/avs-audio-editor-3d/2.png";

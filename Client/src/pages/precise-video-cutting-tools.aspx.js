@@ -1,6 +1,5 @@
 import React from "react";
 import withI18next from "../components/withI18next";
-import "../styles/youtube-video-editor.less";
 import MenuWrapper from "../components/language-selector";
 import Layout from "../components/layout";
 import HappyUsers from "../components/happy-users";

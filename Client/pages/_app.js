@@ -1,6 +1,6 @@
 import React from "react";
 import { textsOf, loadTexts } from "../lib/texts";
-// Every style file of the site in one stylesheet, as Gatsby loads them (scripts/build-css.js)
+// Every style file of the site (src/styles/style-files.js) in one stylesheet, made by scripts/build-css.js
 import "../generated/site.css";
 
 // The site's styles and its "scroll to top" button name the root element of Gatsby, #___gatsby

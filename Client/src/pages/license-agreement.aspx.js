@@ -2,7 +2,6 @@ import React from "react";
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
 import Layout from "../components/layout";
-import "../styles/privacy.less";
 
 
 const date = new Date();

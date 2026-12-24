@@ -4,8 +4,6 @@ import styled, { css } from 'styled-components';
 import GartnerSnippet from '../gartner-snippet';
 import ReviewCarouselItem from '../review-carousel-item';
 import { useTranslation } from "react-i18next";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import tokens from "../../styles/tokens";
 
 const widgetsStyle = css`

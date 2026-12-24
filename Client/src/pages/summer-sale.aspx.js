@@ -4,7 +4,6 @@ import Link from '../components/link';
 import styled from 'styled-components';
 import Text from '../components/text';
 import Layout from "../components/layout";
-import "../styles/avs-special-offer.less";
 import Button from '../components/button';
 
 import ContentRowItem from '../components/content-row-item';

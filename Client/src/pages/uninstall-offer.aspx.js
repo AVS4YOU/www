@@ -5,7 +5,6 @@ import Text from '../components/text';
 import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
-import "../styles/uninstall-offer.less";
 import Link from '../components/link';
 import affiliateHref from "../affiliate-href";
 import tokens from "../styles/tokens";

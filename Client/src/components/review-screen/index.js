@@ -5,8 +5,6 @@ import ReviewsSlider from '../reviews-slider';
 import { defaultReviews } from './reviews';
 import Text from '../text';
 import PageContentWrapper from '../page-content-wrapper';
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import Star from '../../images/main-page/icons/star.svg';
 import RevPeople from '../../images/main-page/icons/reviews-people.png'
 import { useTranslation } from "react-i18next";

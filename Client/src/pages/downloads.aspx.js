@@ -3,7 +3,6 @@ import UAParser from "ua-parser-js";
 import withI18next from "../components/withI18next";
 import Link from '../components/link';
 import Layout from "../components/layout";
-import "../styles/download.less";
 import ImageGQL from "../components/image-gql";
 import HeaderDownloadButtons from "../components/header-download-buttons";
 import ScrollUpButton from '../components/scroll-up-button';

@@ -4,7 +4,6 @@ import { Link } from "react-scroll";
 import Text from '../components/text';
 import Button from '../components/button';
 import Layout from "../components/layout";
-import "../styles/education.less";
 import ImageGQL from "../components/image-gql";
 import mailIcon from "../images/partners/email.svg";
 import Form from '../components/form-education';

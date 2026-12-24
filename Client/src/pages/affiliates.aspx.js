@@ -1,7 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
-import "../styles/affiliates.less";
 import { AffiliatesPage } from '../containers/affiliates-content';
 import { AffiliatesNew } from '../containers/affiliates-content-new';
 

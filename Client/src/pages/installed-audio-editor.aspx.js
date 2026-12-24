@@ -1,7 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import { InstalledPage, InstalledHeader, InstalledBenefits, GiftPrograms, GiftProgram, HelpfulResources } from "../components/installed-page";
-import "../styles/installed-audio-editor.less";
 import tokens from "../styles/tokens";
 
 const whiteText = { color: tokens.textOnDark };

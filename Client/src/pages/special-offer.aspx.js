@@ -5,7 +5,6 @@ import styled from 'styled-components';
 import Text from '../components/text';
 import Layout from "../components/layout";
 import ImageGQL from "../components/image-gql";
-import "../styles/avs-special-offer.less";
 import PageContentWrapper from '../components/page-content-wrapper';
 import Button from '../components/button';
 import Logo from '../images/common/logo.svg';

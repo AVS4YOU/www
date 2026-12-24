@@ -1,6 +1,5 @@
 import React from "react";
 import withI18next from "../components/withI18next";
-import "../styles/youtube-video-editor.less";
 import ImageGQL from '../components/image-gql';
 import { ScrollLink } from "react-scroll";
 import Slider from "react-slick";
