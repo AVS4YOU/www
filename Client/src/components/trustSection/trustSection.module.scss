@@ -1,0 +1,76 @@
+@use "../../styles/tokens" as *;
+
+.section {
+    background-color: $surface-header;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    @media screen and (max-width: $bp-tablet) {
+        :global(.trust-section__title) {
+            font-size: $font-size-20;
+        }
+    }
+}
+
+.container {
+    max-width: 1162px;
+    padding: 112px 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    @media screen and (max-width: $bp-800) {
+        gap: 0;
+        padding: 80px 0;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        gap: 16px;
+        padding: 48px 16px 68px;
+
+        :global(.trust-section__title) {
+            font-size: $font-size-16;
+        }
+
+        :global(.trust-section__reviews) {
+            font-size: $font-size-16;
+            margin-bottom: 24px;
+        }
+    }
+}
+
+.users {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    @media screen and (max-width: $bp-800) {
+        margin-bottom: 13px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        margin-bottom: 0;
+        gap: 16px;
+    }
+}
+
+.stars {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.image {
+    @media screen and (max-width: $bp-800) {
+        margin-bottom: 2px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        margin-bottom: 0;
+    }
+}
