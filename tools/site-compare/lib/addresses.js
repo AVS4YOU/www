@@ -4,7 +4,9 @@ const path = require("path");
 
 const client = path.resolve(__dirname, "../../../Client");
 const { availableLocales, defaultLocale } = require(path.join(client, "src/locale-list.js"));
-const { siteUrl } = require(path.join(client, "gatsby-config.js")).siteMetadata;
+// The site address is in src/site-url.js; before the move to Next it was in gatsby-config.js
+const siteUrlFile = path.join(client, "src/site-url.js");
+const { siteUrl } = fs.existsSync(siteUrlFile) ? require(siteUrlFile) : require(path.join(client, "gatsby-config.js")).siteMetadata;
 
 const allLocales = availableLocales.map(({ value }) => value);
 // "downloads.aspx.js" -> "downloads", "index.js" -> "index", "404.js" -> "404"
