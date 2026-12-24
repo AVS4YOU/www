@@ -9,7 +9,7 @@ paths:
 # Translations: `Client/src/locales/<locale>/common.json`
 
 Twelve flat JSON files, one per locale: `en de it fr es jp pl ko da nl pt zh`. A page loads only
-its own locale's file (`gatsby-node.js` puts it into the page context), and there is no fallback
+its own locale's texts, and there is no fallback
 to English at run time: a key missing from `de` shows the key itself on `/de/` pages. The check
 is `node scripts/check-i18n.js` in `Client/`; `Client/README.md` ("Check the translations")
 explains its output.
@@ -73,5 +73,5 @@ in place; a new page may get its own marker in all 12 files.
 
 ## After editing
 
-Restart `yarn develop`: `gatsby-node.js` reads the locale files only when it starts. Open the
+`npm run dev` shows the new text after a reload of the page. Open the
 page in `en` and in at least one other locale, and in `jp` or `de` when the text is long.

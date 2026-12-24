@@ -6,7 +6,9 @@ paths:
   - "Client/src/components/link/**"
   - "Client/src/components/header/**"
   - "Client/src/components/footer/**"
-  - "Client/gatsby-node.js"
+  - "Client/pages/**"
+  - "Client/scripts/build-routes.js"
+  - "Client/scripts/build-sitemaps.js"
   - "Client/robots-txt.config.js"
 ---
 
@@ -15,7 +17,7 @@ paths:
 ## File name and URL
 
 - `src/pages/<name>.aspx.js` becomes `/<name>.aspx` in English and `/<locale>/<name>.aspx` in
-  the 11 other locales (`gatsby-node.js`). The `.aspx` ending keeps the URLs of the old ASP.NET
+  the 11 other locales (`scripts/build-routes.js` writes the routes; do not write in `Client/pages/`). The `.aspx` ending keeps the URLs of the old ASP.NET
   site that search engines and links still use: keep it for new pages, and never rename an
   existing page file (that changes its URL in 12 locales and breaks inbound links; there is no
   redirect mechanism in the code).
@@ -32,11 +34,11 @@ one:
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
 import Link from "../components/link";
-import "../styles/<name>.less";
+import styles from "./<name>.module.scss"; // always the last import
 
 // inside render(), with t from this.props
 <Layout
-  className="<name>"
+  className={styles.page}
   pageContext={this.props.pageContext}
   t={this.props.t}
   title={t("<prefix>PageTitle")}
@@ -52,25 +54,27 @@ export default withI18next({ ns: "common" })(PageComponent);
 - `pageContext` and `t` must be passed to `Layout`: it reads the locale, the path and every
   banner text from them.
 - **`title` and `metaDescription` are never empty on a new page**, and an existing page you edit
-  gets them if it lacks them (29 pages pass `metaDescription=""` today and 3 of them also
-  `title=""`, so their HTML has no meta description or an empty `<title>`). Both go through `t()` with keys in all 12 locales, like
+  gets them if it lacks them. Both go through `t()` with keys in all 12 locales, like
   `downloads.aspx` and `advent-calendar.aspx`; a literal English title shows English on `/de/`.
   `metaKeywords` may stay `""`.
 - Only the Layout props that exist (see `CLAUDE.md`); `plNewsIsDisabled` for landing pages that
   must not show the seasonal banners, `installerAutoSelectIsDisabled` only where the visitor picks
   the installer (`downloads.aspx`).
 - Every visible text through `t()` or `<Trans>`; no English literal in JSX.
-- Styles of a new page: its LESS file starts with `@import (reference) "tokens.less";` and takes
-  colours, font sizes, breakpoints, radii and shadows from there (`color: @text-ink;`,
-  `@media (max-width: @bp-tablet)`). For a new breakpoint use a named one (`bp-phone`,
+- Styles of a new page: `src/pages/<name>.module.scss`, written by the rules of `Client/README.md`,
+  "Component styles". It starts with `@use "../styles/tokens" as *;` and takes
+  colours, font sizes, breakpoints, radii and shadows from there (`color: $text-ink;`,
+  `@media (max-width: $bp-tablet)`). A page that has a global file in `src/styles/` keeps it; a new
+  global file is not needed (it would have to be listed in `src/styles/style-files.js` and its rules reach every page).
+  For a new breakpoint use a named one (`bp-phone`,
   `bp-phone-l`, `bp-tablet-s`, `bp-tablet`, `bp-laptop`, `bp-desktop`); the numbered ones
   (`bp-800`) are there for the old pages.
 
 ## Links
 
 - To another page of the site: `Link` from `src/components/link` with the English path,
-  `to="/register.aspx"`. It adds `/<locale>` itself. Do not write `/de/...`, do not use Gatsby's
-  `Link` for site pages (some old pages import it as `GatsbyLink`; it does not add the prefix),
+  `to="/register.aspx"`. It adds `/<locale>` itself. Do not write `/de/...`, do not use
+  `next/link` for site pages (some old pages import it as `NextLink`; it does not add the prefix),
   and do not use `<a href="/...">` for a site page.
 - To store, downloads or other domains: `<a href="..." target="_blank" rel="noreferrer noopener">`
   where a new tab is wanted, as existing pages do. Store links carry the page's language and
@@ -94,13 +98,14 @@ export default withI18next({ ns: "common" })(PageComponent);
 - **Hard-coded page lists**: `excludedPaths` (position of the scroll-to-top button) and
   `this.pageName === '...'` (tiny footer) in `layout.js`, `pageName` in `exit-popup/index.js` (no
   pop-up on the Advent Calendar). Check them for landing pages.
-- **Images and styles of a removed page**: they stay in `src/images/<page>/` and `src/styles/`;
+- **Images and styles of a removed page**: they stay in `src/images/<page>/`, `src/styles/` and next to the page;
   say so, delete only when asked.
+- **Storybook**: a page needs no story. A new shared component does: `new-page`, section 2.
 - Language selector, canonical and hreflang links are built from the path automatically.
 
 ## Check
 
-`yarn develop`, open `/<name>.aspx` and `/de/<name>.aspx` (and `/jp/` for long texts), wide and
+`npm run dev` (restarted for a new page), open `/<name>.aspx` and `/de/<name>.aspx` (and `/jp/` for long texts), wide and
 narrow; check `<title>` and `<meta name="description">` in the page head (the browser's Elements
-panel, or `public/<name>.aspx/index.html` after a build); then `yarn build` for a new or removed
+panel, or `out/<name>.aspx/index.html` after a build); then `npm run build` for a new or removed
 page (`CLAUDE.md`, "Before saying a change is done").

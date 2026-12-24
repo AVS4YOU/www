@@ -14,7 +14,7 @@ paths:
 | File | Folder | How it reaches the page |
 |---|---|---|
 | Picture, icon, video, sound used by a page or component | `Client/src/images/<page-or-feature>/` (e.g. `images/download/`, `images/advent-calendar/2026/`) | `import pic from "../images/<page>/pic.png"`; webpack bundles it under a hashed name |
-| Picture shown through `ImageGQL` (resized, lazy, `fluid`) | `Client/src/images/` | `<ImageGQL imageName="pic.png" />`, processed by `gatsby-plugin-sharp` at build time |
+| Picture shown through `ImageGQL` (resized, lazy) | `Client/src/images/` | `<ImageGQL imageName="pic.png" />`; `scripts/build-pictures.js` makes the smaller copies before the build |
 | File the visitor downloads or that needs a fixed URL (PDF, ZIP, pads XML, verification HTML, affiliate scripts) | `Client/static/<feature>/` (e.g. `static/advent-calendar-2026/`) | Copied as is to the site root: `static/a/b.pdf` is `https://www.avs4you.com/a/b.pdf` |
 
 A new folder for a season or a year gets the year in its name (`halloween-2026`,
@@ -32,13 +32,14 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
 - **A file with a capital letter in its name does not open on the site at all**: the site
   lowercases the path of a request before it looks the file up in S3, so `/a/Hero.png` returns 403
   even when the file is there under that name (seen on teststatic in December 2026, 42 pictures).
-  `gatsby-node.js` gives the files that webpack puts into `static/` lower-case names, but files in
-  `Client/static` and the resized copies behind `ImageGQL` keep the name they have, so theirs must
-  be lower case from the start. It does not show in `yarn develop`.
+  The build gives lower-case names to the pictures of `src/images`, but a file in `Client/static`
+  keeps the name it has, so it must be lower case from the start. It does not show in `npm run dev`;
+  `npm run build` fails on it (`scripts/check-lower-case.js`).
 - **A name the code refers to must match the file exactly, case included**: `Hero.png` in the
   import and `hero.png` on disk works on Windows and fails on the Linux build server.
 - **Unique within `src/images` for anything used by `ImageGQL`**: it finds the picture by
-  `originalName`, the file name without the folder, and takes the first match. 39 file names
+  the file name without the folder, and takes the first match. The name must stand in the code or in
+  a locale file as a whole string (`"pic.png"`): the build collects the names from there. 39 file names
   already occur in more than one folder (`video-editor.png`, ...); none of those is requested
   through `ImageGQL` today. Before adding a file for `ImageGQL`, check the name:
   `find Client/src/images -iname "<name>"`.
@@ -48,8 +49,8 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
 - A picture that carries meaning (a screenshot, a product box, a chart) gets `alt` with a short
   description, through `t()` when it is a sentence, so it is translated like the rest of the page.
 - A decorative picture (background, ornament, icon next to a text that says the same) gets
-  `alt=""`, as `halloween-side-banner` does. Never leave `alt` out: Gatsby's ESLint warns about
-  it in `yarn develop`, and screen readers read the file name instead.
+  `alt=""`, as `halloween-side-banner` does. Never leave `alt` out: screen
+  readers read the file name instead, and no tool here warns about it.
 
 ## Size
 
