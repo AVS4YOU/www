@@ -9,7 +9,7 @@
 //   --head <ref>         the branch to review (default HEAD; uncommitted changes are not reviewed)
 //   --production <ref>   the production branch, for the changelog version (default origin/production.avs4you)
 //   --allow <list>       comma-separated paths or path prefixes that are the point of the branch
-//                        (e.g. --allow Client/yarn.lock,.jenkins/): their protected-file and
+//                        (e.g. --allow Client/package-lock.json,.jenkins/): their protected-file and
 //                        large-file findings become notes
 //   --skip <list>        comma-separated checks not to run: commits, changelog (the two that read the
 //                        history of the branch; for a branch that only carries commits already
@@ -30,7 +30,7 @@ const cp = require("child_process");
 const MB = 1024 * 1024;
 const LARGE_BLOCK = 10 * MB; // images-and-static.md: ask before adding anything over 10 MB
 const LARGE_NOTE = 1 * MB;
-const SITE_PATH = /^Client\/(src|static)\/|^Client\/gatsby-(browser|config|node|ssr)\.js$|^Client\/robots-txt\.config\.js$/;
+const SITE_PATH = /^Client\/(src|static|lib|loaders)\/|^Client\/pages\/_(app|document)\.js$|^Client\/(next|robots-txt)\.config\.js$|^Client\/scripts\/(build-[\w-]+|finish-export)\.js$/;
 const LOCALE_PATH = /^Client\/src\/locales\/([^/]+)\/common\.json$/;
 const INVISIBLE_TYPES = ["docs", "build", "chore", "refactor", "test", "style", "ci"];
 const SUBJECT = /^(feat|fix|docs|chore|build|refactor): \S/;
@@ -55,8 +55,12 @@ const SECRETS = [
   [/(password|passwd|pwd|secret|private[-_.]?key)["']?\s*[:=]\s*["'][^"'\s]{6,}["']/i, "password or secret value"],
 ];
 const JUNK = [
-  [/^Client\/public\//, "build output (Client/public/)"],
-  [/^Client\/\.cache\//, "Gatsby cache (Client/.cache/)"],
+  [/^Client\/(out|\.next|generated|storybook-static)\//, "build output"],
+  [/^Client\/public(\/|$)/, "Client/public: a link to Client/static that the build makes"],
+  [/^Client\/pages\/(?!_(app|document)\.js$)/, "route written by scripts/build-routes.js (the page itself is in Client/src/pages)"],
+  [/^Client\/\.cache\//, "picture cache (Client/.cache/)"],
+  [/^tools\/site-compare\/reports\//, "report of site-compare"],
+  [/(^|\/)yarn\.lock$/, "yarn.lock: package-lock.json is the only lock file;"],
   [/(^|\/)node_modules\//, "node_modules"],
   [/^Server\/(bin|obj)\//, "Server build output"],
   [/(^|\/)\.vs\/|(^|\/)\.idea\/|\.user$|\.suo$|(^|\/)\.DS_Store$|(^|\/)Thumbs\.db$/, "editor or OS file"],
@@ -66,7 +70,7 @@ const PROTECTED = [
   [/^\.jenkins\//, "deploy pipeline (.jenkins/): deploy-and-server.md"],
   [/^Server\/Web\.config$/, "Server/Web.config: goes to the forms server as it is (deploy-and-server.md)"],
   [/^Server\/AppSettings\.config$/, "Server/AppSettings.config: its values are placeholders and stay placeholders"],
-  [/^Client\/yarn\.lock$/, "Client/yarn.lock: changed only on request"],
+  [/^Client\/package-lock\.json$/, "Client/package-lock.json: changed only on request"],
   [/^Client\/\.nvmrc$/, "Client/.nvmrc: the pinned Node, changed only on request"],
 ];
 const ANALYTICS = /googletagmanager|gtag\(|GTM-|bat\.bing|uetq|avangate|impact|utt\.|dataLayer/i;
@@ -465,7 +469,7 @@ function namesCheck() {
     if (/[A-Z\s]|[^\x20-\x7e]/.test(path.posix.basename(f.path))) remarks.push("[names] " + f.path + ": file names are lower case ASCII with - (images-and-static.md)");
   });
   // an import whose case does not match the file: works on Windows, 404 on the Linux build
-  Object.keys(lineDiff).filter((p) => /^Client\/src\/.*\.(js|jsx|less|css)$/.test(p)).forEach((p) => {
+  Object.keys(lineDiff).filter((p) => /^Client\/src\/.*\.(js|jsx|scss|css)$/.test(p)).forEach((p) => {
     lineDiff[p].added.forEach((l) => {
       const re = /(?:from\s+|require\(\s*|import\s+|url\(\s*)["']?(\.{1,2}\/[^"')\s]+)/g;
       let m;
@@ -489,7 +493,7 @@ function contentCheck() {
     const size = Number((tryGit(["cat-file", "-s", headSha + ":" + f.path]) || "0").trim());
     if (size > LARGE_BLOCK) (allowed(f.path) ? notes : blocks).push("[files] " + f.path + " is " + (size / MB).toFixed(1) +
       " MB: over 10 MB needs the owner's yes (images-and-static.md, Size)" + (allowed(f.path) ? "; allowed by --allow" : "; if given, pass --allow " + f.path));
-    else if (size > LARGE_NOTE && !/\.(js|json|less|css|md|xml)$/.test(f.path)) remarks.push("[files] " + f.path + " is " + (size / MB).toFixed(1) + " MB: compressed and no wider than needed?");
+    else if (size > LARGE_NOTE && !/\.(js|json|scss|css|md|xml)$/.test(f.path)) remarks.push("[files] " + f.path + " is " + (size / MB).toFixed(1) + " MB: compressed and no wider than needed?");
   });
   Object.keys(lineDiff).forEach((p) => {
     if (OWN_INSTRUCTIONS.test(p)) return;
@@ -658,7 +662,7 @@ function protectedCheck() {
       blocks.push("[protected] " + pk + " is not valid JSON at the head");
     }
   }
-  ["Client/gatsby-ssr.js", "Client/src/components/analytics-scripts/index.js", "Client/src/components/layout.js"].forEach((p) => {
+  ["Client/pages/_document.js", "Client/src/components/analytics-scripts/index.js", "Client/src/components/layout.js"].forEach((p) => {
     const d = lineDiff[p];
     if (!d) return;
     const hits = d.added.map((l) => l.text).concat(d.removed).filter((t) => ANALYTICS.test(t));
@@ -709,7 +713,7 @@ section("BLOCKS", blocks);
 section("REMARKS", remarks);
 if (notes.length) section("NOTES", notes);
 notChecked.push("judgment: duplicates of existing components, styles, keys and images; rules the script cannot read (review-branch SKILL.md, section 3)");
-notChecked.push("the pages in a browser, yarn build, forms and store links (CLAUDE.md, Before saying a change is done)");
+notChecked.push("the pages in a browser, npm run build, forms and store links (CLAUDE.md, Before saying a change is done)");
 section("NOT CHECKED", notChecked);
 out.push("Passed: " + (passed.length ? passed.join("; ") : "none"));
 console.log(out.join("\n"));
