@@ -5,6 +5,7 @@
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
 
 ### Fixes
+* `audio-editor.aspx`, `video-editing.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-special-offer-autumn.aspx`: pictures with capital letters in their file names open (the site looks a file up by its lower-case name, so the build now writes every picture under a lower-case name)
 * `upgrade-now.aspx`: the heading "In ... only!" is translated in full in every language, and the page has a title of its own in the browser tab instead of the "About us" sentence; in Polish the month in this heading is in the right form, also on the `register*.aspx` pages
 * `upgrade-now.aspx`, `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the line with the date the offer is valid till is worded correctly (no repeated words in IT, FR and ES; the month in KO, PL and ZH)
 * `partners.aspx`: the heading above the form is translated in the 11 non-English languages

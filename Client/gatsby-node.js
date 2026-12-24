@@ -1,4 +1,5 @@
 const fs = require("fs");
+const path = require("path");
 // The site address comes from siteMetadata.siteUrl of gatsby-config.js only
 const { siteUrl } = require("./gatsby-config").siteMetadata;
 const { availableLocales, defaultLocale } = require("./src/locale-list");
@@ -69,23 +70,40 @@ exports.onCreatePage = async props => {
 // limit is one byte.
 const INLINE_LIMIT_BYTES = 1;
 
+// The site lowercases the path of a request before it looks the file up in S3, where names are
+// case-sensitive, so a file with a capital letter in its name is never served. Every file that webpack
+// writes into public/static/ therefore gets a lower-case name, whatever the source file is called.
+const GATSBY_FILE_NAME = "static/[name]-[hash].[ext]";
+const lowerCaseFileName = resourcePath => {
+  const { name, ext } = path.parse(resourcePath);
+  return `static/${name.toLowerCase()}-[hash]${ext.toLowerCase()}`;
+};
+
 exports.onCreateWebpackConfig = ({ getConfig, actions, reporter }) => {
   const config = getConfig();
-  let found = 0;
-  const setLimit = use => {
-    if (use && typeof use === "object" && /url-loader/.test(use.loader || "") && use.options) {
+  let limited = 0;
+  let renamed = 0;
+  const adjust = use => {
+    if (!use || typeof use !== "object" || !use.options) return;
+    const loader = use.loader || "";
+    if (/url-loader/.test(loader)) {
       use.options.limit = INLINE_LIMIT_BYTES;
-      found++;
+      limited++;
+    }
+    if (/(url|file)-loader/.test(loader) && use.options.name === GATSBY_FILE_NAME) {
+      use.options.name = lowerCaseFileName;
+      renamed++;
     }
   };
   const visit = rule => {
     if (!rule) return;
     [].concat(rule.oneOf || [], rule.rules || []).forEach(visit);
-    [].concat(rule.use || []).forEach(setLimit);
-    setLimit(rule);
+    [].concat(rule.use || []).forEach(adjust);
+    adjust(rule);
   };
   config.module.rules.forEach(visit);
-  if (!found) reporter.warn("gatsby-node.js: no url-loader rule found, small files are inlined again");
+  if (!limited) reporter.warn("gatsby-node.js: no url-loader rule found, small files are inlined again");
+  if (!renamed) reporter.warn("gatsby-node.js: no file name rule found, names with capital letters do not open on the site");
   actions.replaceWebpackConfig(config);
 };
 
@@ -97,7 +115,6 @@ exports.onCreateWebpackConfig = ({ getConfig, actions, reporter }) => {
 //    in static/sitemap-guides.xml. Change GUIDES_SITEMAP_LASTMOD when that list changes.
 // The blog (/blog/) is WordPress and has its own sitemap, which robots.txt names.
 const GUIDES_SITEMAP_LASTMOD = "2026-12-22";
-const path = require("path");
 const { getPageUrl } = require("./src/page-url");
 const { policy } = require("./robots-txt.config");
 
