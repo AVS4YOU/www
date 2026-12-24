@@ -184,7 +184,7 @@ render(){
             <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="textMultiHeader-halloween">Multimedia Suite</Text>
             <div className="button-block">
               <div className="blockButton"></div>
-              <BuyButton className="headerButtonHalloween"
+              <BuyButton forwardedAs="div" className="headerButtonHalloween"
                       secondaryText={this.props.secondaryText && this.props.secondaryText}
                       textTransform="uppercase">
                       <Link id="buy-now1_avs-special-offer-halloween" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
@@ -200,14 +200,14 @@ render(){
             <Text fontSize={36} fontWeight={700} className="mainBodyTitle">Get 70% OFF on AVS4YOU Full Pack for <span className="text-orange">$79</span> <span className="text-line-through">$279</span></Text>
             <Text fontSize={24} fontWeight={400} className="mainBodyComment">A complete set of programs for working with video files, slideshows and soundtracks. Manage your video/audio collections, improve their quality and create stunning video projects!</Text>
             <div className="special-buttons">
-              <DownloadNowButton className="specialButtonHalloween violet button-mobile"
+              <DownloadNowButton forwardedAs="div" className="specialButtonHalloween violet button-mobile"
                       secondaryText={this.props.secondaryText && this.props.secondaryText}
                       // as="div"
                       textTransform="uppercase">
                       <a id="download-now_avs-special-offer-halloween" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button"> download now </a>
               </DownloadNowButton>
               <div className="blockButton"></div>
-              <BuyButton className="specialButtonHalloween"
+              <BuyButton forwardedAs="div" className="specialButtonHalloween"
                          // as="div"
                       secondaryText={this.props.secondaryText && this.props.secondaryText}
                       textTransform="uppercase">

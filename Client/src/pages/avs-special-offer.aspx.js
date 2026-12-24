@@ -80,7 +80,7 @@ render(){
             </div>
             <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="textMultiHeader">{this.props.t("Multimedia Suite")}</Text>
             <div className="button-block">
-              <Button className="headerButton button-mobile headerDownloadNow" 
+              <Button as="div" className="headerButton button-mobile headerDownloadNow" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <a
@@ -88,7 +88,7 @@ render(){
                           href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button">{this.props.t("download now")}</a>
               </Button>
               <div className="blockButton"></div>
-              <RedButton className="headerButton" 
+              <RedButton forwardedAs="div" className="headerButton" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now1_avs-special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button">{this.props.t("buy now")}</Link>
@@ -104,13 +104,13 @@ render(){
             <Text fontSize={36} fontWeight={700} className="mainBodyTitle">{this.props.t("Get 70% OFF on AVS4YOU Full Pack")} <span className="text-red">{this.props.t("59")}</span>  <span className="text-line-through">{this.props.t("199")}</span></Text>
             <Text fontSize={24} fontWeight={400} className="mainBodyComment">{this.props.t("A complete set of programs for working with video files slideshows and soundtracks Manage your video audio collections improve their quality and create stunning video projects")}</Text>
             <div className="special-buttons">
-              <Button className="specialButton button-mobile"
+              <Button as="div" className="specialButton button-mobile"
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <a id="download-now2_avs-special-offer" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button">{this.props.t("download now")}</a>
               </Button>
               <div className="blockButton"></div>
-              <RedButton className="specialButton" 
+              <RedButton forwardedAs="div" className="specialButton" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now2_avs-special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button">{this.props.t("buy now")}</Link>

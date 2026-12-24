@@ -98,7 +98,7 @@ render(){
             <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="textMultiHeader-summer">Multimedia Suite</Text>
             <div className="button-block">
               <div className="blockButton"></div>
-              <RedButton className="headerButtonSummer" 
+              <RedButton forwardedAs="div" className="headerButtonSummer" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now1_special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
@@ -115,13 +115,13 @@ render(){
             <Text fontSize={36} fontWeight={700} className="mainBodyTitle">Get 70% OFF on AVS4YOU Full Pack <span className="text-red">$79</span> <span className="text-line-through">$279</span></Text>
             <Text fontSize={24} fontWeight={400} className="mainBodyComment">A complete set of programs for working with video files, slideshows and soundtracks. Manage your video/audio collections, improve their quality and create stunning video projects!</Text>
             <div className="special-buttons">
-              <Button className="specialButtonSummer button-mobile" 
+              <Button as="div" className="specialButtonSummer button-mobile" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <a id="download-now_special-offer" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button"> download now </a>
               </Button>
               <div className="blockButton"></div>
-              <RedButton className="specialButtonSummer" 
+              <RedButton forwardedAs="div" className="specialButtonSummer" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now2_special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
