@@ -1,10 +1,11 @@
 # Changelog
 
-## 1.0.129 (23.12.2026)
+## 1.0.129 (24.12.2026)
 ### New
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
 
 ### Fixes
+* `special-offer.aspx`, `avs-special-offer.aspx` (both buttons), `avs-special-offer-halloween.aspx`: the "download now" button downloads the installer in the 11 non-English languages too (its address started with the language code, e.g. `/dehttps://downloads.avs4you.com/...`)
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `summer-sale.aspx`: the page title is shown translated instead of in English; the cutter, iMovie and video maker pages have a longer title that says what the page offers
 * `summer-sale.aspx`, `education.aspx`, `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the meta description is shown translated instead of in English; the one-line descriptions of the education and register pages are rewritten
 * Stray spaces and a line break are removed from the page title of `support.aspx` (NL) and `about-us.aspx` (DA) and from the meta descriptions of `avs-free-image-converter.aspx` and `avs-free-video-converter.aspx` (DE)

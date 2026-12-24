@@ -83,9 +83,9 @@ render(){
               <Button className="headerButton button-mobile headerDownloadNow" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
-                      <Link
+                      <a
                           id="download-now1_avs-special-offer"
-                          to="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" target="_blank" rel="noreferrer noopener" className="style-button">{this.props.t("download now")}</Link>
+                          href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button">{this.props.t("download now")}</a>
               </Button>
               <div className="blockButton"></div>
               <RedButton className="headerButton" 
@@ -107,7 +107,7 @@ render(){
               <Button className="specialButton button-mobile"
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
-                      <Link id="download-now2_avs-special-offer" to="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" target="_blank" rel="noreferrer noopener" className="style-button">{this.props.t("download now")}</Link>
+                      <a id="download-now2_avs-special-offer" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button">{this.props.t("download now")}</a>
               </Button>
               <div className="blockButton"></div>
               <RedButton className="specialButton" 
