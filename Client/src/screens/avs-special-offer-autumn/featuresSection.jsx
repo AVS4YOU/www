@@ -44,7 +44,7 @@ export const FeaturesSection = () => {
                     <ul className={styles.featuresSectionList}>
                         {
                             list.map(item => (
-                                <li className={styles.featuresSectionItem}>
+                                <li className={styles.featuresSectionItem} key={item.title}>
                                     <img className={styles.featuresSectionItemImg} src={item.icon}/>
                                     <h3 className={styles.featuresSectionItemTitle}>{item.title}</h3>
                                 </li>

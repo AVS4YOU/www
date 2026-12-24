@@ -240,6 +240,7 @@ class BenefitsCarousel extends React.PureComponent{
         children.forEach((item, index) => {
             CarouselButtons.push(
                 <div
+                    key={index}
                     className={classNames(styles.carouselButton, (index === this.state.currentIndex || index === this.state.currentIndex + this.props.children.length || index === this.state.currentIndex - this.props.children.length) && styles.active)}
                     onClick = {this.onCarouselItemClick.bind(this, index)}
                 />

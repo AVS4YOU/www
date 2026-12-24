@@ -173,7 +173,7 @@ export class CinemaSlider extends Component {
 
         const affilSlides = () =>  
         affilateImageSlider.map((num, index) => (
-          <div className="affilSliderItem">
+          <div className="affilSliderItem" key={num.id}>
             <div aria-hidden="true" onClick={() => this.state.nav1.slickGoTo(num.id)} style={{backgroundImage: `url(${num.imgBck})`/*, paddingTop: `${num.id === 4 || num.id === 6 || num.id === 8 ? '72px' :''}`*/}} className="scrollToButton">
                 <Text className="scrollToSlideText" color={tokens.textMuted} align="center" fontWeight={300} fontSize={14}>{num.nameAffilate}</Text>
             </div>
@@ -182,7 +182,7 @@ export class CinemaSlider extends Component {
 
   const imgSlides = () =>  
   MainSliderImages.map((num, index) => (
-    <div className="effectsSliderItem">
+    <div className="effectsSliderItem" key={num.id}>
       <div className="imgpadSlider">  
           <img className="imgdetails" src= {num.img} alt=""/>
        </div>

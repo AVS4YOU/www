@@ -77,7 +77,7 @@ render(){
     ]
       const Slides = () =>  
       SlidesImage.map(num => (
-          <div className="Slides">
+          <div className="Slides" key={num.nameSlide}>
             <ImageGQL imageName={num.nameSlide} className={num.nameSlide}/>
           </div>    
         ));  

@@ -139,7 +139,7 @@ export class ScreenRecorderSlider extends Component {
 
         const SliderTCSJR = () =>  
         imageSliderTCSJR.map((num, index) => (
-          <div className="screen-recorder-slider-left">
+          <div className="screen-recorder-slider-left" key={num.id}>
             <div className="img-slider">  
                 <img className="img-details" src= {num.image} alt=""/>
             </div>  
@@ -148,7 +148,7 @@ export class ScreenRecorderSlider extends Component {
         
         const SliderAV = () =>  
         imageSliderAV.map((num, index) => (
-          <div className="screen-recorder-slider-left">
+          <div className="screen-recorder-slider-left" key={num.id}>
             <div className="img-slider">  
                 <img className="img-details" src= {num.image} alt=""/>
             </div>  
@@ -158,7 +158,7 @@ export class ScreenRecorderSlider extends Component {
         
         const SliderMake = () =>  
         imageSliderMake.map((num, index) => (
-          <div className="screen-recorder-slider-right">
+          <div className="screen-recorder-slider-right" key={num.id}>
             <div className="img-slider">  
                 <img className="img-details" src= {num.image} alt=""/>
             </div>  
@@ -167,7 +167,7 @@ export class ScreenRecorderSlider extends Component {
 
         const SliderOther = () =>  
         imageSliderOther.map((num, index) => (
-          <div className="screen-recorder-slider-right">
+          <div className="screen-recorder-slider-right" key={num.id}>
             <div className="img-slider">  
                 <img className="img-details" src= {num.image} alt=""/>
             </div>  

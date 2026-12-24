@@ -194,7 +194,7 @@ export const MakeVideSectionCarousel = () => {
             <Carousel {...settings2}>
                 {
                     data.map(item => (
-                        <div>
+                        <div key={item.text}>
                             <a className={styles.page}>
                             <img src={item.icon} style={{width: "56px"}}></img>
                                 <p className={styles.pageText}>{item.text}</p>

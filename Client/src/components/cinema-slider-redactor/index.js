@@ -138,7 +138,7 @@ export class AVSCinemaSlider extends Component {
 
     const imgSlides = () =>  
     images.map(num => (  
-      <div className="imgpad">  
+      <div className="imgpad" key={num.nameSlide}>  
           <img className={num.nameSlide} src={num.img} alt={num.nameSlide}/>    
       </div>  
     )); 

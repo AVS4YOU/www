@@ -101,7 +101,7 @@ export const CreatorsSectionCarousel = () => {
             <Carousel {...settings1}>
                 {
                     data.map(item => (
-                        <div>
+                        <div key={item.title}>
                             <h3 className={styles.itemTitle}>{item.title}</h3>
                             <p className={styles.itemDesc}>{item.desc}</p>
                         </div>
@@ -112,12 +112,12 @@ export const CreatorsSectionCarousel = () => {
                 <Carousel {...settings2}>
                     {
                         data.map(item => (
-                            <>
+                            <React.Fragment key={item.title}>
                                 <div className={styles.imageWrapper}>
                                     <img className={styles.image} src={item.image}/>
                                     <div className={`${styles.imageMask} creators-section__item-mask`}/>
                                 </div>
-                            </>
+                            </React.Fragment>
                         ))
                     }
                 </Carousel>

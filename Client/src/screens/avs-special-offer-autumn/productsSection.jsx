@@ -127,7 +127,7 @@ export const ProductsSection = () => {
                                     <p className={styles.productsItemDesc}>{item.desc}</p>
                                     <ul className={styles.productsItemList}>
                                         {
-                                            item.list.map(name => <li className={styles.productsItemListItem}>{name}</li>)
+                                            item.list.map(name => <li className={styles.productsItemListItem} key={name}>{name}</li>)
                                         }
                                     </ul>
                                     <a className={styles.productsItemLink} id={item.id} href={item.href}>Download now</a>

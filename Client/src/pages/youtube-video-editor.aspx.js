@@ -72,7 +72,7 @@ render(){
     ]
       const youtubeSlides = () =>  
       youtubeSlidesImage.map(num => (
-          <div className="youtubeSlides">
+          <div className="youtubeSlides" key={num.nameSlide}>
             <ImageGQL imageName={num.nameSlide} className={num.nameSlide}/>
           </div>    
         ));  
