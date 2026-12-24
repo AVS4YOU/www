@@ -3,3 +3,4 @@
 // which can then change a Text or a Button with a class of its own. A component stands after the ones it uses.
 import "../components/text/text.module.scss";
 import "../components/text/text.module.scss";
+import "../components/button/button.module.scss";

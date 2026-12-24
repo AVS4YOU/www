@@ -227,7 +227,6 @@ class FormGiveaway extends FormBase {
                             backgroundColor="orange"
                             padding="13px 0"
                             fontSize={18}
-                            fontWeight={500}
                         >
                             Download the full version
                         </Button>
@@ -302,7 +301,6 @@ class FormGiveaway extends FormBase {
                             backgroundColor="orange"
                             padding="13px 0"
                             fontSize={18}
-                            fontWeight={500}
                             id={this.props.buttonTextSendId}
                         >
                             {this.props.buttonTextSend}

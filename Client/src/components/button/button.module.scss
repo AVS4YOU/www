@@ -1,0 +1,42 @@
+@use "../../styles/tokens" as *;
+
+.button {
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+// Every button but the one with background={false}
+.filled {
+    --button-padding: 20px 25px;
+    padding: var(--button-padding);
+    border-radius: $radius-md;
+
+    &:where(.blue) {
+        background-color: $brand-blue;
+    }
+
+    &:where(.orange) {
+        background-color: $brand-orange;
+    }
+
+    &:where(.white) {
+        background-color: $surface-white;
+    }
+
+    &:where(.bordered) {
+        border: var(--button-border);
+    }
+
+    &:where(.hoverBlue):hover {
+        background-color: $brand-blue-hover;
+    }
+
+    &:where(.hoverOrange):hover {
+        background-color: $orange-hover;
+    }
+}
