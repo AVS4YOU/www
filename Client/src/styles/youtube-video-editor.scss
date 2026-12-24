@@ -1,4 +1,4 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 
 
@@ -19,7 +19,7 @@ a.lfb_download_btn {
     background: transparent;
     position: absolute;
     a{
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
     .lfb_download_btn{
         color: #5948B1;
@@ -91,28 +91,28 @@ a.lfb_download_btn {
         top: -435px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
     .lfb_btn_cut {
         left: -755px;
         top: -315px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
      .lfb_btn_remove {
         left: -795px;
         top: -80px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
      .lfb_btn_apply {
         left: -775px;
         top: -195px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
     
     .lfb_btn_use {
@@ -120,28 +120,28 @@ a.lfb_download_btn {
         top: -435px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
     .lfb_btn_addtracks {
         right: -490px;
         top: -315px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
     .lfb_btn_insert {
         right: -470px;
         top: -195px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
      .lfb_btn_save {
         right: -450px;
         top: -80px;
         width: 250px;
         background-color: #796bc0;;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
 }
 .lfb_btn_capture  {
@@ -185,7 +185,7 @@ a.lfb_download_btn {
 }
 
 .lfb_header {
-    color: @text-on-dark;
+    color: $text-on-dark;
     margin-left: 10%;
     text-align: right;
     width: 80%;
@@ -194,18 +194,18 @@ a.lfb_download_btn {
 .lfb_download_btn {
     background: #78E9EC;
     border-radius: 3em;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     padding: 0.7em 2.6em;
 }
 
 .lfb_download_btn:hover {
-    background: @surface-white;
+    background: $surface-white;
 }
 
 .lfb_easy_steps {
-    color: @text-ink;
+    color: $text-ink;
     font-size: 3.35vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.2em;
     margin: 2.5vw auto 2vw;
     padding-top: 1vw;
@@ -249,7 +249,7 @@ a.lfb_download_btn {
     background: rgba(118, 104, 188, 0.95);
     border-bottom-left-radius: 0.5vw;
     border-bottom-right-radius: 0.5vw;
-    color: @text-on-dark;
+    color: $text-on-dark;
     font-size: 1vw;
     line-height: 1.6vw;
     padding: 1.6vw 10%;
@@ -273,7 +273,7 @@ a.lfb_download_btn {
 }
 
 .lfb_head_text {
-    color: @text-on-dark;
+    color: $text-on-dark;
     display: inline-block;
     float: left;
     margin-left: 10%;
@@ -342,14 +342,14 @@ a.lfb_download_btn {
 
 .lfb_name {
     font-size: 1vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
 }
 
 .lfb_ocs {
-    color: @text-ink;
+    color: $text-ink;
     display: inline-block;
     font-size: 2.8vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.2em;
     padding-top: 5vw;
     text-transform: uppercase;
@@ -360,7 +360,7 @@ a.lfb_download_btn {
     background-image: url(../images/youtube-video-editor/images/laptops_and_table.png);
     background-repeat: no-repeat;
     background-size: cover;
-    color: @text-ink;
+    color: $text-ink;
 }
 
 .lfb_profile {
@@ -372,14 +372,14 @@ a.lfb_download_btn {
 
 .lfb_ps_h {
     font-size: 3.75vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.2em;
     padding: 11vw 10vw 2vw 0;
 }
 
 .lfb_ps_sh {
     font-size: 1.9vw;
-    font-weight: @font-weight-medium;
+    font-weight: $font-weight-medium;
 }
 
 .lfb_psln {
@@ -394,7 +394,7 @@ a.lfb_download_btn {
 
 .lfb_psln a.lfb_download_btn {
     background: #5846B0;
-    color: @text-on-dark;
+    color: $text-on-dark;
 }
 
 .lfb_reas_block {
@@ -410,7 +410,7 @@ a.lfb_download_btn {
 
 .lfb_reas_h {
     font-size: 1.5vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.2em;
     padding: 1vw 0 0.6vw;
 }
@@ -452,9 +452,9 @@ a.lfb_download_btn {
 }
 
 .lfb_s_h {
-    color: @text-ink;
+    color: $text-ink;
     font-size: 3.2vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.2em;
     margin: 0 auto -2.5vw;
     text-align: center;
@@ -480,6 +480,8 @@ a.lfb_download_btn {
 
 
 .vel_stars_tools {
+    background-color: $surface-grey-xs;
+    text-align: center;
      .vel_narrow {
         padding: 50px 0;
     }
@@ -487,23 +489,21 @@ a.lfb_download_btn {
         background-color: none;
     }
     .vel_users {
-        font-size: @font-size-20;
+        font-size: $font-size-20;
         font-weight: 300;
     }
-    background-color: @surface-grey-xs;
-    text-align: center;
 }
 .vel_bottom_eula a {
     color: #3E3D62;
     text-decoration: underline;
 }
 .lfb_st_btn {
-    background: @surface-grey-s;
+    background: $surface-grey-s;
     border-radius: 3vw;
     color: #5240AC;
     cursor: pointer;
     font-size: 0.95vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.2em;
     margin-top: 3vw;
     padding: 0.95vw 0;
@@ -513,11 +513,11 @@ a.lfb_download_btn {
 
 .lfb_st_btn:hover {
     background: #7465C3;
-    color: @text-on-dark;
+    color: $text-on-dark;
 }
 
 .lfb_st_btn:hover a {
-    color: @text-on-dark;
+    color: $text-on-dark;
 }
 
 .lfb_st_btn a {
@@ -550,21 +550,21 @@ a.lfb_download_btn {
 }
 
 .lfb_st_sh {
-    color: @text-ink;
+    color: $text-ink;
     font-size: 1.15vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.5em;
     padding-top: 38px;
 }
 
 .lfb_tab {
-    background-color: @surface-white;
+    background-color: $surface-white;
     border-radius: 0.5vw;
     box-shadow: 0px 10px 50px rgba(0, 0, 0, 0.1);
     cursor: pointer;
     display: block;
     font-size: 0.85vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.3vw;
     margin-bottom: 2vw;
     padding: 1.2vw 0 1.2vw 3.75vw;
@@ -584,12 +584,12 @@ a.lfb_download_btn {
 .lfb_tm_btn {
     color: #6752CE;
     font-size: 1.45vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     padding: 0.65em 1.8em;
 }
 
 .lfb_tm_btn:hover {
-    background: @surface-white;
+    background: $surface-white;
     color: #6752CE;
 }
 
@@ -602,14 +602,14 @@ a.lfb_download_btn {
 }
 
 .lfb_wcaqm {
-    color: @text-on-dark;
+    color: $text-on-dark;
     background: linear-gradient(195.42deg, #7F70CA 14.11%, #5240AC 83.99%);
     padding-top: 4.5vw;
 }
 
 .lfb_wcaqm_h {
     font-size: 3.35vw;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     line-height: 1.2em;
     margin: 0 auto 5.5vw;
     padding-top: 5.5vw;
@@ -660,7 +660,7 @@ a.lfb_download_btn {
 
 .lfb_why_choose {
     background: linear-gradient(76.37deg, #AA40AC 2.85%, #5442AD 105.87%);
-    color: @text-on-dark;
+    color: $text-on-dark;
     padding-bottom: 7vw;
     text-align: center;
 }
@@ -675,7 +675,7 @@ a.lfb_download_btn {
 
 .slick-reviews .item {
     border-radius: 0.3vw;
-    color: @text-ink;
+    color: $text-ink;
     display: inline-block;
     margin-right: 2%;
     margin-top: 2vw;
@@ -707,7 +707,7 @@ a.lfb_download_btn {
 
 #slick_steps li.slick-active .lfb_tab {
     background-color: #796bc0;
-    color: @text-on-dark;
+    color: $text-on-dark;
     width: 13.4vw;
 }
 
@@ -757,8 +757,8 @@ a.lfb_download_btn {
 }
 
 .vel_footer {
-    background-color: @surface-header;
-    color: @text-on-dark;
+    background-color: $surface-header;
+    color: $text-on-dark;
     height: 4vw;
     padding: 3.25vw 0 2.5vw;
     width: 100%;
@@ -804,7 +804,7 @@ a.lfb_download_btn {
 }
 
 .vph_menu_footer a {
-    color: @text-on-dark;
+    color: $text-on-dark;
     text-decoration: none;
 }
 
@@ -865,28 +865,28 @@ a.lfb_download_btn {
             top: -435px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_cut {
             left: -655px;
             top: -315px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_remove {
             left: -695px;
             top: -80px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_apply {
             left: -675px;
             top: -195px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         
         .lfb_btn_use {
@@ -894,28 +894,28 @@ a.lfb_download_btn {
             top: -435px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_addtracks {
             right: -390px;
             top: -315px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_insert {
             right: -370px;
             top: -195px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_save {
             right: -350px;
             top: -80px;
             width: 250px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
     }
     .lfb_btn_capture  {
@@ -960,28 +960,28 @@ a.lfb_download_btn {
             top: -435px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_cut {
             left: -555px;
             top: -315px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_remove {
             left: -595px;
             top: -80px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_apply {
             left: -575px;
             top: -195px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         
         .lfb_btn_use {
@@ -989,28 +989,28 @@ a.lfb_download_btn {
             top: -435px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_addtracks {
             right: -390px;
             top: -315px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_insert {
             right: -370px;
             top: -195px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_save {
             right: -350px;
             top: -80px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
     }
     .lfb_btn_capture  {
@@ -1055,28 +1055,28 @@ a.lfb_download_btn {
             top: -435px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_cut {
             left: -475px;
             top: -315px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_remove {
             left: -515px;
             top: -80px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_apply {
             left: -495px;
             top: -195px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         
         .lfb_btn_use {
@@ -1084,28 +1084,28 @@ a.lfb_download_btn {
             top: -435px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_addtracks {
             right: -290px;
             top: -315px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_insert {
             right: -270px;
             top: -195px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_save {
             right: -250px;
             top: -80px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
     }
     .lfb_btn_capture  {
@@ -1202,7 +1202,7 @@ a.lfb_download_btn {
     }
 }
 
-@media screen and (max-width: @bp-1024) {
+@media screen and (max-width: $bp-1024) {
     .lfb_av {
         height: 4.9vw;
         margin-right: 4%;
@@ -1305,28 +1305,28 @@ a.lfb_download_btn {
             top: -250px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_cut {
             left: -355px;
             top: -190px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_remove {
             left: -395px;
             top: -70px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_apply {
             left: -375px;
             top: -130px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         
         .lfb_btn_use {
@@ -1334,28 +1334,28 @@ a.lfb_download_btn {
             top: -250px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_addtracks {
             right: -190px;
             top: -190px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
         .lfb_btn_insert {
             right: -170px;
             top: -130px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
          .lfb_btn_save {
             right: -150px;
             top: -70px;
             width: 180px;
             background-color: #796bc0;;
-            color: @text-on-dark;
+            color: $text-on-dark;
         }
     }
     .lfb_btn_capture  {

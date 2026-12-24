@@ -1,0 +1,30 @@
+@use "tokens" as *;
+@use "installed-pages" as *;
+
+.installed-audio-editor-page{
+    @include installed-program(
+        $screenshot: "installed-audio-editor/audio-editor-screenshot.png",
+        $program-1: "installed-video-editor/audio-converter.png",
+        $program-2: "installed-video-converter/video-editor.png",
+        $program-3: "installed-video-editor/video_converter.png",
+        $program-4: "installed-video-editor/video-remaker.png"
+    ) {
+        @include benefits-card(unlimited, "installed-video-editor/card-1.png");
+        @include benefits-card(free, "installed-video-editor/card-2.png");
+        @include benefits-card(noWatermark, "installed-video-editor/card-3.png");
+        @include benefits-card(support, "installed-video-editor/card-4.png");
+        @include benefits-card(secure, "installed-video-editor/card-5.png");
+    }
+}
+
+@media (max-width: 1350px) {
+    .installed-audio-editor-page{
+        @include installed-up-to-1350;
+    }
+}
+
+@media (max-width: $bp-650) {
+    .installed-audio-editor-page{
+        @include installed-up-to-650;
+    }
+}

@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import Star from "../../images/main-page/icons/star.svg";
 
 // The rating and one customer's quote of the landing pages. "starsClass" is the class of the page's
-// LESS file that places the stars; "usersText" goes after the number of users.
+// SCSS file that places the stars; "usersText" goes after the number of users.
 const HappyUsers = ({ t, starsClass, usersText }) => (
   <>
     <div className="vel_happy_users">

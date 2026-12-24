@@ -1,5 +1,6 @@
-@import (reference) "tokens.less";
-@import (reference) "installed-pages.less";
+@use "sass:string";
+@use "tokens" as *;
+@use "installed-pages" as *;
 
 .upgrade-now-page{
 
@@ -23,12 +24,12 @@
     }
 
     .header__heading.upgrade{
-        font-size: @font-size-48;
+        font-size: $font-size-48;
         font-weight: bold;
         margin: 0;
         text-align: left;
         text-transform: none;
-        color: @orange-deep;
+        color: $orange-deep;
         width: 400px;
         margin-top: 180px;
 
@@ -38,18 +39,18 @@
     }
 
     .title-discover{
-        font-size: @font-size-48;
+        font-size: $font-size-48;
         font-weight: bold;
         margin: auto;
         text-align: center;
         text-transform: none;
-        color: @text-ink;
+        color: $text-ink;
         width: 800px;
         margin-bottom: 100px;
 
         .title-discover-orange{
-            color: @orange-deep;
-            font-size: @font-size-48;
+            color: $orange-deep;
+            font-size: $font-size-48;
             font-weight: bold;
             margin: 0;
             text-align: center;
@@ -58,18 +59,18 @@
     }
 
         .title-version{
-            font-size: @font-size-48;
+            font-size: $font-size-48;
             font-weight: bold;
             margin: auto;
             text-align: center;
             text-transform: none;
-            color: @text-ink;
+            color: $text-ink;
             width: 700px;
             margin-bottom: 100px;
 
         .title-discover-orange{
-            color: @orange-deep;
-            font-size: @font-size-48;
+            color: $orange-deep;
+            font-size: $font-size-48;
             font-weight: bold;
             margin: 0;
             text-align: center;
@@ -88,7 +89,7 @@
 
         td{
             padding: 20px 20px;
-            font-size: @font-size-18;
+            font-size: $font-size-18;
             width: 300px;
             height: 80px;
             border: 1px solid;
@@ -98,8 +99,8 @@
 
         th{
             padding-left: 20px;
-            background-color: @surface-grey-s;
-            font-weight: @font-weight-semibold;
+            background-color: $surface-grey-s;
+            font-weight: $font-weight-semibold;
             height: 72px;
         }
 
@@ -119,19 +120,19 @@
         width: 24px;
         height: 24px;
         background-color: #2BD55C;
-        border-radius: @radius-round;
+        border-radius: $radius-round;
 
         span:after {
-            content: '\2713';
-            color: @text-on-dark;
+            content: string.unquote('"\\2713"');
+            color: $text-on-dark;
             width: 13px;
             text-align: center;
-            font-weight: @font-weight-semibold;
+            font-weight: $font-weight-semibold;
           }
     }
 
     .choose-program__list{
-        font-size: @font-size-18;
+        font-size: $font-size-18;
         text-align: left;
     }
 
@@ -142,19 +143,19 @@
         margin-bottom: 100px;
 
     .choose-program__button-white{
-        background-color: @surface-white;
+        background-color: $surface-white;
         border: 1px solid;
-        border-color: @brand-blue;
+        border-color: $brand-blue;
         width: 170px;
         height: 30px;
         margin-right: 40px;
 
         .choose-program__button-text{
-        color: @brand-blue;
-        font-size: @font-size-18;
+        color: $brand-blue;
+        font-size: $font-size-18;
         text-align: center;
         text-transform: uppercase;
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
         padding-top: 5px;
         }
     }
@@ -168,11 +169,11 @@
         height: 30px;
 
         .choose-program__button-text{
-            color: @text-on-dark;
-            font-size: @font-size-18;
+            color: $text-on-dark;
+            font-size: $font-size-18;
             text-align: center;
             text-transform: uppercase;
-            font-weight: @font-weight-semibold;
+            font-weight: $font-weight-semibold;
             padding-top: 5px;
             }
     }
@@ -194,8 +195,8 @@
     }
 
     .header__heading.get{
-        color: @text-ink;;
-        font-size: @font-size-48;
+        color: $text-ink;;
+        font-size: $font-size-48;
         font-weight: bold;
         width: 400px;
         text-align: left;
@@ -214,13 +215,13 @@
 }
 
         .header__buy__gray{
-            background: @orange-deep;
-            border-radius: @radius-md;
-            -moz-border-radius: @radius-md;
-            -webkit-border-radius: @radius-md;
-            color: @text-on-dark;
+            background: $orange-deep;
+            border-radius: $radius-md;
+            -moz-border-radius: $radius-md;
+            -webkit-border-radius: $radius-md;
+            color: $text-on-dark;
             cursor: pointer;
-            font-size: @font-size-20;
+            font-size: $font-size-20;
             line-height: 1em;
             padding: 10px 0;
             width: 210px;
@@ -228,18 +229,18 @@
             margin: auto;
             margin-bottom: 500px;
 
-    .offer-orange-button();
+    @include offer-orange-button;
 
-    .offer-old-price-badge();
+    @include offer-old-price-badge;
 
-    .offer-wide-orange-button(15px 50px 10px);
+    @include offer-wide-orange-button(15px 50px 10px);
 
-    .offer-heading-with();
+    @include offer-heading-with;
 
-    .offer-buy-now-text();
+    @include offer-buy-now-text;
 }
 
-    .installed-subtitle();
+    @include installed-subtitle;
 
     .landing-block{
         display: flex;
@@ -247,112 +248,112 @@
         margin: auto;
         margin-bottom: 100px;
 
-    .offer-first-box(440px; 590px);
+    @include offer-first-box(440px, 590px);
 
     .landing-two-offer-block{
-        .offer-box(440px; 590px);
+        @include offer-box(440px, 590px);
         margin-left: 50px;
         border: 1px solid;
-        border-color: @orange-deep;
-        border-radius: 0 0 @radius-10 @radius-10;
-        color: @text-ink;
+        border-color: $orange-deep;
+        border-radius: 0 0 $radius-10 $radius-10;
+        color: $text-ink;
 
         .landing-bestseller{
-            background-color: @orange-deep;
+            background-color: $orange-deep;
             height: 42px;
             width: 440px;
             position: absolute;
             margin-top: -42px;
-            border-radius: @radius-10 @radius-10 0 0;
+            border-radius: $radius-10 $radius-10 0 0;
             border: 1px solid;
-            border-color: @orange-deep;
+            border-color: $orange-deep;
             margin-left: -1px;
 
             .text-bestseller{
-                color: @text-on-dark;
+                color: $text-on-dark;
                 text-align: center;
-                font-size: @font-size-16;
+                font-size: $font-size-16;
                 padding-top: 10px;
             }
         }
     }
 }
     .text-landing-box{
-        .offer-box-title(@font-size-40; @text-ink);
+        @include offer-box-title($font-size-40, $text-ink);
     }
 
     .text-landing-sub{
-        font-size: @font-size-18;
+        font-size: $font-size-18;
         margin-top: 10px;
         margin-bottom: 40px;
     }
 
     .text-landing-time{
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
         margin-bottom: 32px;
     }
 
     .text-landing-now-for{
-        font-size: @font-size-20;
-        font-weight: @font-weight-semibold;
+        font-size: $font-size-20;
+        font-weight: $font-weight-semibold;
     }
 
     .text-landing-old-price{
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         text-decoration: line-through;
         margin-top: 32px;
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
     }
 
     .text-landing-new-price{
-        font-size: @font-size-48;
-        font-weight: @font-weight-semibold;
-        color: @orange-check;
+        font-size: $font-size-48;
+        font-weight: $font-weight-semibold;
+        color: $orange-check;
 
         sup{
-            font-size: @font-size-24;
+            font-size: $font-size-24;
         }
     }
 
     .text-landing-limited{
         margin: auto;
         margin-top: 40px;
-        color: @text-body;
-        font-size: @font-size-16;
+        color: $text-body;
+        font-size: $font-size-16;
         width: 210px;
         margin-bottom: 32px;
     }
 
     .text-info-landing-box{
-        .offer-box-text();
+        @include offer-box-text;
     }
 
-    .offer-grey-box-title();
+    @include offer-grey-box-title;
 
-    .offer-prices();
+    @include offer-prices;
 
     .common__heading__table{
-        font-size: @font-size-24;
-        color: @text-black;
+        font-size: $font-size-24;
+        color: $text-black;
         text-align: center;
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
         margin-top: 80px;
     }
 
-    .installed-company();
+    @include installed-company;
 
-    .installed-info-headline();
+    @include installed-info-headline;
 
-    .offer-benefits();
+    @include offer-benefits;
 
     .contact-body{
-        background-color:@surface-white;
+        background-color:$surface-white;
 
-        .installed-contact-wrapper();
+        @include installed-contact-wrapper;
 
-        .installed-contact-headline();
+        @include installed-contact-headline;
 
-        .installed-contact-texts(@text-ink; @font-weight-semibold);
+        @include installed-contact-texts($text-ink, $font-weight-semibold);
     }
 }
 
@@ -371,7 +372,7 @@
         display: table-cell;
         vertical-align: middle;
         padding: 0px 20px;
-        color: @text-ink;
+        color: $text-ink;
         font-size: 19px;
     }
         .full-for-free{
@@ -383,17 +384,17 @@
 
         li{
             font-size: 19px;
-            font-weight: @font-weight-regular;
-            color: @brand-blue-link;
+            font-weight: $font-weight-regular;
+            color: $brand-blue-link;
             padding: 10px;
         }
 
         span{
-            color: @text-ink;
+            color: $text-ink;
         }
 }
 
-@media (max-width: @bp-1024) {
+@media (max-width: $bp-1024) {
     .upgrade-now-page{
 
         .upgradeImageHeader{
@@ -421,7 +422,7 @@
 
 // Tablets and phones. The desktop layout has fixed widths of up to 1000px, so below the width of the
 // burger menu every block follows the screen instead.
-@media (max-width: @bp-tablet) {
+@media (max-width: $bp-tablet) {
     .upgrade-now-page{
 
         main .header .header__body{
@@ -476,7 +477,7 @@
             justify-content: center;
             width: auto;
             margin: 0 16px;
-            border-radius: @radius-20;
+            border-radius: $radius-20;
 
             .top-button{
                 display: block;
@@ -589,7 +590,7 @@
     }
 }
 
-@media (max-width: @bp-phone-l) {
+@media (max-width: $bp-phone-l) {
     .upgrade-now-page{
 
         .header__heading.upgrade,
@@ -598,7 +599,7 @@
         .title-version,
         .title-discover .title-discover-orange,
         .title-version .title-discover-orange{
-            font-size: @font-size-32;
+            font-size: $font-size-32;
         }
 
         .choose-program__content-wrapper .top-selector-buttons-wrapper{
@@ -608,14 +609,14 @@
             }
 
             .selectorText{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
         }
 
         .tableProgram th,
         .tableProgram td,
         .tableProgram .choose-program__list{
-            font-size: @font-size-14;
+            font-size: $font-size-14;
         }
 
         // the two version columns are narrow: a smaller heading keeps their words whole
@@ -623,7 +624,7 @@
             padding: 12px 4px;
 
             .choose-program__list{
-                font-size: @font-size-12;
+                font-size: $font-size-12;
             }
         }
     }

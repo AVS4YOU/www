@@ -1,4 +1,4 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 .partners{
 
@@ -60,7 +60,7 @@
         }
 
         .body-reseller__button-text{
-            font-size: @font-size-18;
+            font-size: $font-size-18;
             text-transform: uppercase;
         }
 
@@ -71,7 +71,7 @@
     }
 
     .form{
-        background-color: @surface-cream;
+        background-color: $surface-cream;
 
         &>img{
             display: block;
@@ -81,13 +81,13 @@
     }
 
     .contact-us-text{
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         padding-top:40px;
 
     }
 }
 
-@media (max-width: @bp-800) {
+@media (max-width: $bp-800) {
     .partners{ 
         .screen-wrapper{
             padding: 70px 30px;
@@ -102,7 +102,7 @@
             }
 
             .body-reseller__button-text{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
 
             .common-info-block{
@@ -115,7 +115,7 @@
     }
 }
 
-@media (max-width: @bp-phone) {
+@media (max-width: $bp-phone) {
     .partners{ 
 
         .reseller-from-wrapper{
@@ -125,7 +125,7 @@
         .contact-us-text{
             padding-left:15px;
             padding-right:15px;
-            font-size:@font-size-14;
+            font-size:$font-size-14;
             text-align: center;
         }
 
@@ -138,7 +138,7 @@
             background-position: -100px 0;
 
             .header__background-gradient{
-                background: radial-gradient(closest-side at 26% 18%, @overlay-header-from 0%, @overlay-header-via 147%, @overlay-header-to 362%) 0% 0% no-repeat padding-box;
+                background: radial-gradient(closest-side at 26% 18%, $overlay-header-from 0%, $overlay-header-via 147%, $overlay-header-to 362%) 0% 0% no-repeat padding-box;
             }
         }
 

@@ -1,4 +1,4 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 .education{
 
@@ -45,18 +45,18 @@
     }
 
     .education-solution{
-        background-color:@surface-cream;
+        background-color:$surface-cream;
     }
 
     .scrollToForm{
         display:table;
-        background-color: @brand-blue;
+        background-color: $brand-blue;
         padding: 20px 35px;
-        border-radius: @radius-md;
+        border-radius: $radius-md;
         cursor: pointer;
 
         &>p{
-            color:@text-on-dark;
+            color:$text-on-dark;
         }
     }
 
@@ -147,7 +147,7 @@
     }
 
     .form{
-        background-color: @surface-cream;
+        background-color: $surface-cream;
 
         &>img{
             display: block;
@@ -157,13 +157,13 @@
     }
 
     .contact-us-text{
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         padding-top:40px;
 
     }
 }
 
-@media (max-width: @bp-800) {
+@media (max-width: $bp-800) {
     .education{ 
 
         .choose-solution__content-wrapper{
@@ -171,7 +171,7 @@
                 padding: 0 25px;
 
                 &>p{
-                    font-size: @font-size-14;
+                    font-size: $font-size-14;
                     line-height: 35px;
                 }
             }
@@ -218,7 +218,7 @@
             }
 
             .body-education__button-text{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
 
             .common-info-block{
@@ -231,7 +231,7 @@
     }
 }
 
-@media (max-width: @bp-800) {
+@media (max-width: $bp-800) {
     .education{ 
         .content-button-wrapper{
             margin-top: 40px;
@@ -241,13 +241,13 @@
             }
 
             p{
-                font-size: @font-size-16;
+                font-size: $font-size-16;
             }
         }
     }
 }
 
-@media (max-width: @bp-phone-l) {
+@media (max-width: $bp-phone-l) {
     .education{ 
         .scrollToForm{
             margin: auto;
@@ -310,7 +310,7 @@
     }
 }
 
-@media (max-width: @bp-phone) {
+@media (max-width: $bp-phone) {
     .education{ 
 
         .content-button-wrapper{
@@ -320,14 +320,14 @@
             }
 
             p{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
         }
 
         .contact-us-text{
             padding-left:15px;
             padding-right:15px;
-            font-size:@font-size-14;
+            font-size:$font-size-14;
             text-align: center;
         }
 
@@ -340,7 +340,7 @@
             background-position: calc(100% + 452px);
 
             .header__background-gradient{
-                background: radial-gradient(closest-side at 52% 52%, @overlay-header-from 0%, @overlay-header-via 173%, @overlay-header-to 362%) 0% 0% no-repeat padding-box;
+                background: radial-gradient(closest-side at 52% 52%, $overlay-header-from 0%, $overlay-header-via 173%, $overlay-header-to 362%) 0% 0% no-repeat padding-box;
             }
         }
         
@@ -386,7 +386,7 @@
                 max-width: 155px;
 
                 &>p{
-                    font-size: @font-size-13;
+                    font-size: $font-size-13;
                     line-height: 21px;
                 }
              }

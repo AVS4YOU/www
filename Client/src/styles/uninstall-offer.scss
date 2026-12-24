@@ -1,5 +1,5 @@
-@import (reference) "tokens.less";
-@import (reference) "installed-pages.less";
+@use "tokens" as *;
+@use "installed-pages" as *;
 
 .uninstall-offer-page{
 
@@ -17,13 +17,13 @@
     }
 
     .header__heading.installed{
-        font-size: @font-size-48;
-        font-weight: @font-weight-semibold;
+        font-size: $font-size-48;
+        font-weight: $font-weight-semibold;
         line-height: 1.6em;
         margin: 0;
         text-align: center;
         text-transform: none;
-        color: @orange-deep;
+        color: $orange-deep;
         line-height: 1.1;
 
         .installedBig{
@@ -32,18 +32,18 @@
     }
 
     .header__heading.get{
-        color: @text-ink;;
-        font-size: @font-size-30;
-        font-weight: @font-weight-regular;
+        color: $text-ink;;
+        font-size: $font-size-30;
+        font-weight: $font-weight-regular;
         margin: 30px auto 50px;
         text-align: center;
         }
 
-    .offer-orange-button();
+    @include offer-orange-button;
 
-    .offer-old-price-badge();
+    @include offer-old-price-badge;
 
-    .offer-wide-orange-button(12px 50px 12px);
+    @include offer-wide-orange-button(12px 50px 12px);
 
     .uninstall-you-can-container{
         display: table;
@@ -64,95 +64,95 @@
 
         li{
             padding: 20px 0;
-            font-size: @font-size-24;
-            font-weight: @font-weight-regular;
-            color: @brand-blue-link;
+            font-size: $font-size-24;
+            font-weight: $font-weight-regular;
+            color: $brand-blue-link;
         }
 
         span{
-            color: @text-ink;
+            color: $text-ink;
         }
     }
 }
 
-    .offer-heading-with();
+    @include offer-heading-with;
 
     .header__buy__gray{
-        background: @control-dot;
-        border-radius: @radius-md;
-        -moz-border-radius: @radius-md;
-        -webkit-border-radius: @radius-md;
-        color: @text-on-dark;
+        background: $control-dot;
+        border-radius: $radius-md;
+        -moz-border-radius: $radius-md;
+        -webkit-border-radius: $radius-md;
+        color: $text-on-dark;
         cursor: pointer;
-        font-size: @font-size-20;
+        font-size: $font-size-20;
         line-height: 1em;
         margin: 40px auto;
         padding: 10px 0;
         width: 210px;
 
-        .offer-buy-now-text();
+        @include offer-buy-now-text;
 }
 
-    .installed-subtitle();
+    @include installed-subtitle;
 
     .landing-block{
         display: flex;
     }
 
-    .offer-first-box(420px; 480px);
+    @include offer-first-box(420px, 480px);
 
     .landing-two-offer-block{
-        .offer-box(420px; 480px);
+        @include offer-box(420px, 480px);
         margin-left: 50px;
-        color: @text-ink;
+        color: $text-ink;
     }
     .text-landing-box{
-        .offer-box-title(@font-size-28; @text-ink);
+        @include offer-box-title($font-size-28, $text-ink);
     }
 
     .text-info-landing-box{
-        .offer-box-text();
+        @include offer-box-text;
     }
 
     .text-info-landing-box-gray{
-        .offer-box-text();
+        @include offer-box-text;
         color: #6f6f6f;
-        .unselectable();
+        @include unselectable;
     }
 
-    .offer-grey-box-title();
+    @include offer-grey-box-title;
 
     .after-text-box{
-        background-color: @border-control;
+        background-color: $border-control;
         height: 1px;
         width: 420px;
         margin-top: 20px;
         margin-bottom: 20px;
     }
 
-    .offer-prices();
+    @include offer-prices;
 
-    .installed-company();
+    @include installed-company;
 
-    .installed-info-headline();
+    @include installed-info-headline;
 
-    .offer-benefits();
+    @include offer-benefits;
 
     .ubc-benefits .ubc-row .ub-box{
         height: 200px;
     }
 
-    .installed-resources();
+    @include installed-resources;
 
     .contact-body{
-        background-color:@surface-white;
+        background-color:$surface-white;
 
-        .installed-contact-wrapper();
+        @include installed-contact-wrapper;
 
-        .installed-contact-headline();
+        @include installed-contact-headline;
 
-        .installed-contact-texts(@text-ink; @font-weight-semibold);
+        @include installed-contact-texts($text-ink, $font-weight-semibold);
 
-        .installed-gift-and-download(block; 80px);
+        @include installed-gift-and-download(block, 80px);
     }
 }

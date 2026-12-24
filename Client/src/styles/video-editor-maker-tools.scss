@@ -1,4 +1,4 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 .headerBackgroundImageVES{
     background-image: url(../images/avs-video-editor-final/background-image-final.jpg);
@@ -27,7 +27,7 @@
 }
 
 .footerInfoAVS35 {
-    font-family:@font-sans;
+    font-family:$font-sans;
     .headerDescriptionTitleAVS {
         padding-top: 15px;
         padding-left: 33%;
@@ -40,7 +40,7 @@
         margin: 0;
         padding: 0;
         height: 744px;
-        color: @text-on-dark;
+        color: $text-on-dark;
         text-align: center;
         position: relative;
         z-index: 100;
@@ -52,7 +52,7 @@
         margin: 0;
         padding: 0;
         height: 744px;
-        color: @text-on-dark;
+        color: $text-on-dark;
         text-align: center;
         position: relative;
         z-index: 100;
@@ -117,10 +117,10 @@
     .TextH1 {
     margin: 0;
     padding: 200px 0 0;
-    font-weight: @font-weight-bold;
+    font-weight: $font-weight-bold;
     font-size: 60px;
     line-height: 1em;
-    font-weight: @font-weight-semibold;
+    font-weight: $font-weight-semibold;
     }
     .heading_span {
         display: inline-block;
@@ -132,8 +132,8 @@
         padding: 4px 0 0;
     }
     .vel_description {
-    font-size: @font-size-22;
-    font-weight: @font-weight-regular;
+    font-size: $font-size-22;
+    font-weight: $font-weight-regular;
     line-height: 1.2em;
     padding: 35px 0 65px;
     max-width: 520px;
@@ -151,7 +151,7 @@
     float: left;
     }
     .vel_bottom_eula {
-        font-size: @font-size-13;
+        font-size: $font-size-13;
         padding: 0;
         margin: 10px auto 0;
     }
@@ -188,7 +188,7 @@
         line-height: 1.2em;
         }
         .vph_menu a {
-        color: @text-on-dark;
+        color: $text-on-dark;
         text-decoration: none;
         }
         .vph_menu ul li:after {
@@ -219,13 +219,13 @@
         margin: 0;
         padding: 3px 0 0;
         color: #C4D9EB;
-        font-size: @font-size-13;
+        font-size: $font-size-13;
         }
     .button {
     display: inline-block;
-    font-size: @font-size-18;
-    font-weight: @font-weight-semibold;
-    color: @text-on-dark;
+    font-size: $font-size-18;
+    font-weight: $font-weight-semibold;
+    color: $text-on-dark;
     text-transform: uppercase;
     text-decoration: none;
     }
@@ -288,13 +288,13 @@
             }  
     .TextH2 {
     text-align: center;
-    font-size: @font-size-40;
-    font-weight: @font-weight-semibold;
+    font-size: $font-size-40;
+    font-weight: $font-weight-semibold;
     padding: 110px 0 70px;
     margin: 0;
     }
     .vel_stars {
-    background-color: @surface-white;
+    background-color: $surface-white;
     text-align: center;
     }
     .vel_stars_video {
@@ -307,7 +307,7 @@
         .vel_stars_powerful {
             background-color: rgba(74, 50, 98, 0.7);
             text-align: center;
-            color: @text-on-dark;
+            color: $text-on-dark;
             margin: 0;
             padding: 30px;
             }
@@ -326,8 +326,8 @@
             }
             
     .TextH3 {
-        font-size: @font-size-18;
-        font-weight: @font-weight-semibold;
+        font-size: $font-size-18;
+        font-weight: $font-weight-semibold;
         color: #443D76;
         line-height: 1em;
         margin: 0;
@@ -361,7 +361,7 @@
     }
     .velfb_description {
     text-align: left;
-    font-size: @font-size-16;
+    font-size: $font-size-16;
     line-height: 2em;
     max-width: 480px;
     margin: 0;
@@ -402,8 +402,8 @@
     padding: 0 0 90px;
     }
     .TextH4 {
-    font-weight: @font-weight-semibold;
-    font-size: @font-size-18;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-18;
     padding-top:10px;
     }
     .imgWrapper{
@@ -470,7 +470,7 @@
         background-image: url(../images/avs-video-editor-tools/video-editor/hd.png);
     }
     .velee_description {
-    font-size: @font-size-15;
+    font-size: $font-size-15;
     line-height: 1.5em;
     }
     .vel_ee_blocks {
@@ -482,14 +482,14 @@
     width: 100%;
     padding: 50px 0 15px;
     height: 80px;
-    color: @text-on-dark;
+    color: $text-on-dark;
     }
     .vel_page_footer {
     width: 1090px;
     margin: 0 auto;
     }
     .vph_copyright {
-    font-size: @font-size-12;
+    font-size: $font-size-12;
     text-align: left;
     padding: 30px 0 0;
     }
@@ -533,7 +533,7 @@
     vertical-align: middle;
     }
     .vel_users {
-    font-size: @font-size-20;
+    font-size: $font-size-20;
     font-weight: 300;
     }
     .vel_button {
@@ -541,14 +541,14 @@
     }
     .velb_button {
     border: 1px solid #443D76;
-    border-radius: @radius-sm;
+    border-radius: $radius-sm;
     color: #443D76;
     text-decoration: none;
-    background-color: @surface-white;
+    background-color: $surface-white;
     display: inline-block;
     padding: 7px 40px;
-    font-weight: @font-weight-semibold;
-    font-size: @font-size-16;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-16;
     }
     .velb_button:hover {
     text-decoration: none;
@@ -560,8 +560,8 @@
     text-align: left;
     margin: 0;
     padding: 0 0 0 210px;
-    font-size: @font-size-18;
-    font-weight: @font-weight-regular;
+    font-size: $font-size-18;
+    font-weight: $font-weight-regular;
     line-height: 1.4em;
     }
         .vel_quote blockquote {
@@ -604,7 +604,7 @@
         }
     }
 
-    @media screen and (max-width: @bp-tablet) {
+    @media screen and (max-width: $bp-tablet) {
         .vel_header_powerful{
             height: 544px;
         }

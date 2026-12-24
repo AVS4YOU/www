@@ -11,7 +11,7 @@ import affiliateHref from "../../affiliate-href";
 import tokens from "../../styles/tokens";
 
 // The parts of the pages a program opens after it is installed (/installed-*.aspx). Their styles are
-// the mixins of `styles/installed-pages.less`. `name` is the page name without "installed-"; the ids
+// the mixins of `styles/installed-pages.scss`. `name` is the page name without "installed-"; the ids
 // of the links are made from it. Texts come from the page, already translated:
 // `scripts/check-i18n.js` finds a key only in a direct t("...") call.
 

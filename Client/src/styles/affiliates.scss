@@ -1,17 +1,17 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 // What the page for English (.affiliates-new) and the page for the other languages (.affiliates)
 // have in common.
-.affiliates-header(){
+@mixin affiliates-header {
     .header{
 
         .flagBackgroundFlipped{
-            background-color: @orange-soft;
+            background-color: $orange-soft;
             padding: 8px 10px;
-            font-size: @font-size-16;
+            font-size: $font-size-16;
             position: relative;
             top: -16px;
-            color: @text-on-dark;
+            color: $text-on-dark;
             padding-right: 17px;
             display: table;
             margin-right: 0;
@@ -24,7 +24,7 @@
                 top: 0;
                 left: -19px;
                 margin: 0em;
-                border: 19px solid @orange-soft;
+                border: 19px solid $orange-soft;
                 border-left-color: transparent;
                 border-right-width: 0em;
             }
@@ -32,8 +32,8 @@
             &>div{
                 content: '';
                 border: 10px solid transparent;
-                border-top: 10px solid @orange-deep;
-                border-left: 10px solid @orange-deep;
+                border-top: 10px solid $orange-deep;
+                border-left: 10px solid $orange-deep;
                 position: absolute;
                 top: auto;
                 right: 0;
@@ -69,9 +69,9 @@
     }
 }
 
-.affiliates-program-list-and-buttons(){
+@mixin affiliates-program-list-and-buttons {
     .choose-program__list{
-        color:@text-body;
+        color:$text-body;
         padding-bottom: 20px;
         position: relative;
 
@@ -79,8 +79,8 @@
             content:"";
             width:5px;
             height:5px;
-            background-color:@brand-blue-link;
-            border-radius: @radius-sm;
+            background-color:$brand-blue-link;
+            border-radius: $radius-sm;
             left: -20px;
             top: 10px;
             display:block;
@@ -106,10 +106,10 @@
     .choose-program__button-transparent{
         background-color: transparent;
         text-decoration: underline;
-        color: @brand-blue;
-        border: 1px solid @brand-blue;
+        color: $brand-blue;
+        border: 1px solid $brand-blue;
         .choose-program__button-text{
-            color:@brand-blue;
+            color:$brand-blue;
         }
     }
 
@@ -117,7 +117,7 @@
         padding-top:60px;
 
         .common__heading{
-            font-size:@font-size-28;
+            font-size:$font-size-28;
             padding-bottom: 23px;
         }
     }
@@ -127,27 +127,27 @@
     }
 }
 
-.affiliates-question-panel(){
+@mixin affiliates-question-panel {
     .panelCollapse{
         box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
         border-radius: 0;
         border-bottom: 1px solid #E4E4E4;
 
         &:first-child{
-            border-top-left-radius: @radius-md;
-            border-top-right-radius: @radius-md;
+            border-top-left-radius: $radius-md;
+            border-top-right-radius: $radius-md;
         }
 
         &:last-child{
             margin-bottom:0px;
             border:none;
-            border-bottom-left-radius: @radius-md;
-            border-bottom-right-radius: @radius-md;
+            border-bottom-left-radius: $radius-md;
+            border-bottom-right-radius: $radius-md;
         }
     }
 }
 
-.affiliates-questions(){
+@mixin affiliates-questions {
     .common__heading-quest{
         padding-top: 60px;
     }
@@ -155,15 +155,15 @@
         max-width: 944px;
         margin: auto;
         margin-top: 90px;
-        box-shadow: @shadow-panel;
+        box-shadow: $shadow-panel;
 
         .panelName{
             padding: 30px 70px;
             padding-left: 40px;
-            font-size: @font-size-22;
+            font-size: $font-size-22;
             text-align: left;
-            font-weight: @font-weight-bold;
-            color:@text-black;
+            font-weight: $font-weight-bold;
+            color:$text-black;
             cursor: pointer;
 
             &:before{
@@ -180,13 +180,13 @@
         }
 
         .hiddenText{
-            color:@text-muted;
-            font-size: @font-size-16;
+            color:$text-muted;
+            font-size: $font-size-16;
         }
     }
 }
 
-.affiliates-tablet(){
+@mixin affiliates-tablet {
     .screen-wrapper.choose-program{
         padding: 70px 30px;
     }
@@ -205,16 +205,16 @@
             padding: 50px 30px 10px;
 
             .common__heading{
-                font-size: @font-size-28;
+                font-size: $font-size-28;
             }
         }
 
         .choose-program__contact-us{
-            font-size:@font-size-12;
+            font-size:$font-size-12;
         }
 
         .choose-program__content-text{
-            font-size: @font-size-18;
+            font-size: $font-size-18;
         }
 
         .choose-program__content-wrapper{
@@ -228,7 +228,7 @@
 
         .top-selector-buttons-wrapper{
             width: auto;
-            font-size: @font-size-14;
+            font-size: $font-size-14;
             display: table;
         }
 
@@ -263,7 +263,7 @@
     }
 }
 
-.affiliates-tablet-questions(){
+@mixin affiliates-tablet-questions {
     .questions-wrapper{
         padding-top: 64px;
         padding-bottom: 64px;
@@ -273,7 +273,7 @@
         margin-top:64px;
 
         .panelName{
-            font-size: @font-size-18;
+            font-size: $font-size-18;
             padding: 30px 43px;
             padding-left: 16px;
 
@@ -292,7 +292,7 @@
     }
 }
 
-.affiliates-phone(){
+@mixin affiliates-phone {
     .headerBackgroundImage{
         right: -560px;
     }
@@ -317,8 +317,8 @@
             width: auto;
             padding: 4px 16px;
             margin-bottom: 45px;
-            border-radius: @radius-15;
-            font-size: @font-size-14;
+            border-radius: $radius-15;
+            font-size: $font-size-14;
 
             &:after{
                 display:none;
@@ -350,7 +350,7 @@
         }
 
         .header__button-text{
-            font-size: @font-size-14;
+            font-size: $font-size-14;
         }
 
         .header__body{
@@ -364,7 +364,7 @@
     }
 }
 
-.affiliates-small-phone-header(){
+@mixin affiliates-small-phone-header {
     .header .header__background-gradient{
         background: rgb(0,0,0);
         background: -moz-linear-gradient(90deg, rgba(0,0,0,0.6446953781512605) 100%, rgba(255,255,255,0) 100%);
@@ -376,11 +376,13 @@
     .contact-us-text{
         padding-left:15px;
         padding-right:15px;
-        font-size:@font-size-14;
+        font-size:$font-size-14;
         text-align: center;
     }
 
     .header__body{
+        padding-top: 100px;
+        padding-bottom: 200px;
         .header__heading{
 
             text-align: center;
@@ -390,12 +392,10 @@
             padding-right: 18%;
             text-align: center;
         }
-        padding-top: 100px;
-        padding-bottom: 200px;
     }
 }
 
-.affiliates-small-phone-program(){
+@mixin affiliates-small-phone-program {
     .choose-program{
         .top-selector-buttons-wrapper{
             .top-button{
@@ -404,13 +404,13 @@
             }
 
             .selectorText{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
                 line-height: 27px;
             }
         }
     }
     .choose-program__contact-us{
-        font-size: @font-size-12;
+        font-size: $font-size-12;
     }
 
     .screen-wrapper{
@@ -423,7 +423,7 @@
 }
 
 .affiliates{
-    .affiliates-header();
+    @include affiliates-header;
 
     .screen-wrapper{
         padding: 120px 30px;
@@ -432,7 +432,7 @@
     .choose-program{
 
         &.screen-wrapper{
-            background-color: @surface-cream;
+            background-color: $surface-cream;
             padding: 120px 0;
         }
 
@@ -447,12 +447,12 @@
         }
 
         .choose-program__content-text{
-            font-size:@font-size-24;
+            font-size:$font-size-24;
             text-align: center;
         }
 
         .choose-program__contact-us{
-            font-size:@font-size-18;
+            font-size:$font-size-18;
             color:#707070;
             padding-top:65px;
             text-align: center;
@@ -469,7 +469,7 @@
             }
         }
 
-        .affiliates-program-list-and-buttons();
+        @include affiliates-program-list-and-buttons;
 
     }
 
@@ -521,7 +521,7 @@
         }
 
         .body-reasons__button-text{
-            font-size: @font-size-18;
+            font-size: $font-size-18;
             text-transform: uppercase;
         }
 
@@ -532,7 +532,7 @@
     }
 
     .form{
-        background-color: @surface-cream;
+        background-color: $surface-cream;
 
         &>img{
             display: block;
@@ -542,24 +542,24 @@
     }
 
     .contact-us-text{
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         padding-top:40px;
 
     }
     
 
 
-    .affiliates-question-panel();
+    @include affiliates-question-panel;
     .questions-wrapper{
-        background-color: @surface-cream;
+        background-color: $surface-cream;
         padding-bottom: 70px;
     }
-    .affiliates-questions();
+    @include affiliates-questions;
 }
 
-@media (max-width: @bp-800) {
+@media (max-width: $bp-800) {
     .affiliates{ 
-        .affiliates-tablet();
+        @include affiliates-tablet;
 
         .body-reasons{ 
 
@@ -568,7 +568,7 @@
             }
 
             .body-reasons__button-text{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
 
             .common-info-block{
@@ -579,7 +579,7 @@
             }
         }
     }
-    .affiliates-tablet-questions();
+    @include affiliates-tablet-questions;
 }
 
 @media (max-width: 620px) {
@@ -588,7 +588,7 @@
             display: none;
         }
 
-        .affiliates-phone();
+        @include affiliates-phone;
 
         .choose-program {
 
@@ -601,32 +601,32 @@
             }
 
             .choose-program__list{
-                font-size:@font-size-14;
+                font-size:$font-size-14;
             }
 
             .choose-program__button-text{
-                font-size:@font-size-14;
+                font-size:$font-size-14;
             }
 
             .choose-program__content-text{
-                font-size:@font-size-14;
+                font-size:$font-size-14;
             }
 
             .choose-program__item{
                 padding-top: 42px;
 
                 .common__heading{
-                    font-size:@font-size-18;
-                    font-weight: @font-weight-semibold;
+                    font-size:$font-size-18;
+                    font-weight: $font-weight-semibold;
                 }
             }
         }
     }
 }
 
-@media (max-width: @bp-phone) {
+@media (max-width: $bp-phone) {
     .affiliates{ 
-        .affiliates-small-phone-header();
+        @include affiliates-small-phone-header;
 
         .form{ 
             &> img{
@@ -638,7 +638,7 @@
             }
         }
 
-        .affiliates-small-phone-program();
+        @include affiliates-small-phone-program;
         .body-reasons{ 
 
             .common-info-block{
@@ -652,7 +652,7 @@
 
 
 .affiliates-new{
-    .affiliates-header();
+    @include affiliates-header;
 
     .screen-wrapper{
         padding: 120px 30px;
@@ -668,7 +668,7 @@
     .choose-program{
 
         &.screen-wrapper{
-            background-color: @surface-cream;
+            background-color: $surface-cream;
             padding: 120px 0;
         }
 
@@ -682,12 +682,12 @@
         }
 
         .choose-program__content-text{
-            font-size:@font-size-18;
-            color: @text-body;
+            font-size:$font-size-18;
+            color: $text-body;
         }
 
         .choose-program__contact-us{
-            font-size:@font-size-18;
+            font-size:$font-size-18;
             color:#707070;
             padding-top:65px;
             text-align: center;
@@ -703,7 +703,7 @@
             }
         }
 
-        .affiliates-program-list-and-buttons();
+        @include affiliates-program-list-and-buttons;
 
     }
 
@@ -728,12 +728,12 @@
 
             .common-info-block__headline {
                 text-align: left;
-                font-size: @font-size-24;
+                font-size: $font-size-24;
             }
              .common-info-block__text {
                 text-align: left;
-                font-size: @font-size-18;
-                color: @text-body;
+                font-size: $font-size-18;
+                color: $text-body;
             }
 
             &::before {
@@ -766,7 +766,7 @@
         }
 
         .body-reasons__button-text{
-            font-size: @font-size-18;
+            font-size: $font-size-18;
             text-transform: uppercase;
         }
 
@@ -777,7 +777,7 @@
     }
 
     .form{
-        background-color: @surface-cream;
+        background-color: $surface-cream;
 
         &>img{
             display: block;
@@ -787,7 +787,7 @@
     }
 
     .contact-us-text{
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         padding-top:40px;
 
     }
@@ -797,21 +797,21 @@
 
     }
 
-    .affiliates-question-panel();
+    @include affiliates-question-panel;
     .questions-wrapper{
-        background-color: @surface-white;
+        background-color: $surface-white;
         padding-bottom: 112px;
         padding-top: 62px;
     }
     .common__heading {
         max-width: 700px;
         margin: auto;
-        color: @text-black;
+        color: $text-black;
     }
-    .affiliates-questions();
+    @include affiliates-questions;
 }
 
-@media (max-width: @bp-1024) {
+@media (max-width: $bp-1024) {
 .affiliates-new .questions-block {
     padding: 0 16px !important;
     margin-top: 62px !important;
@@ -820,7 +820,7 @@
 
 @media (max-width: 821px) {
     .affiliates-new{ 
-        .affiliates-tablet();
+        @include affiliates-tablet;
 
         .body-reasons{ 
 
@@ -829,7 +829,7 @@
             }
 
             .body-reasons__button-text{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
 
             .common-info-block{
@@ -844,21 +844,21 @@
         display: block;
     }
 
-    .affiliates-tablet-questions();
+    @include affiliates-tablet-questions;
 
     .affiliates-new .choose-program .common__heading {
         padding-bottom: 0;
     }
 
     .affiliates-new .common__heading {
-        font-size: @font-size-40;
+        font-size: $font-size-40;
     }
 }
 
 @media (max-width: 620px) {
     .affiliates-new{ 
 
-        .affiliates-phone();
+        @include affiliates-phone;
 
         .choose-program {
 
@@ -871,32 +871,32 @@
             }
 
             .choose-program__list{
-                font-size:@font-size-14;
+                font-size:$font-size-14;
             }
 
             .choose-program__button-text{
-                font-size:@font-size-14;
+                font-size:$font-size-14;
             }
 
             .choose-program__content-text{
-                font-size:@font-size-18;
+                font-size:$font-size-18;
             }
 
             .choose-program__item{
                 padding-top: 42px;
 
                 .common__heading{
-                    font-size:@font-size-18;
-                    font-weight: @font-weight-semibold;
+                    font-size:$font-size-18;
+                    font-weight: $font-weight-semibold;
                 }
             }
         }
     }
 }
 
-@media (max-width: @bp-500) {
+@media (max-width: $bp-500) {
     .affiliates-new{ 
-        .affiliates-small-phone-header();
+        @include affiliates-small-phone-header;
 
         .form{ 
             &> img{
@@ -905,11 +905,11 @@
             }
             .common__heading{
                 padding: 0 15px;
-                font-size: @font-size-16;
+                font-size: $font-size-16;
             }
         }
 
-        .affiliates-small-phone-program();
+        @include affiliates-small-phone-program;
         .body-reasons{ 
 
             .common-info-block{
@@ -921,13 +921,13 @@
     }
 
     .affiliates-new .body-reasons .common-info-block .common-info-block__headline {
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         padding-bottom: 16px;
-        font-weight: @font-weight-bold;
+        font-weight: $font-weight-bold;
     }
 
     .affiliates-new .body-reasons .common-info-block .common-info-block__text {
-        font-size: @font-size-14;
+        font-size: $font-size-14;
     }
 
     .common-info-block:before {
@@ -951,7 +951,7 @@
     }
 
     .affiliates-new .common__heading {
-        font-size: @font-size-24;
+        font-size: $font-size-24;
     }
 
     .affiliates-new .choose-program .common__heading {

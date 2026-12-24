@@ -1,0 +1,84 @@
+@use "tokens" as *;
+@use "installed-pages" as *;
+
+.installed-audio-converter-page{
+    @include installed-program(
+        $screenshot: "installed-audio-converter/audio-converter-screenshot.png",
+        $program-1: "installed-video-editor/video_converter.png",
+        $program-2: "installed-video-converter/video-editor.png",
+        $program-3: "installed-video-editor/audio-editor.png",
+        $program-4: "installed-video-editor/video-remaker.png",
+        $header-height: 800px,
+        $price-gap: 20px,
+        $company-padding: 80px 30px 0
+    ) {
+        @include benefits-card(unlimited, "installed-video-editor/card-1.png");
+        @include benefits-card(use, "installed-audio-converter/audio-card-4.png");
+        @include benefits-card(cut, "installed-video-converter/card-2.png");
+        @include benefits-card(support, "installed-video-editor/card-4.png");
+        @include benefits-card(free, "installed-video-editor/card-2.png");
+        @include benefits-card(noWatermark, "installed-video-editor/card-3.png");
+        @include benefits-card(create, "installed-audio-converter/audio-card-5.png");
+    }
+
+    .benefitsCarousel{
+        margin: auto;
+    }
+
+    @include installed-program-other("installed-audio-converter/installed-audio-convetrer-back.png", 780px, -30px);
+
+    .header_other {
+        margin-top: -1px;
+    }
+}
+
+@media (max-width: 1689px) {
+    .avs-logo_other {
+        right: 0px !important;
+    }
+
+    .header_image_other {
+        filter: opacity(0.3);
+    }
+
+    .header__body_other {
+        position: relative;
+        z-index: 3;
+    }
+}
+
+@media (max-width: 1170px) {
+    .installed-audio-converter-page{
+        .knowledge_other {
+            display: table;
+        }
+
+        .helpful-block {
+            margin-bottom: 60px;
+        }
+    }
+}
+
+@media (max-width: $bp-768) {
+    .installed-audio-converter-page{
+        @include installed-program-other-up-to-768;
+    }
+}
+
+@media (max-width: 659px) {
+    .installed-audio-converter-page{
+        @include installed-program-other-up-to-659;
+    }
+}
+
+@media (max-width: 1350px) {
+    .installed-audio-converter-page{
+        @include installed-up-to-1350;
+    }
+}
+
+@media (max-width: $bp-650) {
+    .installed-audio-converter-page{
+        @include installed-up-to-650;
+    }
+}

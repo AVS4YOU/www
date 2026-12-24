@@ -1,0 +1,71 @@
+@use "tokens" as *;
+@use "installed-pages" as *;
+
+.installed-video-converter-page{
+    @include installed-program(
+        $screenshot: "installed-video-converter/video-converter-screenshot.png",
+        $program-1: "installed-video-editor/audio-converter.png",
+        $program-2: "installed-video-converter/video-editor.png",
+        $program-3: "installed-video-editor/audio-editor.png",
+        $program-4: "installed-video-editor/video-remaker.png",
+        $header-height: 800px,
+        $price-gap: 20px,
+        $company-padding: 80px 30px 0
+    ) {
+        @include benefits-card(unlimited, "installed-video-editor/card-1.png");
+        @include benefits-card(correct, "installed-video-converter/card-2.png");
+        @include benefits-card(cut, "installed-video-converter/card-3.png");
+        @include benefits-card(export, "installed-video-converter/card-4.png");
+        @include benefits-card(free, "installed-video-editor/card-2.png");
+        @include benefits-card(noWatermark, "installed-video-editor/card-3.png");
+        @include benefits-card(support, "installed-video-editor/card-4.png");
+    }
+
+    .benefitsCarousel{
+        margin: auto;
+    }
+
+    @include installed-program-other("installed-video-converter/installed-video-convetrer-back.png");
+}
+
+@media (max-width: 1689px) {
+    .header_image_other {
+        filter: opacity(0.3);
+    }
+}
+
+@media (max-width: 1170px) {
+    .installed-video-converter-page{
+        .knowledge_other {
+            display: table;
+        }
+
+        .helpful-block_other {
+            margin-bottom: 60px;
+        }
+    }
+}
+
+@media (max-width: $bp-768) {
+    .installed-video-converter-page{
+        @include installed-program-other-up-to-768;
+    }
+}
+
+@media (max-width: 659px) {
+    .installed-video-converter-page{
+        @include installed-program-other-up-to-659;
+    }
+}
+
+@media (max-width: 1350px) {
+    .installed-video-converter-page{
+        @include installed-up-to-1350;
+    }
+}
+
+@media (max-width: $bp-650) {
+    .installed-video-converter-page{
+        @include installed-up-to-650;
+    }
+}

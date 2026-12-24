@@ -1,15 +1,16 @@
-@import (reference) "tokens.less";
+@use "sass:string";
+@use "tokens" as *;
 
 // AVS4YOU Advent Calendar 2026
 
-@navy: @navy-promo;
-@dark: @text-slate;
-@blue: #2d8dd1;
-@yellow: @gold-promo;
-@orange: @brand-orange;
+$navy: $navy-promo;
+$dark: $text-slate;
+$blue: #2d8dd1;
+$yellow: $gold-promo;
+$orange: $brand-orange;
 
 .advent-calendar {
-  background-color: @navy;
+  background-color: $navy;
 
   .advent-page {
     position: relative;
@@ -20,35 +21,35 @@
     // The 1680×1230 Figma scene (header included) without its first 64px. On narrow
     // screens the page is taller than the scene, so the snow at its bottom continues below.
     background:
-      url(../images/advent-calendar/2026/background.svg) center -64px / ~"max(1680px, 100%)" auto no-repeat,
-      linear-gradient(to bottom, @navy 0, @navy 600px, #8dc9f1 1166px, #d5eeff 100%);
+      url(../images/advent-calendar/2026/background.svg) center -64px / string.unquote("max(1680px, 100%)") auto no-repeat,
+      linear-gradient(to bottom, $navy 0, $navy 600px, #8dc9f1 1166px, #d5eeff 100%);
   }
 
   .advent-heading {
     max-width: 1060px;
     margin: 0 auto;
-    color: @text-on-dark;
+    color: $text-on-dark;
     text-align: center;
-    font-family: @font-sans;
+    font-family: $font-sans;
 
     h1 {
       margin: 0;
-      font-size: @font-size-48;
-      font-weight: @font-weight-bold;
+      font-size: $font-size-48;
+      font-weight: $font-weight-bold;
       line-height: normal;
-      color: @text-on-dark;
+      color: $text-on-dark;
     }
   }
 
   .advent-heading__sub {
     margin: 24px 0 0;
-    font-size: @font-size-24;
-    font-weight: @font-weight-semibold;
+    font-size: $font-size-24;
+    font-weight: $font-weight-semibold;
     line-height: 40px;
-    color: @text-on-dark;
+    color: $text-on-dark;
 
     span {
-      color: @yellow;
+      color: $yellow;
     }
   }
 
@@ -70,7 +71,7 @@
     height: 44px;
     padding: 0;
     border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: @radius-round;
+    border-radius: $radius-round;
     background: rgba(7, 26, 52, 0.6);
     cursor: pointer;
     transition: background-color 0.3s;
@@ -93,7 +94,7 @@
       left: 9px;
       right: 9px;
       height: 2px;
-      background: @surface-white;
+      background: $surface-white;
       transform: rotate(-45deg);
     }
   }
@@ -104,7 +105,7 @@
 .ac-day__card {
   width: 160px;
   height: 160px;
-  border-radius: @radius-10;
+  border-radius: $radius-10;
   overflow: hidden;
   box-shadow: 9px 10px 17.9px rgba(1, 42, 90, 0.7);
   transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
@@ -194,21 +195,21 @@
   min-height: 500px;
   margin: auto;
   // The text starts under the decorated top: 167px of the 500px popup width.
-  padding: ~"calc(min(500px, 100vw - 32px) * 0.334)" 30px 32px;
+  padding: string.unquote("calc(min(500px, 100vw - 32px) * 0.334)") 30px 32px;
   box-sizing: border-box;
-  border-radius: @radius-15;
+  border-radius: $radius-15;
   background-color: #eaf5ff;
   background-image: url(../images/advent-calendar/2026/popup-bg.svg);
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 100% auto;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-  font-family: @font-sans;
-  color: @dark;
+  font-family: $font-sans;
+  color: $dark;
   text-align: center;
 
   &--compact {
-    padding-top: ~"calc(min(500px, 100vw - 32px) * 0.268)";
+    padding-top: string.unquote("calc(min(500px, 100vw - 32px) * 0.268)");
   }
 }
 
@@ -221,7 +222,7 @@
   height: 32px;
   padding: 0;
   border: none;
-  border-radius: @radius-round;
+  border-radius: $radius-round;
   background: rgba(1, 42, 90, 0.75);
   cursor: pointer;
 
@@ -233,7 +234,7 @@
     left: 8px;
     width: 16px;
     height: 2px;
-    background: @surface-white;
+    background: $surface-white;
     transform: rotate(45deg);
   }
 
@@ -242,7 +243,7 @@
   }
 
   &:hover {
-    background: @navy;
+    background: $navy;
   }
 }
 
@@ -255,50 +256,50 @@
 
 .ac-popup__title {
   margin: 0;
-  font-size: @font-size-24;
-  font-weight: @font-weight-bold;
+  font-size: $font-size-24;
+  font-weight: $font-weight-bold;
   line-height: normal;
-  color: @dark;
+  color: $dark;
 
   .accent {
-    color: @blue;
+    color: $blue;
   }
 }
 
 .ac-popup__text p {
   margin: 0;
-  font-size: @font-size-18;
+  font-size: $font-size-18;
   line-height: normal;
-  color: @dark;
+  color: $dark;
 
   &.small {
-    font-size: @font-size-16;
+    font-size: $font-size-16;
   }
 
   b {
-    font-weight: @font-weight-bold;
+    font-weight: $font-weight-bold;
   }
 }
 
 .ac-popup__coupon {
   margin: 0;
-  font-size: @font-size-24;
-  font-weight: @font-weight-bold;
+  font-size: $font-size-24;
+  font-weight: $font-weight-bold;
   line-height: normal;
-  color: @blue;
+  color: $blue;
   user-select: all;
 }
 
 .ac-popup__asterisk {
-  font-weight: @font-weight-regular;
-  color: @text-black;
+  font-weight: $font-weight-regular;
+  color: $text-black;
   user-select: none;
 }
 
 .ac-popup__expired {
   margin: -8px 0 0;
-  font-size: @font-size-13;
-  font-weight: @font-weight-bold;
+  font-size: $font-size-13;
+  font-weight: $font-weight-bold;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #d0333e;
@@ -313,10 +314,10 @@
   height: 44px;
   padding: 8px 24px;
   box-sizing: border-box;
-  border-radius: @radius-10;
-  background: @orange;
-  font-size: @font-size-16;
-  font-weight: @font-weight-semibold;
+  border-radius: $radius-10;
+  background: $orange;
+  font-size: $font-size-16;
+  font-weight: $font-weight-semibold;
   line-height: 1.33;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -333,9 +334,9 @@
 
 .ac-popup__note {
   margin: 0;
-  font-size: @font-size-12;
+  font-size: $font-size-12;
   line-height: normal;
-  color: @dark;
+  color: $dark;
 }
 
 .ac-popup__share {
@@ -366,12 +367,12 @@
 
 .ac-popup__footnote {
   margin: 4px 0 0;
-  font-size: @font-size-13;
+  font-size: $font-size-13;
   line-height: normal;
-  color: @dark;
+  color: $dark;
 
   a {
-    color: @blue;
+    color: $blue;
     text-decoration: underline;
   }
 }
@@ -379,14 +380,14 @@
 .ac-popup__greeting {
   margin: -6px 0 0;
   font-family: "Bad Script", cursive;
-  font-size: @font-size-20;
+  font-size: $font-size-20;
   line-height: 20px;
-  color: @blue;
+  color: $blue;
 }
 
 // ---------- Responsive ----------
 
-@media (max-width: @bp-laptop) {
+@media (max-width: $bp-laptop) {
   .advent-calendar {
     .advent-page {
       background-size: auto 1230px, auto;
@@ -398,19 +399,19 @@
   }
 }
 
-@media (max-width: @bp-768) {
+@media (max-width: $bp-768) {
   .advent-calendar {
     .advent-page {
       padding: 88px 16px 56px;
     }
 
     .advent-heading h1 {
-      font-size: @font-size-32;
+      font-size: $font-size-32;
     }
 
     .advent-heading__sub {
       margin-top: 16px;
-      font-size: @font-size-18;
+      font-size: $font-size-18;
       line-height: 28px;
     }
 
@@ -428,7 +429,7 @@
 @media (max-width: 559px) {
   .advent-calendar {
     .advent-heading h1 {
-      font-size: @font-size-26;
+      font-size: $font-size-26;
 
       br {
         display: none;
@@ -436,7 +437,7 @@
     }
 
     .advent-heading__sub {
-      font-size: @font-size-16;
+      font-size: $font-size-16;
       line-height: 24px;
     }
 
@@ -465,18 +466,18 @@
   }
 
   .ac-popup__title {
-    font-size: @font-size-20;
+    font-size: $font-size-20;
   }
 
   .ac-popup__text p {
-    font-size: @font-size-16;
+    font-size: $font-size-16;
 
     &.small {
-      font-size: @font-size-14;
+      font-size: $font-size-14;
     }
   }
 
   .ac-popup__coupon {
-    font-size: @font-size-20;
+    font-size: $font-size-20;
   }
 }

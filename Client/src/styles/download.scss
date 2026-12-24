@@ -1,17 +1,18 @@
-@import (reference) "tokens.less";
+@use "sass:math";
+@use "tokens" as *;
 
-@dwn-blue: @brand-blue-accent;
-@dwn-text: #1E272E;
-@dwn-grey: @text-body;
-@dwn-border: #EEEEEE;
-@dwn-light-blue: @surface-sky;
-@dwn-orange: @orange-deep;
-@dwn-max: 1520px;
-@dwn-program-col: 640px;
+$dwn-blue: $brand-blue-accent;
+$dwn-text: #1E272E;
+$dwn-grey: $text-body;
+$dwn-border: #EEEEEE;
+$dwn-light-blue: $surface-sky;
+$dwn-orange: $orange-deep;
+$dwn-max: 1520px;
+$dwn-program-col: 640px;
 
 .download {
-    font-family: @font-sans;
-    color: @dwn-text;
+    font-family: $font-sans;
+    color: $dwn-text;
 
     *, *:before, *:after {
         box-sizing: border-box;
@@ -28,10 +29,10 @@
         justify-content: center;
         height: 57px;
         padding: 0 32px;
-        border: 1px solid @dwn-blue;
-        border-radius: @radius-sm;
-        font-size: @font-size-18;
-        font-weight: @font-weight-semibold;
+        border: 1px solid $dwn-blue;
+        border-radius: $radius-sm;
+        font-size: $font-size-18;
+        font-weight: $font-weight-semibold;
         line-height: normal;
         white-space: nowrap;
         text-decoration: none;
@@ -39,31 +40,31 @@
         transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 
         &--blue {
-            background-color: @dwn-blue;
-            color: @text-on-dark;
+            background-color: $dwn-blue;
+            color: $text-on-dark;
 
             &:hover {
-                background-color: @brand-blue;
-                border-color: @brand-blue;
+                background-color: $brand-blue;
+                border-color: $brand-blue;
             }
         }
 
         &--border {
-            background-color: @surface-white;
-            color: @dwn-blue;
+            background-color: $surface-white;
+            color: $dwn-blue;
 
             &:hover {
-                background-color: @dwn-blue;
-                color: @text-on-dark;
+                background-color: $dwn-blue;
+                color: $text-on-dark;
             }
         }
 
         &--white {
-            background-color: @surface-white;
-            color: @dwn-blue;
+            background-color: $surface-white;
+            color: $dwn-blue;
 
             &:hover {
-                background-color: @dwn-light-blue;
+                background-color: $dwn-light-blue;
             }
         }
 
@@ -77,7 +78,7 @@
         }
 
         .dwn-btn__light {
-            font-weight: @font-weight-regular;
+            font-weight: $font-weight-regular;
             margin-right: 5px;
         }
     }
@@ -87,10 +88,10 @@
         align-items: center;
         height: 26px;
         padding: 0 20px;
-        background-color: @dwn-orange;
-        color: @text-on-dark;
-        font-size: @font-size-14;
-        font-weight: @font-weight-bold;
+        background-color: $dwn-orange;
+        color: $text-on-dark;
+        font-size: $font-size-14;
+        font-weight: $font-weight-bold;
         line-height: 26px;
         white-space: nowrap;
 
@@ -147,16 +148,16 @@
     .dwn-hero__title {
         font-size: 64px;
         overflow-wrap: anywhere;
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
         line-height: normal;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
 
     .dwn-hero__subtitle {
-        font-size: @font-size-24;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
         line-height: normal;
-        color: @text-on-dark;
+        color: $text-on-dark;
     }
 
     .dwn-hero__buttons {
@@ -176,7 +177,7 @@
         align-items: center;
         gap: 48px;
         padding: 80px 16px;
-        background-color: @surface-white;
+        background-color: $surface-white;
     }
 
     .dwn-section__heading {
@@ -207,8 +208,8 @@
     }
 
     .dwn-section__title {
-        font-size: @font-size-32;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-32;
+        font-weight: $font-weight-bold;
         line-height: normal;
         text-align: center;
     }
@@ -219,19 +220,19 @@
         justify-content: center;
         gap: 48px 80px;
         width: 100%;
-        max-width: @dwn-max;
+        max-width: $dwn-max;
     }
 
     // Audio and image sections share one row: each takes half of it
     .dwn-sections-row {
         display: flex;
         justify-content: center;
-        background-color: @surface-white;
+        background-color: $surface-white;
 
         .dwn-section {
             flex: 1 1 0;
             min-width: 0;
-            max-width: (@dwn-max / 2);
+            max-width: math.div($dwn-max, 2);
         }
 
         .dwn-section__grid {
@@ -274,16 +275,16 @@
     }
 
     .dwn-card__name {
-        font-size: @font-size-24;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
         line-height: normal;
     }
 
     .dwn-card__sizes,
     .dwn-card__meta {
-        font-size: @font-size-14;
+        font-size: $font-size-14;
         line-height: normal;
-        color: @dwn-grey;
+        color: $dwn-grey;
     }
 
     .dwn-card__meta + .dwn-card__meta {
@@ -302,27 +303,27 @@
     // 64-bit / 32-bit hint
     .dwn-hint-wrapper {
         padding: 0 16px;
-        background-color: @surface-white;
+        background-color: $surface-white;
     }
 
     .dwn-hint {
         display: flex;
         flex-direction: column;
         gap: 12px;
-        max-width: @dwn-max;
+        max-width: $dwn-max;
         margin: 0 auto;
         padding: 32px;
-        background-color: @dwn-light-blue;
+        background-color: $dwn-light-blue;
     }
 
     .dwn-hint__title {
-        font-size: @font-size-24;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
         line-height: normal;
     }
 
     .dwn-hint__text {
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         line-height: 24px;
     }
 
@@ -333,7 +334,7 @@
         align-items: center;
         gap: 32px;
         padding: 60px 16px;
-        background-color: @surface-white;
+        background-color: $surface-white;
     }
 
     .dwn-options__intro {
@@ -341,17 +342,17 @@
         flex-direction: column;
         gap: 16px;
         width: 100%;
-        max-width: @dwn-max;
+        max-width: $dwn-max;
     }
 
     .dwn-options__title {
-        font-size: @font-size-32;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-32;
+        font-weight: $font-weight-bold;
         line-height: normal;
     }
 
     .dwn-options__text {
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         line-height: 24px;
     }
 
@@ -363,7 +364,7 @@
         list-style: none;
 
         li {
-            font-size: @font-size-16;
+            font-size: $font-size-16;
             line-height: 24px;
 
             &:before {
@@ -372,20 +373,20 @@
         }
 
         b {
-            font-weight: @font-weight-bold;
+            font-weight: $font-weight-bold;
         }
     }
 
     .dwn-table {
         width: 100%;
-        max-width: @dwn-max;
+        max-width: $dwn-max;
     }
 
     .dwn-table__head,
     .dwn-table__row {
         display: grid;
-        grid-template-columns: @dwn-program-col repeat(3, minmax(0, 1fr));
-        border-bottom: 1px solid @dwn-border;
+        grid-template-columns: $dwn-program-col repeat(3, minmax(0, 1fr));
+        border-bottom: 1px solid $dwn-border;
     }
 
     .dwn-table__head {
@@ -397,7 +398,7 @@
             justify-content: flex-start;
             align-items: center;
             padding-left: 32px;
-            font-size: @font-size-18;
+            font-size: $font-size-18;
         }
     }
 
@@ -411,20 +412,20 @@
         text-align: center;
 
         &--active {
-            border-top: 3px solid @dwn-blue;
+            border-top: 3px solid $dwn-blue;
         }
     }
 
     .dwn-table__head-title {
-        font-size: @font-size-18;
-        font-weight: @font-weight-semibold;
+        font-size: $font-size-18;
+        font-weight: $font-weight-semibold;
         line-height: normal;
     }
 
     .dwn-table__head-note {
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         line-height: 24px;
-        color: @dwn-grey;
+        color: $dwn-grey;
     }
 
     .dwn-table__row {
@@ -432,7 +433,7 @@
 
         &--package {
             min-height: 128px;
-            background-color: @dwn-light-blue;
+            background-color: $dwn-light-blue;
         }
     }
 
@@ -452,20 +453,20 @@
     }
 
     .dwn-table__product-name {
-        font-size: @font-size-18;
+        font-size: $font-size-18;
         line-height: normal;
     }
 
     .dwn-table__package-name {
-        font-size: @font-size-18;
-        font-weight: @font-weight-semibold;
+        font-size: $font-size-18;
+        font-weight: $font-weight-semibold;
         line-height: normal;
     }
 
     .dwn-table__package-note {
-        font-size: @font-size-16;
+        font-size: $font-size-16;
         line-height: 24px;
-        color: @dwn-grey;
+        color: $dwn-grey;
     }
 
     .dwn-table__cell--installer {
@@ -482,9 +483,9 @@
     }
 
     .dwn-table__size {
-        font-size: @font-size-14;
+        font-size: $font-size-14;
         line-height: normal;
-        color: @dwn-grey;
+        color: $dwn-grey;
     }
 
     .dwn-table__group {
@@ -492,9 +493,9 @@
         align-items: center;
         min-height: 64px;
         padding-left: 32px;
-        border-bottom: 1px solid @dwn-border;
-        font-size: @font-size-24;
-        font-weight: @font-weight-bold;
+        border-bottom: 1px solid $dwn-border;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
         line-height: normal;
     }
 
@@ -505,12 +506,12 @@
         align-items: center;
         gap: 48px;
         padding: 80px 16px;
-        background-color: @surface-grey-xs;
+        background-color: $surface-grey-xs;
     }
 
     .dwn-faq__title {
-        font-size: @font-size-32;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-32;
+        font-weight: $font-weight-bold;
         line-height: normal;
         text-align: center;
     }
@@ -521,8 +522,8 @@
     }
 
     .dwn-faq__item {
-        background-color: @surface-white;
-        border: 1px solid @dwn-border;
+        background-color: $surface-white;
+        border: 1px solid $dwn-border;
 
         & + .dwn-faq__item {
             border-top: none;
@@ -540,17 +541,17 @@
         font-family: inherit;
         text-align: left;
         cursor: pointer;
-        color: @dwn-text;
+        color: $dwn-text;
 
         &:hover .dwn-faq__question-text {
-            color: @dwn-blue;
+            color: $dwn-blue;
         }
     }
 
     .dwn-faq__question-text {
         flex: 1;
-        font-size: @font-size-24;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
         line-height: normal;
         transition: color .2s ease;
     }
@@ -562,9 +563,9 @@
         flex-shrink: 0;
         width: 34px;
         height: 34px;
-        font-size: @font-size-24;
-        font-weight: @font-weight-bold;
-        color: @dwn-grey;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
+        color: $dwn-grey;
     }
 
     .dwn-faq__item.is-open .dwn-faq__question {
@@ -576,11 +577,11 @@
         flex-direction: column;
         gap: 16px;
         padding: 0 32px 32px;
-        font-size: @font-size-14;
+        font-size: $font-size-14;
         line-height: normal;
 
         a {
-            color: @dwn-text;
+            color: $dwn-text;
             text-decoration: none;
 
             &:hover {
@@ -590,7 +591,7 @@
 
         .dwn-faq__more {
             align-self: flex-start;
-            color: @dwn-blue;
+            color: $dwn-blue;
             text-decoration: none;
 
             &:hover {
@@ -628,7 +629,7 @@
     }
 }
 
-@media (max-width: @bp-1100) {
+@media (max-width: $bp-1100) {
     .download {
         .dwn-hero {
             padding-left: 40px;
@@ -665,7 +666,7 @@
         }
 
         .dwn-table__cell--program {
-            grid-column: ~"1 / -1";
+            grid-column: 1 / -1;
             padding: 0 16px 8px;
         }
 
@@ -677,10 +678,10 @@
         .dwn-table__cell-label {
             display: block;
             min-height: 34px;
-            font-size: @font-size-13;
+            font-size: $font-size-13;
             line-height: 17px;
             text-align: center;
-            color: @dwn-grey;
+            color: $dwn-grey;
         }
 
         .dwn-table__group {
@@ -689,7 +690,7 @@
     }
 }
 
-@media (max-width: @bp-phone-l) {
+@media (max-width: $bp-phone-l) {
     .download {
         .dwn-hero {
             min-height: 0;
@@ -701,11 +702,11 @@
         }
 
         .dwn-hero__title {
-            font-size: @font-size-40;
+            font-size: $font-size-40;
         }
 
         .dwn-hero__subtitle {
-            font-size: @font-size-20;
+            font-size: $font-size-20;
         }
 
         .dwn-section,
@@ -717,7 +718,7 @@
         .dwn-section__title,
         .dwn-options__title,
         .dwn-faq__title {
-            font-size: @font-size-26;
+            font-size: $font-size-26;
         }
 
         .dwn-card {
@@ -730,7 +731,7 @@
         }
 
         .dwn-hint__title {
-            font-size: @font-size-20;
+            font-size: $font-size-20;
         }
 
         .dwn-options {
@@ -776,12 +777,12 @@
                 grid-area: button;
                 height: 48px;
                 width: 140px;
-                font-size: @font-size-16;
+                font-size: $font-size-16;
             }
         }
 
         .dwn-table__group {
-            font-size: @font-size-20;
+            font-size: $font-size-20;
         }
 
         .dwn-faq__question {
@@ -793,7 +794,7 @@
         }
 
         .dwn-faq__question-text {
-            font-size: @font-size-18;
+            font-size: $font-size-18;
         }
 
         .dwn-faq__answer {
@@ -802,7 +803,7 @@
     }
 }
 
-@media (max-width: @bp-400) {
+@media (max-width: $bp-400) {
     .download {
         .dwn-card__actions .dwn-btn {
             width: auto;

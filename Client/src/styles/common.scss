@@ -1,4 +1,4 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 .formSended main{
     .buttonsWrapper, .buttonWrapper{ 
@@ -6,23 +6,23 @@
             display: none;
         }
         .secondaryButton{
-            background-color: @brand-blue;
+            background-color: $brand-blue;
             padding: 9px 35px;
-            border-radius: @radius-md;
+            border-radius: $radius-md;
 
             p{
-                color: @text-on-dark;
+                color: $text-on-dark;
             }
         }
     }
 }
 main {
-    font-family: @font-sans;
+    font-family: $font-sans;
     .common__heading{
         font-size: 44px;
-        color:@text-ink;
+        color:$text-ink;
         text-align: center;
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
     }
     .header__button_pad{
         margin-top: 40px;
@@ -60,13 +60,13 @@ main {
     }
 
     .slick-dots li button:before{
-        color: @control-dot;
+        color: $control-dot;
         opacity: 1;
         font-size: 10px;
     }
 
     .slick-dots li.slick-active button:before{
-        color: @brand-blue;
+        color: $brand-blue;
         opacity: 1;
     }
 
@@ -75,13 +75,13 @@ main {
     }
 
     .flagBackground{
-        background-color: @orange-soft;
+        background-color: $orange-soft;
         margin-left: 15px;
         padding: 4px 20px;
-        font-size: @font-size-13;
+        font-size: $font-size-13;
         position: relative;
         top: 0px;
-        color: @text-on-dark;
+        color: $text-on-dark;
         padding-right: 17px;
 
         &.header{
@@ -95,7 +95,7 @@ main {
             top: 0;
             right: -13px;
             margin: 0em;
-            border: 1em solid @orange-soft;
+            border: 1em solid $orange-soft;
             border-right-color: transparent;
             border-left-width: 0em;
         }
@@ -103,8 +103,8 @@ main {
         &>div{
             content: '';
             border: 7px solid transparent;
-            border-top: 7px solid @orange-deep;
-            border-right: 7px solid @orange-deep;
+            border-top: 7px solid $orange-deep;
+            border-right: 7px solid $orange-deep;
             position: absolute;
             top: auto;
             left: 0;
@@ -123,7 +123,7 @@ main {
 
     a{
         text-decoration:none;
-        color:@brand-blue-link;
+        color:$brand-blue-link;
 
         &:hover{
             text-decoration: underline;
@@ -164,14 +164,14 @@ main {
 
         .header__heading{
             font-size: 65px;
-            color: @text-on-dark;
-            font-weight: @font-weight-semibold;
+            color: $text-on-dark;
+            font-weight: $font-weight-semibold;
         }
 
         .header__subtitle{
-            font-size: @font-size-22;
+            font-size: $font-size-22;
             max-width: 625px;
-            color: @text-on-dark;
+            color: $text-on-dark;
             font-weight: 300;
             padding-top: 30px;
             line-height: 1.8;
@@ -203,15 +203,15 @@ main {
     }
 
     .common-info-block__headline{
-        color:@text-black;
-        font-size: @font-size-24;
+        color:$text-black;
+        font-size: $font-size-24;
         padding-bottom: 20px;
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
     }
 
     .common-info-block__text{
-        font-size: @font-size-18;
-        color:@text-body;
+        font-size: $font-size-18;
+        color:$text-body;
     }
 
     .round-and-number{
@@ -228,8 +228,8 @@ main {
             position: absolute;
             width: 85px;
             height: 85px;
-            border-radius: @radius-50;
-            background-color: @orange-deep;
+            border-radius: $radius-50;
+            background-color: $orange-deep;
             left: 0;
             z-index: -1;
             opacity: 0.15;
@@ -238,7 +238,7 @@ main {
 }
 
 .questions-wrapper{
-    background-color: @surface-grey-xs;
+    background-color: $surface-grey-xs;
     padding-top:110px;
     padding-bottom:130px;
     
@@ -250,15 +250,15 @@ main {
     border-bottom: 1px solid #E4E4E4;
 
     &:first-child{
-        border-top-left-radius: @radius-md;
-        border-top-right-radius: @radius-md;
+        border-top-left-radius: $radius-md;
+        border-top-right-radius: $radius-md;
     }
 
     &:last-child{
         margin-bottom:0px;
         border:none;
-        border-bottom-left-radius: @radius-md;
-        border-bottom-right-radius: @radius-md;
+        border-bottom-left-radius: $radius-md;
+        border-bottom-right-radius: $radius-md;
     }
 }
 
@@ -266,15 +266,15 @@ main {
     max-width: 944px;
     margin: auto;
     margin-top: 90px;
-    box-shadow: @shadow-panel;
+    box-shadow: $shadow-panel;
 
     .panelName{
         padding: 30px 70px;
         padding-left: 40px;
-        font-size: @font-size-20;
+        font-size: $font-size-20;
         text-align: left;
-        font-weight: @font-weight-semibold;
-        color:@text-black;
+        font-weight: $font-weight-semibold;
+        color:$text-black;
         cursor: pointer;
 
         &:before{
@@ -291,8 +291,8 @@ main {
     }
 
     .hiddenText{
-        color:@text-muted;
-        font-size: @font-size-16;
+        color:$text-muted;
+        font-size: $font-size-16;
     }
 }
 
@@ -351,7 +351,7 @@ main {
     }
   }
 
-  @media (max-width: @bp-1024){
+  @media (max-width: $bp-1024){
     .listAwardsConverter {
         display: inline-block;
     }
@@ -363,7 +363,7 @@ main {
   }
 }
 
-@media (max-width: @bp-768){
+@media (max-width: $bp-768){
     main{
         .ScrollTopWrapper{
             .ScrollTopMain{
@@ -392,7 +392,7 @@ main {
                 width: auto;
                 padding: 4px 30px;
                 margin-bottom: 10px;
-                border-radius: @radius-15;
+                border-radius: $radius-15;
                 text-transform: uppercase;
 
                 &:after{
@@ -426,7 +426,7 @@ main {
     }
 }
 
-@media (max-width: @bp-phone-l) {
+@media (max-width: $bp-phone-l) {
     main{
         
         .common-info-block{
@@ -443,7 +443,7 @@ main {
         }
 
         .common__heading{
-            font-size: @font-size-24;
+            font-size: $font-size-24;
             font-weight: bold;
         }
 
@@ -453,11 +453,11 @@ main {
         }
 
         .common-info-block__headline{
-            font-size: @font-size-18;
+            font-size: $font-size-18;
         }
 
         .common-info-block__text{
-            font-size: @font-size-14;
+            font-size: $font-size-14;
         }
 
         .header{
@@ -468,12 +468,12 @@ main {
             }
 
             .header__heading{
-                font-size: @font-size-40;
+                font-size: $font-size-40;
                 text-align: center;
             }
 
             .header__subtitle{
-                font-size: @font-size-16;
+                font-size: $font-size-16;
                 max-width: 500px;
                 margin: auto;
                 text-align: center;
@@ -484,7 +484,7 @@ main {
             max-width: 47px;
             padding: 20px;
             padding-left: 34px;
-            font-size: @font-size-42;
+            font-size: $font-size-42;
 
             &:before{
                 width: 60px;
@@ -499,9 +499,9 @@ main {
         display: table;
     }
     .header__body_bg{
-        background: transparent linear-gradient(90deg, @overlay-header-from 100%, #080808A1 100%, #0A0A0A8F 100%, #0C0C0C6A 100%, #1111110A 100%, @overlay-header-to 100%) 0% 0% padding-box;
+        background: transparent linear-gradient(90deg, $overlay-header-from 100%, #080808A1 100%, #0A0A0A8F 100%, #0C0C0C6A 100%, #1111110A 100%, $overlay-header-to 100%) 0% 0% padding-box;
     }
     .header__button-text{
-        font-size: @font-size-14;
+        font-size: $font-size-14;
     }
 }

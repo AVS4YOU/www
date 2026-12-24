@@ -1,4 +1,4 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 .about-us-page{
 
@@ -10,8 +10,8 @@
         box-sizing: border-box;
 
         .body-company__text{
-            color: @text-body;
-            font-size: @font-size-20;
+            color: $text-body;
+            font-size: $font-size-20;
             padding-top: 40px;
             max-width: 678px;
             margin: auto;
@@ -36,13 +36,13 @@
             text-align: center;
 
             h4{
-                font-size: @font-size-46;
-                font-weight: @font-weight-semibold;
+                font-size: $font-size-46;
+                font-weight: $font-weight-semibold;
             }
 
             p{
-                color:@text-body;
-                font-size: @font-size-18;
+                color:$text-body;
+                font-size: $font-size-18;
                 padding-top:10px;
             }
 
@@ -73,7 +73,7 @@
     }
 
     .unique-body{
-        background-color:@surface-cream;
+        background-color:$surface-cream;
 
         .unique-body__max-width{
             padding: 120px 30px;
@@ -108,8 +108,8 @@
                 position: absolute;
                 width: 85px;
                 height: 85px;
-                border-radius: @radius-50;
-                background-color: @orange-deep;
+                border-radius: $radius-50;
+                background-color: $orange-deep;
                 left: 0;
                 z-index: -1;
                 opacity: 0.15;
@@ -117,15 +117,15 @@
         }
 
         .unique-body__sub-header{
-            color:@text-black;
-            font-size: @font-size-24;
+            color:$text-black;
+            font-size: $font-size-24;
             padding-bottom: 20px;
-            font-weight: @font-weight-semibold;
+            font-weight: $font-weight-semibold;
         }
 
         .unique-body__text{
-            color:@text-body;
-            font-size: @font-size-18;
+            color:$text-body;
+            font-size: $font-size-18;
         }
     }
 
@@ -155,15 +155,15 @@
         }
 
         .map-body__heading{
-            color:@text-black;
-            font-size: @font-size-24;
+            color:$text-black;
+            font-size: $font-size-24;
             padding-bottom: 16px;
-            font-weight: @font-weight-semibold;
+            font-weight: $font-weight-semibold;
         }
 
         .map-body__text{
-            color:@text-body;
-            font-size: @font-size-18;
+            color:$text-body;
+            font-size: $font-size-18;
             line-height: 1.7;
         }
 
@@ -173,7 +173,7 @@
     }
 
     .contact-body{
-        background-color:@surface-cream;
+        background-color:$surface-cream;
 
         .contact-body__max-width{
             padding: 120px 30px;
@@ -210,7 +210,7 @@
     }
 }
 
-@media (max-width: @bp-tablet) {
+@media (max-width: $bp-tablet) {
     .about-us-page{ 
 
         .body-company,
@@ -273,7 +273,7 @@
     }
 }
 
-@media (max-width: @bp-phone-l) {
+@media (max-width: $bp-phone-l) {
     .about-us-page{ 
 
         .body-company,
@@ -289,7 +289,7 @@
         }
 
         .header .header__background-gradient{
-            background: radial-gradient(closest-side at 37% 52%, @overlay-header-from 0%, @overlay-header-via 162%, @overlay-header-to 362%) 0% 0% no-repeat padding-box;
+            background: radial-gradient(closest-side at 37% 52%, $overlay-header-from 0%, $overlay-header-via 162%, $overlay-header-to 362%) 0% 0% no-repeat padding-box;
         }
 
         .header{
@@ -298,7 +298,7 @@
 
         .body-company{ 
             .body-company__text{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
                 padding-top:30px;
             }
         }
@@ -316,7 +316,7 @@
                 }
 
                 h4{
-                    font-size: @font-size-38;
+                    font-size: $font-size-38;
                 }
             }
         }
@@ -324,11 +324,11 @@
         .unique-body{ 
 
             .unique-body__sub-header{
-                font-size: @font-size-18;
+                font-size: $font-size-18;
             }
 
             .unique-body__text{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
 
             .unique-body__wrapper{
@@ -341,15 +341,14 @@
             padding-right: 0;
 
             .map-body__heading{
-                font-size: @font-size-18;
+                font-size: $font-size-18;
             }
 
             .map-body__text{
-                font-size: @font-size-14;
+                font-size: $font-size-14;
             }
 
             .map-body__block{
-                margin-bottom: 35px;
                 padding-left: 40px;
                 width: calc(100% - 30px);
                 margin:auto;

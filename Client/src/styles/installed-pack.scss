@@ -1,5 +1,5 @@
-@import (reference) "tokens.less";
-@import (reference) "installed-pages.less";
+@use "tokens" as *;
+@use "installed-pages" as *;
 
 .installed-pack-page{
 
@@ -28,8 +28,8 @@
 
     .header__heading.installed{
         width: 650px;
-        font-weight: @font-weight-semibold;
-        font-size: @font-size-42;
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-42;
         margin: 0;
         padding-top: 100px;
         text-align: left;
@@ -47,10 +47,10 @@
         bottom: 35px;
         display: block;
         border: 0 none;
-        font-size: @font-size-20;
+        font-size: $font-size-20;
         margin: 40px auto 0;
         padding: 10px 20px;
-        color: @text-on-dark;
+        color: $text-on-dark;
         background: url(../images/installed-pack/button.png) no-repeat;
         background-color: transparent;
         background-position: 50% 0;
@@ -61,8 +61,8 @@
 
         .header__buy__now{
             padding: 10px;
-            font-size: @font-size-20;
-            font-weight: @font-weight-regular;
+            font-size: $font-size-20;
+            font-weight: $font-weight-regular;
         }
 
         a{
@@ -79,11 +79,11 @@
         right: 0;
         bottom: 35px;
         border: 0 none;
-        font-size: @font-size-20;
+        font-size: $font-size-20;
         margin: 40px auto 0;
         padding: 10px 20px;
-        color: @text-on-dark;
-        background-color: @control-dot;
+        color: $text-on-dark;
+        background-color: $control-dot;
         background-position: 50% 0;
         width: 165px;
         height: 50px;
@@ -92,9 +92,9 @@
 
     .header__buy__now{
         padding: 10px;
-        font-size: @font-size-20;
-        font-weight: @font-weight-regular;
-        color: @text-on-dark;
+        font-size: $font-size-20;
+        font-weight: $font-weight-regular;
+        color: $text-on-dark;
         -moz-user-select: none;
         -khtml-user-select: none;
         -webkit-user-select: none;
@@ -102,7 +102,7 @@
     }
 }
 
-    .installed-subtitle();
+    @include installed-subtitle;
 
     .landing-block{
         display: flex;
@@ -114,10 +114,10 @@
         left: 0;
         width: 300px;
         height: 370px;
-        background-color: @surface-grey-xs;
-        border-radius: @radius-10;
-        box-shadow: @shadow-card;
-        color: @control-dot;
+        background-color: $surface-grey-xs;
+        border-radius: $radius-10;
+        box-shadow: $shadow-card;
+        color: $control-dot;
         overflow: hidden;
     }
 
@@ -136,37 +136,37 @@
         margin-left: 50px;
         width: 300px;
         height: 370px;
-        background-color: @surface-grey-xs;
-        border-radius: @radius-10;
-        box-shadow: @shadow-card;
-        color: @text-ink;
+        background-color: $surface-grey-xs;
+        border-radius: $radius-10;
+        box-shadow: $shadow-card;
+        color: $text-ink;
     }
     .text-landing-box{
-        font-size: @font-size-24;
+        font-size: $font-size-24;
         line-height: 1.1;
-        font-weight: @font-weight-semibold;
+        font-weight: $font-weight-semibold;
         color: #120c28;
         margin: 0;
         padding: 35px 0 0;
     }
 
     .text-info-landing-box{
-        font-size: @font-size-15;
+        font-size: $font-size-15;
         display: block;
         padding: 0;
         letter-spacing: 1px;
-        font-weight: @font-weight-regular;
+        font-weight: $font-weight-regular;
         padding-top: 25px;
     }
 
     .text-info-landing-box-gray{
-        font-size: @font-size-15;
+        font-size: $font-size-15;
         display: block;
         padding: 0;
         letter-spacing: 1px;
-        font-weight: @font-weight-regular;
+        font-weight: $font-weight-regular;
         padding-top: 25px;
-        color: @control-dot;
+        color: $control-dot;
         -moz-user-select: none;
         -khtml-user-select: none;
         -webkit-user-select: none;
@@ -174,10 +174,10 @@
     }
 
     .text-landing-box-gray{
-        font-size: @font-size-24;
+        font-size: $font-size-24;
         line-height: 1.1;
-        font-weight: @font-weight-semibold;
-        color: @control-dot;
+        font-weight: $font-weight-semibold;
+        color: $control-dot;
         margin: 0;
         padding: 35px 0 0;
         -moz-user-select: none;
@@ -187,27 +187,27 @@
     }
 
     .after-text-box{
-        background-color: @surface-grey-s;
+        background-color: $surface-grey-s;
         height: 3px;
         width: 300px;
         margin-top: 20px;
         margin-bottom: 10px;
     }
 
-    .installed-old-price();
+    @include installed-old-price;
 
     .header__new__price{
         color: #1f9eb0;
-        font-size: @font-size-46;
-        font-weight: @font-weight-bold;
+        font-size: $font-size-46;
+        font-weight: $font-weight-bold;
         display: inline-block;
         margin-top: 20px;
     }
 
     .header__old__price{
-        color: @control-dot;
-        font-size: @font-size-46;
-        font-weight: @font-weight-bold;
+        color: $control-dot;
+        font-size: $font-size-46;
+        font-weight: $font-weight-bold;
         display: inline-block;
         margin-top: 20px;
         -moz-user-select: none;
@@ -222,34 +222,34 @@
     }
 
     main .common__heading {
-        font-size: @font-size-42;
-        color: @text-ink;
+        font-size: $font-size-42;
+        color: $text-ink;
         text-align: center;
-        font-weight: @font-weight-regular;
+        font-weight: $font-weight-regular;
     }
 
     .benefitsCarousel{
         margin: auto;
     }
 
-    .installed-benefits({
-        .benefits-card(unlimited; "installed-video-editor/card-1.png");
-        .benefits-card(correct; "installed-video-converter/card-2.png");
-        .benefits-card(cut; "installed-video-converter/card-3.png");
-        .benefits-card(export; "installed-video-converter/card-4.png");
-        .benefits-card(free; "installed-video-editor/card-2.png");
-        .benefits-card(noWatermark; "installed-video-editor/card-3.png");
-        .benefits-card(support; "installed-video-editor/card-4.png");
-    });
+    @include installed-benefits {
+        @include benefits-card(unlimited, "installed-video-editor/card-1.png");
+        @include benefits-card(correct, "installed-video-converter/card-2.png");
+        @include benefits-card(cut, "installed-video-converter/card-3.png");
+        @include benefits-card(export, "installed-video-converter/card-4.png");
+        @include benefits-card(free, "installed-video-editor/card-2.png");
+        @include benefits-card(noWatermark, "installed-video-editor/card-3.png");
+        @include benefits-card(support, "installed-video-editor/card-4.png");
+    }
 
-    .installed-company();
+    @include installed-company;
 
-    .installed-info-headline();
+    @include installed-info-headline;
 
-    .installed-resources();
+    @include installed-resources;
 
     .contact-body{
-        background-color:@surface-white;
+        background-color:$surface-white;
 
         .contact-body__max-width{
             position: relative;
@@ -257,22 +257,22 @@
             margin: auto;
         }
 
-        .installed-contact-wrapper();
+        @include installed-contact-wrapper;
 
-        .installed-contact-headline();
+        @include installed-contact-headline;
 
-        .installed-contact-texts(@text-navy; @font-weight-regular);
+        @include installed-contact-texts($text-navy, $font-weight-regular);
 
-        .installed-gift-and-download(block; 80px);
+        @include installed-gift-and-download(block, 80px);
     }
 
 @media (max-width: 1350px) {
     .installed-pack-page{
-        .installed-up-to-1350();
+        @include installed-up-to-1350;
     }
 }
 
-@media (max-width: @bp-1024) {
+@media (max-width: $bp-1024) {
     .installed-pack-page {
         .avs-logo {
             left: 5% !important;
@@ -281,9 +281,9 @@
     }
 }
 
-@media (max-width: @bp-650) {
+@media (max-width: $bp-650) {
     .installed-pack-page{
-        .installed-up-to-650();
+        @include installed-up-to-650;
     }
 }
 }

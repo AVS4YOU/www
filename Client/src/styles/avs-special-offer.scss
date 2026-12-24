@@ -1,4 +1,4 @@
-@import (reference) "tokens.less";
+@use "tokens" as *;
 
 .special-offer{
     .headerSpecialOffer {
@@ -105,7 +105,7 @@
             background-repeat: no-repeat;
             position: relative;
             background-position-y: 50%;
-            font-family: @font-sans;
+            font-family: $font-sans;
         }
     
         .multimedia-header-summer {
@@ -117,7 +117,7 @@
             background-repeat: no-repeat;
             position: relative;
             background-position: 50%;
-            font-family: @font-sans;
+            font-family: $font-sans;
             top: -70px;
             left: 20px;
         }
@@ -125,7 +125,7 @@
         .textMultiHeader-summer {
             color: #FFE600;
             background: transparent;
-            font-family: @font-sans;
+            font-family: $font-sans;
         }
     
     .text-header {
@@ -138,22 +138,22 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             color: #EA1313;
-            font-family: @font-sans;
+            font-family: $font-sans;
           }
     
           
         .textHeader-summer {
             color: #FFE600;
             background: transparent;
-            font-family: @font-sans;
+            font-family: $font-sans;
         }
           
         
         .text-header-avs, .text-de-special {
-            font-size: @font-size-24;
+            font-size: $font-size-24;
             text-transform: uppercase;
-            color: @text-on-dark;
-            font-family: @font-sans;
+            color: $text-on-dark;
+            font-family: $font-sans;
         }
     
         .textSpecial {
@@ -196,13 +196,13 @@
     
             a {
                 color: #013A47;
-                font-weight: @font-weight-bold;
+                font-weight: $font-weight-bold;
             }
         }
     
         .bodyGrab {
             text-transform: uppercase;
-            font-family: @font-sans;
+            font-family: $font-sans;
         }
     
         .bodyOff {
@@ -211,19 +211,19 @@
             margin-left: 50px;
             margin-top: -30px;
             align-items: flex-start;
-            font-family: @font-sans;
+            font-family: $font-sans;
             .text-off {
                 font-size: 80px;
                 line-height: 143px;
-                font-family: @font-sans;
+                font-family: $font-sans;
             }
             .letter-off {
-                font-size: @font-size-40;
+                font-size: $font-size-40;
                 text-transform: uppercase;
                 top: 37px;
                 right: 113px;
-                font-family: @font-sans;
-                font-weight: @font-weight-bold;
+                font-family: $font-sans;
+                font-weight: $font-weight-bold;
             }
         }
         }
@@ -311,7 +311,7 @@
     
         .style-button {
             text-decoration: none;
-            color: @text-on-dark;
+            color: $text-on-dark;
             width: 255px;
             height: 50px;
             display: block;
@@ -321,8 +321,8 @@
     
         .mainHeaderComment {
             text-transform: none !important;
-            font-family: @font-sans;
-            font-weight: @font-weight-regular;
+            font-family: $font-sans;
+            font-weight: $font-weight-regular;
         }
     
         .buttonsWrapper {
@@ -534,13 +534,13 @@
 
         .violet {
             padding: 5px 25px;
-            border-radius: @radius-md;
+            border-radius: $radius-md;
             background: radial-gradient(65.92% 91.38% at 50% 50%, #A45AFF 0%, #943FFE 20.83%, #8D3DF0 57.29%, #542D85 93.23%);
             background-color: #943FFE;
             max-width: 242px;
 
             &:hover {
-                border-radius: @radius-md;
+                border-radius: $radius-md;
                 background: #943FFE;
                 transition: background 2s;
             }
@@ -612,7 +612,7 @@
         }
     }
 
-    @media (max-width: @bp-1500) {
+    @media (max-width: $bp-1500) {
         .headerButton {
             margin: 1px !important;
         }
@@ -640,7 +640,7 @@
         }
 
         .bodyGrab {
-            font-size: @font-size-55 !important;
+            font-size: $font-size-55 !important;
         }
 
         
@@ -652,7 +652,7 @@
 
     }
     
-    @media (max-width: @bp-1024) {
+    @media (max-width: $bp-1024) {
     
         .headerSpecialOffer {
             height: 700px !important;
@@ -705,12 +705,12 @@
                 }
 
                 .textSpecial {
-                    font-size: @font-size-30 !important;
+                    font-size: $font-size-30 !important;
                     padding-bottom: 15px;
                 }
 
                 .textMultiHeader-halloween, .textHeader-halloween {
-                    font-size: @font-size-32;
+                    font-size: $font-size-32;
                 }
             }
 
@@ -807,7 +807,7 @@
         }
     
         .ListTitle {
-            font-size: @font-size-16 !important;
+            font-size: $font-size-16 !important;
         }
     
         .snowflakes-header {
@@ -876,17 +876,17 @@
         .precent-off {
             margin-bottom: -20px !important;
             font-size: 130;
-            font-weight: @font-weight-bold;
-            font-family: @font-sans;
+            font-weight: $font-weight-bold;
+            font-family: $font-sans;
         }
     
         .textSpecial {
-            font-size: @font-size-26 !important;
+            font-size: $font-size-26 !important;
             margin: 45px 0px 20px 44px !important;
         }
     
         .bodyGrab {
-            font-size: @font-size-48 !important;
+            font-size: $font-size-48 !important;
         }
     
         .full-pack {
@@ -904,7 +904,7 @@
     }
 
     
-    @media (max-width: @bp-768) {
+    @media (max-width: $bp-768) {
 
         .special-offer .headerSpecialOfferHalloween .content-header {
             background-position-x: 0%, 105%, -15%, 135%;
@@ -922,15 +922,15 @@
         }
 
         .special-offer .halloweenWrapper .mainBodyComment {
-            font-size: @font-size-18;
+            font-size: $font-size-18;
         }
 
         .special-offer .halloweenWrapper .bodyHeader-halloween {
-            font-size: @font-size-32;
+            font-size: $font-size-32;
         }
 
         .special-offer .halloweenWrapper .mainBodyTitle {
-            font-size: @font-size-22;
+            font-size: $font-size-22;
         }
 
         .special-offer .text-header-halloween .headerButtonHalloween {
@@ -948,7 +948,7 @@
         .special-offer .halloween-choose {
             margin: 100px auto 0px !important;
             h1 {
-                font-size: @font-size-28;
+                font-size: $font-size-28;
             }
 
             .list-choose {
@@ -973,7 +973,7 @@
         }
     
         .awards-text {
-            font-size: @font-size-18 !important;
+            font-size: $font-size-18 !important;
         }
     
         .why-choose {
@@ -993,11 +993,11 @@
         }*/
 
         .bodyGrab {
-            font-size: @font-size-36 !important;
+            font-size: $font-size-36 !important;
         }
     }
     
-    @media (max-width: @bp-500) {
+    @media (max-width: $bp-500) {
 
         .special-offer{
             .headerSpecialOfferHalloween {
@@ -1125,7 +1125,7 @@
             }
 
             .bodyHeader-halloween {
-                font-size: @font-size-28 !important;
+                font-size: $font-size-28 !important;
             }
 
             .halloween-choose {
@@ -1162,7 +1162,7 @@
             margin-top: 40px;
         }
         .bodyHeader {
-            font-size: @font-size-28 !important;
+            font-size: $font-size-28 !important;
         }
     
         .headerButton {
@@ -1181,7 +1181,7 @@
         }
     
         .text-off {
-            font-size: @font-size-40 !important;
+            font-size: $font-size-40 !important;
         }
     
         .letter-off {
@@ -1189,15 +1189,15 @@
         }
     
         .text-header-avs, .text-de-special {
-            font-size: @font-size-18 !important;
+            font-size: $font-size-18 !important;
         }
     
         .textMultiHeader, .textMultiHeader-summer {
-            font-size: @font-size-24 !important;      
+            font-size: $font-size-24 !important;      
         }
     
         .textHeader, .textHeader-summer {
-            font-size: @font-size-28 !important;
+            font-size: $font-size-28 !important;
         }
     
         .headerButtonSummer {
@@ -1216,15 +1216,15 @@
         }
     
         .bodyGrab {
-            font-size: @font-size-36 !important;
+            font-size: $font-size-36 !important;
         }
     
         .mainBodyTitle {
-            font-size: @font-size-16 !important;
+            font-size: $font-size-16 !important;
         }
     
         .mainBodyComment {
-            font-size: @font-size-13 !important;
+            font-size: $font-size-13 !important;
         }
     
         .specialButton {
@@ -1242,12 +1242,12 @@
         }
     
         .ListTitle {
-            font-size: @font-size-15 !important;
+            font-size: $font-size-15 !important;
             text-align: center;
         }
     
         .ListItem {
-            font-size: @font-size-13 !important;
+            font-size: $font-size-13 !important;
         }
     
         .headerSpecialOffer {
@@ -1335,7 +1335,7 @@
         }
     
         .awards-text {
-            font-size: @font-size-13 !important;
+            font-size: $font-size-13 !important;
         }
     
         .why-choose {
@@ -1348,7 +1348,7 @@
             }
 
             .textMultiHeader {
-                font-size: @font-size-18 !important;
+                font-size: $font-size-18 !important;
             }
         }
     }
