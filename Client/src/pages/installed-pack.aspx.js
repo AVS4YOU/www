@@ -1,6 +1,7 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
+import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import { InstalledPage, HelpfulResources } from "../components/installed-page";
 import ScrollTools from '../components/scroll-tools';
@@ -64,7 +65,7 @@ const installedPack = ({ t, pageContext }) => (
                 <div className="after-text-box"></div>
                 <Text className="text-info-landing-box-gray">{t("Timelimited offer")}</Text>
                 <Text className="header__old__price">{t("199")}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now">{t("Buy")}</Text></table>
+                <div className="header__buy__gray" style={{boxSizing: 'border-box'}}><Text as="h2" className="header__buy__now">{t("Buy")}</Text></div>
                 <div className="landing-one-offer-block-cross"></div>
                 </div>
                 <div className="landing-two-offer-block"><Text as="h3" className="text-landing-box">{t("AVS4YOU Unlimited Subscription")}</Text>
@@ -72,9 +73,11 @@ const installedPack = ({ t, pageContext }) => (
                 <Text as="h4" className="text-info-landing-box">{t("24hour exclusive offer")}</Text>
                 <Text as="h4" className="header__new__price">{t("59")}</Text>
                     <table style={{margin: '0 auto'}}>
-                        <GetItNowLink id="get-it-now_installed-pack" href={t(hrefUnlim)}>
-                            {t("Get It Now")}
-                        </GetItNowLink>
+                        <SingleCell>
+                            <GetItNowLink id="get-it-now_installed-pack" href={t(hrefUnlim)}>
+                                {t("Get It Now")}
+                            </GetItNowLink>
+                        </SingleCell>
                     </table>
                 </div></div>
             </div>

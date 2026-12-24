@@ -2,6 +2,7 @@ import React from "react";
 import { Link as GatsbyLink } from "gatsby";
 import styled, { createGlobalStyle, css } from "styled-components";
 import Text from "../text";
+import SingleCell from "../single-cell";
 import ImageGQL from "../image-gql";
 import Layout from "../layout";
 import BenefitsCarousel from "../benefits-carousel";
@@ -146,17 +147,22 @@ export const InstalledHeader = ({ t, name, hrefUnlim, backgroundImage, logoLinkI
         {isLogoFirst && picture}
         <Text as="h1" className="header__heading installed">{heading} <br /> {program}</Text>
         <table style={{margin: '0 auto'}}>
-          <OfferLink id={`exclusive-offer-only-today_installed-${name}`} href={t(hrefUnlim)}>
-            {t("Exclusive Offer Only Today")}
-          </OfferLink>
+          <SingleCell>
+            <OfferLink id={`exclusive-offer-only-today_installed-${name}`} href={t(hrefUnlim)}>
+              {t("Exclusive Offer Only Today")}
+            </OfferLink>
+          </SingleCell>
         </table>
         <Text as={subtitleAs} className="header__subtitle installed" style={subtitleStyle}>{subtitle}</Text>
-        <table className="header__price__block"><Text as="h4" className="header__price">{t("199")}</Text>
-        <Text as="h4" className="header__new__price">{t("590")}</Text></table>
+        {/* the two prices are table cells by their style; a div draws the table around them */}
+        <div className="header__price__block" style={{display: 'table', borderSpacing: 2}}><Text as="h4" className="header__price">{t("199")}</Text>
+        <Text as="h4" className="header__new__price">{t("590")}</Text></div>
         <table style={{margin: '0 auto'}}>
-          <BuyLink id={`buy-now_installed-${name}`} href={t(hrefUnlim)} isSmall={isBuyLinkSmall}>
-            {t("Buy now")}
-          </BuyLink>
+          <SingleCell>
+            <BuyLink id={`buy-now_installed-${name}`} href={t(hrefUnlim)} isSmall={isBuyLinkSmall}>
+              {t("Buy now")}
+            </BuyLink>
+          </SingleCell>
         </table>
       </div>
     </div>
