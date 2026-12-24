@@ -10,22 +10,8 @@ import Form from '../components/form-education';
 import ContentSelector from '../components/content-selector';
 import ContentRowItem from '../components/content-row-item';
 import ScrollUpButton from '../components/scroll-up-button';
-import styled from 'styled-components';
 import tokens from "../styles/tokens";
-
-const StyledBlock = styled.div`
-
- .tableCell {
-  text-align: center;
- }
-
- .itemContent {
-   width: 100%;
-  background-position-x: 50% !important;
-  background-position-y: 35px !important;
-}
-`;
-
+import styles from "./education.module.scss";
 
 class education extends React.PureComponent {
   constructor(props) {
@@ -64,7 +50,7 @@ render(){
                 </div>
             </div>
         </div>
-        <StyledBlock>
+        <div className={styles.block}>
         <div className="body-education screen-wrapper">
           <Text as="h2" className="common__heading">
           {this.props.t("Advantages of AVS4YOU software")}
@@ -115,7 +101,7 @@ render(){
             </div>
           </div>
         </div>
-        </StyledBlock>
+        </div>
         <div className="education-solution screen-wrapper">
             <Text as="h2" className="common__heading">
             {this.props.t("Why AVS4YOU is a perfect solution?")}
