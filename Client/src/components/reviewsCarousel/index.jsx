@@ -1,15 +1,12 @@
 import React from "react";
+import classNames from "classnames";
 import Slider from "react-slick";
 import PropTypes from "prop-types";
 
 import {Quotes} from "../../images/icons";
 import SliderArrow from "../slider-arrow";
 import GartnerSnippet from "../gartner-snippet";
-import {
-    ReviewsCarouselWrapper,
-    ReviewsCarouselItem,
-    ReviewsCarouselBox,
-} from './reviewsCarousel.styled'
+import styles from "./reviewsCarousel.module.scss";
 
 // The Gartner reviews that the landing pages show
 const snippetIds = [
@@ -33,13 +30,13 @@ const ReviewsCarousel = (props) => {
     }
 
     return (
-        <ReviewsCarouselWrapper className="carousel-wrapper">
+        <div className={classNames(styles.wrapper, "carousel-wrapper")}>
             <Quotes className="quotes-left quotes"/>
-            <ReviewsCarouselBox className="carousel-box">
+            <div className={classNames(styles.box, "carousel-box")}>
                 <Slider {...sliderSettings}>
                     {
                         snippetIds.map(snippetId => (
-                            <ReviewsCarouselItem key={snippetId} className="carousel-item">
+                            <div key={snippetId} className={classNames(styles.item, "carousel-item")}>
                                 {framed
                                     ? <div className="slick-review">
                                         <GartnerSnippet
@@ -52,13 +49,13 @@ const ReviewsCarousel = (props) => {
                                     </div>
                                     : <GartnerSnippet snippetId={snippetId} frameBorder={0} scrolling="no" height="100%"/>
                                 }
-                            </ReviewsCarouselItem>
+                            </div>
                         ))
                     }
                 </Slider>
-            </ReviewsCarouselBox>
+            </div>
             <Quotes className="quotes-right quotes"/>
-        </ReviewsCarouselWrapper>
+        </div>
     )
 }
 
