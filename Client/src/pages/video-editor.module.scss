@@ -1,0 +1,362 @@
+@use "../styles/tokens" as *;
+
+.video {
+    :global(.avs-logo) {
+        background-image: url("../images/installed-pack/logo-gray.png");
+        display: block;
+        position: absolute;
+        top: 14px;
+        left: 10px;
+        width: 78px;
+        height: 43px;
+        z-index: 2;
+    }
+
+    :global(.headerBackground) {
+        background: linear-gradient(180deg, $surface-white 0%, #EAF3F7 100%);
+    }
+
+    :global(#IDheaderContentWrapper) {
+        max-width: 1347px;
+        position: relative;
+        z-index: 2;
+    }
+
+    :global(.headerBackgroundImage) {
+        background-image: url("../images/avs-video-editor-landing/background-ve-landing.png");
+        width: 100vw;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position-x: 100%;
+        position: absolute;
+        z-index: 1;
+    }
+
+    :global(.headerButtonsWrapper) {
+        padding-top: 30px;
+    }
+
+    :global(.headerContentWrapper) {
+        padding-top: 80px;
+        max-width: 1200px;
+        display: table;
+        margin: auto;
+        vertical-align: middle;
+    }
+
+    :global(.headerDescription) {
+        margin-bottom: 50px;
+    }
+
+    :global(.landingImageMobile) {
+        display: none;
+    }
+
+    :global(.titleDescription) {
+        padding-top: 64px;
+        padding-bottom: 32px;
+        text-align: center;
+    }
+
+    :global(.headerText) {
+        padding-bottom: 24px;
+        letter-spacing: 0.68px;
+    }
+
+    :global(.landingImage) {
+        background-image: url("../images/avs-video-editor-landing/avs-video-editor-landing.svg");
+        background-size: contain;
+        background-repeat: no-repeat;
+        display: table-cell;
+        background-position: 50%;
+        height: 100%;
+        position: relative;
+        z-index: 2;
+        left: 50px;
+    }
+
+    :global(.textLanding) {
+        width: 50%;
+        display: table-cell;
+    }
+
+    :global(.ListItem) {
+        padding-left: 20px;
+        padding-bottom: 10px;
+        position: relative;
+        color: $text-black;
+        font-weight: $font-weight-medium;
+
+        & > span {
+            display: block;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        &:before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: $radius-md;
+            background-color: $brand-blue-link;
+            position: absolute;
+            left: 0;
+            top: 10px;
+        }
+    }
+
+    :global(.tableUsers) {
+        display: table-row;
+    }
+
+    :global(.tableName) {
+        display: table-cell;
+        max-width: 10%;
+        padding: 15px 0;
+        border-bottom: 1px solid $border-control;
+    }
+
+    :global(.tableText) {
+        display: table-cell;
+        padding: 10px 15px 0;
+        border-bottom: 1px solid $border-control;
+    }
+
+    :global(.block-awards) {
+        padding: 30px 0;
+    }
+
+    :global(.item-1) {
+        width: 109px;
+        height: 62px;
+        background-position: 50%;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("../images/main-page/awards/award-capterra.png");
+    }
+
+    :global(.item-2) {
+        height: 62px;
+        width: 109px;
+        background-position: 50%;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("../images/avs-video-editor/award-softchecker.svg");
+    }
+
+    :global(.item-3) {
+        height: 62px;
+        width: 109px;
+        background-position: 50%;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("../images/main-page/awards/award-getapp.png");
+    }
+
+    :global(.item-4) {
+        height: 62px;
+        width: 109px;
+        background-position: 50%;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("../images/main-page/awards/award-epick.png");
+    }
+
+    :global(.item-5) {
+        height: 62px;
+        width: 109px;
+        background-position: 50%;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("../images/avs-video-editor/award-rating.png");
+    }
+
+    :global(.imgWrapper) {
+        height: 12px;
+        width: 100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+        padding-bottom: 10px;
+
+        & > img {
+            height: 12px;
+            width: 12px;
+            margin: auto;
+        }
+    }
+
+    @media (max-width: 1700px) {
+        :global(.headerBackgroundImage) {
+            background-image: url("../images/avs-video-editor-landing/bg-landing-ve-tablet.svg");
+        }
+
+        :global(#IDheaderContentWrapper) {
+            max-width: 900px;
+        }
+
+        :global(.headerBlock) {
+            width: 70%;
+        }
+
+        :global(.ListItem) {
+            width: 90%;
+        }
+
+        :global(.landingImage) {
+            display: none;
+        }
+
+        :global(.mobileFormWrapper) {
+            margin: 34px 0;
+        }
+
+        :global(.landingImageMobile) {
+            background-image: url("../images/avs-video-editor-landing/avs-video-editor-landing.svg");
+            display: block;
+            height: 273px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-bottom: 50px;
+            position: absolute;
+            width: 100%;
+            left: 50%;
+            top: 150px;
+            z-index: 2;
+        }
+
+        :global(.headerContentWrapper) {
+            display: block;
+            padding: 100px 0 0 20px;
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 1125px) {
+        :global(.headerBlock) {
+            width: 60%;
+        }
+
+        :global(.headerText) {
+            font-size: $font-size-48;
+        }
+    }
+
+    @media (max-width: $bp-1024) {
+        :global(.headerContentWrapper) {
+            display: block;
+            padding: 100px 16px 0;
+        }
+
+        :global(.headerBlock) {
+            width: 50%;
+        }
+    }
+
+    @media (max-width: $bp-tablet-s) {
+        :global(.headerBackgroundImage) {
+            background-position-x: 110%;
+        }
+    }
+
+    @media (max-width: $bp-500) {
+        :global(#IDheaderContentWrapper) {
+            position: static;
+        }
+
+        :global(.textLanding) {
+            display: block;
+            width: 100%;
+        }
+
+        :global(.mobileFormWrapper) {
+            margin: auto;
+            padding-top: 30px;
+        }
+
+        :global(.checkBoxWrapper) {
+            p {
+                color: $text-black;
+            }
+        }
+
+        :global(.headerContentWrapper) {
+            padding: 100px 16px 0;
+        }
+
+        :global(.landingImage) {
+            display: none;
+        }
+
+        :global(.headerBlock) {
+            width: 100%;
+        }
+
+        :global(.landingImageMobile) {
+            background-image: url("../images/avs-video-editor-landing/mobile-landing-video-editor.svg");
+            display: block;
+            height: 195px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: 50%;
+            top: 100px;
+            left: 0;
+            position: relative;
+            padding-top: 200px;
+        }
+
+        :global(.headerText) {
+            text-align: center !important;
+        }
+
+        :global(.headerDescription) {
+            text-align: center !important;
+        }
+
+        :global(.headerBackgroundImage) {
+            background-image: url("../images/avs-video-editor-landing/bg-landing-ve-mobile.svg");
+            width: 100vw;
+            background-size: contain;
+            height: 1100px;
+            top: -150px;
+            background-position-x: 100%;
+        }
+
+        :global(.item-1) {
+            width: 68px;
+            height: 39px;
+        }
+
+        :global(.item-2) {
+            height: 39px;
+            width: 39px;
+        }
+
+        :global(.item-3) {
+            height: 39px;
+            width: 51px;
+        }
+
+        :global(.item-4) {
+            height: 39px;
+            width: 39px;
+        }
+
+        :global(.item-5) {
+            height: 39px;
+            width: 46px;
+        }
+
+        :global(.headerButtonsWrapper) {
+            margin: auto;
+        }
+    }
+}
+
+.button {
+    margin-top: 20px;
+
+    @media (max-width: $bp-500) {
+        text-align: center;
+    }
+}
