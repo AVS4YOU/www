@@ -1,0 +1,349 @@
+@use "../styles/tokens" as *;
+
+.mainContentWrapper {
+    display: block;
+    padding-bottom: 100px;
+
+    :global(.alert-enter) {
+        opacity: 0;
+    }
+
+    :global(.alert-enter-active) {
+        opacity: 1;
+        transition: opacity 300ms;
+    }
+
+    :global(.alert-exit) {
+        opacity: 1;
+    }
+
+    :global(.alert-exit-active) {
+        opacity: 0;
+        transition: opacity 300ms;
+    }
+
+    :global(.top-selector-buttons-wrapper) {
+        max-width: 500px;
+        width: 100%;
+        box-sizing: border-box;
+
+        :global(.top-button) {
+            position: relative;
+            padding: 0 24px;
+
+            :global(.selectorText) {
+                display: inline-block;
+                padding-left: 25px;
+            }
+
+            :global(.selectorText):before {
+                display: block;
+                content: '';
+                height: 29px;
+                width: 29px;
+                left: 29%;
+                background-position: 0;
+                background-repeat: no-repeat;
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                margin: auto;
+            }
+
+            &:nth-child(1) :global(.selectorText):before {
+                background-image: url("../images/main-page/icons/video_icon_grey.svg");
+            }
+
+            &:nth-child(2) :global(.selectorText):before {
+                background-image: url("../images/main-page/icons/audio_icon_grey.svg");
+            }
+
+            &:nth-child(3) :global(.selectorText):before {
+                background-image: url("../images/main-page/icons/image_icon_grey.svg");
+            }
+
+            &:global(.selected) {
+                &:nth-child(1) :global(.selectorText):before {
+                    background-image: url("../images/main-page/icons/video_icon_for_slider.svg");
+                }
+
+                &:nth-child(2) :global(.selectorText):before {
+                    background-image: url("../images/main-page/icons/audio_icon_white.svg");
+                }
+
+                &:nth-child(3) :global(.selectorText):before {
+                    background-image: url("../images/main-page/icons/image_icon_white.svg");
+                }
+            }
+        }
+    }
+
+    @media (max-width: $bp-750) {
+        :global(.top-selector-buttons-wrapper) {
+            :global(.top-button) {
+                line-height: 35px;
+
+                :global(.selectorText) {
+                    font-size: $font-size-14;
+                    padding-left: 0;
+                    line-height: 35px;
+                }
+
+                :global(.selectorText):before {
+                    height: 21px;
+                    width: 21px;
+                    background-size: contain;
+                    position: relative;
+                    display: inline-block;
+                    vertical-align: sub;
+                    padding-right: 10px;
+                    left: auto;
+                }
+            }
+        }
+    }
+
+    @media (max-width: $bp-phone) {
+        :global(.top-selector-buttons-wrapper) {
+            :global(.top-button) {
+                :global(.selectorText):before {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+.contentWrapper {
+    margin-top: 150px;
+    margin-bottom: 100px;
+
+    @media (max-width: $bp-tablet) {
+        margin: auto;
+    }
+}
+
+.mainPageWrapper {
+    :global(.avs4you) {
+        text-transform: uppercase;
+        color: $orange-check;
+        font-weight: $font-weight-semibold;
+    }
+
+    :global(.background-color) {
+        background-color: $surface-cream;
+        padding-bottom: 100px;
+    }
+
+    :global(.headerText) {
+        padding-bottom: 25px;
+    }
+
+    :global(.bodyHeader) {
+        text-align: center;
+        padding-top: 100px;
+        padding-bottom: 80px;
+    }
+
+    :global(.headerDownloadButtons) {
+        margin-top: 50px;
+    }
+
+    :global(.mobileFormWrapper) {
+        display: table;
+        margin-left: 0;
+    }
+
+    :global(.getCouponButton) {
+        display: block;
+        text-align: center;
+    }
+
+    :global(.headerContentWrapper) {
+        padding-top: 260px;
+        padding-bottom: 320px;
+        max-width: $container-hero-copy;
+    }
+
+    :global(.headerBackground) {
+        position: relative;
+    }
+
+    :global(.headerBackgroundImage) {
+        position: absolute !important;
+        top: 0px;
+        right: 0;
+        width: 100%;
+        min-width: 1920px;
+        height: 100%;
+        object-fit: none;
+        object-position: center center;
+        opacity: 1;
+        transition: opacity 500ms ease 0s;
+        z-index: -1;
+    }
+
+    :global(.block-awards) {
+        max-width: 1120px;
+        margin: auto;
+        text-align: center;
+        display: table;
+        padding: 0 16px;
+    }
+
+    :global(.awards-item) {
+        display: inline-table;
+        height: 150px;
+        padding: 10px 30px;
+        vertical-align: middle;
+        width: 192px;
+    }
+
+    :global(.awards-item) img {
+        background-size: contain;
+    }
+
+    :global(.award-img-center) {
+        height: 124px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    :global(.award-img) {
+        height: 124px;
+    }
+
+    :global(.list-awards) {
+        margin-bottom: 50px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    :global(.awards-text) {
+        padding: 16px 0;
+    }
+
+    :global(.awards-title) {
+        margin-bottom: 50px;
+    }
+
+    :global(.trustButton) {
+        margin: auto;
+        display: table;
+    }
+
+    @media (max-width: $bp-1500) {
+        :global(.headerBackgroundImage) {
+            right: -20%;
+        }
+    }
+
+    @media (max-width: 1370px) {
+        :global(.headerText) {
+            line-height: 53px;
+            font-size: 47px;
+        }
+
+        :global(.headerContentWrapper) {
+            padding-top: 115px;
+            padding-bottom: 160px;
+        }
+
+        :global(.headerDownloadButtons) {
+            margin-top: 22px;
+        }
+    }
+
+    @media (max-width: $bp-tablet) {
+        :global(.headerBackground) {
+            background-position: 0 0;
+        }
+
+        :global(.headerBackgroundImage) {
+            left: 0;
+            right: auto;
+        }
+
+        :global(.headerDownloadButtons) {
+            :global(.headerButtonsWrapper) {
+                margin: auto;
+            }
+        }
+
+        :global(.mobileFormWrapper) {
+            margin: auto;
+        }
+
+        :global(.headerContentWrapper) {
+            max-width: 520px;
+            margin: auto;
+            padding-top: 60px;
+            padding-bottom: 170px;
+        }
+
+        :global(.headerText) {
+            font-size: $font-size-34;
+            line-height: normal;
+            text-align: center;
+        }
+
+        :global(.headerDescription) {
+            font-size: $font-size-18;
+            text-align: center;
+        }
+
+        :global(.bodyHeader) {
+            font-size: $font-size-28;
+        }
+
+        :global(.awards-item) {
+            width: auto !important;
+            padding: 0;
+        }
+
+        :global(.list-awards) {
+            justify-content: space-around;
+        }
+    }
+
+    @media (max-width: $bp-750) {
+        :global(.bodyHeader) {
+            padding-top: 50px;
+            padding-bottom: 50px;
+            font-weight: $font-weight-bold;
+        }
+
+        :global(.awards-text) {
+            font-size: $font-size-14 !important;
+        }
+
+        :global(.list-awards) {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        :global(.awards-item) {
+            padding: 10px;
+        }
+    }
+
+    @media (max-width: $bp-phone) {
+        :global(.headerContentWrapper) {
+            padding-bottom: 100px;
+        }
+
+        :global(.bodyHeader) {
+            font-size: $font-size-22;
+        }
+
+        :global(.HeaderListItem):global(.mobile) {
+            font-size: $font-size-20;
+        }
+
+        :global(.list-awards) {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+    }
+}

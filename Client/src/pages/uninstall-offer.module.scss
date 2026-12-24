@@ -1,0 +1,19 @@
+@use "../styles/tokens" as *;
+
+.getItNowLink {
+    font-size: $font-size-20;
+    font-weight: $font-weight-semibold;
+    line-height: 1em;
+    text-transform: uppercase;
+    color: $text-on-dark;
+    text-align: center;
+    background: $orange-deep;
+    border-radius: $radius-md;
+    cursor: pointer;
+    padding: 15px 0;
+    display: block;
+
+    &:hover {
+        text-decoration: none;
+    }
+}

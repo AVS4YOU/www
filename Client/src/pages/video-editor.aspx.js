@@ -4,388 +4,12 @@ import Text from '../components/text';
 import Layout from "../components/layout";
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import HeaderDownloadButtons from '../components/header-download-buttons';
-import styled from 'styled-components';
 import Star from '../images/main-page/icons/star.svg';
 import NextLink from 'next/link';
 import Button from '../components/button';
 
-import awardCapterra from '../images/main-page/awards/award-capterra.png'
-import awardGetapp from '../images/main-page/awards/award-getapp.png'
-import awardPick from '../images/main-page/awards/award-epick.png'
-import awardSoftChecker from '../images/avs-video-editor/award-softchecker.svg'
-import awardRating from '../images/avs-video-editor/award-rating.png'
-
-import backgroundVELanding from "../images/avs-video-editor-landing/background-ve-landing.png";
-import tabletVELanding from "../images/avs-video-editor-landing/bg-landing-ve-tablet.svg";
-import mobileVELanding from "../images/avs-video-editor-landing/bg-landing-ve-mobile.svg";
-import VELanding from "../images/avs-video-editor-landing/avs-video-editor-landing.svg";
-import MobileVELanding from "../images/avs-video-editor-landing/mobile-landing-video-editor.svg";
-import grayLogo from "../images/installed-pack/logo-gray.png";
 import tokens from "../styles/tokens";
-
-const StyledVideo = styled.div`
-
-.avs-logo{
-  background-image: url(${grayLogo});
-  display: block;
-  position: absolute;
-  top: 14px;
-  left: 10px;
-  width: 78px;
-  height: 43px;
-  z-index: 2;
-}
-
-.headerBackground{
-  background: linear-gradient(180deg, ${tokens.surfaceWhite} 0%, #EAF3F7 100%);
-}
-
-#IDheaderContentWrapper{
-  max-width: 1347px;
-  position: relative;
-  z-index: 2;
-}
-
-.headerBackgroundImage{
-  background-image: url(${backgroundVELanding});
-  width: 100vw;
-  height: 100%;
-  background-repeat: no-repeat;
-  background-position-x: 100%;
-  position: absolute; 
-  z-index: 1;
-}
-
-.headerButtonsWrapper {
-  padding-top: 30px;
-}
-
-.headerContentWrapper{
-  padding-top: 80px;
-  max-width: 1200px;
-  display: table;
-  margin: auto;
-  vertical-align: middle;
-}
-
-.headerDescription {
-  margin-bottom: 50px;
-}
-
-.landingImageMobile {
-  display: none;
-}
-
-.titleDescription {
-  padding-top: 64px;
-  padding-bottom: 32px;
-  text-align: center;
-}
-
-.headerText {
-  padding-bottom: 24px;
-  letter-spacing: 0.68px;
-}
-
-.landingImage {
-  background-image: url(${VELanding});
-  background-size: contain;
-  background-repeat: no-repeat;
-  display: table-cell;
-  background-position: 50%;
-  height: 100%;
-  position: relative;
-  z-index: 2;
-  left: 50px;
-}
-
-.textLanding {
-  width: 50%;
-  display: table-cell;
-}
-
-.ListItem{
-  padding-left: 20px;
-  padding-bottom: 10px;
-  position:relative;
-  color:${tokens.textBlack};
-  font-weight: ${tokens.fontWeightMedium};
-
-  &>span{
-      display:block;
-      font-weight:bold;
-      font-size:19px;
-  }
-
-  &:before{
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: ${tokens.radiusMd};
-      background-color: ${tokens.brandBlueLink};
-      position: absolute;
-      left:0;
-      top: 10px;
-  }
-}
-
-.tableUsers {
-  display: table-row;
-}
-
-.tableName {
-  display: table-cell;
-  max-width: 10%;
-  padding: 15px 0;
-  border-bottom: 1px solid ${tokens.borderControl};
-}
-
-.tableText {
-  display: table-cell;
-  padding: 10px 15px 0;
-  border-bottom: 1px solid ${tokens.borderControl};
-}
-
-.block-awards {
-  padding: 30px 0;
-}
-
-  .item-1 {
-    width: 109px;
-    height: 62px;
-    background-position: 50%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-image: url(${awardCapterra});
-  }
-
-  .item-2 {
-    height: 62px;
-    width: 109px;
-    background-position: 50%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-image: url(${awardSoftChecker});
-  }
-
-  .item-3 {
-    height: 62px;
-    width: 109px;
-    background-position: 50%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-image: url(${awardGetapp});
-  }
-
-  .item-4 {
-    height: 62px;
-    width: 109px;
-    background-position: 50%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-image: url(${awardPick});
-  }
-
-  .item-5 {
-    height: 62px;
-    width: 109px;
-    background-position: 50%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-image: url(${awardRating});
-  }
-
-
-  .imgWrapper{
-    height:12px;
-    width:100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-    padding-bottom: 10px;
-
-    &>img {
-        height:12px;
-        width: 12px;
-        margin: auto;
-    }
-  }
-
-@media (max-width: 1700px) {
-  .headerBackgroundImage{
-    background-image: url(${tabletVELanding});
-  }
-
-  #IDheaderContentWrapper{
-    max-width: 900px;
-  }
-
-  .headerBlock {
-    width: 70%;
-  }
-
-  .ListItem {
-    width: 90%;
-  }
-
-  .landingImage {
-    display: none;
-  }
-
-  .mobileFormWrapper {
-    margin: 34px 0;
-  }
-
-  .landingImageMobile {
-    background-image: url(${VELanding});
-    display: block;
-    height: 273px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    margin-bottom: 50px;
-    position: absolute;
-    width: 100%;
-    left: 50%;
-    top: 150px;
-    z-index: 2;
-  }
-
-  .headerContentWrapper{
-    display: block;
-    padding: 100px 0 0 20px;
-    margin: 0;
-  }
-}
-
-@media (max-width: 1125px) {
-  .headerBlock {
-    width: 60%;
-  }
-
-  .headerText {
-    font-size: ${tokens.fontSize48};
-  }
-}
-
-@media (max-width: ${tokens.bp1024}) {
-  .headerContentWrapper{
-    display: block;
-    padding: 100px 16px 0;
-  }
-
-  .headerBlock {
-    width: 50%;
-  }
-}
-
-@media (max-width: ${tokens.bpTabletS}) {
-  .headerBackgroundImage {
-    background-position-x: 110%;
-  }
-}
-
-@media (max-width: ${tokens.bp500}) {
-
-  #IDheaderContentWrapper {
-    position: static;
-  }
-
-  .textLanding {
-    display: block;
-    width: 100%;
-  }
-
-  .mobileFormWrapper {
-    margin: auto;
-    padding-top: 30px;
-  }
-
-  .checkBoxWrapper {
-    p {
-      color: ${tokens.textBlack};
-    }
-  }
-
-  .headerContentWrapper{
-    padding: 100px 16px 0;
-  }
-
-  .landingImage {
-    display: none;
-  }
-
-  .headerBlock {
-    width: 100%;
-  }
-
-  .landingImageMobile {
-    background-image: url(${MobileVELanding});
-    display: block;
-    height: 195px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: 50%;
-    top: 100px;
-    left: 0;
-    position: relative;
-    padding-top: 200px;
-  }
-
-  .headerText {
-    text-align: center !important;
-  }
-
-  .headerDescription {
-    text-align: center !important;
-  }
-
-  .headerBackgroundImage{
-    background-image: url(${mobileVELanding});
-    width: 100vw;
-    background-size: contain;
-    height: 1100px;
-    top: -150px;
-    background-position-x: 100%;
-  }
-
-  .item-1 {
-    width: 68px;
-    height: 39px;
-  }
-
-  .item-2 {
-    height: 39px;
-    width: 39px;
-  }
-
-  .item-3 {
-    height: 39px;
-    width: 51px;
-  }
-
-  .item-4 {
-    height: 39px;
-    width: 39px;
-  }
-
-  .item-5 {
-    height: 39px;
-    width: 46px;
-  }
-
-  .headerButtonsWrapper {
-    margin: auto;
-  }
-}
-`;
-
-const StyledButton = styled.div`
-  margin-top: 20px;
-
-  @media (max-width: ${tokens.bp500}) {
-    text-align: center;
-  }
-`;
+import styles from "./video-editor.module.scss";
 
 class avsVideoEditor extends React.PureComponent {
 
@@ -414,7 +38,7 @@ class avsVideoEditor extends React.PureComponent {
         title={this.props.t("AVS Video Editor - easy video editing software for Windows")}
         metaDescription={this.props.t("AVS Video Editor is an easy video editing program Create, edit video, capture video make a video slideshow cut, merge, trim video files save to any format")}
        >
-        <StyledVideo>
+        <div className={styles.video}>
           <ProductPagesWrapper>
             <div className="headerBackground">
               <div className="headerBackgroundImage"> </div>
@@ -433,7 +57,7 @@ class avsVideoEditor extends React.PureComponent {
                           <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("300+ Effects and transitions")}</Text>
                       </div>
                       <div>
-                        <StyledButton>
+                        <div className={styles.button}>
                           <Button style={{padding:"15px 40px"}}
                             href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
                             secondaryText="Windows 11/10/8/7"
@@ -443,7 +67,7 @@ class avsVideoEditor extends React.PureComponent {
                           >
                             {this.props.t("dwnld")}
                           </Button>
-                        </StyledButton>
+                        </div>
                     </div>
 
                     <Text color={tokens.textBlack} align="left" className="titleDescription" lineHeight="32px" fontSize={18} fontWeight={700} as="h5">{this.props.t("Trusted by 10 000 000 users worldwide")}</Text>
@@ -509,7 +133,7 @@ class avsVideoEditor extends React.PureComponent {
                 </div> 
               </div>
           </ProductPagesWrapper>
-        </StyledVideo>
+        </div>
       </Layout>
     );
   }

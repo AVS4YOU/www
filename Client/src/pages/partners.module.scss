@@ -1,0 +1,19 @@
+.block {
+    :global(.common-info-block__headline) {
+        text-align: center;
+    }
+
+    :global(.common-info-block__text) {
+        text-align: center;
+    }
+
+    :global(.common-info-block):before {
+        content: "";
+        width: 100%;
+        height: 75px;
+        left: 0;
+        top: 0;
+        background-repeat: no-repeat;
+        background-position-x: 50%;
+    }
+}

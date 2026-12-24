@@ -1,0 +1,32 @@
+.logoWrapper {
+    display: table;
+    position: relative;
+    width: 1120px;
+    margin: auto;
+    top: 12px;
+    left: 16px;
+
+    & > img {
+        width: 69px;
+        height: 60px;
+        margin: auto;
+    }
+}
+
+.redButton {
+    min-width: 155px;
+    background-color: #CC0909;
+    text-align: center;
+
+    &:hover {
+        background-color: #8A0000;
+    }
+}
+
+.saleWrapper {
+    display: flex;
+
+    &:global(.precent) {
+        align-items: baseline;
+    }
+}

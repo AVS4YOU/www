@@ -1,0 +1,11 @@
+.block {
+    :global(.tableCell) {
+        text-align: center;
+    }
+
+    :global(.itemContent) {
+        width: 100%;
+        background-position-x: 50% !important;
+        background-position-y: 35px !important;
+    }
+}

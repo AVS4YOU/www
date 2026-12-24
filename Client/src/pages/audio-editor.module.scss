@@ -1,0 +1,232 @@
+@use "../styles/tokens" as *;
+
+.audio {
+    :global(#IDheaderContentWrapper) {
+        width: 100%;
+        margin: 0;
+        max-width: 1347px;
+    }
+
+    :global(.headerBackground) {
+        height: 780px;
+    }
+
+    :global(.headerContentWrapper) {
+        padding-top: 80px;
+    }
+
+    :global(#IdheaderContentWrapper) {
+        padding-top: 105px;
+        padding-bottom: 5px;
+        margin: 0;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-flex-direction: row;
+        flex-direction: row;
+        -webkit-align-content: stretch;
+        align-content: center;
+        -webkit-align-items: baseline;
+        -webkit-box-align: baseline;
+        align-items: flex-end;
+        justify-content: space-between;
+
+        :global(.ButtonAudio3dDwn) {
+            margin-left: 25px;
+        }
+    }
+
+    :global(#sheaderContentWrapper) {
+        margin: 0px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
+
+    :global(.hrAudio) {
+        border: 1px solid $border-control;
+    }
+
+    :global(.HeaderListItemTable) {
+        display: inline-flex;
+
+        :global(.HeaderListItem) {
+            padding-left: 40px;
+            display: table-column;
+            align-items: center;
+            font-weight: $font-weight-semibold;
+        }
+
+        :global(.HeaderListItem35) {
+            display: table-column;
+            align-items: center;
+            font-weight: $font-weight-semibold;
+        }
+
+        :global(.ListItem) {
+            padding-left: 30px;
+            padding-bottom: 10px;
+            position: relative;
+            list-style-type: none;
+
+            & > span {
+                display: block;
+            }
+
+            &:before {
+                content: '';
+                width: 20px;
+                height: 20px;
+                background-image: url("../images/avs-audio-editor-3d/vector-3d.svg");
+                background-repeat: no-repeat;
+                position: absolute;
+                left: 5px;
+                top: 10px;
+            }
+        }
+    }
+
+    :global(.workFormats) {
+        padding-top: 120px;
+        padding-bottom: 80px;
+        margin: 0 auto;
+        max-width: $container-content;
+        height: 480px;
+
+        :global(#workFormatsItemId) {
+            flex-direction: column;
+            margin: 0 10px;
+            max-width: 252px;
+            padding: 0 10px;
+
+            p {
+                max-width: 252px;
+            }
+
+            :global(#workFormatsTextH) {
+                height: 56px;
+            }
+        }
+
+        :global(.workFormatsItem) {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+
+            :global(.workFormatsIt) {
+                max-width: 252px;
+                padding: 0 10px;
+            }
+
+            :global(.workFormatsImage) {
+                width: 64px;
+                margin: 0 auto;
+                margin-bottom: 37px;
+            }
+        }
+    }
+
+    :global(.workWithFormats) {
+        padding-bottom: 120px;
+        padding-top: 120px;
+        background-color: #F5F3FF;
+
+        :global(#IdheaderText) {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        :global(.idworkFormats) {
+            display: flex;
+            max-width: 1200px;
+            justify-content: center;
+            margin: 0 auto;
+
+            :global(.idworkFormatsImage) {
+                width: 274px;
+                margin: 0 10px;
+            }
+        }
+    }
+
+    :global(.buyFooter) {
+        padding-bottom: 60px;
+        padding-top: 0px;
+        background-color: #F5F3FF;
+        background-image: url("../images/avs-audio-editor-3d/wave_footer.png");
+        background-repeat: no-repeat;
+        background-position-x: 100px;
+        background-size: cover;
+
+        :global(.buyAudio3D) {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+
+            :global(.buyAudio3DFlex) {
+                max-width: 551px;
+
+                :global(.buttonBuy) {
+                    p {
+                        font-weight: $font-weight-bold;
+                    }
+                }
+
+                :global(.buttonDownload) {
+                    border: 1px solid #232C33;
+                    background-color: $surface-white;
+
+                    p {
+                        font-weight: $font-weight-bold;
+                    }
+                }
+            }
+        }
+    }
+
+    :global(.carousel-section) {
+        padding-top: 122px;
+
+        :global(.headerSlider) {
+            padding-bottom: 25px;
+        }
+
+        :global(.textSlider) {
+            padding-bottom: 30px;
+        }
+    }
+
+    :global(.AudioEdit3d) {
+        background-image: url("../images/avs-audio-editor-3d/audioedit.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+        width: 388px;
+        height: 400px;
+        top: -35px;
+    }
+
+    @media(max-width: $bp-1024) {
+        :global(.buyAudio3DFlex) {
+            p {
+                font-size: $font-size-28 !important;
+            }
+
+            h1 {
+                font-size: $font-size-14 !important;
+            }
+        }
+
+        :global(.sheaderContentWrapper) {
+            max-width: auto;
+        }
+
+        :global(.workWithFormats) {
+            p {
+                font-size: $font-size-18 !important;
+            }
+        }
+    }
+}

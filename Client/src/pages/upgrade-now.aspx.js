@@ -4,104 +4,15 @@ import Text from '../components/text';
 import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
-import styled from 'styled-components';
 import ContentSelector from '../components/content-selector';
 import Button from "../components/button";
 import IndicatorCross from '../images/upgrade-now/indicator.svg';
 import IndicatorCheck from '../images/upgrade-now/indicator-check.svg';
 
-import videoIcon from '../images/main-page/icons/video_icon_grey.svg'
-import videoIconWhite from '../images/main-page/icons/video_icon_for_slider.svg'
-import audioIcon from '../images/main-page/icons/audio_icon_grey.svg'
-import audioIconWhite from '../images/main-page/icons/audio_icon_white.svg'
-import allSoftIcon from '../images/upgrade-now/all-software.svg'
 import discountIcon from '../images/upgrade-now/icon-discount.svg'
 import { currentMonth, lastDayText } from "../components/last-day";
 import tokens from "../styles/tokens";
-
-const LogoWrapper = styled.div`
-    width: 69px;
-    height: 0px;
-    display: table;
-    &>img{
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        margin: auto;
-    }
-    `;
-
-    const StyledMainContentWrapper = styled.div`
-    display:block;
-    padding-bottom: 100px;
-    .top-selector-buttons-wrapper{
-        width: 100%;
-        box-sizing: border-box;
-        
-        .top-button{
-            position:relative;
-            padding: 0 10px;
-            .selectorText{
-                display: inline-block;
-                padding-left: 25px;
-            }
-            .selectorText:before{
-                display:block;
-                content: '';
-                height:29px;
-                width:29px;
-                left: 10%;
-                background-position: 0;
-                background-repeat: no-repeat;
-                position: absolute;  
-                top: 0;
-                bottom: 0;
-                margin: auto;   
-            }
-            &:nth-child(1) .selectorText:before{
-              background-image: url(${allSoftIcon});
-          }
-            &:nth-child(2) .selectorText:before{
-                background-image: url(${videoIcon});
-            }
-            &:nth-child(3) .selectorText:before{
-                background-image: url(${audioIcon});  
-            }
-            &:nth-child(4) .selectorText:before{
-                background-image: url(${videoIcon});
-            }
-            &:nth-child(5) .selectorText:before{
-                background-image: url(${audioIcon});  
-            }
-            &:nth-child(6) .selectorText:before{
-              background-image: url(${videoIcon});
-          }
-            &.selected{
-              &:nth-child(1) .selectorText:before{
-                background-image: url(${allSoftIcon});
-            }
-                &:nth-child(2) .selectorText:before{
-                    background-image: url(${videoIconWhite});
-                }
-                &:nth-child(3) .selectorText:before{
-                    background-image: url(${audioIconWhite});  
-                }
-                &:nth-child(4) .selectorText:before{
-                  background-image: url(${videoIconWhite});
-              }
-              &:nth-child(5) .selectorText:before{
-                  background-image: url(${audioIconWhite});  
-              }
-              &:nth-child(6) .selectorText:before{
-                background-image: url(${videoIconWhite});
-            }
-          }
-            @media (max-width: ${tokens.bp1300}) {
-          .selectorText:before{
-          display: none;
-          }
-        }
-                `;
+import styles from "./upgrade-now.module.scss";
 
 const productId = {
   videoConverter: 1,
@@ -299,10 +210,9 @@ render(){
       >
         <div className="header">
           <a>
-              <LogoWrapper>
-              </LogoWrapper>
+              <div className={styles.logoWrapper}>
+              </div>
           </a>
-
 
             <div className="header__body">
 
@@ -315,7 +225,7 @@ render(){
 
               <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Discover the difference between")} <span className="title-discover-orange">{this.props.t("Free and Full")}</span> {this.props.t("versions")} </Text></div>
 
-              <StyledMainContentWrapper>
+              <div className={styles.mainContentWrapper}>
               <div ref={this.myRef}></div>
               <ContentSelector
                 currentContentIndex={this.state.currentContentIndex}
@@ -335,7 +245,7 @@ render(){
                 <div className="choose-program__item">{audioEditor}</div>
                 <div className="choose-program__item">{videoRemaker}</div>
             </ContentSelector>
-            </StyledMainContentWrapper>
+            </div>
 
                   <div className="availableDiscount">
           <img  src={discountIcon} alt=""/>

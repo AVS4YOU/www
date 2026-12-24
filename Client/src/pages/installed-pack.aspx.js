@@ -7,38 +7,7 @@ import { InstalledPage, HelpfulResources } from "../components/installed-page";
 import ScrollTools from '../components/scroll-tools';
 import BenefitsCarousel from '../components/benefits-carousel';
 import NextLink from 'next/link';
-import styled from 'styled-components';
-import bg from '../images/installed-pack/button.png'
-import tokens from "../styles/tokens";
-
-const LogoWrapper = styled.div`
-    width: 69px;
-    height: 60px;
-    display: table;
-`;
-
-const GetItNowLink = styled.a`
-  padding: 10px;
-  font-size: ${tokens.fontSize20};
-  font-weight: ${tokens.fontWeightRegular};
-  
-  text-transform: none;
-  line-height: normal;
-  background: url(${bg}) no-repeat;
-  background-color: transparent;
-  background-position: 50% 0;
-  color: ${tokens.textOnDark};
-  
-  box-sizing: border-box;
-  
-  width: 215px;
-  display: block;
-  margin: 40px auto 0;
-  
-  &:hover {
-    text-decoration: none;
-  }
-`
+import styles from "./installed-pack.module.scss";
 
 const installedPack = ({ t, pageContext }) => (
   <InstalledPage
@@ -55,8 +24,8 @@ const installedPack = ({ t, pageContext }) => (
             <div className="header__body">
             <div className="avs-logo">
           <NextLink className="headerLogo" href="/" prefetch={false} id="main_installed-pack">
-              <LogoWrapper href="/">
-              </LogoWrapper>
+              <div className={styles.logoWrapper} href="/">
+              </div>
           </NextLink>
           </div>
               <Text as="h1" className="header__heading installed">{t("Thank you for installing AVS4YOU Installation Package")}</Text>
@@ -73,9 +42,9 @@ const installedPack = ({ t, pageContext }) => (
                 <Text as="h4" className="header__new__price">{t("59")}</Text>
                     <table style={{margin: '0 auto'}}>
                         <SingleCell>
-                            <GetItNowLink id="get-it-now_installed-pack" href={t(hrefUnlim)}>
+                            <a className={styles.getItNowLink} id="get-it-now_installed-pack" href={t(hrefUnlim)}>
                                 {t("Get It Now")}
-                            </GetItNowLink>
+                            </a>
                         </SingleCell>
                     </table>
                 </div></div>

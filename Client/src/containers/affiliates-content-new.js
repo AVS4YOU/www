@@ -4,31 +4,7 @@ import Button from "../components/button";
 import ImageGQL from "../components/image-gql";
 import ScrollUpButton from '../components/scroll-up-button';
 import PanelCollapse from "../components/panel-collapse";
-import styled from 'styled-components';
-
-const StyledBlock = styled.div`
- .common-info-block__headline {
-   text-align: center;
- }
-
- .common-info-block__text {
-  text-align: center;
- }
-
- .body-reasons {
-  position: relative;
- }
- 
-.common-info-block:before {
-  content: "";
-  width: 100%;
-  height: 75px;
-  left: 0;
-  top: 0;
-  background-repeat: no-repeat;
-  background-position-x: 50%;
-}
-`;
+import styles from "./affiliates-content-new.module.scss";
 
 export const AffiliatesNew = (props) => (
   <div className="affiliates-new">
@@ -47,7 +23,7 @@ export const AffiliatesNew = (props) => (
               </div>
             </div>
         </div>
-        <StyledBlock>
+        <div className={styles.block}>
         <div className="body-reasons screen-wrapper">
             <Text as="h2" className="common__heading">
             {props.t("Reasons to Join AVS4YOU Affiliate Program")} 
@@ -110,7 +86,7 @@ export const AffiliatesNew = (props) => (
           </div>
 
         </div>
-        </StyledBlock>
+        </div>
         <div className="choose-program screen-wrapper">
         <Text as="h2" className="common__heading">
             {props.t("How to Get Started")} 

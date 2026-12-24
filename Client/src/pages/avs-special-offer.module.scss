@@ -1,0 +1,17 @@
+.redButton {
+    min-width: 205px;
+    background-color: #CC0909;
+    text-align: center;
+
+    &:hover {
+        background-color: #8A0000;
+    }
+}
+
+.saleWrapper {
+    display: flex;
+
+    &:global(.precent) {
+        align-items: baseline;
+    }
+}

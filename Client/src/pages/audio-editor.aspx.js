@@ -6,15 +6,11 @@ import PageContentWrapper from "../components/page-content-wrapper";
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import ImageGQL from '../components/image-gql';
 import ScrollUpButton from '../components/scroll-up-button';
-import styled from 'styled-components';
 import Button from "../components/button";
-import Marker from "../images/avs-audio-editor-3d/vector-3d.svg"
 import ImgAllKey from "../images/avs-audio-editor-3d/all_key_3d.svg";
 import ImgRec from "../images/avs-audio-editor-3d/sound_rec_3d.svg";
 import ImgMixes from "../images/avs-audio-editor-3d/mixes_3d.svg";
 import ImgTxt from "../images/avs-audio-editor-3d/text_to_speach_3d.svg";
-import Weva from "../images/avs-audio-editor-3d/wave_footer.png";
-import Audioedit from "../images/avs-audio-editor-3d/audioedit.png";
 import CUT_3d from "../images/avs-audio-editor-3d/cut-3d.png";
 import TRIM_3d from "../images/avs-audio-editor-3d/trim-3d.png";
 import SPLIT_3d from "../images/avs-audio-editor-3d/split-3d.png";
@@ -22,218 +18,7 @@ import MERGE_3d from "../images/avs-audio-editor-3d/merge-3d.png";
 
 import Carousel from "../components/carousel-editor-3d/index";
 import tokens from "../styles/tokens";
-
-const StyledAudio = styled.div`
-#IDheaderContentWrapper{
-  width: 100%;
-  margin: 0;
-  max-width: 1347px;
-}
-.headerBackground{
-  height: 780px;
-}
-
-.headerContentWrapper{
-  padding-top: 80px;
-}
-
-#IdheaderContentWrapper{
-    padding-top: 105px;
-    padding-bottom: 5px;
-    margin: 0;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-flex-direction: row;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -webkit-align-content: stretch;
-    -ms-flex-line-pack: stretch;
-    align-content: center;
-    -webkit-align-items: baseline;
-    -webkit-box-align: baseline;
-    -ms-flex-align: baseline;
-    align-items: flex-end;
-    justify-content: space-between;
-    .ButtonAudio3dDwn{
-      margin-left: 25px;
-    }
-}
-
-#sheaderContentWrapper{
-  margin: 0px;
-  padding-top: 0px;
-  padding-bottom: 0px;
-}
-
-.hrAudio{
-  border: 1px solid ${tokens.borderControl};
-}
-
-.HeaderListItemTable{
-        display:inline-flex;
-    .HeaderListItem{
-        padding-left: 40px;
-        display: table-column;
-        align-items: center;
-        font-weight: ${tokens.fontWeightSemibold};
-    }
-    .HeaderListItem35{
-        display: table-column;
-        align-items: center;
-        font-weight: ${tokens.fontWeightSemibold};
-    }
-    .ListItem{
-      padding-left: 30px;
-        padding-bottom: 10px;
-        position:relative;
-        list-style-type: none;
-        &>span{
-            display:block;
-        }
-        &:before{
-            content: '';
-            width: 20px;
-            height: 20px;
-            background-image: url(${Marker});
-            background-repeat: no-repeat;
-            position: absolute;
-            left: 5px;
-            top: 10px;
-        }   
-    }   
-}
-
-.workFormats{
-  padding-top: 120px;
-  padding-bottom: 80px;
-  margin: 0 auto;
-  max-width: ${tokens.containerContent};
-  height: 480px;
-  #workFormatsItemId{
-    flex-direction: column;
-    margin: 0 10px;
-    max-width: 252px;
-    padding: 0 10px;
-    p {
-      max-width: 252px;
-    }
-    #workFormatsTextH{
-        height: 56px;
-      }
-  }
-  .workFormatsItem{
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -ms-flexbox;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    .workFormatsIt{
-      max-width: 252px;
-      padding: 0 10px;
-    }
-    .workFormatsImage{
-      width: 64px;
-      margin: 0 auto;
-      margin-bottom: 37px;
-    }
-  }
-}
-
-.workWithFormats{
-  padding-bottom: 120px;
-  padding-top: 120px;
-  background-color: #F5F3FF;
-  #IdheaderText{
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .idworkFormats{
-    display: flex;
-    max-width: 1200px;
-    justify-content: center;
-    margin: 0 auto;
-    .idworkFormatsImage{
-      width: 274px;
-      margin: 0 10px;
-    }
-  }
-}
-
-.buyFooter{
-  padding-bottom: 60px;
-  padding-top: 0px;
-  background-color: #F5F3FF;
-  background-image: url(${Weva});
-  background-repeat: no-repeat;
-  background-position-x: 100px;
-  background-size: cover;
-  .buyAudio3D{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    .buyAudio3DFlex{
-      max-width: 551px;
-      .buttonBuy{
-        p{
-          font-weight: ${tokens.fontWeightBold};
-        }
-      }
-      .buttonDownload{
-        border: 1px solid #232C33;
-        background-color: ${tokens.surfaceWhite};
-        p{
-          font-weight: ${tokens.fontWeightBold};
-        }
-      }
-    }
-  }
-}
-
-.carousel-section{
-  padding-top: 122px;
-  .headerSlider{
-    padding-bottom: 25px;
-  }
-  .textSlider{
-    padding-bottom: 30px;
-  }
-}
-
-.AudioEdit3d{
-  background-image:url(${Audioedit});
-  background-repeat: no-repeat;
-    background-size: cover;
-    width: 388px;
-    height: 400px;
-    top: -35px;
-}
-
-@media(max-width: ${tokens.bp1024}) {
-  .buyAudio3DFlex{
-    p{
-        font-size: ${tokens.fontSize28} !important;
-    }
-    h1{
-      font-size: ${tokens.fontSize14} !important;
-    }
-  }
-
-  .sheaderContentWrapper{
-    max-width: auto;
-  }
-    
-  .workWithFormats{
-    p {
-      font-size: ${tokens.fontSize18} !important;
-    }
-  }
-}
-`;
+import styles from "./audio-editor.module.scss";
 
 class avsAudioEditor extends React.PureComponent {
 
@@ -283,7 +68,7 @@ class avsAudioEditor extends React.PureComponent {
         metaDescription={this.props.t("Record audio cut, split, mix audio tracks, delete audio parts apply audio effects and filters save audio to MP3 WAV WMA M4A FLAC")}
         metaKeywords={this.props.t("avs audio editor, avs music editor, avs audio  creator, audio editor, audio editing software, mp3 editor, music editor, download  music editor, audio editor download, audio edit software, edit mp3, movie maker edit audio, edit audio clips, edit audio windows 7, cool edit audio, record audio,  record voice, mix audio, mix audio software, mix music, cut audio cd, cut audio  clips, cut audio from video, create audiobook, create audio, create audio file,  create audio from video, edit music, edit audio, edit song, edit mp3 songs")}
       >
-        <StyledAudio>
+        <div className={styles.audio}>
           <ProductPagesWrapper>
             <div className="headerBackground">
               <ImageGQL className="headerBackgroundImage" imageName="main_image_audio_3d.png" style={{ position: "absolute" }} />
@@ -412,7 +197,7 @@ class avsAudioEditor extends React.PureComponent {
             </div>
 
           </ProductPagesWrapper>
-        </StyledAudio>
+        </div>
       </Layout>
     );
   }

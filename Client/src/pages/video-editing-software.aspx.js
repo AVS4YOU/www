@@ -11,12 +11,10 @@ import Button from '../components/button';
 import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, mainPageStyles, videoEditorDownloadHref } from '../components/video-editor-blocks';
 import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
 import tokens from "../styles/tokens";
+import styles from "./video-editing-software.module.scss";
 
-const MainPageWrapper = styled.div`
-  .bgOrange {
-    left: -33px !important;
-  }
-
+// Left until video-editor-blocks gives these rules as a SCSS mixin
+const MainPageStyles = styled.div`
   ${mainPageStyles("150px")}
 `;
 
@@ -30,7 +28,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
     headerIsDisabled
   >
     <ProductPagesWrapper>
-      <MainPageWrapper>
+      <MainPageStyles className={styles.mainPageWrapper}>
         <div className="headerBackground">
           <div className="headerBackgroundImage">
             <img className="headerBackgroundImageVES" src={HeaderBackgroundImage} alt=""/>
@@ -70,7 +68,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
         />
 
         <BecomeAnExpert t={t} buttonId="download-now2_video-editing-software" />
-      </MainPageWrapper>
+      </MainPageStyles>
     </ProductPagesWrapper>
   </Layout>
 );
