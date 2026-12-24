@@ -41,7 +41,7 @@
 
     :global(.mainButton) {
         border-radius: $radius-md;
-        background: radial-gradient(65.92% 91.38% at 50% 50%, #A45AFF 0%, #943FFE 20.83%, #8D3DF0 57.29%, #542D85 93.23%);
+        background: radial-gradient(65.92% 91.38% at 50% 50%, #A45AFF #{"calc(0%)"}, #943FFE 20.83%, #8D3DF0 57.29%, #542D85 93.23%);
         background-color: #943FFE;
         padding: 20px 25px !important;
 

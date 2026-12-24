@@ -380,7 +380,7 @@
         text-align: center;
 
         h3 {
-            background: linear-gradient(180deg, #055ABC 0%, #0076FF 1.74%, #005ECC 4.47%, $brand-blue-accent 95.83%, #055ABC 100%);
+            background: linear-gradient(180deg, #055ABC #{"calc(0%)"}, #0076FF 1.74%, #005ECC 4.47%, $brand-blue-accent 95.83%, #055ABC #{"calc(100%)"});
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
