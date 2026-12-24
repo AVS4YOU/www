@@ -1,0 +1,216 @@
+@use "../../styles/tokens" as *;
+
+.featuresSection {
+    * {
+        box-sizing: border-box;
+    }
+}
+
+.featuresSectionContainer {
+    padding: 0 20px 116px 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+
+    @media screen and (max-width: $bp-800) {
+        padding-bottom: 64px;
+    }
+}
+
+.featuresSectionContent {
+    position: relative;
+    padding-bottom: 107px;
+
+    @media screen and (max-width: $bp-800) {
+        padding-bottom: 29px;
+        margin-bottom: 64px;
+    }
+}
+
+.featuresSectionTitleWrapper {
+    margin: 0 auto;
+    width: max-content;
+    background: $surface-white;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 3%, rgba(255, 255, 255, 1) 1%, rgba(255, 255, 255, 1) 97%, rgba(255, 255, 255, 0) 100%);
+    position: relative;
+    z-index: 2;
+    padding: 0 25px;
+
+    @media screen and (max-width: $bp-phone-l) {
+        padding: 0 8px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+.featuresSectionTitle {
+    margin: 0;
+    text-align: center;
+    font-family: $font-sans;
+    font-size: $font-size-46;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+    display: inline-block;
+    background: linear-gradient(180deg, #A8240F 55.15%, #D7682C 99.15%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    @media screen and (max-width: $bp-1300) {
+        font-size: $font-size-34;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        font-size: $font-size-28;
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        font-size: $font-size-24;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        text-align: center;
+        width: 100%;
+    }
+}
+
+.featuresSectionList {
+    list-style: none;
+    padding: 117px 0 0;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    gap: 20px;
+
+    @media screen and (max-width: $bp-1300) {
+        padding: 50px 10px 0 10px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        padding-top: 27px;
+        row-gap: 30px;
+        column-gap: 15px;
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        padding-top: 25px;
+        column-gap: 20px;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        flex-wrap: wrap;
+    }
+}
+
+.featuresSectionItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 45px;
+    max-width: 160px;
+
+    @media screen and (max-width: $bp-1300) {
+        gap: 25px;
+        max-width: 120px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        gap: 18px;
+        max-width: 78px;
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        max-width: 146px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        max-width: 78px;
+    }
+}
+
+.featuresSectionItemImg {
+    width: 72px;
+    height: 72px;
+
+    @media screen and (max-width: $bp-1300) {
+        width: 55px;
+        height: 55px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+.featuresSectionItemTitle {
+    margin: 0;
+    color: $text-body;
+    text-align: center;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: 38px;
+
+    @media screen and (max-width: $bp-1300) {
+        font-size: $font-size-18;
+        line-height: 20px;
+        font-weight: $font-weight-regular;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        font-size: $font-size-13;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        line-height: 16px;
+    }
+}
+
+.featuresSectionLine {
+    position: absolute;
+    pointer-events: none;
+    top: 33px;
+    width: 100%;
+    height: calc(100% - 19px);
+
+    &:nth-of-type(2),
+    &:nth-of-type(3) {
+        display: none;
+    }
+
+    @media screen and (max-width: $bp-1300) {
+        top: 22px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        top: 20px;
+
+        &:nth-of-type(1) {
+            display: none;
+        }
+
+        &:nth-of-type(2) {
+            display: block;
+        }
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        top: 16px;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        &:nth-of-type(2) {
+            display: none;
+        }
+
+        &:nth-of-type(3) {
+            display: block;
+        }
+    }
+}
