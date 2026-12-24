@@ -311,9 +311,9 @@ const Feature = ({ title, text, as }) => (
 
 const AiPluginsBlock = (props) => {
     const {
-        id, layout, newText, title, titleAs, intro, introInline,
-        features, featureAs, note, imageName, imageAlt,
-        marketplaceText, marketplaceHref, marketplaceId, marketplaceAsLink,
+        id, layout = 'split', newText, title, titleAs = 'h3', intro, introInline = false,
+        features = [], featureAs = 'h4', note, imageName, imageAlt,
+        marketplaceText, marketplaceHref = 'https://avs4you.github.io/', marketplaceId, marketplaceAsLink = false,
     } = props;
 
     const solo = features.length === 0 && !note;
@@ -421,16 +421,6 @@ AiPluginsBlock.propTypes = {
     marketplaceHref: PropTypes.string,
     marketplaceId: PropTypes.string,
     marketplaceAsLink: PropTypes.bool,
-};
-
-AiPluginsBlock.defaultProps = {
-    layout: 'split',
-    titleAs: 'h3',
-    introInline: false,
-    features: [],
-    featureAs: 'h4',
-    marketplaceHref: 'https://avs4you.github.io/',
-    marketplaceAsLink: false,
 };
 
 export default AiPluginsBlock;

@@ -44,7 +44,7 @@ const carouselSettings = {
 }
 
 // The review block of the landing pages: stars, a title, the number of reviews and the Gartner carousel
-const ReviewsSection = ({t, look, heading, title}) => {
+const ReviewsSection = ({t, look, heading, title = ["Trusted by", "millions", "of creators worldwide"]}) => {
     const [before, accent, after] = title;
 
     const content = (
@@ -89,10 +89,6 @@ ReviewsSection.propTypes = {
     heading: PropTypes.string,
     // three locale keys: the text before the orange words, the orange words, the text after them
     title: PropTypes.arrayOf(PropTypes.string),
-};
-
-ReviewsSection.defaultProps = {
-    title: ["Trusted by", "millions", "of creators worldwide"],
 };
 
 export default ReviewsSection;

@@ -646,7 +646,12 @@ const TextContent = (props, touchDevice) =>
     )
 }
 
-const ContentRowItem = (props) => {
+const ContentRowItem = ({
+    free = false,
+    imgLeft = false,
+    ...rest
+}) => {
+    const props = { free, imgLeft, ...rest };
 
     const [touchDevice, setTouchDevice] = useState(false);
 
@@ -689,11 +694,6 @@ ContentRowItem.propTypes = {
     free: PropTypes.bool,
     blueButtonLink: PropTypes.string,
     smallButtonLink: PropTypes.string
-};
-
-ContentRowItem.defaultProps = {
-    free: false,
-    imgLeft: false
 };
 
 export default ContentRowItem;

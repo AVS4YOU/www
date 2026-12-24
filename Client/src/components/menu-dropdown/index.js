@@ -52,7 +52,11 @@ const StyledMenuDropdown = styled.div`
     }
 `;
 
-var MenuDropdown = props => {
+var MenuDropdown = ({
+    visibly = false,
+    ...rest
+}) => {
+    const props = { visibly, ...rest };
 
     return( 
         <StyledMenuDropdown {...props} className='menu-dropdown'>
@@ -63,10 +67,6 @@ var MenuDropdown = props => {
 
 MenuDropdown.propTypes = {
     visibly: PropTypes.bool  
-}
-
-MenuDropdown.defaultProps = {
-    visibly: false
 }
 
 export default MenuDropdown;

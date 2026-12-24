@@ -15,7 +15,7 @@ import tokens from "../../styles/tokens";
 // only in a direct t("...") call.
 
 // The first screen: background, name, description, download button and the picture of the program.
-export const ProductHeader = ({ t, flag, title, description, descriptionAs, backgroundImage, image, imageStyle, mobileImageStyle, downloadHref, downloadId, windows }) => (
+export const ProductHeader = ({ t, flag, title, description, descriptionAs = "h5", backgroundImage, image, imageStyle = {maxWidth: "1564px"}, mobileImageStyle = {maxWidth: "1564px"}, downloadHref, downloadId, windows = "Windows 11/10/8/7" }) => (
   <>
     <div className="headerBackground">
       <ImageGQL className="headerBackgroundImage" imageName={backgroundImage} style={{position: "absolute"}}/>
@@ -44,15 +44,8 @@ export const ProductHeader = ({ t, flag, title, description, descriptionAs, back
   </>
 );
 
-ProductHeader.defaultProps = {
-  descriptionAs: "h5",
-  imageStyle: {maxWidth: "1564px"},
-  mobileImageStyle: {maxWidth: "1564px"},
-  windows: "Windows 11/10/8/7",
-};
-
 // The four links under the first screen. `page` is the end of their ids; without it they have none.
-export const ScrollLinks = ({ t, page, reviewsDuration }) => {
+export const ScrollLinks = ({ t, page, reviewsDuration = 600 }) => {
   const link = (id, to, className, text, offset, duration) => (
     <ScrollLink id={page && `scroll-to-${id}_${page}`} to={to} spy={true} smooth={true} offset={offset}
                 duration={duration} className={`scrollToButton ${className}`}>
@@ -70,10 +63,6 @@ export const ScrollLinks = ({ t, page, reviewsDuration }) => {
   );
 };
 
-ScrollLinks.defaultProps = {
-  reviewsDuration: 600,
-};
-
 export const TrustpilotButton = ({ t, id }) => (
   <Button className="trustButton" style={{margin: "auto", display: "table"}}
           href="https://www.trustpilot.com/review/www.avs4you.com" id={id} color={tokens.textOnDark}>
@@ -89,7 +78,7 @@ const DownloadInfoRow = ({ name, children }) => (
 );
 
 // Size, version and Windows versions of the program. `xpLink` adds the row about Windows XP / Vista.
-export const DownloadInfo = ({ t, size, version, platforms, xpLink }) => (
+export const DownloadInfo = ({ t, size, version, platforms = "Windows 11, 10, 8.1, 8, 7", xpLink }) => (
   <div className="downloadInfoWrapper">
     <DownloadInfoRow name={t("File Size")}>{size}</DownloadInfoRow>
     <DownloadInfoRow name={t("Current Version")}>{version}</DownloadInfoRow>
@@ -97,10 +86,6 @@ export const DownloadInfo = ({ t, size, version, platforms, xpLink }) => (
     {xpLink && <DownloadInfoRow>{xpLink} — {t("dwn_col_xp_note")}</DownloadInfoRow>}
   </div>
 );
-
-DownloadInfo.defaultProps = {
-  platforms: "Windows 11, 10, 8.1, 8, 7",
-};
 
 // The download button under the page content, with the link to the license agreement below it.
 export const ProductDownloadButton = ({ t, id, href, licenseId }) => (
@@ -132,7 +117,7 @@ const Requirements = ({ header, rows }) => (
 
 // `minimum` and `recommended` are lists of [name, value]. `noteMark` stands before the note about
 // administrative permissions, `warningEnd` after the one about protected material.
-export const TechnicalSpecification = ({ t, minimum, recommended, headingAs, style, noteMark, warningEnd }) => (
+export const TechnicalSpecification = ({ t, minimum, recommended, headingAs, style, noteMark = "*", warningEnd }) => (
   <div className="technicalSpecificationWrapper" style={style}>
     <PageContentWrapper>
       <Text as={headingAs} className="headerSpecification" color={tokens.textBlack} fontSize={32} align="center"
@@ -150,7 +135,3 @@ export const TechnicalSpecification = ({ t, minimum, recommended, headingAs, sty
     </PageContentWrapper>
   </div>
 );
-
-TechnicalSpecification.defaultProps = {
-  noteMark: "*",
-};

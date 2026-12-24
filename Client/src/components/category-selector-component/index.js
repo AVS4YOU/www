@@ -52,7 +52,11 @@ const StyledCategorySelector = styled.div`
     }
 `;
 
-const CategorySelectorComponent = (props) => {
+const CategorySelectorComponent = ({
+    widthButtonsWrapper = 480,
+    ...rest
+}) => {
+    const props = { widthButtonsWrapper, ...rest };
 
     const renderButtons = props.buttonNames.map((item, index) => (
         <StyledButton id={index} className={[index === props.currentContentIndex && "selected", "top-button"]} key={index + "-CategorySelectorButton"} selected={index === props.currentContentIndex} onClick={props.onClick}>
@@ -66,9 +70,5 @@ const CategorySelectorComponent = (props) => {
         </StyledCategorySelector>
     )
 }
-
-CategorySelectorComponent.defaultProps = {
-    widthButtonsWrapper: 480
-};
 
 export default memo(CategorySelectorComponent);

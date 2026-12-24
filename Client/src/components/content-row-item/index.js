@@ -504,7 +504,15 @@ const TextContent = (props, touchDevice) =>
     )
 }
 
-const ContentRowItem = (props) => {
+const ContentRowItem = ({
+    free = false,
+    asType = "h3",
+    imgLeft = false,
+    showFirstBlockBullets = true,
+    showSecondBlockBullets = true,
+    ...rest
+}) => {
+    const props = { free, asType, imgLeft, showFirstBlockBullets, showSecondBlockBullets, ...rest };
 
     const [touchDevice, setTouchDevice] = useState(false);
 
@@ -557,14 +565,6 @@ ContentRowItem.propTypes = {
     secondHeaderText: PropTypes.string,
     secondBlockContent: PropTypes.node,
     secondAsType: PropTypes.string
-};
-
-ContentRowItem.defaultProps = {
-    free: false,
-    asType: "h3",
-    imgLeft: false,
-    showFirstBlockBullets: true,
-    showSecondBlockBullets: true
 };
 
 export default ContentRowItem;

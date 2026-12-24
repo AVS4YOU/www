@@ -42,7 +42,15 @@ const StyledButton = styled.a`
     ${props => props.background && backgroundStylesButton}
 `;
 
-const Button = (props) => {
+const Button = ({
+    fontSize = 18,
+    color = tokens.textOnDark,
+    padding = "20px 25px",
+    backgroundColor = "blue",
+    background = true,
+    ...rest
+}) => {
+    const props = { fontSize, color, padding, backgroundColor, background, ...rest };
     return(
         <StyledButton className={props.className} href={props.href} {...props}>
             <Text className={"buttonText " + props.textClassName && props.textClassName} textTransform={props.textTransform} fontSize={props.fontSize ? props.fontSize : 18} color={props.color}>
@@ -63,14 +71,6 @@ Button.propTypes = {
     background: PropTypes.bool,
     href: PropTypes.string,
     textClassName: PropTypes.string
-};
-
-Button.defaultProps = {
-    fontSize: 18,
-    color: tokens.textOnDark,
-    padding: "20px 25px",
-    backgroundColor: "blue",
-    background: true
 };
 
 export default Button

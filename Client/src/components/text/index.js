@@ -35,7 +35,18 @@ const StyledText = styled.p`
     ${props => props.align && "text-align: " + props.align};
 `;
 
-const Text = props => {
+const Text = ({
+    fontSize = 18,
+    color = tokens.textInk,
+    fontWeight = 500,
+    textTransform = "none",
+    lineHeight = "normal",
+    arrow = false,
+    arrowColor = tokens.textOnDark,
+    arrowDeg = 135,
+    ...rest
+}) => {
+    const props = { fontSize, color, fontWeight, textTransform, lineHeight, arrow, arrowColor, arrowDeg, ...rest };
     return(
         <StyledText {...props}>
             {props.children}
@@ -52,17 +63,6 @@ Text.propTypes = {
     lineHeight: PropTypes.string,
     arrow: PropTypes.bool,
     arrowColor: PropTypes.string,
-};
-
-Text.defaultProps = {
-    fontSize: 18,
-    color: tokens.textInk,
-    fontWeight: 500,
-    textTransform: "none",
-    lineHeight: "normal",
-    arrow: false,
-    arrowColor: tokens.textOnDark,
-    arrowDeg: 135
 };
 
 

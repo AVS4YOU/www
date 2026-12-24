@@ -23,7 +23,15 @@ const ButtonWrapper = styled.div`
     }
 `;
 
-const DownloadScrollButton = (props) => {
+const DownloadScrollButton = ({
+    textDownload = "download now",
+    textGetCoupon = "Get $5 coupon code",
+    textClicking = "By clicking the Download button you agree to",
+    textLink = "our End User License Agreement",
+    textTransform = "uppercase",
+    ...rest
+}) => {
+    const props = { textDownload, textGetCoupon, textClicking, textLink, textTransform, ...rest };
     console.log(props.id)
     const [touchDevice, setTouchDevice] = useState(false);
 
@@ -55,13 +63,5 @@ const DownloadScrollButton = (props) => {
         </ButtonWrapper>
     )
 }
-
-DownloadScrollButton.defaultProps = {
-    textDownload: "download now",
-    textGetCoupon: "Get $5 coupon code",
-    textClicking: "By clicking the Download button you agree to",
-    textLink: "our End User License Agreement",
-    textTransform: "uppercase"
-};
 
 export default DownloadScrollButton;

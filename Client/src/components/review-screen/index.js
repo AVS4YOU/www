@@ -180,7 +180,7 @@ const StyledScreen = styled.div`
     }
 `;
 
-const ReviewsScreen = ({ className, reviews, widgets }) => {
+const ReviewsScreen = ({ className, reviews = defaultReviews, widgets }) => {
 
     const { t } = useTranslation('common');
 
@@ -219,10 +219,6 @@ ReviewsScreen.propTypes = {
     reviews: PropTypes.array,
     // Gartner widgets instead of the written reviews
     widgets: PropTypes.bool,
-};
-
-ReviewsScreen.defaultProps = {
-    reviews: defaultReviews,
 };
 
 export default ReviewsScreen;
