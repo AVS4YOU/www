@@ -1,6 +1,6 @@
 import React, {useState} from "react";
+import classNames from "classnames";
 import Carousel from 'react-slick'
-import styled from "styled-components";
 import {ChevronRight} from "../../images/video-editing/icons";
 
 import Transitions from '../../images/video-editing/transitions.png'
@@ -22,335 +22,7 @@ import ChromaKeyIcon from '../../images/video-editing/icons/chroma-key-icon.png'
 import ColourCorrectionKeyIcon from '../../images/video-editing/icons/colour-correction-key-icon.png'
 import FreezeFrameIcon from '../../images/video-editing/icons/freeze.png'
 import PlaybackSpeedIcon from '../../images/video-editing/icons/playback-speed-icon.png'
-import tokens from "../../styles/tokens";
-
-
-
-const MakeVideSectionCarouselStyled = styled.div`
-  position: relative;
-
-  * {
-    box-sizing: border-box;
-  }
-
-  .slick-initialized .slick-slide.slick-current {
-    z-index: 3 !important;
-  }
-
-  .slider1 {
-
-  }
-
-  .slider2 {
-    .slick-dots li {
-      width: 25px;
-
-      button {
-        margin: 0 auto;
-      }
-
-      button:before {
-        font-size: ${tokens.fontSize11};
-        color: ${tokens.controlDot};
-      }
-
-      &.slick-active button:before {
-        color: ${tokens.brandOrange};
-      }
-    }
-
-    .slick-list {
-      padding: 40px 0 48px 0;
-    }
-  }
-
-  .slick-current a {
-    background-color: ${tokens.surfaceWhite};
-    filter: drop-shadow(0px 5px 20px rgba(0, 0, 0, 0.25));
-  }
-
-  @media screen and (min-width: 1386px) {
-    .slider2 {
-      .slick-slide {
-        &:last-child a {
-          margin-right: 46px;
-          margin-left: 0;
-        }
-
-        &:first-child a {
-          margin-left: 46px;
-          margin-right: 0;
-        }
-      }
-    }
-  }
-
-  @media screen and (max-width: 1386px) {
-    .visibleSlider {
-      max-width: 100%;
-    }
-  }
-
-
-  @media screen and (max-width: ${tokens.bpLaptop}) {
-    .slider1 {
-      .slick-list {
-        padding-bottom: 150px;
-      }
-      
-    }
-  }
-
-  @media screen and (max-width: ${tokens.bp800}) {
-    .slider2 {
-      max-width: 700px;
-      margin: 0 auto;
-
-      .slick-list {
-        padding: 33px 0 40px 0;
-      }
-    }
-
-    .slick-current a {
-      margin-left: 38px;
-    }
-  }
-
-  @media screen and (max-width: ${tokens.bpTabletS}) {
-    .slider2 {
-      max-width: 100%;
-
-      .slick-list {
-        padding: 35px 0;
-      }
-
-      .slick-slide a {
-        margin: 0 auto;
-      }
-    }
-  }
-  
-  @media screen and (max-width: ${tokens.bp500}) {
-    .slider1 {
-      .slick-list {
-        padding-bottom: 200px;
-      }
-    }
-  }
-`
-
-const MakeVideSectionCarouselItem = styled.div`
-  position: relative;
-`
-
-const MakeVideSectionCarouselImg = styled.img`
-  margin: 0 210px 0 auto;
-
-  @media screen and (max-width: ${tokens.bpLaptop}) {
-    margin: 0 auto;
-  }
-
-  @media screen and (max-width: ${tokens.bpTabletS}) {
-    width: 100%;
-  }
-`
-
-const MakeVideSectionCarouselTitle = styled.h3`
-  margin: 0;
-  font-size: ${tokens.fontSize24};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightBold};
-  line-height: normal;
-
-  @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: ${tokens.fontSize16};
-  }
-`
-
-const MakeVideSectionCarouselDesc = styled.p`
-  margin: 0 0 16px 0;
-  font-size: ${tokens.fontSize16};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightRegular};
-  line-height: 24px;
-  color: ${tokens.textBlack};
-  max-width: 284px;
-
-  @media screen and (max-width: ${tokens.bpTabletS}) {
-    font-size: ${tokens.fontSize14};
-    line-height: normal;
-  }
-`
-
-const CarouselPageWrapper = styled.div`
-  
-`
-
-const CarouselPageStyled = styled.a`
-  display: flex;
-  flex-direction: column;
-  padding: 15px;
-  gap: 16px;
-  align-items: center;
-  text-decoration: none;
-  color: ${tokens.textBlack};
-  min-height: 98px;
-  border-radius: ${tokens.radiusMd};
-  margin: 0 14px;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: none;
-  }
-  
-  @media screen and (max-width: ${tokens.bpTabletS}) {
-    max-width: 120px;
-  }
-`
-
-const CarouselPageText = styled.p`
-  margin: 0;
-  text-align: center;
-  font-size: ${tokens.fontSize14};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightRegular};
-  line-height: normal;
-`
-
-const MakeVideSectionCarouselBox = styled.div`
-  position: absolute;
-  border-radius: ${tokens.radius15};
-  background: rgba(255, 255, 255, 0.56);
-  box-shadow: ${tokens.shadowGlass};
-  backdrop-filter: blur(4px);
-  padding: 30px 32px 15px 33px;
-  color: ${tokens.textBlack};
-  max-width: 348px;
-  width: 100%;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-
-  top: 58px;
-  left: calc(50% - 470px);
-
-  @media screen and (max-width: ${tokens.bpDesktop}) {
-    left: auto;
-    right: 815px;
-  }
-
-  @media screen and (max-width: ${tokens.bpLaptop}) {
-    right: calc(50% - 174px);
-    top: 260px;
-  }
-
-  @media screen and (max-width: ${tokens.bpTabletS}) {
-    gap: 12px;
-
-    bottom: -95px;
-    top: auto;
-  }
-  
-  @media screen and (max-width: ${tokens.bp500}) {
-    bottom: -160px;
-  }
-
-  @media screen and (max-width: 350px) {
-    width: calc(100% - 30px);
-    right: 15px;
-    left: 15px;
-  }
-`
-
-const ArrowStyled = styled.a`
-  width: max-content;
-  height: max-content;
-  z-index: 10;
-
-  &:before {
-    content: none;
-  }
-
-  &.slick-prev {
-    top: calc(50% + 142px);
-    left: calc(50% - 465px);
-
-    svg {
-      transform: rotate(180deg);
-    }
-  }
-
-  &.slick-next {
-    top: calc(50% + 150px);
-    left: calc(50% - 305px);
-  }
-  
-  @media screen and (max-width: ${tokens.bpDesktop}) {
-    &.slick-prev {
-      left: auto;
-      right: 1050px;
-    }
-
-    &.slick-next {
-      left: auto;
-      right: 900px;
-    }
-  }
-  
-  @media screen and (max-width: ${tokens.bpLaptop}) {
-    &.slick-prev {
-      top: auto;
-      bottom: -60px;
-      right: auto;
-      left: calc(50% - 130px);
-    }
-
-    &.slick-next {
-      top: auto;
-      bottom: -66px;
-      right: auto;
-      left: calc(50% + 37px);
-    }
-  }
-  
-`
-const CarouselIndex = styled.div`
-  position: absolute;
-  z-index: 11;
-  display: flex;
-  gap: 5px;
-  color: ${tokens.textBody};
-  font-size: ${tokens.fontSize16};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightRegular};
-  line-height: 24px;
-
-  bottom: 46px;
-  left: calc(50% - 380px);
-
-  .carousel-index-bold {
-    margin: 0;
-    font-weight: ${tokens.fontWeightBold};
-  }
-
-  @media screen and (max-width: ${tokens.bpDesktop}) {
-    right: 980px;
-    left: auto;
-  }
-
-  @media screen and (max-width: ${tokens.bpLaptop}) {
-    right: auto;
-    left: calc(50% - 40px);
-    bottom: 0;
-  }
-`
-
-const SliderWrapper = styled.div`
-  position: relative;
-`
-
+import styles from "./makeVideSectionCarousel.module.scss";
 
 const data = [
     {
@@ -409,11 +81,12 @@ const data = [
     },
 ]
 
-export const Arrow = (props) => {
+// react-slick also gives the arrow currentSlide and slideCount, which are no attributes of a link
+export const Arrow = ({ currentSlide, slideCount, className, ...rest }) => {
     return (
-        <ArrowStyled {...props}>
+        <a className={classNames(styles.arrow, className)} {...rest}>
             <ChevronRight/>
-        </ArrowStyled>
+        </a>
     )
 }
 export const MakeVideSectionCarousel = () => {
@@ -497,39 +170,39 @@ export const MakeVideSectionCarousel = () => {
     }
 
     return (
-        <MakeVideSectionCarouselStyled>
-            <SliderWrapper>
+        <div className={styles.carousel}>
+            <div className={styles.sliderWrapper}>
                 <Carousel {...settings1}>
                     {
                         data.map(item => (
-                            <MakeVideSectionCarouselItem key={item.text}>
-                                <MakeVideSectionCarouselImg src={item.image}/>
-                                <MakeVideSectionCarouselBox>
+                            <div className={styles.item} key={item.text}>
+                                <img className={styles.image} src={item.image}/>
+                                <div className={styles.box}>
                                   <img src={item.icon} style={{width: "56px"}}></img>
-                                    <MakeVideSectionCarouselTitle>{item.text}</MakeVideSectionCarouselTitle>
-                                    <MakeVideSectionCarouselDesc>{item.desc}</MakeVideSectionCarouselDesc>
-                                </MakeVideSectionCarouselBox>
-                            </MakeVideSectionCarouselItem>
+                                    <h3 className={styles.title}>{item.text}</h3>
+                                    <p className={styles.desc}>{item.desc}</p>
+                                </div>
+                            </div>
                         ))
                     }
                 </Carousel>
-                <CarouselIndex>
+                <div className={styles.index}>
                     <p className="carousel-index-bold">{sliderIndex}</p>
                     out of {data.length}
-                </CarouselIndex>
-            </SliderWrapper>
+                </div>
+            </div>
             <Carousel {...settings2}>
                 {
                     data.map(item => (
-                        <CarouselPageWrapper>
-                            <CarouselPageStyled>
+                        <div>
+                            <a className={styles.page}>
                             <img src={item.icon} style={{width: "56px"}}></img>
-                                <CarouselPageText>{item.text}</CarouselPageText>
-                            </CarouselPageStyled>
-                        </CarouselPageWrapper>
+                                <p className={styles.pageText}>{item.text}</p>
+                            </a>
+                        </div>
                     ))
                 }
             </Carousel>
-        </MakeVideSectionCarouselStyled>
+        </div>
     )
 }
