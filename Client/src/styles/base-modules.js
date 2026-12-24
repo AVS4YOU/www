@@ -4,3 +4,15 @@
 import "../components/text/text.module.scss";
 import "../components/text/text.module.scss";
 import "../components/button/button.module.scss";
+import "../components/page-content-wrapper/page-content-wrapper.module.scss";
+import "../components/free-flag/free-flag.module.scss";
+import "../components/scroll-up-button/scroll-up-button.module.scss";
+import "../components/dropdown-element/dropdown-element.module.scss";
+import "../components/menu-dropdown/menu-dropdown.module.scss";
+import "../components/menu-item/menu-item.module.scss";
+import "../components/burger-button/burger-button.module.scss";
+import "../components/language-selector/language-selector.module.scss";
+import "../components/menu-wrapper/menu-wrapper.module.scss";
+import "../components/footer-item/footer-item.module.scss";
+import "../components/footer/footer.module.scss";
+import "../components/footer/tiny-footer.module.scss";
