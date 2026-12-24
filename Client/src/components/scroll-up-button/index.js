@@ -30,7 +30,7 @@ const ScrollUpButton = (props) => (
             <Scene duration={0} classToggle="show" triggerHook="onEnter" triggerElement={(props.triggerId && '#', props.triggerId)} indicators={false}>
                 {() => (
                     <div className={props.className}>
-                        <Link spy={true} smooth={true} offset={0} duration={500} to="___gatsby" className={props.ButtonClassName}>
+                        <Link spy={true} smooth={true} offset={0} duration={500} to="__next" className={props.ButtonClassName}>
                             <img src={ScrollUpIcon} alt=""></img>
                         </Link>
                     </div>
