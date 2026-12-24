@@ -89,8 +89,8 @@ A file with a capital letter in its path never opens (403). So:
 - pictures and sound get lower-case names whatever the source file is called (`next.config.js`);
 - `scripts/finish-export.js` renames two files that Next always calls `_buildManifest.js` and
   `_ssgManifest.js`, and corrects their addresses in the pages;
-- `scripts/check-lower-case.js` ends every build and fails it when a capital letter is left. Its list of
-  exceptions holds three old files of `static/`.
+- `scripts/check-lower-case.js` ends every build and fails it when a capital letter is left. It has no
+  exceptions.
 
 `npm run serve` compares names the same way, also on Windows.
 
@@ -312,17 +312,16 @@ So a component beats the global styles, and a page beats its components.
 
 ## Pull request check
 
-> This section still describes the Gatsby build. The workflow and the deploy are moved to Next in a later step.
-
 [`.github/workflows/pull-request-check.yml`](../.github/workflows/pull-request-check.yml)
 runs on every pull request into `develop`, `test.teststatic`, `production.avs4you` and
-`master`, and again on every push to it. It shows as three checks on the pull request:
+`master`, and again on every push to it. It shows as four checks on the pull request:
 
 | Check | What it runs | Fails when |
 | --- | --- | --- |
 | **Translations** | `node scripts/check-i18n.js` in `Client/` | the translation check above reports a new error |
+| **Design tokens** | `node scripts/design-tokens.js --check` in `Client/` | `tokens.js` is not up to date with `tokens.scss`, or the code uses a token that does not exist |
 | **Branch review** | `node .claude/skills/review-branch/scripts/review-branch.js origin/<base branch>` | the review prints a **BLOCK**. Remarks and notes only inform |
-| **Build** | `yarn install --frozen-lockfile` and `yarn build` in `Client/` on the Node version of `.nvmrc`, then a count of the HTML files | the install or the build fails, or `public/` has fewer HTML files than 12 times the page files in `src/pages` (one per locale; adding or removing a page moves the floor) |
+| **Build** | `npm ci` and `npm run build` in `Client/` on the Node version of `.nvmrc`, then a count of the HTML files | `package-lock.json` does not fit `package.json`, the build fails, a file of `out/` has a capital letter in its path, or `out/` has fewer HTML files than 12 times the page files in `src/pages` (one per locale; adding or removing a page moves the floor) |
 
 The workflow only reads the repository: it has no secrets, never pushes, never uploads
 the site and does not touch `.jenkins/`. Deploy is still Jenkins, by push.
@@ -332,6 +331,8 @@ the site and does not touch `.jenkins/`. Deploy is still Jenkins, by push.
 - Click **Details** next to the failed check on the pull request.
 - **Translations**: the log is the table of `check-i18n.js` ("Check the translations"
   above); fix the errors it lists under "new errors".
+- **Design tokens**: after a change of `tokens.scss` run `node scripts/design-tokens.js` and commit
+  `tokens.js` too; an unknown token is listed with its file.
 - **Branch review**: the blocks are shown as red lines on the check, and the whole review is
   on the **Summary** page of the run (left side, above the jobs): BLOCKS, REMARKS, NOTES, what
   was not checked. How to fix each tag: `.claude/skills/review-branch/SKILL.md`, section 2.
@@ -347,16 +348,17 @@ the site and does not touch `.jenkins/`. Deploy is still Jenkins, by push.
 ```sh
 cd Client
 node scripts/check-i18n.js                      # Translations
+node scripts/design-tokens.js --check           # Design tokens
 cd ..
 git fetch
 node .claude/skills/review-branch/scripts/review-branch.js origin/test.teststatic   # Branch review: use the base of your pull request
 cd Client
-yarn install --frozen-lockfile && yarn build    # Build, on the pinned Node (see Requirements)
+npm ci && npm run build                         # Build, on Node 24
 ```
 
 ### A pull request whose point is a protected file
 
-The review blocks changes to files that are only changed on request (`Client/yarn.lock`,
+The review blocks changes to files that are only changed on request (`Client/package-lock.json`,
 `Client/package.json` dependencies and `engines`, `Client/.nvmrc`, `.jenkins/`,
 `Server/Web.config`, `Server/AppSettings.config`) and files over 10 MB. When that is what the pull request is for, a
 person with triage access or more (not the author of a fork) adds one of these **labels** to
@@ -364,7 +366,7 @@ the pull request, and the check runs again by itself:
 
 | Label | Lets through (only these paths) | Typical pull request |
 | --- | --- | --- |
-| `allow-dependencies` | `Client/yarn.lock`, `Client/package.json` | a dependency update, including Dependabot's |
+| `allow-dependencies` | `Client/package-lock.json`, `Client/package.json` | a dependency update, including Dependabot's |
 | `allow-node-version` | `Client/.nvmrc`, `Client/package.json` | a Node upgrade |
 | `allow-deploy-pipeline` | `.jenkins/` | a change to the deploy pipeline |
 | `allow-server-config` | `Server/Web.config`, `Server/AppSettings.config` | a change to the forms server config |
@@ -390,36 +392,31 @@ that is merely named like a long-lived branch gets no such treatment.
 
 ### What it runs on
 
-Hosted `ubuntu-24.04` runners, Node and the Yarn download cache from `actions/setup-node`.
-The cache is keyed by `Client/yarn.lock` and, because the workflow runs only on pull
-requests, is shared only between the runs of one pull request.
-Measured for this repository in Docker (`node:14.21.3`, before the pin moved to 16.20.2; limited to 4 CPUs, the size of a runner
-of a public repository: 4 CPUs, 16 GB RAM, 14 GB disk): `yarn install` 2.4 minutes and
-`yarn build` 10.2 minutes, about 13 minutes for the whole Build check. It uses about 5 GB of
-disk (`public/` 1.5 GB, `node_modules/` 0.9 GB, `.cache/` 0.2 GB, the Yarn cache 0.65 GB, the
-sources the rest) and about 6 GB of memory at its peak. A private repository gets 2 CPUs and
-8 GB, where the build would take roughly twice as long. The job stops after 30 minutes. The
-Summary page of every run lists the real times and sizes.
+Hosted `ubuntu-24.04` runners, Node and the npm download cache from `actions/setup-node`.
+The cache is keyed by `Client/package-lock.json` and, because the workflow runs only on pull
+requests, is shared only between the runs of one pull request. `.cache/` is not kept, so every
+run makes the smaller copies of the pictures again. The job stops after 30 minutes. The Summary
+page of every run lists the real times and sizes.
 
 ### Once, by people with admin rights on GitHub
 
 - Settings, Actions: Actions are enabled; "Require approval for first-time contributors" (or
   for all outside collaborators) is on, because the build runs the code of the pull request.
 - Settings, Branches (or Rules): for `develop`, `test.teststatic`, `production.avs4you` and
-  `master` require the status checks `Translations`, `Branch review` and `Build` before merging,
-  and at least one approval.
+  `master` require the status checks `Translations`, `Design tokens`, `Branch review` and `Build`
+  before merging, and at least one approval.
 - Create the five labels of the table above.
 
 ## Deploy
 
-> This section still describes the Gatsby build. The workflow and the deploy are moved to Next in a later step.
+**A branch with this build cannot be deployed yet.** Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`)
+deploys every push to `test.new`, `test.teststatic` and `production.avs4you`, and `deploy.sh` still expects the
+old build: it runs `yarn` and `yarn build` and uploads `Client/public/` to S3 behind CloudFront. Do not merge
+this build into those branches until `deploy.sh`:
 
-Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and
-`yarn build` in this folder for the branches `test.new`, `test.teststatic` and
-`production.avs4you`, then uploads `public/` to S3 behind CloudFront. The
-Jenkins agent has to run a Node version that `engines` allows (16.x);
-its default Node is 16.20.2 (checked on 23.12.2026), the version of `.nvmrc` and the one the
-build is tested with. `deploy.sh` prints `node -v` at the start of the build log.
+- runs on Node 24 (the default Node of the agent was 16.20.2 on 23.12.2026);
+- runs `npm ci` and `npm run build`, and stops when one of them fails;
+- uploads `Client/out/`. `Client/public` is now a link to `static/`, without the pages.
 
 ## Storybook
 
