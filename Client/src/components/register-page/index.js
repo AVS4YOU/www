@@ -204,7 +204,7 @@ class RegisterPage extends React.PureComponent {
             {t("Why choose AVS4YOU?")}
           </Text>
           <div className="why-choose-wrapper">
-            <tr className="first-tr">
+            <div className="why-choose-row first-tr">
               <div className="why-choose-item">
                 <img src={VideoIcon} className="icon" alt="Video Icon"/>
                 <Text className="text">{t("5 multimedia programs in 1 package")}</Text>
@@ -222,9 +222,9 @@ class RegisterPage extends React.PureComponent {
                   </Link>
                 </Text>
               </div>
-            </tr>
+            </div>
 
-            <tr>
+            <div className="why-choose-row">
               <div className="why-choose-item">
                 <img src={ManyYearsIcon} className="icon" alt="Many Years Icon"/>
                 <Text className="text">{t("No watermark")}</Text>
@@ -237,7 +237,7 @@ class RegisterPage extends React.PureComponent {
                 <img src={PeopleIcon} className="icon" alt="People Icon"/>
                 <Text className="text">{t("20M happy users worldwides")}</Text>
               </div>
-            </tr>
+            </div>
           </div>
         </div>
         <div>
