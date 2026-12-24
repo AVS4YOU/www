@@ -30,7 +30,6 @@ module.exports = {
   agentRules: false, // and experimental.agentUpgrade
   // `import pic from "../images/x.png"` gives the address of the file (the rule below), not Next's object
   images: { unoptimized: true, disableStaticImages: true },
-  compiler: { styledComponents: true },
   experimental: {
     agentUpgrade: false,
     // Report every page that fails, not only the first one

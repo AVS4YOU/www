@@ -17,7 +17,7 @@ const KINDS = ['colour', 'font-family', 'font-size', 'font-weight', 'breakpoint'
 
 const HELP = `Usage: node scripts/design-tokens.js [--check]
 
-Writes src/styles/tokens.js (the tokens for styled-components and inline styles) from
+Writes src/styles/tokens.js (the tokens for scripts and inline styles) from
 src/styles/tokens.scss, the only place where the values are written.
 
 Options:

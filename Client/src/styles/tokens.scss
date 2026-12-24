@@ -1,7 +1,7 @@
 // Design tokens of the AVS4YOU site: the one place where the values of the design system are written.
 //
 //   In a SCSS file:      @use "tokens" as *;        color: $text-body;
-//   In a styled block:   import tokens from "../../styles/tokens";  color: ${tokens.textBody};
+//   In a script:         import tokens from "../../styles/tokens";  <Text color={tokens.textBody}>
 //
 // tokens.js is generated from this file. After a change here run in Client/:
 //   node scripts/design-tokens.js           writes tokens.js

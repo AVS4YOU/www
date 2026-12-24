@@ -185,8 +185,8 @@ duplicate keys now and the default mode exits 0; a key added twice to a file
 
 The colours, fonts, font sizes, breakpoints, radii, shadows and widths the site
 shares are written once, in `src/styles/tokens.scss`, each with a note on where
-it is used. SCSS files use that file; scripts, `style` attributes and the components that still use
-styled-components take `src/styles/tokens.js`, which a script generates from it:
+it is used. SCSS files use that file; scripts and `style` attributes
+take `src/styles/tokens.js`, which a script generates from it:
 
 ```sh
 node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.scss
@@ -227,8 +227,8 @@ their uses, so a committed copy would be out of date after the next change.
 
 A component keeps its styles in a SCSS module next to it: `src/components/text/index.js` and
 `src/components/text/text.module.scss`, named after the folder (after the page file for a page). The build makes its
-class names unique, so its rules reach no other component. New code uses no styled-components; the files that still
-do are moved to modules by the rules below, without any visible change.
+class names unique, so its rules reach no other component. The site used styled-components until December 2026; the package is
+removed and must not come back.
 
 ```scss
 @use "../../styles/tokens" as *;
@@ -262,7 +262,7 @@ import styles from "./card.module.scss"; // always the last import
 </div>
 ```
 
-**Moving a file from styled-components**
+**Rules of a module** (they also say how each styled-components form was moved)
 
 - **One styled block, one class.** Its rules keep their selectors, so they stay as strong as they were. Do not nest
   the class of one block in another and do not repeat a class to win.
@@ -283,6 +283,13 @@ import styles from "./card.module.scss"; // always the last import
 - **Tokens:** `$text-ink` in the module. `tokens.js` stays only for a value that a script passes on
   (`<Text color={tokens.textInk}>`) or compares.
 - **Pictures:** `url("../../images/x.svg")`, relative to the module.
+- **A selector by `id`** (`#IdheaderText`) is written `:global(#IdheaderText)`, like a plain class name: the build
+  would rename it too.
+- **Rules that several modules share** are a `@mixin` in a partial next to the component that owns them
+  (`header-row-item/_header-row-text.scss`, `form-base/_message-form.scss`); the others `@use` it and `@include` it
+  under their own class. A folder with several components has one module per component.
+- **Gradient stops `0%`, `1%` and `100%`** are written `#{"calc(0%)"}`: the CSS minifier rewrites the plain form,
+  and the computed style then differs from the one the site had.
 - Prefixes of old browsers (`-ms-grid`, `-o-transition`) are not copied; the build adds those that are needed.
 
 | styled-components | Instead |
@@ -302,11 +309,9 @@ import styles from "./card.module.scss"; // always the last import
    `src/styles/base-modules.js`, which `pages/_app.js` imports;
 3. the modules of the page and its other components: a component before the ones that use it, the page last, because
    a file imports its own module last. So a class that a page gives to a component beats the component's own rule.
-   Two components that do not use each other have no fixed order and must not style the same element;
-4. until the last file is moved, the `<style>` of styled-components.
+   Two components that do not use each other have no fixed order and must not style the same element.
 
-So a component beats the global styles, as before, and a component that is still in styled-components beats the moved
-ones. Move a component before the ones that wrap it, and check a page that mixes both.
+So a component beats the global styles, and a page beats its components.
 
 ## Pull request check
 
