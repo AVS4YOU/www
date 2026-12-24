@@ -1,5 +1,5 @@
-// The site address comes from siteMetadata.siteUrl of gatsby-config.js only
-const { siteUrl } = require('./gatsby-config').siteMetadata;
+// The rules of robots.txt, the one place for them: scripts/build-sitemaps.js writes the file
+const { siteUrl } = require('./src/site-url');
 const { availableLocales, defaultLocale } = require('./src/locale-list');
 
 const userAgentID = ['Googlebot', 'Yandex', '*'];
