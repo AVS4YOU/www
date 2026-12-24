@@ -5,6 +5,7 @@
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
 
 ### Fixes
+* `upgrade-now.aspx`: the heading "In ... only!" is translated in full in every language, and the page has a title of its own in the browser tab instead of the "About us" sentence; in Polish the month in this heading is in the right form, also on the `register*.aspx` pages
 * `partners.aspx`: the heading above the form is translated in the 11 non-English languages
 * `special-offer.aspx`, `avs-special-offer.aspx` (both buttons), `avs-special-offer-halloween.aspx`: the "download now" button downloads the installer in the 11 non-English languages too (its address started with the language code, e.g. `/dehttps://downloads.avs4you.com/...`)
 * `avs-special-offer.aspx`, `avs-special-offer-autumn.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `summer-sale.aspx`: the page title is shown translated instead of in English; the cutter, iMovie and video maker pages have a longer title that says what the page offers
