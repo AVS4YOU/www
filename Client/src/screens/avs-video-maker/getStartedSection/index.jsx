@@ -1,25 +1,19 @@
 import React from "react";
-
-import {
-    GetStartedSectionContainer,
-    GetStartedSectionLink,
-    GetStartedSectionStyled,
-    GetStartedSectionTitle
-} from "./getStartedSection.styled";
+import styles from "./getStartedSection.module.scss";
 
 export const GetStartedSection = ({t}) => {
     return (
-        <GetStartedSectionStyled>
-            <GetStartedSectionContainer>
-                <GetStartedSectionTitle>
+        <section className={styles.getStartedSection}>
+            <div className={styles.getStartedSectionContainer}>
+                <h2 className={styles.getStartedSectionTitle}>
                     {t('Ready to make your own video?')}
-                </GetStartedSectionTitle>
-                <GetStartedSectionLink>
+                </h2>
+                <span className={styles.getStartedSectionLink}>
                     <a id="get-started_avs-video-maker" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">
                         {t('Get started!')}
                     </a>
-                </GetStartedSectionLink>
-            </GetStartedSectionContainer>
-        </GetStartedSectionStyled>
+                </span>
+            </div>
+        </section>
     )
 }

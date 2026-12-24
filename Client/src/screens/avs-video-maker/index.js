@@ -1,5 +1,5 @@
 export * from './heroSection'
-export * from './avsVideoMaker.styled'
+export * from './avsVideoMaker'
 export * from './specsSection'
 export * from './makeYourVideoSection'
 export * from './powerSection'

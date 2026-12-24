@@ -1,7 +1,7 @@
 import React from "react";
 import FeaturesCarousel from "../../../components/features-carousel";
-import * as styled from "./featuresSectionCarousel.styled";
 import features from './featuresSection.data'
+import styles from "./featuresSectionCarousel.module.scss";
 
 const smallResponsive = [
     {breakpoint: 700, settings: {slidesToShow: 4}},
@@ -10,5 +10,5 @@ const smallResponsive = [
 ]
 
 export const FeaturesSectionCarousel = ({t}) => (
-    <FeaturesCarousel t={t} styled={styled} features={features} smallSlidesToShow={5} smallResponsive={smallResponsive}/>
+    <FeaturesCarousel t={t} styles={styles} features={features} smallSlidesToShow={5} smallResponsive={smallResponsive}/>
 )

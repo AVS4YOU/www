@@ -1,0 +1,201 @@
+@use "../../../styles/tokens" as *;
+
+.heroSection {
+    padding: 62px 39px 104px 40px;
+    background-image: url("../../../images/avs-video-cutter/hero-section-bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        padding: 48px 39px 0 40px;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        padding: 56px 15.5px 75px 16.5px;
+    }
+}
+
+.heroSectionContainer {
+    max-width: 1474px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 96px;
+
+    @media screen and (max-width: $bp-1300) {
+        gap: 30px;
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+.heroSectionMainImg {
+    width: 800px;
+    height: 670px;
+
+    @media screen and (max-width: $bp-1500) {
+        height: auto;
+        width: 600px;
+    }
+
+    @media screen and (max-width: $bp-1300) {
+        width: 550px;
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        width: 472.02px;
+        height: 402px;
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        width: 400px;
+        height: auto;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        display: none;
+    }
+}
+
+.heroSectionContent {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+
+    :global(.main-link) {
+        padding: 24px 148px;
+        border-radius: $radius-md;
+        background: var(--Orange, $brand-orange);
+        width: max-content;
+        color: $text-on-dark;
+        text-align: center;
+        font-size: $font-size-24;
+        font-style: normal;
+        font-weight: $font-weight-semibold;
+        line-height: normal;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        align-items: center;
+        text-align: center;
+        max-width: 700px;
+        gap: 32px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        :global(.main-link) {
+            padding: 20px 104px;
+            font-size: $font-size-20;
+        }
+    }
+
+    @media screen and (max-width: $bp-400) {
+        :global(.main-link) {
+            padding: 14px 32px;
+            font-size: $font-size-16;
+            width: 100%;
+        }
+    }
+}
+
+.heroSectionBox {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: $text-on-dark;
+
+    @media screen and (max-width: $bp-laptop) {
+        gap: 16px;
+    }
+}
+
+.heroSectionTitle {
+    margin: 0;
+    font-size: 64px;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-800) {
+        font-size: $font-size-48;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        font-size: $font-size-32;
+    }
+}
+
+.heroSectionDesc {
+    margin: 0;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-800) {
+        font-size: $font-size-18;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        font-size: $font-size-16;
+        font-weight: $font-weight-regular;
+        line-height: 24px;
+    }
+}
+
+.heroSectionList {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media screen and (max-width: $bp-laptop) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: flex-start;
+        column-gap: 32px;
+        row-gap: 16px;
+    }
+
+    @media screen and (max-width: $bp-phone-l) {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        gap: 8px;
+    }
+}
+
+.heroSectionItem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--bg-white, $text-on-dark);
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 24px;
+    text-align: left;
+
+    svg {
+        flex-shrink: 0;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        font-size: $font-size-14;
+        line-height: normal;
+    }
+}

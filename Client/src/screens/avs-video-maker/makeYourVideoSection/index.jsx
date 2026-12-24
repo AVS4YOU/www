@@ -1,26 +1,20 @@
 import React from "react";
 
-import {
-    MakeYourVideoSectionStyled,
-    MakeYourVideoSectionContainer,
-    MakeYourVideoSectionTitleWrapper,
-    MakeYourVideoSectionTitle,
-    MakeYourVideoSectionDesc
-} from './makeYourVideoSection.styled'
 import { MakeYourVideoSectionCarousel } from './makeYourVideoSectionCarousel'
+import styles from "./makeYourVideoSection.module.scss";
 
 export const MakeYourVideoSection = ({t}) => {
     return (
-        <MakeYourVideoSectionStyled>
-            <MakeYourVideoSectionContainer>
-                <MakeYourVideoSectionTitleWrapper>
-                    <MakeYourVideoSectionTitle>{t("Make Your Videos Shine")}</MakeYourVideoSectionTitle>
-                    <MakeYourVideoSectionDesc>
+        <section className={styles.makeYourVideoSection}>
+            <div className={styles.makeYourVideoSectionContainer}>
+                <div className={styles.makeYourVideoSectionTitleWrapper}>
+                    <h2 className={styles.makeYourVideoSectionTitle}>{t("Make Your Videos Shine")}</h2>
+                    <p className={styles.makeYourVideoSectionDesc}>
                         {t("An amazing collection of powerful tools you need")}
-                    </MakeYourVideoSectionDesc>
-                </MakeYourVideoSectionTitleWrapper>
+                    </p>
+                </div>
                 <MakeYourVideoSectionCarousel t={t} />
-            </MakeYourVideoSectionContainer>
-        </MakeYourVideoSectionStyled>
+            </div>
+        </section>
     )
 }

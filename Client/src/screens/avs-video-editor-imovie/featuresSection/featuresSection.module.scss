@@ -1,0 +1,148 @@
+@use "../../../styles/tokens" as *;
+
+.featuresSection {
+    padding: 112px 40px;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        padding: 88px 40px;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        padding: 48px 16px;
+    }
+}
+
+.featuresSectionContainer {
+    max-width: 1168px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 88px;
+
+    @media screen and (max-width: $bp-800) {
+        gap: 48px;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        gap: 32px;
+    }
+}
+
+.featuresSectionTitle {
+    margin: 0;
+    color: var(--text-black, #1E272E);
+    text-align: center;
+    font-size: $font-size-32;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-500) {
+        font-size: $font-size-24;
+    }
+}
+
+.featuresSectionTitleElement {
+    color: $brand-orange;
+}
+
+.featuresSectionList {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 224px;
+
+    @media screen and (max-width: $bp-1100) {
+        gap: 112px;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        gap: 64px;
+    }
+}
+
+.featuresSectionItem {
+    display: flex;
+    align-items: center;
+
+    @media screen and (min-width: 1101px) {
+        :global(.card) {
+            margin-right: -32px;
+        }
+
+        &:nth-child(2n) {
+            flex-direction: row-reverse;
+
+            :global(.card) {
+                margin-left: -32px;
+                margin-right: 0;
+            }
+        }
+    }
+
+    @media screen and (max-width: $bp-1100) {
+        flex-direction: column;
+    }
+}
+
+.featuresSectionItemImg {
+    border-radius: $radius-sm;
+
+    @media screen and (max-width: $bp-1100) {
+        height: auto;
+        max-width: 560px;
+        width: 100%;
+    }
+}
+
+.featuresSectionItemCard {
+    border-radius: $radius-15;
+    background: rgba(255, 255, 255, 0.56);
+    box-shadow: $shadow-glass;
+    backdrop-filter: blur(4px);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text-black, #1E272E);
+
+    @media screen and (max-width: $bp-1100) {
+        margin-bottom: -32px;
+        max-width: 496px;
+        width: 100%;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        margin-bottom: -16px;
+        padding: 32px;
+    }
+}
+
+.featuresSectionItemTitle {
+    margin: 0;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-500) {
+        font-size: $font-size-16;
+    }
+}
+
+.featuresSectionItemDesc {
+    margin: 0;
+    font-size: $font-size-18;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-500) {
+        font-size: $font-size-14;
+    }
+}
