@@ -66,7 +66,8 @@ source, or the source's own width; quality 90. The rules are in `lib/picture-siz
 a copy is made, raise `SETTINGS` in `scripts/build-pictures.js`. A name without a picture shows nothing and is
 reported by the build.
 
-**Styles.** SCSS and CSS files of the site are listed in `src/styles/style-files.js`; a page or component does not
+**Styles.** Pages have global styles in `src/styles/`, components have a style module next to them ("Component
+styles" below). The global SCSS and CSS files are listed in `src/styles/style-files.js`; a page or component does not
 import them, because Next takes global styles only from `pages/_app.js`. A new file goes to the end of the list.
 `scripts/build-css.js` compiles them with the `sass` package, one by one, and joins them in that order. A file
 takes the tokens with `@use "tokens" as *;` and the mixins of the installed-* pages with
@@ -184,8 +185,8 @@ duplicate keys now and the default mode exits 0; a key added twice to a file
 
 The colours, fonts, font sizes, breakpoints, radii, shadows and widths the site
 shares are written once, in `src/styles/tokens.scss`, each with a note on where
-it is used. SCSS files use that file; styled-components and inline styles use
-`src/styles/tokens.js`, which a script generates from it:
+it is used. SCSS files use that file; scripts, `style` attributes and the components that still use
+styled-components take `src/styles/tokens.js`, which a script generates from it:
 
 ```sh
 node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.scss
@@ -200,11 +201,12 @@ In a SCSS file of `src/styles/`:
 .page { color: $text-body; @media (max-width: $bp-phone-l) { font-size: $font-size-16; } }
 ```
 
-In a component (`text-body` is `textBody`, `font-size-16` is `fontSize16`):
+In a style module of a component: `@use "../../styles/tokens" as *;`. Where a script needs the value
+(`text-body` is `textBody`):
 
 ```js
 import tokens from "../../styles/tokens";
-const Title = styled.p`color: ${tokens.textBody}; @media (max-width: ${tokens.bpPhoneL}) { font-size: ${tokens.fontSize16}; }`;
+<Text color={tokens.textBody}>
 ```
 
 - Commit `tokens.scss` and `tokens.js` together; never edit `tokens.js` by hand.
@@ -220,6 +222,91 @@ const Title = styled.p`color: ${tokens.textBody}; @media (max-width: ${tokens.bp
 the files that use it most. Pass a path to write it somewhere else. The page is
 not part of the site and is in `.gitignore`: it repeats the tokens and counts
 their uses, so a committed copy would be out of date after the next change.
+
+## Component styles
+
+A component keeps its styles in a SCSS module next to it: `src/components/text/index.js` and
+`src/components/text/text.module.scss`, named after the folder (after the page file for a page). The build makes its
+class names unique, so its rules reach no other component. New code uses no styled-components; the files that still
+do are moved to modules by the rules below, without any visible change.
+
+```scss
+@use "../../styles/tokens" as *;
+
+.card {
+    --card-fill: #{$surface-white};      // a value that a prop may set
+    padding: 20px;
+    background-color: var(--card-fill);
+
+    &:where(.open) {                     // on or off by a prop
+        padding: 40px;
+    }
+
+    :global(.card-title) {               // a plain class name, also known outside this file
+        color: $text-ink;
+    }
+
+    @media (max-width: $bp-tablet) {
+        padding: 10px;
+    }
+}
+```
+
+```js
+import classNames from "classnames";
+import Text from "../text";
+import styles from "./card.module.scss"; // always the last import
+
+<div className={classNames(styles.card, open && styles.open, className)} style={fill && { "--card-fill": fill }}>
+    <Text className="card-title">...</Text>
+</div>
+```
+
+**Moving a file from styled-components**
+
+- **One styled block, one class.** Its rules keep their selectors, so they stay as strong as they were. Do not nest
+  the class of one block in another and do not repeat a class to win.
+- **Plain class names** (`className="card-title"`) stay in the markup as they are: global styles, scripts and
+  Google Tag Manager may know them. In the module they are written `:global(.card-title)`, always under
+  a class of the module.
+- **A prop with a few values** becomes a modifier class, written `&:where(.open)`. `:where()` adds no strength: the
+  rule wins and loses by its place in the file, as an interpolation did. **A prop with any value** (a number, a
+  colour, a size) sets a custom property in `style`. Its default stands in the class itself, not in the script:
+  otherwise a component inside another one of its kind takes the value of the outer one. Never set the CSS property
+  itself in `style`: no rule of a page could change it then.
+- **A declaration that was there only with the prop** (`props.border && ...`) needs a modifier class, not a custom
+  property with an empty default: a declared value also hides the rules under it.
+- **Order inside a class:** declarations, then modifiers, then nested rules and `@media`. styled-components moved
+  declarations above nested rules by itself, Sass does not.
+- **Pass on only the attributes that the element needs.** styled-components left out unknown props; React writes
+  them into the HTML. Name the props of the component, the rest may go on as `{...rest}` (see `text/index.js`).
+- **Tokens:** `$text-ink` in the module. `tokens.js` stays only for a value that a script passes on
+  (`<Text color={tokens.textInk}>`) or compares.
+- **Pictures:** `url("../../images/x.svg")`, relative to the module.
+- Prefixes of old browsers (`-ms-grid`, `-o-transition`) are not copied; the build adds those that are needed.
+
+| styled-components | Instead |
+|---|---|
+| `css` helper | The declarations in place; shared by several classes: a `@mixin` in the same file |
+| `keyframes` | `@keyframes` in the module; its name becomes unique like a class |
+| `as` | `const Card = ({ as: Tag = "div", ...rest }) => <Tag ...>`; the prop keeps its name (`Text`, `Button`) |
+| `forwardedAs` | `as`: there is no wrapper left between the page and the component |
+| `styled(Button)` | `<Button className={styles.buyButton}>` with the class in the module of the page |
+| `createGlobalStyle` | Not in a module. A rule for the elements of the page goes under a class of the page; a change of the header, menu or footer becomes a prop of that component |
+| theme | The site has none |
+
+**Which rule wins.** The stylesheets come in this order, and of two equally strong rules the later one wins:
+
+1. the global styles, `src/styles/style-files.js`;
+2. the modules of the components that every page shows (`Text`, `Button`, header, footer, banners), in the order of
+   `src/styles/base-modules.js`, which `pages/_app.js` imports;
+3. the modules of the page and its other components: a component before the ones that use it, the page last, because
+   a file imports its own module last. So a class that a page gives to a component beats the component's own rule.
+   Two components that do not use each other have no fixed order and must not style the same element;
+4. until the last file is moved, the `<style>` of styled-components.
+
+So a component beats the global styles, as before, and a component that is still in styled-components beats the moved
+ones. Move a component before the ones that wrap it, and check a page that mixes both.
 
 ## Pull request check
 
