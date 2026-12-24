@@ -7,9 +7,7 @@ import ProductPagesWrapper from '../components/product-pages-wrapper';
 import ScrollUpButton from '../components/scroll-up-button';
 import HeaderRowImage from '../images/avs-video-editing-software/header-back-image-avs.png';
 import Sliders from '../components/slider-screen-recorder';
-import styled from 'styled-components';
 import Button from '../components/button';
-import { headerRowTextStyles } from '../components/header-row-item';
 
 import BackGroundImage from '../images/avs-video-editor-final/fon-image.png';
 import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
@@ -17,11 +15,6 @@ import HeaderBackgroundImage from '../images/avs-video-editor-final/background-i
 import Devices from '../images/avs-video-editor-final/cinema-slider/cards-frame/frame8.svg';
 import tokens from "../styles/tokens";
 import styles from "./avs-video-screen-recorder.module.scss";
-
-// Left until header-row-item gives these rules as a SCSS mixin
-const HeaderRowStyles = styled.div`
-  ${headerRowTextStyles}
-`;
 
 class avsVideoEditorSoftware extends React.PureComponent {
 
@@ -55,7 +48,7 @@ render(){
               <img className="headerBackgroundImageVES" src={HeaderBackgroundImage} alt=""/>
             </div>
             <PageContentWrapper>
-              <HeaderRowStyles className={styles.headerMain}>
+              <div className={styles.headerMain}>
               <div className="headerAVSVScrRec">
               <div className="tableWrapperHeader">
                 <div className="headerTextInfo">
@@ -90,7 +83,7 @@ render(){
             </div>
               </div>
              
-              </HeaderRowStyles>                  
+              </div>                  
             </PageContentWrapper>
           </div>      
 

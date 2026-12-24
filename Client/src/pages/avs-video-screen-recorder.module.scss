@@ -1,4 +1,5 @@
 @use "../styles/tokens" as *;
+@use "../components/header-row-item/header-row-text" as *;
 
 .headerMain {
     :global(.headerAVSVScrRec) {
@@ -21,6 +22,8 @@
         background-color: $surface-white;
         position: absolute;
     }
+
+    @include header-row-text;
 
     :global(.HeaderListItemTable) {
         display: inline-flex;

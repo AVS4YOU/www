@@ -1,5 +1,9 @@
+@use "../components/video-editor-blocks/main-page" as *;
+
 .mainPageWrapper {
     :global(.bgOrange) {
         left: -33px !important;
     }
+
+    @include main-page(150px);
 }

@@ -1,5 +1,4 @@
 import React from "react";
-import styled from 'styled-components';
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
 import Layout from "../components/layout";
@@ -8,15 +7,10 @@ import ProductPagesWrapper from '../components/product-pages-wrapper';
 import ScrollUpButton from '../components/scroll-up-button';
 import HeaderRowItem from '../components/header-row-item';
 import Button from '../components/button';
-import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, mainPageStyles, videoEditorDownloadHref } from '../components/video-editor-blocks';
+import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, videoEditorDownloadHref } from '../components/video-editor-blocks';
 import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
 import tokens from "../styles/tokens";
 import styles from "./video-editing-software.module.scss";
-
-// Left until video-editor-blocks gives these rules as a SCSS mixin
-const MainPageStyles = styled.div`
-  ${mainPageStyles("150px")}
-`;
 
 const AvsVideoEditorSoftware = ({ t, pageContext }) => (
   <Layout
@@ -28,7 +22,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
     headerIsDisabled
   >
     <ProductPagesWrapper>
-      <MainPageStyles className={styles.mainPageWrapper}>
+      <div className={styles.mainPageWrapper}>
         <div className="headerBackground">
           <div className="headerBackgroundImage">
             <img className="headerBackgroundImageVES" src={HeaderBackgroundImage} alt=""/>
@@ -68,7 +62,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
         />
 
         <BecomeAnExpert t={t} buttonId="download-now2_video-editing-software" />
-      </MainPageStyles>
+      </div>
     </ProductPagesWrapper>
   </Layout>
 );
