@@ -94,6 +94,9 @@ Check, and cite the rule for each finding:
   buttons, the list "When you add or remove a page, also check" done for a new or removed page.
 - **Styles** (`Client/README.md`, "Component styles"): a module next to its component, tokens instead of literals,
   no new plain class name in a global file; a new shared component has a story.
+- **Design system** (`.claude/ds-artifact/CONTRACT.md`, "When to rebuild"): a `project/` older than the
+  components is neither a blocker nor a remark. If the branch changes a shared component, a story, a token or
+  a shared style, offer the rebuild in one line after the report; do not run it without a yes.
 - **Images** (`images-and-static.md`): the right folder, `alt` on every `<img>`, sizes.
 - **Seasonal switches**: a banner switched with a constant, not `display: none` (`CLAUDE.md`,
   "Frequently edited data"; `seasonal-campaign`).

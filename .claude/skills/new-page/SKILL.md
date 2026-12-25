@@ -121,3 +121,5 @@ locales; say so.
 - Report in the person's language: the URL in 12 locales, what is on the page, what was reused
   and what is new, the places of `pages.md` and what you did with each, the commit, and what was
   not checked.
+- If a shared component, a story, a token or a shared style changed, end the report with an offer to
+  rebuild the design system, and do it only after a yes (`.claude/ds-artifact/CONTRACT.md`, "When to rebuild").
