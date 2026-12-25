@@ -109,7 +109,7 @@ render(){
             </div>
             <div className="vel_bottom_buttons">
                 <div className="vel_bottom_download">
-                    <a className="button download" id="download-ve_mov-video-editor" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe" onclick="evtmng(this)">{this.props.t("Download AVS Video Editor")}</a>
+                    <a className="button download" id="download-ve_mov-video-editor" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">{this.props.t("Download AVS Video Editor")}</a>
                 </div>
                 <div className="vel_bottom_buy">
                     <a className="button buynow" id="buy_mov-video-editor" href={this.props.t("defaultHrefUnlim")}>{this.props.t("Buy")}</a>
