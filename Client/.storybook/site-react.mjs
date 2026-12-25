@@ -1,5 +1,5 @@
-// The Next plugin of Storybook replaces "react" and "react-dom" with the copies inside Next, which are React 19
-// for the App Router. The site has the Pages Router and its own React 18, so the replacement is taken out.
+// The Next plugin of Storybook replaces "react" and "react-dom" with the copies inside Next, which are made for
+// the App Router. The site has the Pages Router and runs on the React of package.json, so the replacement is taken out.
 export default () => ({
   name: "site-react",
   config: {

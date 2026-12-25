@@ -1,7 +1,7 @@
 # AVS4YOU site (client)
 
 The marketing site www.avs4you.com: a static site built with Next 16 (Pages Router, static export) and
-React 18. Every page in `src/pages` is built once per locale: English at the root (`/video-editor.aspx`) and
+React 19. Every page in `src/pages` is built once per locale: English at the root (`/video-editor.aspx`) and
 the other 11 locales under a prefix (`/de/video-editor.aspx`). The locales are listed in
 `src/locale-list.js`, their texts are in `src/locales/<locale>/common.json`.
 
@@ -96,13 +96,13 @@ A file with a capital letter in its path never opens (403). So:
 
 ### Libraries that are held back
 
-- **React 18.3.1**, not 19: 19 ignores `defaultProps` of function components.
 - **react-slick 0.29.0**, not older: before it a carousel with `responsive` settings differs from the ready
-  HTML, and React 18 then throws the whole HTML away and draws the page again.
+  HTML, and React then throws the whole HTML away and draws the page again.
 
 `.npmrc` sets `legacy-peer-deps`, because these packages name other versions as the only ones they accept:
-`react-cookie-consent`, `react-scrollmagic`, `react-swipeable` (React 16 or 17), `react-i18next` (i18next 17,
-the site has 15), `slick-carousel` (jQuery, which the site does not need: it uses only the CSS).
+`react-cookie-consent`, `react-scrollmagic`, `react-swipeable` (React 16 or 17), `react-slick` (up to 18),
+`react-i18next` (i18next 17, the site has 15), `slick-carousel` (jQuery, which the site does not need: it uses
+only the CSS). None of them calls anything that React 19 removed.
 
 ### Sitemap and robots.txt
 
@@ -478,7 +478,7 @@ scripts and the review pages of Gartner are replaced (`stand-ins.mjs`).
 | `site-data.mjs` | The lists of tokens, shared pictures and uses of `Layout`, read from the code |
 | `states.js` | States that do not come from properties: a phone, an answer of the API |
 | `texts.js` | Loads the texts of the chosen locale |
-| `site-react.mjs` | Keeps React 18 of the site. Without it the stories would run on the React 19 that is inside Next |
+| `site-react.mjs` | Keeps the React of the site. Without it the stories would run on the React that is inside Next |
 | `commonjs-sources.mjs` | Lets Vite read the CommonJS files of `src/` and `lib/` (`locale-list.js` and others) |
 
 Storybook builds with Vite, not with `next.config.js`: a new webpack rule there has no effect on the stories.
