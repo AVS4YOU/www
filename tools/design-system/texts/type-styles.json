@@ -1,0 +1,206 @@
+{
+  "note": "Text styles: the sizes and weights of tokens.scss that the site puts together. build.mjs stops if a size or a weight here is not a token.",
+  "promo": "Poppins, \"Open Sans\", Arial, sans-serif",
+  "groups": [
+    {
+      "name": "Display",
+      "family": "sans",
+      "styles": [
+        {
+          "name": "hero-title",
+          "fontSize": "55px",
+          "lineHeight": "65px",
+          "fontWeight": 600,
+          "usage": "H1 of the home Hero, white on the photo (site, computed). Figma MAIN Desktop is 64: the site wins.",
+          "sample": "Ultimate multimedia editing family"
+        },
+        {
+          "name": "hero-title-home-mobile",
+          "fontSize": "34px",
+          "lineHeight": 1.362,
+          "fontWeight": 600,
+          "usage": "H1 of the home Hero at 1050px and below, centred.",
+          "sample": "Ultimate multimedia editing family"
+        },
+        {
+          "name": "hero-title-tablet",
+          "fontSize": "48px",
+          "lineHeight": 1.18,
+          "fontWeight": 600,
+          "usage": "Hero H1 of the landing pages at 1200px and below (`heroSection`). Line height is the ratio of the desktop style.",
+          "sample": "Ultimate multimedia editing family"
+        },
+        {
+          "name": "hero-title-mobile",
+          "fontSize": "32px",
+          "lineHeight": 1.18,
+          "fontWeight": 600,
+          "usage": "Hero H1 of the landing pages at 470px and below.",
+          "sample": "Ultimate multimedia editing family"
+        },
+        {
+          "name": "band-title",
+          "fontSize": "46px",
+          "lineHeight": 1.362,
+          "fontWeight": 600,
+          "usage": "Big statement above a product list ('Turn your ideas into exciting content'), `text-ink`. 28px at 1050px and below, 22px at 470px.",
+          "sample": "Turn your ideas into exciting content"
+        }
+      ]
+    },
+    {
+      "name": "Headings",
+      "family": "sans",
+      "styles": [
+        {
+          "name": "section-title",
+          "fontSize": "32px",
+          "lineHeight": 1.362,
+          "fontWeight": 700,
+          "usage": "SectionTitle component, centred; 24px at 700px and below.",
+          "sample": "Why creators choose AVS4YOU"
+        },
+        {
+          "name": "section-title-mobile",
+          "fontSize": "24px",
+          "lineHeight": 1.362,
+          "fontWeight": 700,
+          "usage": "SectionTitle at 700px and below.",
+          "sample": "Why creators choose AVS4YOU"
+        },
+        {
+          "name": "block-title",
+          "fontSize": "30px",
+          "lineHeight": 1.362,
+          "fontWeight": 600,
+          "usage": "Titles of reviews and awards bands ('Our customers say').",
+          "sample": "Our customers say"
+        },
+        {
+          "name": "product-title",
+          "fontSize": "28px",
+          "lineHeight": 1.362,
+          "fontWeight": 700,
+          "usage": "H3 of a ContentRowItem, `text-black`.",
+          "sample": "AVS Video Converter"
+        },
+        {
+          "name": "subtitle",
+          "fontSize": "20px",
+          "lineHeight": 1.362,
+          "fontWeight": 600,
+          "usage": "Lead line of a band (promo bar).",
+          "sample": "Over 20,000,000 of satisfied customers"
+        }
+      ]
+    },
+    {
+      "name": "Text",
+      "family": "sans",
+      "styles": [
+        {
+          "name": "body-lg",
+          "fontSize": "18px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Default Text: list items, product descriptions, captions. `text-body` or `text-ink`.",
+          "sample": "Convert all key video formats and file sizes"
+        },
+        {
+          "name": "body",
+          "fontSize": "16px",
+          "lineHeight": 1.362,
+          "fontWeight": 400,
+          "usage": "Plain links and form labels.",
+          "sample": "Learn more"
+        },
+        {
+          "name": "body-sm",
+          "fontSize": "14px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Footer links, dropdown descriptions, input text, copyright.",
+          "sample": "Smart conversion presets"
+        },
+        {
+          "name": "caption",
+          "fontSize": "13px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Free flag, licence line under the Download button.",
+          "sample": "Free"
+        },
+        {
+          "name": "input-label-small",
+          "fontSize": "11px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Floating label of a focused Input.",
+          "sample": "Email"
+        }
+      ]
+    },
+    {
+      "name": "Controls",
+      "family": "sans",
+      "styles": [
+        {
+          "name": "button",
+          "fontSize": "18px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Label of Button and DownloadScrollButton, uppercase when it is the main action of a page.",
+          "sample": "DOWNLOAD NOW"
+        },
+        {
+          "name": "button-small",
+          "fontSize": "14px",
+          "lineHeight": 1.362,
+          "fontWeight": 600,
+          "usage": "Button of the promo bar and the buttons that send a form, uppercase.",
+          "sample": "OPEN CALENDAR"
+        },
+        {
+          "name": "nav",
+          "fontSize": "12px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Header menu items, uppercase; 600 above 1450px, 11px at 1255px, 9px at 1182px and below.",
+          "sample": "VIDEO SOFTWARE"
+        },
+        {
+          "name": "nav-mobile",
+          "fontSize": "16px",
+          "lineHeight": 1.362,
+          "fontWeight": 600,
+          "usage": "Header items in the mobile drawer.",
+          "sample": "Video software"
+        },
+        {
+          "name": "footer-heading",
+          "fontSize": "14px",
+          "lineHeight": 1.362,
+          "fontWeight": 600,
+          "usage": "Footer column titles, uppercase, white.",
+          "sample": "WINDOWS SOFTWARE"
+        },
+        {
+          "name": "eyebrow",
+          "fontSize": "12px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Small caps line above the nav groups.",
+          "sample": "VIDEO SOFTWARE"
+        },
+        {
+          "name": "button-second-line",
+          "fontSize": "12px",
+          "lineHeight": 1.362,
+          "fontWeight": 500,
+          "usage": "Second line of a Button (`secondaryText`): the Windows versions.",
+          "sample": "Windows 11/10/8/7"
+        }
+      ]
+    }
+  ]
+}

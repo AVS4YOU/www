@@ -1,0 +1,21 @@
+{
+  "name": "design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the files of the AVS4YOU design system from the stories and the design tokens of the site",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@fontsource-variable/open-sans": "5.3.1",
+    "@fontsource/creepster": "5.3.1",
+    "@fontsource/sora": "5.3.1",
+    "@fontsource/unbounded": "5.3.1",
+    "playwright-core": "1.66.1"
+  }
+}

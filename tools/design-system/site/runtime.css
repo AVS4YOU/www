@@ -1,0 +1,11 @@
+/* The frame around the stories of a card. A story is a box of its own: what the site fixes to the window stays in it */
+:root { --ds-vh: 6.4px; }
+.ds-story { position: relative; margin: 0; padding: 0 0 24px; background: #fff; }
+.ds-story-name { margin: 0; padding: 8px 16px; border-top: 1px solid #eceff5; background: #f9f9f9; color: #333; font: 600 13px/18px "Open Sans", Arial, sans-serif; text-align: left; }
+.ds-story-name span { display: block; max-width: 760px; color: #666; font-weight: 400; }
+.ds-canvas { position: relative; transform: translateZ(0); overflow: hidden; }
+.ds-canvas-padded { padding: 16px; }
+.ds-canvas-dark { background: #333; }
+/* An iframe has this size when nothing sets another, see gartner-snippet.js */
+:where(gartner-snippet) { display: inline-block; overflow: hidden; box-sizing: border-box; width: var(--ds-width, 300px); height: var(--ds-height, 150px); padding: 16px; background: #fff; color: #333; font: 14px/1.4 sans-serif; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

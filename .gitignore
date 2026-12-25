@@ -19,6 +19,7 @@ node_modules/
 
 # --- Tools ---
 /tools/site-compare/reports/
+/tools/design-system/out/
 
 # --- Forms API (Server/): .NET Framework ---
 /Server/.vs/
