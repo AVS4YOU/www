@@ -50,6 +50,7 @@
 * `upgrade-now.aspx`: the line "Offer prices valid till ..." shows the last day of the current month in the language of the page, as the register pages do (it showed the number of the weekday instead of the day, with the month in English, and the first of the two lines was in English in every language); the month in the heading "In ... only!" is translated too
 * `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`: a visitor who came from an affiliate (cookie `Site_Tracing`) gets the buy links with the affiliate id, in every language; on these pages the links stayed the ordinary store links. The other `installed*.aspx` pages and `uninstall-offer.aspx` already did this and work as before
 * All pages: small pictures are no longer embedded into the HTML of every page, they are loaded as separate files. The HTML of a page is about 300 KB instead of about 1 MB; the pages look the same
+* `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`, `installed-pack.aspx`, `uninstall-offer.aspx`: the page is no longer blank for a visitor whose `Site_Tracing` cookie names no RegNow affiliate (e.g. `Site_Tracing=other`); such a visitor gets the usual buy links
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
