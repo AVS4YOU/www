@@ -1,6 +1,7 @@
 import React from "react";
 
 import ReviewsCarousel from "../../components/reviewsCarousel";
+import { SHOW_GARTNER_REVIEWS } from "../../components/gartner-snippet";
 import {Star} from "../../images/video-editing/icons";
 import users from "../../images/video-editing/users.png";
 import styles from "./reviewsSection.module.scss";
@@ -47,9 +48,9 @@ export const ReviewsSection = ({t}) => {
                     <img src={users} />
                     <p className={styles.reviewsSectionReviews}>421937 {t("Reviews")}</p>
                 </div>
-                <div className={styles.reviewsSectionCarouselWrapper}>
+                {SHOW_GARTNER_REVIEWS && <div className={styles.reviewsSectionCarouselWrapper}>
                     <ReviewsCarousel settings={settings}/>
-                </div>
+                </div>}
             </div>
         </section>
     )

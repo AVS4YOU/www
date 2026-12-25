@@ -4,6 +4,7 @@ import classNames from "classnames";
 
 // The carousel goes before the style module (the last import): the look of the section must win over the carousel's own
 import ReviewsCarousel from "../reviewsCarousel";
+import { SHOW_GARTNER_REVIEWS } from "../gartner-snippet";
 import {Star} from "../../images/video-editing/icons";
 import users from "../../images/video-editing/users.png";
 import styles from "./reviewsSection.module.scss";
@@ -59,9 +60,9 @@ const ReviewsSection = ({t, look, heading, title = ["Trusted by", "millions", "o
                 <span>421937</span>
                 {t("Reviews")}
             </p>
-            <div className={classNames(styles.carousel, styles[look])}>
+            {SHOW_GARTNER_REVIEWS && <div className={classNames(styles.carousel, styles[look])}>
                 <ReviewsCarousel settings={carouselSettings} framed/>
-            </div>
+            </div>}
         </>
     );
 

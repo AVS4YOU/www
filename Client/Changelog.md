@@ -7,6 +7,7 @@
 
 ### Fixes
 * `advent-calendar.aspx`: the X button of the share window opens a post on x.com (before: twitter.com); screen readers call the two share buttons "Share on X" and "Share on Facebook"
+* `avs-video-editor.aspx` (EN), `avs-audio-editor.aspx` and `avs-editor.aspx` (EN, PL, KO, DA, NL, PT, ZH; the written reviews on the other languages stay), `avs-slideshow-maker.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `video-editing.aspx`: the Gartner review carousel is hidden, because Gartner's widget server no longer opens; the stars, titles and review counts stay
 * `upgrade-now.aspx`: the page fits phones and tablets (narrower than 1050px): the header, the program tabs, the comparison tables, the two price boxes and the block about a free key are no longer cut off on the right
 * `audio-editor.aspx`, `video-editing.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-special-offer-autumn.aspx`: pictures with capital letters in their file names open (the site looks a file up by its lower-case name, so the build now writes every picture under a lower-case name)
 * `upgrade-now.aspx`: the heading "In ... only!" is translated in full in every language, and the page has a title of its own in the browser tab instead of the "About us" sentence; in Polish the month in this heading is in the right form, also on the `register*.aspx` pages
@@ -54,10 +55,23 @@
 * `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-maker.aspx` (phones), `video-editing.aspx`, `video-editing-software.aspx`: the carousels stand in the right place also when the page is opened by its address or reloaded; before, the slides were shifted to the side
 * Home page, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `partners.aspx`, `moneyback.aspx`, `padfiles.aspx`: buttons no longer stand inside a second, empty link; they look the same and lead to the same addresses
 * `robots.txt`: the lines `/static` and `/page-data` are replaced by `/_next/data`: the first two folders do not exist any more
+* `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`, `installed-pack.aspx`, `uninstall-offer.aspx`: the page is no longer blank for a visitor whose `Site_Tracing` cookie names no RegNow affiliate (e.g. `Site_Tracing=other`); such a visitor gets the usual buy links
+* `register-ac.aspx`, `register-vc.aspx`: the heading "In December only!" ends with "!" in DE, ES, IT, PL and PT, as on `register.aspx`
+* `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the window that offers to switch from 1 Year to Unlimited is translated in the 11 non-English languages, and a longer translation no longer runs out of the window
+* `upgrade-now.aspx`: the heading "Discover the difference between Free and Full versions", the heading "Want to get the full version for free?", the tabs "All software" (was "All softaware"), "Audio Converter" and "Video ReMaker" and the line "Use multi-thread conversion" are translated in the 11 non-English languages; "1 year access" and "Unlimited access" are translated in PT and ZH; the heading and the buttons say "Actualiza ahora" in ES (was "M ahora")
+* `avs-special-offer.aspx`: the line "The offer is valid till December 31, ..." is translated in ES, IT, JP, NL, DA, PL, PT, KO and ZH; in DE the sentence is complete
+* `partners.aspx`: the line with the address sales@avs4you.com under the form is translated in FR, PT and ZH
+* `support.aspx`: the form is translated in the 11 non-English languages: the heading, the fields, the file upload block, the button and the line about the Terms of Service
+* `education.aspx`, `support.aspx`: the line about the Terms of Service under the form is a correct sentence in DE (it spoke of a download button) and JP (it ended with two full stops)
+* `partners.aspx`, `support.aspx`, `education.aspx`, `avs-video-remaker-giveaway.aspx`, `padfiles.aspx` (JP): the label "Name" has no second asterisk
+* The Trustpilot button "Review us on" is translated in NL, DA, PL, PT and KO: the home page, `avs-video-editor.aspx` and the other product pages
+* `uninstall-offer.aspx`: the page title in EN and ZH names the offer ("AVS4YOU: Special price for Unlimited Subscription") instead of the "About us" sentence
+* `installed-video-editor.aspx`: the page title in EN says "Downloader" (was "Dowloader"); in JP it is the title of this page instead of the one of the affiliate program
+* Double spaces are removed from the page title of `about-us.aspx` (IT), `avs-free-video-converter.aspx` (ES), `avs-free-audio-converter.aspx` and `avs-free-registry-cleaner.aspx` (JP), and from the meta description of `avs-free-video-converter.aspx` (EN), `avs-free-document-converter.aspx` (ES), `avs-editor.aspx`, `avs-video-editor.aspx`, `video-editing-software.aspx` and `video-editor.aspx` (ES)
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
-* Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `layout.js` switches it, the code stays for the next Halloween
+* Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `src/components/promo-banners/campaigns.js` switches it, the code stays for the next Halloween
 * `pads/en/Paths.docx`, `pads/icons/Thumbs.db`, `pads/screenshots/Thumbs.db`: working files that were on the site by mistake
 
 ## 1.0.128 (22.12.2026)

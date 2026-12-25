@@ -8,12 +8,13 @@ const regExp = /=regnow:(.*):/;
 export const UNLIMITED = "300919255";
 export const ONE_YEAR = "300919254";
 
-// `href` is the link for everybody else.
+// `href` is the link for everybody else, also for a visitor whose cookie names no RegNow affiliate.
 const affiliateHref = (href, product = UNLIMITED) => {
   const siteTracing = new Cookies().get("Site_Tracing");
+  const affiliate = typeof siteTracing === "string" && siteTracing.match(regExp);
 
-  return siteTracing
-    ? `https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[${product}]=1&languageid=1&currency=USD&affiliate=${siteTracing.match(regExp)[1]}`
+  return affiliate
+    ? `https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[${product}]=1&languageid=1&currency=USD&affiliate=${affiliate[1]}`
     : href;
 };
 

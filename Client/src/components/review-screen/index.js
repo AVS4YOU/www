@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from "classnames";
 
 import ReviewsSlider from '../reviews-slider';
+import { SHOW_GARTNER_REVIEWS } from '../gartner-snippet';
 import { defaultReviews } from './reviews';
 import Text from '../text';
 import PageContentWrapper from '../page-content-wrapper';
@@ -38,11 +39,12 @@ const ReviewsScreen = ({ className, reviews = defaultReviews, widgets }) => {
         <PageContentWrapper className={className}>
             <div className={classNames(styles.screen, widgets ? styles.widgets : styles.reviews)}>
                 {widgets && rating}
-                <div className="carouselWrapper">
+                {/* The written reviews, or the Gartner widgets when their switch is on */}
+                {(!widgets || SHOW_GARTNER_REVIEWS) && <div className="carouselWrapper">
                     {widgets && <div className="carouselBlock"></div>}
                     {widgets && <div className="carouselBlockBottom"></div>}
                     <ReviewsSlider reviews={reviews} widgets={widgets}/>
-                </div>
+                </div>}
                 {!widgets && rating}
             </div>
         </PageContentWrapper>

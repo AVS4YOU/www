@@ -1,4 +1,5 @@
 import React from "react";
+import { Trans } from "react-i18next";
 import tokens from "../../styles/tokens";
 import ModalLogoBtn from '../../images/common/logo.svg';
 import ModalCloseBtn from '../../images/moneyback/close.svg';
@@ -10,7 +11,7 @@ export const upsellModalStyles = (phoneTop) => `
   .ModalStyle{
     position: fixed;
     width: 400px;
-    height: 580px;
+    min-height: 580px;
     top: 250px;
     left: 0;
     right: 0;
@@ -154,7 +155,7 @@ export const upsellModalStyles = (phoneTop) => `
   }
   @media screen and (max-device-width:${tokens.bpPhoneL}){
     .ModalStyle{
-      height: auto;
+      min-height: 0;
       width: 100%;${phoneTop ? `
       top: ${phoneTop};` : ""}
     }
@@ -202,7 +203,7 @@ export const upsellModalStyles = (phoneTop) => `
 `;
 
 // "Upgrade now": hidden, a script of the shop shows it by its ids
-export const UpsellModal = () => (
+export const UpsellModal = ({ t }) => (
   <div className='ModalStyle' id='upsell_modal'>
       <div className='headerModal'>
         <a href ='#' className='headerLogo'>
@@ -212,18 +213,17 @@ export const UpsellModal = () => (
         <img src={ModalCloseBtn} className='closeImage' alt='close modal'/>
         </button>
       </div>
-        <p className='H1ModalShaerText'>Upgrade now</p>
-        <p className='H2ModalShaerText'>Benefit from switching 1-Year to</p>
-        <p className='H2ModalShaerText'>AVS4YOU Unlimited Subscription</p>
+        <p className='H1ModalShaerText'>{t("Upgrade now")}</p>
+        <Trans i18nKey="upsellSubtitle" components={[<p className='H2ModalShaerText' />, <p className='H2ModalShaerText' />]} />
         <p className='modal-current-price-text'>$59.00 <span className='modal-prev-price-text'>$190.00</span></p>
-        <p className='ModalShaerText'><span className='IndicatorCheck'></span>Unlimited access to 5 AVS4YOU programs</p>
-        <p className='ModalShaerText'><span className='IndicatorCheck'></span>Free upgrades for programs</p>
-        <p className='ModalShaerText'><span className='IndicatorCheck'></span>One time payment (no yearly renewals)</p>
+        <p className='ModalShaerText'><span className='IndicatorCheck'></span>{t("upsellUnlimitedAccess")}</p>
+        <p className='ModalShaerText'><span className='IndicatorCheck'></span>{t("upsellFreeUpgrades")}</p>
+        <p className='ModalShaerText'><span className='IndicatorCheck'></span>{t("upsellOneTimePayment")}</p>
         <a id='replace_button' className='link_modal_plt' href='#'>
-        <button className='Unlimited-Up' id='Unlimited'>Yes! Upgrade to Unlimited</button>
+        <button className='Unlimited-Up' id='Unlimited'>{t("upsellYes")}</button>
         </a>
         <a id='skip_button' className='link_modal_plt' href='#'>
-        <button className='One-Year' id='1Year'>Keep 1-Year</button>
+        <button className='One-Year' id='1Year'>{t("upsellKeep")}</button>
         </a>
     </div>
 );

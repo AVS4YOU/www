@@ -198,8 +198,6 @@ render(){
                  formButton = {this.props.t("Send your request")}
                  formButtonId="send-your-request_education"
                  sendErrorText = {this.props.t("formSendError")}
-                 formAgreeTermsWrapper = {this.props.t("By clicking this button, you agree to our")}
-                 formAgreeLink = {this.props.t("Terms of Service")}
                  id="terms_education"
             />
             <Text className="contact-us-text">{this.props.t("For more details and discount requests, please write at")} <a id="sales2_education" href="mailto:sales@avs4you.com">sales@avs4you.com</a></Text>
