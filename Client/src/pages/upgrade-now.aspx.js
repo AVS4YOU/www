@@ -1,4 +1,5 @@
 import React from "react";
+import { Trans } from "react-i18next";
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
 import ImageGQL from "../components/image-gql";
@@ -216,7 +217,7 @@ render(){
           [this.props.t("Convert all key audio formats"), true, true],
           [this.props.t("Cut, trim, apply audio effects"), false, true],
           [this.props.t("Merge audio files"), false, true],
-          [this.props.t("Use multi-thread conversion"), false, true],
+          [this.props.t("Use multithread conversion"), false, true],
           [this.props.t("Create audiobooks"), false, true],
           [this.props.t("Create ringtones"), true, true],
           [this.props.t("Command-line conversion"), false, true],
@@ -312,14 +313,14 @@ render(){
               {this.props.t("Upgrade now")}
                     </Button></div>
 
-              <div className="allSoftaware"><Text as="h2" className="title-discover"> {this.props.t("Discover the difference between")} <span className="title-discover-orange">{this.props.t("Free and Full")}</span> {this.props.t("versions")} </Text></div>
+              <div className="allSoftaware"><Text as="h2" className="title-discover"><Trans i18nKey="upgradeNowDiscoverTitle" components={[<span className="title-discover-orange" />]} /></Text></div>
 
               <StyledMainContentWrapper>
               <div ref={this.myRef}></div>
               <ContentSelector
                 currentContentIndex={this.state.currentContentIndex}
                 className="choose-program__content-wrapper"
-                buttonNames={[this.props.t("All softaware"),this.props.t("Video Converter"),this.props.t("Audio Converter"),this.props.t("Video Editor"),this.props.t("Audio Editor"),this.props.t("Video ReMaker")]}
+                buttonNames={[this.props.t("upgradeNowAllSoftware"),this.props.t("Video Converter"),this.props.t("upgradeNowAudioConverter"),this.props.t("Video Editor"),this.props.t("Audio Editor"),this.props.t("upgradeNowVideoRemaker")]}
             >
                 <div className="choose-program__item">
                   {videoConverter}
@@ -366,7 +367,7 @@ render(){
             <ImageGQL imageName="register-available-carts.png"/>
           </div>
 
-        <div className="allSoftaware"><Text as="h2" className="title-version"> {this.props.t("Want to get the full version for")} <span className="title-discover-orange">{this.props.t("free?")}</span> </Text></div>
+        <div className="allSoftaware"><Text as="h2" className="title-version"><Trans i18nKey="upgradeNowFreeTitle" components={[<span className="title-discover-orange" />]} /></Text></div>
         <div className="want-to-get-container">
             <div className="full-for-free"></div>
           <div className="spread-text"> {this.props.t("Spread the word and get a free license key for AVS Video Editor or AVS Video ReMaker 1 year subscription. To do it,")}

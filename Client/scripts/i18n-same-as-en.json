@@ -83,6 +83,7 @@
     "slider video converter jpg",
     "slider video editor jpg",
     "slider video remaker jpg",
+    "upgradeNowVideoRemaker",
     "video remaker disc menu min jpg",
     "video remaker edit video files min jpg",
     "video remaker en header png",
@@ -156,7 +157,8 @@
     "William Holmes",
     "dwn_mb",
     "fonImage",
-    "packSpecialOffer"
+    "packSpecialOffer",
+    "upgradeNowVideoRemaker"
   ],
   "fr": [
     "AVS Audio Editor name",
@@ -186,7 +188,8 @@
     "Transformation",
     "Transitions",
     "William Holmes",
-    "page"
+    "page",
+    "upgradeNowVideoRemaker"
   ],
   "it": [
     "AVS Audio Editor name",
@@ -221,7 +224,8 @@
     "Video",
     "William Holmes",
     "dwn_mb",
-    "packSpecialOffer"
+    "packSpecialOffer",
+    "upgradeNowVideoRemaker"
   ],
   "jp": [
     "ASCENSIO SYSTEM SIA ALL RIGHTS RESERVED",
@@ -230,7 +234,8 @@
     "John Piquette",
     "dwn_mb",
     "fonImage",
-    "packSpecialOffer"
+    "packSpecialOffer",
+    "upgradeNowVideoRemaker"
   ],
   "ko": [
     "AVS Audio Editor name",
@@ -307,6 +312,7 @@
     "slider video editor jpg",
     "slider video remaker jpg",
     "textAfterRegister",
+    "upgradeNowVideoRemaker",
     "video remaker disc menu min jpg",
     "video remaker edit video files min jpg",
     "video remaker en header png",
@@ -377,6 +383,8 @@
     "packSpecialOffer",
     "slider video remaker jpg",
     "textAfterRegister",
+    "upgradeNowAudioConverter",
+    "upgradeNowVideoRemaker",
     "video remaker disc menu min jpg",
     "video remaker edit video files min jpg",
     "video remaker en header png",
@@ -424,7 +432,9 @@
     "dwn_program",
     "fonImage",
     "lohbn-image-block-en-webp",
-    "packSpecialOffer"
+    "packSpecialOffer",
+    "upgradeNowAudioConverter",
+    "upgradeNowVideoRemaker"
   ],
   "pt": [
     "AVS Audio Editor name",
@@ -503,6 +513,7 @@
     "slider video converter jpg",
     "slider video editor jpg",
     "slider video remaker jpg",
+    "upgradeNowVideoRemaker",
     "vc convert a large number jpg",
     "video converter convert all key2 jpg",
     "video converter convert video easily3 jpg",
@@ -602,6 +613,7 @@
     "slider video converter jpg",
     "slider video editor jpg",
     "slider video remaker jpg",
+    "upgradeNowVideoRemaker",
     "vc convert a large number jpg",
     "video converter convert all key2 jpg",
     "video converter convert video easily3 jpg",

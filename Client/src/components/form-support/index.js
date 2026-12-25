@@ -1,4 +1,5 @@
 import React from 'react';
+import { Trans } from "react-i18next";
 import styled from "styled-components";
 import Text from '../text';
 import Link from '../link';
@@ -242,6 +243,8 @@ class FormSupport extends FormBase {
     };
 
     render() {
+        const { t } = this.props;
+
         return (
             <StyledForm>
                 {this.state.formSended
@@ -251,14 +254,14 @@ class FormSupport extends FormBase {
 
                     <div>
                         <Text as="h2" className="formHeader">
-                            Write a message
+                            {t("Write a message")}
                         </Text>
                         <div className="inputsWrapper">
-                            {this.renderInput("name", { inputLabel: "Name", required: true })}
-                            {this.renderInput("email", { inputLabel: "Email address", required: true })}
-                            {this.renderInput("subscriptions", { inputLabel: "Number of subscriptions" })}
+                            {this.renderInput("name", { inputLabel: t("Name"), required: true })}
+                            {this.renderInput("email", { inputLabel: t("Email address"), required: true })}
+                            {this.renderInput("subscriptions", { inputLabel: t("Number of subscriptions") })}
                         </div>
-                        {this.renderInput("comment", { as: "textarea", inputLabel: "", placeholder: "Give us a brief description of your specific needs", className: "formInput textArea" })}
+                        {this.renderInput("comment", { as: "textarea", inputLabel: "", placeholder: t("Give us a brief description of your specific needs"), className: "formInput textArea" })}
                         {this.state.fileInputsId.map((id) =>
                             <div key={"attachFileWrapper" + id}
                                 className={[
@@ -269,18 +272,17 @@ class FormSupport extends FormBase {
 
                                 <input id={id} name={id} type="file" onChange={this.onChangeFileUpload} />
                                 <label htmlFor={id}>
-                                    <div className="chooseFileButton">Choose file</div>
-                                    <Text className="fileName">{this.state.file[id] ? this.state.file[id].name : "No file selected"}</Text>
+                                    <div className="chooseFileButton">{t("supportChooseFile")}</div>
+                                    <Text className="fileName">{this.state.file[id] ? this.state.file[id].name : t("supportNoFileSelected")}</Text>
                                 </label>
                                 <div id={id + "-remove"} onClick={this.onClickRemove} className="removeFile" aria-hidden="true"></div>
                             </div>
                         )}
 
-                        <Text className={["addFileButton", this.state.showAddFile ? "" : "disable"]} onClick={this.onClickAddFile}>Add file</Text>
+                        <Text className={["addFileButton", this.state.showAddFile ? "" : "disable"]} onClick={this.onClickAddFile}>{t("Add file")}</Text>
                         <div className="filesFormatWrapper">
                             <Text className="smallText">
-                                Upload log-files (txt, log), documents (doc, docx, pdf) and image files (bmp, png, gif, jpeg).
-                                Other file types have to be packed using a zip-archiver to be accepted. Max file size 5 Mb.
+                                {t("Upload log-files (txt, log), documents (doc, docx, pdf) and image files (bmp, png, gif, jpeg). Other file types have to be packed using a zip-archiver to be accepted. Max file size 5 Mb.")}
                             </Text>
                         </div>
                         {this.renderRecaptcha()}
@@ -294,12 +296,12 @@ class FormSupport extends FormBase {
                             textTransform="uppercase"
                             id={this.props.formButtonId}
                         >
-                            Send your request
+                            {t("Send your request")}
                         </Button>
                         {this.renderSendError()}
                         <div className="agreeTermsWrapper">
                             <Text className="smallText">
-                                By clicking this button, you agree to our <Link id="privacy_form" to="/privacy.aspx" target="_blank">Terms of Service</Link>.
+                                <Trans i18nKey="formAgreeTerms" components={[<Link id="privacy_form" to="/privacy.aspx" target="_blank" />]} />
                             </Text>
                         </div>
                     </div>

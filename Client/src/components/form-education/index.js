@@ -1,4 +1,5 @@
 import React from 'react';
+import { Trans } from "react-i18next";
 import styled from "styled-components";
 import Text from '../text';
 import Link from '../link';
@@ -122,7 +123,7 @@ class FormEducation extends FormBase {
                         {this.renderSendError()}
                         <div className="agreeTermsWrapper">
                             <Text className="smallText">
-                        {this.props.formAgreeTermsWrapper} <Link id={this.props.id} to="/privacy.aspx" target="_blank">{this.props.formAgreeLink}</Link>.
+                        <Trans i18nKey="formAgreeTerms" components={[<Link id={this.props.id} to="/privacy.aspx" target="_blank" />]} />
                             </Text>
                         </div>
                     </div>
