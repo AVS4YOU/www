@@ -19,6 +19,10 @@ const Arrow = ({ currentSlide, slideCount, className, ...rest }) => {
     )
 }
 
+// react-slick gives every slide a style and a tabIndex; a slide of this component takes neither, so its
+// picture stands in the track without a wrapper of its own, and React.Fragment is not asked to take them
+const BareSlide = ({ children }) => <>{children}</>
+
 const data = [
     {
         title: 'Home Video Editing',
@@ -112,12 +116,12 @@ export const CreatorsSectionCarousel = () => {
                 <Carousel {...settings2}>
                     {
                         data.map(item => (
-                            <React.Fragment key={item.title}>
+                            <BareSlide key={item.title}>
                                 <div className={styles.imageWrapper}>
                                     <img className={styles.image} src={item.image}/>
                                     <div className={`${styles.imageMask} creators-section__item-mask`}/>
                                 </div>
-                            </React.Fragment>
+                            </BareSlide>
                         ))
                     }
                 </Carousel>
