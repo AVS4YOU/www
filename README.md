@@ -4,7 +4,7 @@ Source of www.avs4you.com.
 
 | Folder | What it is |
 | --- | --- |
-| [`Client/`](Client/) | The site: a static site built with Next 16 and React 18, every page in 12 locales |
+| [`Client/`](Client/) | The site: a static site built with Next 16 and React 19, every page in 12 locales |
 | `Server/` | A separate ASP.NET API, not part of the static site build |
 | `.jenkins/` | The deploy pipeline. It still expects the old build: see [Deploy](Client/README.md#deploy) |
 

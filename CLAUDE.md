@@ -14,7 +14,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 
 | Path | What it is |
 |---|---|
-| `Client/` | The site: Next 16 (Pages Router, static export) + React 18, built into static files |
+| `Client/` | The site: Next 16 (Pages Router, static export) + React 19, built into static files |
 | `Client/src/pages/` | One file per page (59 files); each becomes 12 pages, one per locale |
 | `Client/pages/` | The routes of Next, written by a script from `src/pages`; only `_app.js` and `_document.js` are kept by hand and in git |
 | `Client/src/components/` | Shared components, one folder each (`index.js`); `layout.js` is the page frame, its parts are `page-head/`, `analytics-scripts/`, `promo-banners/` and `exit-popup/` |
