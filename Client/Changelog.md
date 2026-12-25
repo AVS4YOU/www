@@ -68,6 +68,9 @@
 * `uninstall-offer.aspx`: the page title in EN and ZH names the offer ("AVS4YOU: Special price for Unlimited Subscription") instead of the "About us" sentence
 * `installed-video-editor.aspx`: the page title in EN says "Downloader" (was "Dowloader"); in JP it is the title of this page instead of the one of the affiliate program
 * Double spaces are removed from the page title of `about-us.aspx` (IT), `avs-free-video-converter.aspx` (ES), `avs-free-audio-converter.aspx` and `avs-free-registry-cleaner.aspx` (JP), and from the meta description of `avs-free-video-converter.aspx` (EN), `avs-free-document-converter.aspx` (ES), `avs-editor.aspx`, `avs-video-editor.aspx`, `video-editing-software.aspx` and `video-editor.aspx` (ES)
+* `upgrade-now.aspx`, `installed-audio-converter.aspx` (FR): the line "Use multi-thread conversion" says so ("Utiliser la conversion multithread") instead of "Convertir des fichiers audio"
+* `avs-special-offer.aspx` (DE): the banner says "Multimedia Suite" instead of a sentence about multitrack audio projects
+* The Trustpilot button in ZH no longer names Trustpilot twice: the home page and the product pages
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)

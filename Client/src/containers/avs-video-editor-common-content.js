@@ -119,7 +119,7 @@ import tokens from "../styles/tokens";
                     id="review_avs-video-editor"
                     href="https://www.trustpilot.com/review/www.avs4you.com" 
                     color={tokens.textOnDark}>
-                    {props.t("Review us on")} <img src={Star} alt="star" style={{filter: "brightness(5)"}}/> {props.t("Trustpilot")}
+                    {props.t("Review us on")} <img src={Star} alt="star" style={{filter: "brightness(5)"}}/> Trustpilot
             </Button>
           </div>
           <Text id="screenshotsCarousel" className="carouselHeader" as="h2">{props.t("AVS Video Editor 97", {version: shortVersion(VideoEditor.version)})}</Text>
