@@ -15,6 +15,8 @@ class ContentSelector extends React.Component {
         };
 
         this.content="";  
+        // CSSTransition takes its node from here; without it it calls findDOMNode, which React 19 removed
+        this.contentRef = React.createRef();
         this.sumOfChildren = this.state.content.length;     
     };
 
@@ -76,13 +78,14 @@ class ContentSelector extends React.Component {
                     onClick={this.onClickSelectorButton}
                 />
                 <CSSTransition 
+                    nodeRef={this.contentRef}
                     in={this.state.animate}
                     timeout={300}
                     classNames="alert"
                     unmountOnExit
                     onExited={this.onExited.bind(this)}
                 >
-                    <div>
+                    <div ref={this.contentRef}>
                         {this.state.content[this.state.currentContentIndex]}
                     </div>
                 </CSSTransition>
