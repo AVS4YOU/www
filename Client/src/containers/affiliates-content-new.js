@@ -147,7 +147,7 @@ export const AffiliatesNew = (props) => (
               </PanelCollapse>
               <PanelCollapse className="panelCollapse" panelName={props.t("Is there a way to simplify my generation of custom affiliate links from AVS4YOU®?")}>
                 <div className="collapseContent">
-                    <Text className="hiddenText">{props.t("Yes, please use our")} <a id="affiliate-links-generator_affiliates" target="_blank" rel="noreferrer noopener" href={props.t("affiliate_link_generator")} toLink="=">{props.t("Affiliate Links Generator")}</a>{props.t("tool")}. {props.t("It will automatically make correct links")}
+                    <Text className="hiddenText">{props.t("Yes, please use our")} <a id="affiliate-links-generator_affiliates" target="_blank" rel="noreferrer noopener" href={props.t("affiliate_link_generator")}>{props.t("Affiliate Links Generator")}</a>{props.t("tool")}. {props.t("It will automatically make correct links")}
                     </Text>
                 </div>
               </PanelCollapse>
