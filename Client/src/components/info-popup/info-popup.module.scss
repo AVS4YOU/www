@@ -1,0 +1,56 @@
+@use "../../styles/tokens" as *;
+
+.wrapper {
+    &:where(.hidden) {
+        display: none;
+    }
+
+    :global(.background) {
+        position: fixed;
+        height: 100%;
+        width: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgb(0, 0, 0, 0.4);
+        z-index: 10;
+    }
+
+    :global(.infoPopup) {
+        background-image: url("../../images/common/icons/newsletter.svg");
+        background-position: 50% 35px;
+        border-radius: $radius-md;
+        position: fixed;
+        background-repeat: no-repeat;
+        background-color: $surface-white;
+        top: 25%;
+        padding: 40px;
+        padding-top: 125px;
+        max-width: 370px;
+        margin: auto;
+        left: 0;
+        width: calc(100% - 40px);
+        right: 0;
+        z-index: 11;
+        box-sizing: border-box;
+
+        :global(.closeButton) {
+            background-image: url("../../images/common/icons/close-popup.svg");
+            background-repeat: no-repeat;
+            background-size: 100%;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            height: 16px;
+            width: 16px;
+            cursor: pointer;
+        }
+
+        :global(.popupHeader) {
+            padding-bottom: 16px;
+            max-width: 130px;
+            margin: auto;
+        }
+    }
+}

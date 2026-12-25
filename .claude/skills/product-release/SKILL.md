@@ -82,11 +82,10 @@ to `PRODUCTS` at the top of the script, in the same commit as the program (`new-
   ```
 
 - **Check** (`CLAUDE.md`, "Before saying a change is done"; `static/` changed, so it includes
-  `yarn build`, and on this machine's Node the recipe of `Client/README.md`, "Local work on Node
-  18 and later"). In `yarn develop` open `/downloads.aspx` (versions in the program cards, sizes in
+  `npm run build`). In `npm run dev` open `/downloads.aspx` (versions in the program cards, sizes in
   the installer table), `/avs-video-editor.aspx` (the "AVS Video Editor 26.1" heading and the size
   under the download button), `/de/downloads.aspx`, and `/pads/en/avsvideoeditor.xml` (the XML,
-  served from `static/`). A failed `yarn build` is not "done": say so.
+  served from `static/`). A failed `npm run build` is not "done": say so.
 - **Commit** (`.claude/rules/git-commits.md`): `feat: update products info and pads files for
   release 26.1.2.8`, body `Version 26.1.2.8, date 21.12.2026, sizes of the _x64 / _x86 installers
   and the installation package.` Stage `Client/static/products-info.js Client/static/pads
@@ -108,5 +107,5 @@ Seen in the history around releases; ask, do not assume:
 
 In the person's language, plainly: the version and date written; a table of the programs with the
 old and new x64 size; the files changed; the changelog version; the commit hash and subject; what
-was not checked (for example "`yarn build` not run", "pages not opened in the browser"). Do not
+was not checked (for example "`npm run build` not run", "pages not opened in the browser"). Do not
 push (`CLAUDE.md`, "Branches and deploy").

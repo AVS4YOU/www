@@ -1,0 +1,48 @@
+@use "../../styles/tokens" as *;
+
+.menuDropdown {
+    background-color: $surface-white;
+    box-sizing: border-box;
+    box-shadow: $shadow-dropdown;
+    width: max-content;
+    opacity: 0;
+    visibility: hidden;
+    transition: .2s linear;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    padding-top: 20px;
+
+    & > a {
+        min-width: 100%;
+    }
+
+    @media (max-width: $bp-tablet) {
+        visibility: visible;
+        opacity: 1;
+        width: 100%;
+        position: absolute;
+        display: block;
+        z-index: 5;
+        height: 100vh;
+        top: 0;
+        box-sizing: border-box;
+        padding-top: 130px;
+        cursor: default;
+        transition: .5s linear;
+        box-shadow: none;
+        z-index: 20;
+        overflow: auto;
+        min-height: 400px;
+        left: auto;
+        right: -105%;
+
+        &:where(.open) {
+            right: 0;
+        }
+
+        & > div:first-child {
+            margin-top: 0;
+        }
+    }
+}

@@ -1,22 +1,8 @@
 import React, {useState} from "react";
 import cn from 'classnames'
 
-import {
-    GuideSectionContainer,
-    GuideSectionStyled,
-    GuideSectionTitle,
-    GuideSectionStepsList,
-    GuideSectionStepsItem,
-    GuideSectionStepsItemBox,
-    GuideSectionStepsWrapper,
-    GuideSectionStepsLineWrapper,
-    GuideSectionStepsLineSegment,
-    GuideSectionCardWrapper,
-    GuideSectionCard,
-    GuideSectionCardImg,
-    GuideSectionCardTitle
-} from './guideSection.styled'
 import steps from "./guideSection.data";
+import styles from "./guideSection.module.scss";
 
 const GuideSectionSteps = ({setStepIndex, stepIndex}) => {
 
@@ -25,30 +11,30 @@ const GuideSectionSteps = ({setStepIndex, stepIndex}) => {
     }
 
     return (
-        <GuideSectionStepsWrapper>
-            <GuideSectionStepsList>
+        <div className={styles.guideSectionStepsWrapper}>
+            <ol className={styles.guideSectionStepsList}>
                 {
                     steps.map((step, idx) => (
-                        <GuideSectionStepsItem key={step.id}>
-                            <GuideSectionStepsItemBox
+                        <li className={styles.guideSectionStepsItem} key={step.id}>
+                            <div
                                 onClick={() => onClick(idx)}
-                                className={cn({'active': stepIndex >= idx})}
-                            >{idx + 1}</GuideSectionStepsItemBox>
-                        </GuideSectionStepsItem>
+                                className={cn(styles.guideSectionStepsItemBox, {'active': stepIndex >= idx})}
+                            >{idx + 1}</div>
+                        </li>
                     ))
                 }
-            </GuideSectionStepsList>
-            <GuideSectionStepsLineWrapper>
+            </ol>
+            <div className={styles.guideSectionStepsLineWrapper}>
                 {
                     Array(steps.length - 1).fill(0).map((step, idx) => (
-                        <GuideSectionStepsLineSegment
+                        <span
                             key={idx}
-                            className={cn({'active': stepIndex - 1 >= idx})}
+                            className={cn(styles.guideSectionStepsLineSegment, {'active': stepIndex - 1 >= idx})}
                         />
                     ))
                 }
-            </GuideSectionStepsLineWrapper>
-        </GuideSectionStepsWrapper>
+            </div>
+        </div>
     )
 }
 
@@ -56,32 +42,32 @@ export const GuideSection = ({t}) => {
     const [stepIndex, setStepIndex] = useState(0)
 
     return (
-        <GuideSectionStyled>
-            <GuideSectionContainer>
-                <GuideSectionTitle>
+        <section className={styles.guideSection}>
+            <div className={styles.guideSectionContainer}>
+                <h2 className={styles.guideSectionTitle}>
                     {t('How to Cut and Trim Video')}
-                </GuideSectionTitle>
+                </h2>
                 <GuideSectionSteps
                     stepIndex={stepIndex}
                     setStepIndex={setStepIndex}
                 />
-                <GuideSectionCardWrapper>
+                <div>
                     {
                         steps.map((step, idx) => (
-                            <GuideSectionCard
+                            <div
                                 key={step.id}
-                                className={cn({'active': idx === stepIndex})}
+                                className={cn(styles.guideSectionCard, {'active': idx === stepIndex})}
                             >
-                                <GuideSectionCardTitle>{t(step.title)}</GuideSectionCardTitle>
-                                <GuideSectionCardImg
+                                <h3 className={styles.guideSectionCardTitle}>{t(step.title)}</h3>
+                                <img className={styles.guideSectionCardImg}
                                     src={step.img.img1x}
                                     srcSet={`${step.img.img2x} 2x`}
                                 />
-                            </GuideSectionCard>
+                            </div>
                         ))
                     }
-                </GuideSectionCardWrapper>
-            </GuideSectionContainer>
-        </GuideSectionStyled>
+                </div>
+            </div>
+        </section>
     )
 }

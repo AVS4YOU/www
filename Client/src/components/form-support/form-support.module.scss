@@ -1,0 +1,116 @@
+@use "../../styles/tokens" as *;
+@use "../form-base/message-form" as *;
+
+.form {
+    background-color: $surface-white;
+
+    @include message-form;
+
+    :global(.filesFormatWrapper) {
+        max-width: 500px;
+        margin-bottom: 24px;
+        margin-top: 10px;
+    }
+
+    :global(.agreeTermsWrapper) {
+        max-width: 190px;
+        margin-top: 16px;
+    }
+
+    :global(.smallText) {
+        color: $text-muted;
+        font-size: $font-size-12;
+    }
+
+    :global(.attachFileWrapper) {
+        display: flex;
+        align-items: center;
+
+        input {
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+        }
+
+        :global(.removeFile) {
+            display: none;
+            background-image: url("../../images/common/icons/close-popup.svg");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: 50%;
+            width: 16px;
+            height: 16px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        &:global(.hasFile) {
+            :global(.removeFile) {
+                display: inline-flex;
+            }
+
+            :global(.chooseFileButton) {
+                display: none;
+            }
+
+            label {
+                :global(.fileName) {
+                    margin-left: 0;
+                }
+            }
+        }
+
+        &:global(.deleted) {
+            label {
+                :global(.fileName) {
+                    text-decoration: line-through;
+                }
+            }
+
+            :global(.removeFile) {
+                display: none;
+            }
+        }
+
+        label {
+            display: inline-flex;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            align-items: center;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            :global(.chooseFileButton) {
+                color: $brand-blue-accent;
+                padding: 3px 25px;
+                border-radius: $radius-sm;
+                border: 1px solid $brand-blue-accent;
+                display: table-cell;
+                font-size: $font-size-13;
+            }
+
+            :global(.fileName) {
+                color: $text-body;
+                font-size: $font-size-12;
+                margin-left: 10px;
+            }
+        }
+    }
+
+    :global(.addFileButton) {
+        text-decoration: underline;
+        font-size: $font-size-13;
+        color: $brand-blue-accent;
+        display: table;
+        padding: 10px;
+        padding-left: 0;
+        cursor: pointer;
+
+        &:global(.disable) {
+            display: none;
+        }
+    }
+}

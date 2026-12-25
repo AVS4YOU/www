@@ -1,0 +1,31 @@
+@use "../../styles/tokens" as *;
+@use "../video-editor-blocks/main-page" as *;
+
+.mainPageWrapper {
+    @include main-page(50px);
+
+    footerInfoAVS35 {
+        font-family: $font-sans;
+
+        :global(.headerDescriptionTitleAVS) {
+            padding-top: 15px;
+            padding-left: 33%;
+            padding-right: 33%;
+            padding-bottom: 40px;
+        }
+    }
+
+    @media (max-width: $bp-1500) {
+        :global(.headerBackground) :global(.footerInfoAVS35) :global(.headerDescriptionTitleAVS) {
+            padding-left: 25%;
+            padding-right: 25%;
+        }
+    }
+
+    @media (max-width: 1290px) {
+        :global(.headerBackground) :global(.footerInfoAVS35) :global(.headerDescriptionTitleAVS) {
+            padding-left: 20%;
+            padding-right: 20%;
+        }
+    }
+}

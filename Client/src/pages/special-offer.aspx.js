@@ -1,15 +1,13 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Link from '../components/link';
-import styled from 'styled-components';
 import Text from '../components/text';
 import Layout from "../components/layout";
 import ImageGQL from "../components/image-gql";
-import "../styles/avs-special-offer.less";
 import PageContentWrapper from '../components/page-content-wrapper';
 import Button from '../components/button';
 import Logo from '../images/common/logo.svg';
-import { Link as GatsbyLink } from 'gatsby';
+import NextLink from 'next/link';
 
 import ContentRowItem from '../components/content-row-item';
 
@@ -19,40 +17,7 @@ import customersIcon from '../images/avs-special-offer/customers-icon.png'
 import marketIcon from '../images/avs-special-offer/market-icon.png'
 import updatesIcon from '../images/avs-special-offer/updates-icon.png'
 import tokens from "../styles/tokens";
-
-
-const LogoWrapper = styled.div`
-    display: table;
-    position: relative;
-    width: 1120px;
-    margin: auto;
-    top: 12px;
-    left: 16px;
-    &>img{
-        width: 69px;
-        height: 60px;
-        margin: auto;
-    }
-`;
-
-const RedButton = styled(Button) `
-    min-width: 155px;
-    background-color: #CC0909;
-    text-align: center;
-
-    &:hover {
-      background-color: #8A0000;
-    }
-`;
-
-const SaleWrapper = styled.div`
-    display: flex;
-
-    &.precent {
-      align-items: baseline;
-    }
-`;
-
+import styles from "./special-offer.module.scss";
 
 class SpecialOffer extends React.PureComponent {
 render(){
@@ -67,11 +32,11 @@ render(){
         metaKeywords=""
       >
         <div className="header-specail-offer">
-            <LogoWrapper href="/">
-              <GatsbyLink className="headerLogo" to="/" id="home_special-offer">
+            <div className={styles.logoWrapper} href="/">
+              <NextLink className="headerLogo" href="/" prefetch={false} id="home_special-offer">
                   <img src={Logo} alt="avs4you logo"/>
-                </GatsbyLink>
-            </LogoWrapper>
+                </NextLink>
+            </div>
         </div>
 <div className="headerSpecialOfferSummer">
       <div className="content-header">
@@ -84,13 +49,13 @@ render(){
         <Text fontSize={34} fontWeight={700} color={tokens.textOnDark} className="textSpecial">Special Offer</Text>
           <div className="text-grab">
           <Text fontSize={64} fontWeight={700} color={tokens.textOnDark} className="bodyGrab">Grab</Text>
-            <SaleWrapper className="bodyOff">
+            <div className={`${styles.saleWrapper} bodyOff`}>
             <Text fontSize={130} fontWeight={700} color={tokens.textOnDark} className="precent-off">70</Text> 
-              <SaleWrapper className="precent">
+              <div className={`${styles.saleWrapper} precent`}>
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="text-off">%</Text> 
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="letter-off">ff</Text>
-              </SaleWrapper>
-            </SaleWrapper> 
+              </div>
+            </div> 
             <div className="text-avs">
               <Text fontSize={24} fontWeight={700} color={tokens.textOnDark} className="text-header-avs">on</Text>
               <Text fontSize={46} fontWeight={700} className="textHeader-summer">AVS4YOU</Text>
@@ -98,11 +63,11 @@ render(){
             <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="textMultiHeader-summer">Multimedia Suite</Text>
             <div className="button-block">
               <div className="blockButton"></div>
-              <RedButton className="headerButtonSummer" 
+              <Button as="div" className={`${styles.redButton} headerButtonSummer`} 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now1_special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
-              </RedButton>
+              </Button>
             </div>
             <Text fontSize={16} fontWeight={400} color={tokens.textOnDark} className="mainHeaderComment">The offer is valid during 24 hours</Text>
       </div>
@@ -115,17 +80,17 @@ render(){
             <Text fontSize={36} fontWeight={700} className="mainBodyTitle">Get 70% OFF on AVS4YOU Full Pack <span className="text-red">$79</span> <span className="text-line-through">$279</span></Text>
             <Text fontSize={24} fontWeight={400} className="mainBodyComment">A complete set of programs for working with video files, slideshows and soundtracks. Manage your video/audio collections, improve their quality and create stunning video projects!</Text>
             <div className="special-buttons">
-              <Button className="specialButtonSummer button-mobile" 
+              <Button as="div" className="specialButtonSummer button-mobile" 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <a id="download-now_special-offer" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button"> download now </a>
               </Button>
               <div className="blockButton"></div>
-              <RedButton className="specialButtonSummer" 
+              <Button as="div" className={`${styles.redButton} specialButtonSummer`} 
                       secondaryText={this.props.secondaryText && this.props.secondaryText} 
                       textTransform="uppercase">
                       <Link id="buy-now2_special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
-              </RedButton>
+              </Button>
             </div>
             <ImageGQL className="full-pack" imageName="pack-special-offer.png"/>
           </div>

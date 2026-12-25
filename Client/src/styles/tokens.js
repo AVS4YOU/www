@@ -1,4 +1,4 @@
-// Generated from tokens.less by scripts/design-tokens.js. Do not edit: change tokens.less and run the script.
+// Generated from tokens.scss by scripts/design-tokens.js. Do not edit: change tokens.scss and run the script.
 const tokens = {
   // Brand and accents
   brandBlue: "#1373e2",

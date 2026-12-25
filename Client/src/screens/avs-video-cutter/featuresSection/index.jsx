@@ -3,26 +3,11 @@ import Carousel from "react-slick";
 import cn from 'classnames'
 
 import {
-    FeaturesSectionContainer,
-    FeaturesSectionStyled,
-    FeaturesSectionTitle,
-    FeaturesSectionCarouselWrapper,
-    FeaturesSectionCarouselItem,
-    FeaturesSectionCarouselItemBox,
-    FeaturesSectionCarouselItemImg,
-    FeaturesSectionCarouselItemCard,
-    FeaturesSectionCarouselItemCardTitle,
-    FeaturesSectionCarouselItemCardDesc,
-    FeaturesSectionCarouselControl,
-    FeaturesSectionCarouselControlBox,
-    FeaturesSectionCarouselControlCurrent,
-    FeaturesSectionCarouselControlButton,
-} from "./featuresSection.styled";
-import {
     SliderLeftArrow,
     SliderRightArrow
 } from '../../../images/icons'
 import features from "./featuresSection.data";
+import styles from "./featuresSection.module.scss";
 
 const FeaturesSectionCarousel = ({t}) => {
     const [currentSlide, setCurrentSlide] = useState(0)
@@ -61,59 +46,59 @@ const FeaturesSectionCarousel = ({t}) => {
     }
 
     return (
-        <FeaturesSectionCarouselWrapper>
+        <div className={styles.featuresSectionCarouselWrapper}>
             <Carousel {...settings}>
                 {
                     features.map(feature => (
-                        <FeaturesSectionCarouselItem key={feature.id}>
-                            <FeaturesSectionCarouselItemBox>
-                                <FeaturesSectionCarouselItemCard>
-                                    <FeaturesSectionCarouselItemCardTitle>
+                        <div key={feature.id}>
+                            <div className={styles.featuresSectionCarouselItemBox}>
+                                <div className={styles.featuresSectionCarouselItemCard}>
+                                    <h3 className={styles.featuresSectionCarouselItemCardTitle}>
                                         {t(feature.title)}
-                                    </FeaturesSectionCarouselItemCardTitle>
-                                    <FeaturesSectionCarouselItemCardDesc>
+                                    </h3>
+                                    <p className={styles.featuresSectionCarouselItemCardDesc}>
                                         {t(feature.desc)}
-                                    </FeaturesSectionCarouselItemCardDesc>
-                                </FeaturesSectionCarouselItemCard>
-                                <FeaturesSectionCarouselItemImg
+                                    </p>
+                                </div>
+                                <img className={styles.featuresSectionCarouselItemImg}
                                     src={feature.img.img1x}
                                     srcSet={`${feature.img.img2x} 2x`}
                                 />
-                            </FeaturesSectionCarouselItemBox>
-                        </FeaturesSectionCarouselItem>
+                            </div>
+                        </div>
                     ))
                 }
             </Carousel>
-            <FeaturesSectionCarouselControl>
-                <FeaturesSectionCarouselControlButton
+            <div className={styles.featuresSectionCarouselControl}>
+                <button className={styles.featuresSectionCarouselControlButton}
                     disabled={disabled.prev}
                     onClick={() => onClick('prev')}
                 >
                     <SliderLeftArrow isDisabled={disabled.prev}/>
-                </FeaturesSectionCarouselControlButton>
-                <FeaturesSectionCarouselControlBox>
-                    <FeaturesSectionCarouselControlCurrent>{currentSlide + 1}</FeaturesSectionCarouselControlCurrent>
+                </button>
+                <div className={styles.featuresSectionCarouselControlBox}>
+                    <span className={styles.featuresSectionCarouselControlCurrent}>{currentSlide + 1}</span>
                     {t('out of')}
                     <span>{features.length}</span>
-                </FeaturesSectionCarouselControlBox>
-                <FeaturesSectionCarouselControlButton
+                </div>
+                <button className={styles.featuresSectionCarouselControlButton}
                     disabled={disabled.next}
                     onClick={() => onClick('next')}
                 >
                     <SliderRightArrow isDisabled={disabled.next}/>
-                </FeaturesSectionCarouselControlButton>
-            </FeaturesSectionCarouselControl>
-        </FeaturesSectionCarouselWrapper>
+                </button>
+            </div>
+        </div>
     )
 }
 
 export const FeaturesSection = ({t}) => {
     return (
-        <FeaturesSectionStyled>
-            <FeaturesSectionContainer>
-                <FeaturesSectionTitle>{t('Video Cutting Features')}</FeaturesSectionTitle>
+        <section className={styles.featuresSection}>
+            <div className={styles.featuresSectionContainer}>
+                <h2 className={styles.featuresSectionTitle}>{t('Video Cutting Features')}</h2>
                 <FeaturesSectionCarousel t={t}/>
-            </FeaturesSectionContainer>
-        </FeaturesSectionStyled>
+            </div>
+        </section>
     )
 }

@@ -11,7 +11,6 @@ import ScreenshotsCarousel from '../components/screenshot-carousel';
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import { ProductHeader, ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 import {VideoConverter, shortVersion} from '../../static/products-info';
-import "../styles/avs-video-converter.less";
 
 import tokens from "../styles/tokens";
 

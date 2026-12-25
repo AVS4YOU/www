@@ -1,41 +1,14 @@
 import React from 'react';
-import styled from 'styled-components';
 import Text from '../text';
 import Link from '../link';
 import tokens from "../../styles/tokens";
+import classNames from "classnames";
+import styles from "./dropdown-element.module.scss";
 
-const StyledDropdownElement = styled.div`
-    background-color: ${tokens.surfaceWhite};
-    box-sizing: border-box;
-    padding: 0 24px;
-    width: auto;
-    margin-bottom: 20px;
-    display:block;
-    text-decoration: none;
-
-    &:hover span {
-        color: ${tokens.orangeSoft}; 
-        text-decoration: underline;
-    }
-
-    &>a{
-        text-decoration: none;
-    }
-
-    @media (max-width: ${tokens.bpTablet}) {
-        width: max-content;
-        margin: auto;
-        margin-bottom: 15px;
-
-        .selected{
-            color: ${tokens.orangeSoft};
-        }
-    }
-`;
  
 const DropdownElement = props => {
     return(
-        <StyledDropdownElement {...props} id={undefined}>
+        <div className={classNames(styles.dropdownElement, props.className)}>
             {props.path 
             
             ?
@@ -54,7 +27,7 @@ const DropdownElement = props => {
                 </a>
             }
             
-        </StyledDropdownElement>
+        </div>
     )
 }
 

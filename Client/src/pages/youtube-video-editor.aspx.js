@@ -1,8 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
-import "../styles/youtube-video-editor.less";
 import ImageGQL from '../components/image-gql';
-import { ScrollLink } from "react-scroll";
 import Slider from "react-slick";
 import Layout from "../components/layout";
 import Testimonials from "../components/testimonials";
@@ -73,7 +71,7 @@ render(){
     ]
       const youtubeSlides = () =>  
       youtubeSlidesImage.map(num => (
-          <div className="youtubeSlides">
+          <div className="youtubeSlides" key={num.nameSlide}>
             <ImageGQL imageName={num.nameSlide} className={num.nameSlide}/>
           </div>    
         ));  
@@ -93,15 +91,6 @@ render(){
     <div className="lfb_header">
         <Link className="lfb_logo" id="home1_youtube-video-editor" to="/" target="_blank" rel="noreferrer noopener"></Link><ul className="topmainmenu max-width-1">
             <li className="topmenuoption"><Link id="home2_youtube-video-editor" to="/" target="_blank" rel="noreferrer noopener">Main</Link></li>
-            <ScrollLink to="to_easy_steps" spy={true} smooth={true}>
-            <li className="topmenuoption to_easy_steps">Steps</li>
-            </ScrollLink>
-            <ScrollLink to="to_wcaqm" spy={true} smooth={true}>
-            <li className="topmenuoption to_wcaqm">Advantages</li>
-            </ScrollLink>
-            <ScrollLink to="to_testimonials" spy={true} smooth={true}>
-            <li className="topmenuoption to_testimonials">Testimonials</li>
-            </ScrollLink>
             <li className="topmenuoption with_link"><a className="lfb_download_btn" id="download1_youtube-video-editor" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">Download</a></li>
             <li className="aclose">×</li>
         </ul>

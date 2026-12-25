@@ -1,0 +1,158 @@
+@use "../../styles/tokens" as *;
+
+.form {
+    padding: 40px;
+    max-width: 580px;
+    box-sizing: border-box;
+    margin: auto;
+    margin-top: 30px;
+    display: block;
+
+    :global(.checkBoxWrapper) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-gap: 5px;
+        margin: 30px 0;
+        position: relative;
+    }
+
+    :global(.formHeader) {
+        color: #161922;
+        font-size: $font-size-24;
+        padding-bottom: 25px;
+        font-weight: $font-weight-semibold;
+    }
+
+    :global(.recaptchaWrapper) {
+        margin-bottom: 24px;
+    }
+
+    :global(.inputsWrapper) {
+        display: block;
+        margin-top: 30px;
+    }
+
+    :global(.errorBlock) {
+        bottom: -21px;
+        padding: 15px;
+        background-color: $surface-white;
+        background-position: 12px 50%;
+        border-radius: $radius-md;
+        max-width: 100%;
+        border: none;
+        padding: 0px 15px 0px 37px;
+        background-size: 15px;
+
+        p {
+            color: $text-ink;
+        }
+    }
+
+    :global(.formInput) {
+        width: 100%;
+        margin: 0;
+        margin-bottom: 25px;
+
+        &:global(.textArea) :global(.main-input) {
+            max-width: 100%;
+            min-width: 100%;
+            height: 160px;
+        }
+    }
+
+    :global(.main-input) {
+        border-color: $border-control;
+    }
+
+    :global(.errorBlock) {
+        &:before {
+            content: none;
+        }
+    }
+
+    :global(.notice) {
+        display: grid;
+        grid-gap: 14px;
+        grid-template-columns: 12px 1fr;
+        align-items: center;
+        padding-left: 12px;
+        margin-top: -15px;
+    }
+
+    :global(.notice):global(.sendError) {
+        margin-top: 15px;
+    }
+
+    :global(.getCouponButton) {
+        width: 100%;
+
+        p {
+            text-align: center;
+        }
+    }
+
+    :global(.help-item) {
+        display: inline-table;
+        vertical-align: middle;
+        width: auto;
+    }
+
+    :global(.help-img) {
+        height: 37px;
+    }
+
+    :global(.list-help) {
+        max-width: 500px;
+        margin: auto;
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    :global(.help-text) {
+        padding: 16px 0;
+
+        a {
+            color: $text-black;
+            text-decoration: underline;
+        }
+    }
+
+    hr {
+        margin: 40px 0;
+        background-color: #DADADA;
+    }
+
+    :global(.headerThank) {
+        margin-bottom: 40px;
+    }
+
+    :global(.headerVersion) {
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: $bp-tablet-s) {
+        :global(.inputsWrapper) {
+            grid-template-columns: 1fr;
+            grid-gap: 0;
+        }
+
+        :global(.formHeader) {
+            font-size: $font-size-18;
+        }
+    }
+
+    @media (max-width: $bp-500) {
+        padding: 20px;
+        margin-top: 0px;
+
+        :global(.formHeader) {
+            text-align: center;
+        }
+
+        :global(.getStarted) {
+            font-size: 25px;
+            padding-bottom: 10px;
+        }
+    }
+}

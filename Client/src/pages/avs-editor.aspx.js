@@ -14,10 +14,9 @@ import HeaderDownloadButtons from '../components/header-download-buttons';
 import DownloadScrollButton from '../components/download-scroll-button';
 import {VideoEditor, shortVersion} from '../../static/products-info';
 import ScrollUpButton from '../components/scroll-up-button';
-import styled from 'styled-components';
 import ImageGQL from '../components/image-gql';
 import { ScrollLinks, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
-import { Link as GatsbyLink } from 'gatsby';
+import NextLink from 'next/link';
 import Logo from '../images/common/logo.svg';
 
 import awardCapterra from '../images/main-page/awards/award-capterra.png'
@@ -30,18 +29,7 @@ import awardGetApp from '../images/avs-video-editor/award-getapp.png'
 
 import RightArrow from '../images/common/icons/slider_arrow_right.svg';
 import tokens from "../styles/tokens";
-
-const LogoWrapper = styled.div`
-    width: 69px;
-    height: 60px;
-    display: table;
-    &>img{
-        position: absolute;
-        top: 25px;
-        bottom: 0;
-    }
-`;
-
+import styles from "./avs-editor.module.scss";
 
 const lang = ['de','es','fr','it','jp']
 
@@ -77,11 +65,11 @@ render(){
             <ImageGQL className="headerBackgroundImage" imageName="blue_background_main.jpg" style={{position: "absolute"}}/>
             <PageContentWrapper>
             <div className="avs-logo">
-          <GatsbyLink className="headerLogo" to="/">
-              <LogoWrapper href="/">
+          <NextLink className="headerLogo" href="/" prefetch={false}>
+              <div className={styles.logoWrapper} href="/">
                   <img src={Logo} alt="avs4you logo"/>
-              </LogoWrapper>
-          </GatsbyLink>
+              </div>
+          </NextLink>
           </div>
               <div id="headerContentWrapper" className="headerContentWrapper" >
                 <Text color={tokens.textOnDark} align="center" className="headerText" lineHeight="65px" fontSize={68} fontWeight={600} as="h1">{this.props.t("AVS Video Editor")}</Text>

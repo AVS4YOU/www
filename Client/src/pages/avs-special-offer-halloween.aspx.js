@@ -1,11 +1,9 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Link from '../components/link';
-import styled from 'styled-components';
 import Text from '../components/text';
 import Layout from "../components/layout";
 import ImageGQL from "../components/image-gql";
-import "../styles/avs-special-offer.less";
 import PageContentWrapper from '../components/page-content-wrapper';
 import Button from '../components/button';
 
@@ -17,126 +15,7 @@ import customersIcon from '../images/avs-special-offer/customers-icon.png'
 import marketIcon from '../images/avs-special-offer/market-icon.png'
 import updatesIcon from '../images/avs-special-offer/updates-icon.png'
 import tokens from "../styles/tokens";
-
-const StyledTable = styled.div`
-
-    .bgBlue, .bgOrange {
-        width: 50%;
-    }
-
-    .flexWrapper {
-      padding: 0 20px;
-    }
-
-    h3 {
-        color: #6332A0;
-        font-weight: ${tokens.fontWeightBold};
-        font-family: ${tokens.fontSans};
-    }
-
-    .HeaderListItem {
-        padding-bottom: 0px;
-        font-weight: ${tokens.fontWeightBold};
-    }
-
-    .ListTitle {
-        padding: 32px 0;
-        line-height: 32px;
-    }
-
-    p {
-        font-family: ${tokens.fontSans};
-        color: ${tokens.textInk};
-    }
-
-    .ListItem {
-        padding-bottom: 24px;
-    }
-
-    .ListItem:before {
-        background-color: #6332A0;
-    }
-
-    .mainButton {
-        border-radius: ${tokens.radiusMd};
-        background: radial-gradient(65.92% 91.38% at 50% 50%, #A45AFF 0%, #943FFE 20.83%, #8D3DF0 57.29%, #542D85 93.23%);
-        background-color: #943FFE;
-        padding: 20px 25px !important;
-
-        p {
-            color: ${tokens.textOnDark};
-            text-transform: uppercase;
-            font-weight: ${tokens.fontWeightMedium};
-            font-size: ${tokens.fontSize18};
-            width: 209px;
-            text-align: center;
-
-            a {
-              padding: 13px 25px!important;
-            }
-        }
-
-        &:hover {
-          border-radius: ${tokens.radiusMd};
-          background: #943FFE;
-          transition: background 2s;
-      }
-    }
-    @media (max-width: ${tokens.bp1024}) {
-        .ListTitle {
-            padding: 14px 0;
-            line-height: 22px;
-        }
-
-        .imgRight, .imgLeft {
-            padding-top: 50px;
-        }
-
-        .ListItem {
-            padding-bottom: 14px !important;
-        }
-    }
-
-    @media (max-width: ${tokens.bp768}) {
-        padding: 0px !important;
-        .imgLeft {
-            background-color: ${tokens.surfaceGreyXs};
-        }
-    }
-`;
-
-const BuyButton = styled(Button) `
-padding: 5px 0;
-    display: inline-block;
-.style-button {
-    padding: 0px;
-    max-width: 242px;
-    text-align: center;
-    border-radius: ${tokens.radiusMd};
-    background: var(--Halloween, radial-gradient(63.83% 93.1% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%));
-
-    &:hover {
-        border-radius: ${tokens.radiusMd};
-        background: radial-gradient(94.56% 137.93% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%);
-    }
-`;
-
-const DownloadNowButton = styled(Button)`
-    width: max-content;
-    .style-button {
-        height: max-content;
-    }
-    
-`
-
-const SaleWrapper = styled.div`
-    display: flex;
-
-    &.precent {
-      align-items: baseline;
-    }
-`;
-
+import styles from "./avs-special-offer-halloween.module.scss";
 
 class SpecialOfferHalloween extends React.PureComponent {
 render(){
@@ -168,14 +47,14 @@ render(){
           <div className="text-grab">
           <div className="logo-halloween"></div>
           <Text fontSize={34} fontWeight={700} color={tokens.textOnDark} className="textSpecial">Special Offer</Text>
-            <SaleWrapper className="bodyOff">
+            <div className={`${styles.saleWrapper} bodyOff`}>
             <Text fontSize={64} fontWeight={700} color={tokens.textOnDark} className="bodyGrab">Grab</Text>
             <Text fontSize={130} fontWeight={700} color={tokens.textOnDark} className="precent-off">70</Text>
-              <SaleWrapper className="precent">
+              <div className={`${styles.saleWrapper} precent`}>
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="text-off">%</Text>
                 <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="letter-off">ff</Text>
-              </SaleWrapper>
-            </SaleWrapper>
+              </div>
+            </div>
             <div className="text-avs">
               <Text fontSize={24} fontWeight={700} color={tokens.textOnDark} className="text-header-avs">on</Text>
               <Text fontSize={46} fontWeight={700} className="textHeader-halloween">AVS4YOU</Text>
@@ -184,11 +63,11 @@ render(){
             <Text fontSize={46} fontWeight={700} color={tokens.textOnDark} className="textMultiHeader-halloween">Multimedia Suite</Text>
             <div className="button-block">
               <div className="blockButton"></div>
-              <BuyButton className="headerButtonHalloween"
+              <Button as="div" className={`${styles.buyButton} headerButtonHalloween`}
                       secondaryText={this.props.secondaryText && this.props.secondaryText}
                       textTransform="uppercase">
                       <Link id="buy-now1_avs-special-offer-halloween" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
-              </BuyButton>
+              </Button>
             </div>
             <div className="multimedia-header-halloween-mobile"></div>
       </div>
@@ -200,24 +79,24 @@ render(){
             <Text fontSize={36} fontWeight={700} className="mainBodyTitle">Get 70% OFF on AVS4YOU Full Pack for <span className="text-orange">$79</span> <span className="text-line-through">$279</span></Text>
             <Text fontSize={24} fontWeight={400} className="mainBodyComment">A complete set of programs for working with video files, slideshows and soundtracks. Manage your video/audio collections, improve their quality and create stunning video projects!</Text>
             <div className="special-buttons">
-              <DownloadNowButton className="specialButtonHalloween violet button-mobile"
+              <Button as="div" className={`${styles.downloadNowButton} specialButtonHalloween violet button-mobile`}
                       secondaryText={this.props.secondaryText && this.props.secondaryText}
                       // as="div"
                       textTransform="uppercase">
                       <a id="download-now_avs-special-offer-halloween" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe" className="style-button"> download now </a>
-              </DownloadNowButton>
+              </Button>
               <div className="blockButton"></div>
-              <BuyButton className="specialButtonHalloween"
+              <Button as="div" className={`${styles.buyButton} specialButtonHalloween`}
                          // as="div"
                       secondaryText={this.props.secondaryText && this.props.secondaryText}
                       textTransform="uppercase">
                       <Link id="buy-now2_avs-special-offer-halloween" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
-              </BuyButton>
+              </Button>
             </div>
             <ImageGQL className="full-pack" imageName="pack-so-halloween.png"/>
           </div>
           <PageContentWrapper className="tableProduct">
-                <StyledTable>
+                <div className={styles.table}>
                       <ContentRowItem
                           disableBG={true}
                           imgLeft={true}
@@ -296,7 +175,7 @@ render(){
                           <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Transfer video from camcorders and video cameras to hard drive</Text>
                           <Text className="ListItem" color={tokens.textBody} fontWeight={400} fontSize={19}>Create home video DVDs or Blu-ray discs</Text>
                       </ContentRowItem>
-                </StyledTable>
+                </div>
             </PageContentWrapper>
 
                   <div className="why-choose halloween-choose">

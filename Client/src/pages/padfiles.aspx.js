@@ -6,7 +6,7 @@ import ImageGQL from '../components/image-gql';
 import Button from "../components/button";
 import TabIndex from '../components/table/';
 import ScrollUpButton from '../components/scroll-up-button';
-import {Link as ScrollLink} from "react-scroll";
+import ScrollArea from "../components/scroll-area";
 
 class padFiles extends React.PureComponent {
 
@@ -42,11 +42,11 @@ class padFiles extends React.PureComponent {
                                 <Text as="h1" className="header__heading">{this.props.t("Pad files")}</Text>
                                 <Text as="h3" className="header__subtitle"
                                       style={{padding: '0'}}>{this.props.t("Use the following PAD files for all AVS4YOU programs")}</Text>
-                                <ScrollLink to="padFilesTable" spy={true} smooth={true} offset={-70} duration={500}>
+                                <ScrollArea to="padFilesTable" spy={true} smooth={true} offset={-70} duration={500}>
                                     <Button className="header__button header__button_pad" style={{position: "center"}}
                                             textClassName="header__button-text" id="get-all-pad-files_padfiles"
                                             href="https://www.avs4you.com/pads/en/avsvideoconverter.xml">{this.props.t("GET ALL PAD FILES")}</Button>
-                                </ScrollLink>
+                                </ScrollArea>
                             </div>
                         </div>
                     </div>

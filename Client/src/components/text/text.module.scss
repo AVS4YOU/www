@@ -1,0 +1,54 @@
+@use "../../styles/tokens" as *;
+
+// The props of Text set the custom properties, a rule of a page sets the CSS property itself: the page's rule wins
+// or loses as if the value of the prop stood here
+.text {
+    --text-size: 18px;
+    --text-color: #{$text-ink};
+    --text-weight: 500;
+    --text-transform: none;
+    --text-line-height: normal;
+    font-family: $font-sans;
+    font-size: var(--text-size);
+    color: var(--text-color);
+    font-weight: var(--text-weight);
+    text-transform: var(--text-transform);
+    margin: 0;
+    line-height: var(--text-line-height);
+
+    &:where(.inline) {
+        display: inline;
+    }
+
+    &:where(.arrow) {
+        --arrow-color: #{$text-on-dark};
+        --arrow-turn: 135deg;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+
+    &:where(.left) {
+        text-align: left;
+    }
+
+    &:where(.center) {
+        text-align: center;
+    }
+
+    &:where(.right) {
+        text-align: right;
+    }
+
+    &:where(.arrow):after {
+        content: '';
+        width: 4px;
+        height: 4px;
+        border-top: 1px solid var(--arrow-color);
+        border-left: 1px solid var(--arrow-color);
+        transition: .2s linear;
+        transform: rotate(var(--arrow-turn));
+        display: inline-block;
+        margin-left: 5px;
+    }
+}

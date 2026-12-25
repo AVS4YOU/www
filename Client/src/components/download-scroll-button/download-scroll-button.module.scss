@@ -1,0 +1,13 @@
+.wrapper {
+    :global(.mainButton),
+    :global(.desktopButton) {
+        padding: 16px 40px;
+    }
+
+    @media (max-width: 550px) {
+        :global(.mainButton),
+        :global(.desktopButton) {
+            padding: 10px 30px;
+        }
+    }
+}

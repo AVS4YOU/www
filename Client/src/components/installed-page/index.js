@@ -1,86 +1,21 @@
 import React from "react";
-import { Link as GatsbyLink } from "gatsby";
-import styled, { createGlobalStyle, css } from "styled-components";
+import NextLink from "next/link";
+import classNames from "classnames";
+
 import Text from "../text";
+import SingleCell from "../single-cell";
 import ImageGQL from "../image-gql";
 import Layout from "../layout";
 import BenefitsCarousel from "../benefits-carousel";
 import Logo from "../../images/common/logo.svg";
 import affiliateHref from "../../affiliate-href";
 import tokens from "../../styles/tokens";
+import styles from "./installed-page.module.scss";
 
 // The parts of the pages a program opens after it is installed (/installed-*.aspx). Their styles are
-// the mixins of `styles/installed-pages.less`. `name` is the page name without "installed-"; the ids
+// the mixins of `styles/installed-pages.scss`. `name` is the page name without "installed-"; the ids
 // of the links are made from it. Texts come from the page, already translated:
 // `scripts/check-i18n.js` finds a key only in a direct t("...") call.
-
-const FixStyles = createGlobalStyle`
-    .fix-style1 {
-      padding-top: 0 !important;
-    }
-`
-
-const LogoWrapper = styled.div`
-    width: 69px;
-    height: 60px;
-    display: table;
-    &>img{
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        margin: auto;
-    }
-`;
-
-const OfferLink = styled.a`
-  background-color: ${tokens.blueCyan};
-  color: ${tokens.textOnDark};
-  text-decoration: none;
-  padding: 6px 18px;
-  margin: auto;
-  font-size: ${tokens.fontSize17};
-  letter-spacing: 1.5px;
-  font-weight: ${tokens.fontWeightRegular};
-  
-  &:hover {
-    text-decoration: none;
-  }
-`
-
-const largeBuyLink = css`
-  font-size: ${tokens.fontSize22};
-  text-transform: uppercase;
-  font-weight: 100;
-`
-
-const BuyLink = styled.a`
-  background-color: ${tokens.blueCyan};
-  color: ${tokens.textOnDark};
-  text-decoration: none;
-  padding: 12px 50px 12px;
-  border-radius: ${tokens.radiusMd};
-  margin: auto;
-  letter-spacing: 1.5px;
-  ${props => props.isSmall ? `font-weight: ${tokens.fontWeightRegular};` : largeBuyLink}
-
-  &:hover {
-    text-decoration: none;
-  }
-`
-
-const DownloadLink = styled.a`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: ${tokens.fontSize17};
-  color: ${tokens.textOnDark};
-  text-transform: uppercase;
-  background-color: ${tokens.blueCyan};
-  width: 100%;
-  height: 48px;
-  text-align: center;
-  white-space: nowrap;
-`
 
 // The page frame. `children` is a function that gets the link of the "buy" buttons; `source` marks
 // the orders that come from this page.
@@ -123,9 +58,9 @@ export class InstalledPage extends React.PureComponent {
 }
 
 const InstalledLogo = ({ id }) => (
-  <LogoWrapper id={id} href="/">
+  <div className={styles.logoWrapper} id={id} href="/">
     <img src={Logo} alt="avs4you logo"/>
-  </LogoWrapper>
+  </div>
 );
 
 // The first screen: thanks, the offer and its price. Without `logoLinkId` the logo is not a link.
@@ -134,29 +69,33 @@ export const InstalledHeader = ({ t, name, hrefUnlim, backgroundImage, logoLinkI
 
   return (
     <div className="header">
-      <FixStyles />
       <ImageGQL className="headerBackgroundImage" imageName={backgroundImage} style={{position: "absolute"}}/>
       <div className="header__body">
         {!isLogoFirst && picture}
         <div className="avs-logo">
           {logoLinkId
-            ? <GatsbyLink className="headerLogo" to="/" id={logoLinkId}><InstalledLogo id={logoId}/></GatsbyLink>
+            ? <NextLink className="headerLogo" href="/" prefetch={false} id={logoLinkId}><InstalledLogo id={logoId}/></NextLink>
             : <InstalledLogo id={logoId}/>}
         </div>
         {isLogoFirst && picture}
         <Text as="h1" className="header__heading installed">{heading} <br /> {program}</Text>
         <table style={{margin: '0 auto'}}>
-          <OfferLink id={`exclusive-offer-only-today_installed-${name}`} href={t(hrefUnlim)}>
-            {t("Exclusive Offer Only Today")}
-          </OfferLink>
+          <SingleCell>
+            <a className={styles.offerLink} id={`exclusive-offer-only-today_installed-${name}`} href={t(hrefUnlim)}>
+              {t("Exclusive Offer Only Today")}
+            </a>
+          </SingleCell>
         </table>
         <Text as={subtitleAs} className="header__subtitle installed" style={subtitleStyle}>{subtitle}</Text>
-        <table className="header__price__block"><Text as="h4" className="header__price">{t("199")}</Text>
-        <Text as="h4" className="header__new__price">{t("590")}</Text></table>
+        {/* the two prices are table cells by their style; a div draws the table around them */}
+        <div className="header__price__block" style={{display: 'table', borderSpacing: 2}}><Text as="h4" className="header__price">{t("199")}</Text>
+        <Text as="h4" className="header__new__price">{t("590")}</Text></div>
         <table style={{margin: '0 auto'}}>
-          <BuyLink id={`buy-now_installed-${name}`} href={t(hrefUnlim)} isSmall={isBuyLinkSmall}>
-            {t("Buy now")}
-          </BuyLink>
+          <SingleCell>
+            <a className={classNames(styles.buyLink, isBuyLinkSmall ? styles.small : styles.large)} id={`buy-now_installed-${name}`} href={t(hrefUnlim)}>
+              {t("Buy now")}
+            </a>
+          </SingleCell>
         </table>
       </div>
     </div>
@@ -195,7 +134,7 @@ export const GiftPrograms = ({ t, children }) => (
 export const GiftProgram = ({ t, id, href, style, title, description }) => (
   <div className="common-info-block">
     <div className="gift">{t("Gift")}</div>
-    <div className="download-product fix-style1"><DownloadLink id={id} href={href} style={style}>{t("Download now")}</DownloadLink></div>
+    <div className={`${styles.gift} download-product fix-style1`}><a className={styles.downloadLink} id={id} href={href} style={style}>{t("Download now")}</a></div>
     <Text as="h4" className="common-info-block__headline">{title}</Text>
     <Text className="common-info-block__text">{description}</Text>
   </div>

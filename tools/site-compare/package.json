@@ -1,0 +1,20 @@
+{
+  "name": "site-compare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compares two running copies of www.avs4you.com address by address",
+  "main": "compare.js",
+  "bin": {
+    "site-compare": "compare.js"
+  },
+  "scripts": {
+    "compare": "node compare.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "htmlparser2": "^12.0.0",
+    "playwright-core": "^1.66.1"
+  }
+}

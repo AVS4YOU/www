@@ -1,7 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
-import "../styles/avs-video-converter.less";
 
 import { AvsVideoConverterCommonContent } from '../containers/avs-video-converter-common-content';
 import { AvsVideoConverterOtherContent } from '../containers/avs-video-converter-other-content';

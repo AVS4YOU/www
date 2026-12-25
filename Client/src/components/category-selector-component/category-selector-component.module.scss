@@ -1,0 +1,48 @@
+@use "../../styles/tokens" as *;
+
+.button {
+    border-radius: $radius-pill;
+    cursor: pointer;
+    display: table-cell;
+    text-align: center;
+    line-height: 47px;
+    padding: 0 50px;
+
+    &:where(.selected) {
+        background-color: $brand-orange;
+    }
+
+    &:hover :global(.selectorText) {
+        text-decoration: underline;
+    }
+
+    :global(.selectorText) {
+        line-height: 47px;
+        pointer-events: none;
+        color: $text-black;
+    }
+
+    &:where(.selected) :global(.selectorText) {
+        color: $text-on-dark;
+    }
+
+    @media (max-width: $bp-1024) {
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+.selector {
+    background-color: $surface-grey-s;
+    display: table;
+    width: auto;
+    margin: auto;
+    padding: 3px;
+    border-radius: $radius-pill;
+
+    :global(.buttonWrapper) {
+        display: table-cell;
+        align-items: center;
+    }
+}

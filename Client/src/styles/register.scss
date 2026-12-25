@@ -1,0 +1,431 @@
+@use "tokens" as *;
+
+.register{
+    .mobile-br{
+        display: none;
+    }
+    .screen-wrapper{
+        padding-top: 120px;
+        &.first{
+            padding-top:40px;
+            padding-bottom:120px;
+            background-color:$surface-grey-xs;
+        }
+    }
+
+    .sale-text{
+        display: table;
+        margin: auto;
+        margin-top: 20px;
+        text-align: center;
+
+        &>h1{
+            color:#F67607;
+            font-size:52px;
+            font-weight: $font-weight-semibold;
+        }
+    }
+
+    .get-tools-text{
+        color:$text-slate;
+        text-align:center;
+        font-size: $font-size-24;
+        margin-top: 10px;
+    }
+    .product-boxes-image{
+        max-width:912px;
+        margin:auto;
+        margin-top:40px;
+    }
+    .buy-block-wrapper{
+        display: table;
+        border-spacing: 90px 0px;
+        max-width: 1130px;
+        margin: auto;
+        margin-top: 20px;
+        .buy-block{
+            display: inline-block;
+            padding: 40px 0;
+            background-color: $surface-white;
+            box-shadow: $shadow-panel;
+            border-radius: $radius-10;
+            min-width: 440px;
+            
+            &.unlimited-block{
+                padding: 0;
+                margin-left: 65px;
+
+                .unlimited-block-content{
+                    border: 1px solid $orange-deep;
+                    border-top: none;
+                    border-radius: $radius-10;
+                    border-top-left-radius: 0;
+                    border-top-right-radius: 0;
+                    padding-top: 42px;
+                    padding-bottom:40px;
+
+                }
+
+                .popular-banner{
+                    background-color: $orange-deep;
+                    padding: 10px;
+                    border-top-left-radius: $radius-10;
+                    border-top-right-radius: $radius-10;
+                    
+                    p{
+                        font-size: $font-size-16;
+                        text-align: center;
+                        color:$text-on-dark;
+                    }
+                }
+            }
+        }
+        .subscription-time-text{
+            font-size: $font-size-40;
+            font-weight: bold;
+            text-align: center;
+        }
+        .access-sub-text{
+            font-size: $font-size-18;
+            text-align: center;
+            font-weight: $font-weight-medium;
+            margin-bottom: 25px;
+        }
+        .access-limit{
+            text-align:center;
+            background-color:$surface-grey-xs;
+            padding: 16px;
+            font-size: $font-size-17;
+            font-weight: $font-weight-semibold;
+            margin-bottom: 25px;
+        }
+        .sub-now-text{
+            font-size: $font-size-18;
+            color: $text-ink;
+            text-align: center;
+            font-weight: $font-weight-semibold;
+        }
+
+        .price-block{
+            background-color: $surface-grey-xs;
+            margin: auto;
+            margin-top: 16px;
+            margin-bottom: 24px;
+            box-sizing: border-box;
+            text-align: center;
+            display: block;
+            max-width: 274px;
+            padding: 16px 0px;
+            border-radius: $radius-10;
+
+            .prev-price-text{
+                font-size: $font-size-16;
+                text-decoration: line-through;
+                text-align: center;
+                font-weight: $font-weight-semibold;
+                margin-top: 5px;
+            }
+    
+            .current-price-text{
+                font-size: $font-size-48;
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 5px;
+                color:$orange-check;
+
+                span{
+                    font-size: $font-size-24;
+                    vertical-align: super;
+                }
+            }
+        }
+        .limited-offer-text{
+            font-size: $font-size-16;
+            color: $text-body;
+            text-align: center;
+            font-weight: $font-weight-semibold;
+            &.last{
+                margin-bottom:25px;
+            }
+        }
+        .buy-block-button{
+            display: block;
+            margin: auto;
+            text-align: center;
+            max-width: 170px;
+
+            p {
+                text-transform: uppercase;
+            }
+        }
+    }
+    .availableCarts{
+        max-width: 470px;
+        margin:auto;
+        margin-top: 70px;
+    }
+    .why-choose-wrapper{
+        display: table;
+        max-width: 940px;
+        width: 100%;
+        margin: auto;
+        margin-top: 100px;
+        margin-bottom: 130px;
+        border-spacing: 15px 0;
+        // one row of the table that .why-choose-wrapper draws
+        .why-choose-row{
+            display: table-row;
+        }
+        .first-tr{
+            .why-choose-item{
+                padding-bottom: 80px;
+            }
+        }
+        .why-choose-item{
+            max-width: 165px;
+            margin:auto;
+            margin-top: 0;
+            display: table-cell;
+        }
+        .icon{
+            max-width: 86px;
+            margin:auto;
+            margin-bottom:10px;
+            display: block;
+        }
+        .text{
+            color:$text-black;
+            font-size: $font-size-24;
+            text-align:center;
+            padding-top: 10px;
+        }
+        #text_link{
+                color:$brand-blue-link;
+        }
+    }
+    .questions-wrapper{
+        background-color: $surface-grey-xs;
+        padding-top:110px;
+        padding-bottom:130px;
+        
+    }
+    .panelCollapse{
+        box-shadow: none;
+        border-radius: 0;
+        border-bottom: 1px solid #E4E4E4;
+        &:first-child{
+            border-top-left-radius: $radius-md;
+            border-top-right-radius: $radius-md;
+        }
+        &:last-child{
+            margin-bottom:0px;
+            border:none;
+            border-bottom-left-radius: $radius-md;
+            border-bottom-right-radius: $radius-md;
+        }
+    }
+    .questions-block{
+        max-width: 944px;
+        margin: auto;
+        margin-top: 90px;
+        box-shadow: $shadow-panel;
+        .panelName{
+            padding: 30px 70px;
+            padding-left: 40px;
+            font-size: $font-size-20;
+            text-align: left;
+            font-weight: $font-weight-semibold;
+            color:$text-black;
+            cursor: pointer;
+            &:before{
+                width: 16px;
+                height: 24px;
+                top: 34px;
+                right: 25px;
+            }
+        }
+        .collapseContent{
+            padding: 35px 40px;
+            padding-top: 0px;
+        }
+        .hiddenText{
+            color:$text-muted;
+            font-size: $font-size-16;
+        }
+    }
+    .monthly-price-text {
+        font-size: $font-size-24;
+        color: $text-ink;
+        margin-bottom: 8px;
+        font-weight: $font-weight-medium;
+      }
+
+      .annual-billing-text {
+        font-size: $font-size-16;
+        color: $text-muted;
+        margin-bottom: 5px;
+
+        span {
+            font-size: $font-size-24;
+            color: $text-ink;
+        }
+      }
+
+      .payment-type-text {
+        font-size: $font-size-14;
+        color: $text-muted;
+        font-style: italic;
+      }
+
+      .unlimited-block .monthly-price-text {
+        font-size: $font-size-24;
+      }
+
+      .unlimited-block .annual-billing-text {
+        font-size: $font-size-16;
+      }
+}
+@media (max-width: $bp-laptop) {
+    .register { 
+        .buy-block-wrapper{
+            display:block;
+            .buy-block{
+                display: block;
+                max-width: 600px;
+                margin: auto;
+                &.unlimited-block{
+                    margin: auto; 
+                }
+                &:first-child{
+                    margin-bottom: 40px;
+                }
+            }
+        }
+    }
+}
+@media (max-width: $bp-1100) {
+    .register{ 
+        .slick-slide{
+            .imgLeft{
+                padding-top:0;
+            }
+        }
+        .sale-text > h1{
+            font-size: $font-size-34;
+        }
+        .buy-block-wrapper{
+            grid-gap: 25px;
+        }
+    }
+}
+
+@media (max-width: $bp-750) {
+    .register{ 
+        .featuresItem{
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+        .common__heading{
+            padding: 0 10px;
+        }
+        .screen-wrapper{
+            padding: 10px;
+            padding-top: 35px;
+            &.first{
+                padding-top:35px;
+                padding-bottom:60px;
+            }
+        }
+        .availableCarts{
+            display:none;
+        }
+        .buy-block-wrapper .limited-offer-text{
+            font-weight: $font-weight-medium;
+        }
+        .why-choose-wrapper{ 
+            display: block;
+            margin-top: 50px;
+            margin-bottom: 0;
+            .why-choose-row{
+                display: block;
+                &.first-tr .why-choose-item{
+                    padding-bottom: 60px;
+                }
+            }
+            .why-choose-item{
+                display: block;
+                padding-bottom: 60px;
+                max-width: 200px;
+            }
+            .text{
+                font-size: $font-size-16;
+            }
+            .text_link{
+                font-size: $font-size-16;
+            }
+            .icon{
+                max-width: 80px;
+            }
+        }
+        .questions-wrapper{
+            padding-top: 64px;
+            padding-bottom: 64px;
+        }
+        .questions-block{
+            margin-top:64px;
+            .panelName{
+                font-size: $font-size-18;
+                padding: 30px 43px;
+                padding-left: 16px;
+                &:before{
+                    width: 16px;
+                    height: 16px;
+                    top: 36px;
+                    right: 13px;
+                }
+            }
+            .collapseContent{
+                padding: 25px 16px;
+                padding-top:0;
+            }
+        }
+        .sale-text > h1{
+            font-size: $font-size-36;
+            text-align: center;
+            font-weight: $font-weight-bold;
+        }
+        .get-tools-text{
+            font-size: $font-size-16;
+        }
+        .buy-block-wrapper{
+            margin-top:40px;
+            .buy-block{
+                min-width:0;
+            }
+            .current-price-text{
+                font-size: $font-size-48;
+            }
+    
+            .subscription-time-text{
+                font-size: $font-size-28;
+            }
+    
+            .prev-price-text,
+            .limited-offer-text,
+            .sub-now-text,
+            .access-sub-text{
+                font-size: $font-size-14;
+            }
+        }
+        .availableCarts{
+            margin-top: 40px;
+        }
+    }
+}
+@media (max-width: $bp-phone) {
+    .register{
+        .mobile-br{
+            display: block;
+        }
+    }
+}

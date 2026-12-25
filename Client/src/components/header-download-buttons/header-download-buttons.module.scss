@@ -1,0 +1,89 @@
+@use "../../styles/tokens" as *;
+
+.wrapper {
+    display: none;
+
+    &:where(.ready) {
+        display: block;
+    }
+
+    &:where(.spaced) :global(.headerButtonsWrapper) {
+        margin: var(--header-buttons-margin);
+    }
+
+    :global(.headerButtonsWrapper) {
+        display: table;
+        align-items: center;
+        grid-gap: 30px;
+        padding-top: 60px;
+
+        :global(.secondaryButton) {
+            margin-left: 30px;
+            display: inline-block;
+            cursor: pointer;
+            color: $text-on-dark;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    :global(.agreeData) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-gap: 5px;
+        margin-top: 10px;
+        position: relative;
+
+        input {
+            cursor: pointer;
+            position: relative;
+            width: 0;
+            height: 0;
+            margin-right: 12px;
+
+            &:checked {
+                &:after {
+                    content: '';
+                    display: block;
+                    width: 4px;
+                    position: absolute;
+                    height: 7px;
+                    border: solid $orange-check;
+                    border-width: 0 2px 2px 0;
+                    transform: rotate(45deg);
+                    left: 1px;
+                    top: 1px;
+                }
+            }
+
+            &:before {
+                content: '';
+                display: block;
+                width: 12px;
+                height: 12px;
+                border: 1px solid $border-control;
+                border-radius: $radius-xs;
+                opacity: 1;
+                z-index: 1;
+                position: absolute;
+                left: -3px;
+            }
+        }
+    }
+
+    @media (max-width: $bp-500) {
+        :global(.headerButtonsWrapper) {
+            :global(.mainButton) {
+                display: block;
+            }
+
+            :global(.secondaryButton) {
+                display: table;
+                margin: auto;
+                margin-top: 20px;
+            }
+        }
+    }
+}

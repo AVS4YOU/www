@@ -1,0 +1,76 @@
+@use "../../styles/tokens" as *;
+
+.footerWrapper {
+    background: $surface-header;
+    padding: 48px 0;
+    border-top: 1px solid #555;
+
+    &:where(.withoutLine) {
+        border-top: none;
+    }
+}
+
+.footerBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.footerNavList {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 634px;
+    width: 100%;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 32px;
+
+    :global(.footer-link-text) {
+        color: $text-on-dark;
+        padding: 0;
+        font-size: $font-size-14;
+        font-style: normal;
+        font-weight: $font-weight-regular;
+        line-height: normal;
+    }
+
+    a {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+            color: $text-on-dark;
+        }
+    }
+}
+
+.footerSocialsList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footerDesc {
+    color: $text-muted;
+    text-align: center;
+    font-family: $font-sans;
+    font-size: $font-size-14;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: normal;
+    margin: 64px 0 0 0;
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+}

@@ -1,0 +1,257 @@
+@use "../../styles/tokens" as *;
+
+.gridContainer {
+    padding-bottom: 0.8333333333333334rem;
+    padding-top: 0.8333333333333334rem;
+    padding-right: 0.8333333333333334rem;
+    padding-left: 0.8333333333333334rem;
+    margin-right: auto;
+    margin-left: auto;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    width: 75%;
+    text-align: left;
+
+    :global(.headerDescription) {
+        padding-top: 30px;
+        padding-bottom: 20px;
+        font-family: $font-sans;
+    }
+
+    @media (min-width: 576px) {
+        max-width: 36.111111111111114rem;
+    }
+
+    @media (min-width: $bp-768) {
+        max-width: 48.888888888888886rem;
+    }
+
+    @media (min-width: 992px) {
+        max-width: 58.333333333333336rem;
+    }
+
+    @media (min-width: 1080px) {
+        width: 100%;
+    }
+
+    @media (min-width: $bp-laptop) {
+        max-width: 66.66666666666667rem;
+    }
+
+    @media (min-width: 1440px) {
+        max-width: 1181px;
+    }
+}
+
+.gridRow {
+    margin-right: -0.8333333333333334rem;
+    margin-left: -0.8333333333333334rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gridColumn {
+    --xs-flex: 0 0 100%;        // the props xs, sm, md, lg and xl set these
+    --xs-width: 100%;
+    padding-right: 0.8333333333333334rem;
+    padding-left: 0.8333333333333334rem;
+    flex: var(--xs-flex);
+    width: var(--xs-width);
+
+    @media (min-width: 576px) {
+        &:where(.sm) {
+            flex: var(--sm-flex);
+            width: var(--sm-width);
+        }
+    }
+
+    @media (min-width: $bp-768) {
+        &:where(.md) {
+            flex: var(--md-flex);
+            width: var(--md-width);
+        }
+    }
+
+    @media (min-width: 992px) {
+        &:where(.lg) {
+            flex: var(--lg-flex);
+            width: var(--lg-width);
+        }
+    }
+
+    @media (min-width: $bp-laptop) {
+        &:where(.xl) {
+            flex: var(--xl-flex);
+            width: var(--xl-width);
+        }
+    }
+
+    @media (min-width: 1280px) {
+        max-width: 260px;
+        max-height: 410px;
+    }
+
+    @media (min-width: 1920px) {
+        max-width: 260px;
+        max-height: 430px;
+    }
+}
+
+.card {
+    height: auto;
+    overflow: hidden;
+    word-wrap: break-word;
+    position: relative;
+    width: 90%;
+    text-align: left;
+    min-height: 25.555555555555557rem;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: all .25s ease-in-out;
+    margin: 2px;
+    border: 1px solid #E2E2E2;
+    font-family: $font-sans;
+
+    &:focus,
+    &:hover {
+        box-shadow: 0 0 2.2222222222222223rem rgba(0,0,0,.15);
+    }
+
+    @media (max-width: 1280px) {
+        min-height: 28.333333333333332rem;
+    }
+
+    @media (max-width: 1180px) {
+        min-height: 32.5rem;
+    }
+}
+
+.cardImage {
+    background-repeat: no-repeat;
+    background-size: inherit;
+    position: absolute;
+    text-align: left;
+    top: 25px;
+    left: 25px;
+    right: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 15%;
+    backface-visibility: hidden;
+    transition: all .25s ease-in-out;
+}
+
+.cardNumber {
+    word-wrap: break-word;
+    font-size: $font-size-18;
+}
+
+.cardTitle {
+    padding-top: 95px;
+    padding-left: 25px;
+    width: 85%;
+    word-wrap: break-word;
+    font-size: $font-size-18;
+    font-weight: $font-weight-bold;
+    font-family: $font-sans;
+
+    @media (min-width: 1440px) {
+        width: 80%;
+    }
+
+    @media (min-width: 1920px) {
+        width: 80%;
+    }
+
+    @media not all and (-webkit-min-device-pixel-ratio:1) {
+        width: 80%;
+    }
+}
+
+.cardDescription {
+    padding-top: 15px;
+    padding-left: 25px;
+    padding-bottom: 10px;
+    width: 76%;
+    word-wrap: break-word;
+    font-size: $font-size-14;
+    line-height: 24px;
+
+    @media (min-width: 1920px) {
+        width: 80%;
+    }
+}
+
+.cardCenter {
+    height: auto;
+    overflow: hidden;
+    word-wrap: break-word;
+    position: relative;
+    width: 90%;
+    text-align: center;
+    min-height: 23.61111111111111rem;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: all .25s ease-in-out;
+    margin: 2px;
+    border: 1px solid #E2E2E2;
+    font-family: $font-sans;
+
+    &:focus,
+    &:hover {
+        box-shadow: 0 0 2.2222222222222223rem rgba(0,0,0,.15);
+    }
+
+    @media (max-width: $bp-laptop) {
+        min-height: 28.61111111111111rem;
+    }
+
+    @media (min-width: 1280px) {
+        min-height: 25.555555555555557rem;
+    }
+
+    @media (min-width: 1920px) {
+        min-height: 23.88888888888889rem;
+    }
+}
+
+.cardImageCenter {
+    background-repeat: no-repeat;
+    background-size: inherit;
+    background-position: bottom;
+    position: absolute;
+    text-align: center;
+    top: 25px;
+    left: 15px;
+    right: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 20%;
+    backface-visibility: hidden;
+    transition: all .25s ease-in-out;
+}
+
+.cardTitleCenter {
+    padding-top: 110px;
+    padding-left: 15px;
+    width: 84%;
+    word-wrap: break-word;
+    font-size: $font-size-18;
+    font-weight: bold;
+    text-align: center;
+}
+
+.cardDescriptionCenter {
+    text-align: center;
+    padding-top: 20px;
+    padding-left: 15px;
+    width: 85%;
+    word-wrap: break-word;
+    font-size: $font-size-16;
+    line-height: 26px;
+}

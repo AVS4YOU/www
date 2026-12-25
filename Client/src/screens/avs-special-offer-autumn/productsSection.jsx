@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from "react";
-import styled from "styled-components";
 
 import Link from '../../components/link';
 
@@ -11,13 +10,9 @@ import product5 from '../../images/avs-special-offer/remaker-special-offer.png'
 import products from '../../images/avs-special-offer-autumn/products-full.png'
 
 import leaf3 from "../../images/avs-special-offer-autumn/leaf3.png";
-import leaf4 from "../../images/avs-special-offer-autumn/leaf4.png";
-import leaf5 from "../../images/avs-special-offer-autumn/leaf5.png";
-import leaf7 from "../../images/avs-special-offer-autumn/leaf7.png";
-import leaf8 from "../../images/avs-special-offer-autumn/leaf8.png";
 import leaf9 from "../../images/avs-special-offer-autumn/leaf9.png";
 import leaf10 from "../../images/avs-special-offer-autumn/leaf10.png";
-import tokens from "../../styles/tokens";
+import styles from "./productsSection.module.scss";
 
 const list = [
     {
@@ -91,379 +86,6 @@ const list = [
     },
 ]
 
-const ProductsLeaf = styled.img`
-  position: absolute;
-  pointer-events: none;
-
-  &.leaf10 {
-    top: 375px;
-    right: calc(50% + 560px);
-  }
-
-  &.leaf3 {
-    top: 1174px;
-    right: calc(50% - 870px);
-  }
-
-  &.leaf9 {
-    top: 1446px;
-    right: calc(50% + 620px);
-  }
-  
-  &.leaf10-reverted {
-    top: 1808px;
-    right: calc(50% - 930px);
-    transform: rotateY(180deg);
-  }
-
-  &.leaf3-reverted {
-    top: 2610px;
-    right: calc(50% + 680px);
-    transform: rotateY(180deg);
-  }
-  
-  &.leaf9-reverted {
-    top: 3180px;
-    right: calc(50% - 930px);
-    transform: rotateY(180deg);
-  }
-
-  &.leaf10-copy {
-    top: 3860px;
-    right: calc(50% + 580px);
-  }
-
-  &.leaf3-copy {
-    top: 3820px;
-    right: calc(50% - 950px);
-  }
-
-  @media screen and (max-width: 1850px) {
-    &.leaf10 {
-      right: auto;
-      left: 40px;
-    }
-
-    &.leaf3 {
-      top: 1100px;
-      right: 30px;
-    }
-
-    &.leaf9 {
-      top: 1400px;
-      right: auto;
-      left: 20px;
-    }
-
-    &.leaf10-reverted {
-      top: 1780px;
-      right: 30px;
-    }
-
-    &.leaf3-reverted {
-      top: 2590px;
-      right: auto;
-      left: 30px;
-    }
-
-    &.leaf9-reverted {
-      top: 3150px;
-      right: 30px;
-    }
-    
-    &.leaf10-copy {
-      top: auto;
-      bottom: 650px;
-      right: auto;
-      left: 30px;
-    }
-    
-    &.leaf3-copy {
-      top: auto;
-      bottom: 720px;
-      right: 20px;
-    }
-  }
-  
-  @media screen and (max-width: ${tokens.bpLaptop}) {
-    &.leaf10-copy {
-      bottom: 190px;
-    }
-
-    &.leaf3-copy {
-      bottom: 320px;
-    }
-  }
-`
-
-const ProductsStyled = styled.section`
-  padding: 112px 0 198px;
-  position: relative;
-
-  * {
-    font-family: ${tokens.fontSans};
-    box-sizing: border-box;
-  }
-  
-  .leaf {
-    transform: translateY(${({shift}) => shift + 'px'});
-  }
-`
-
-const ProductsContainer = styled.div`
-  padding: 0 120px;
-  max-width: 1800px;
-  margin: 0 auto;
-  
-  display: flex;
-  flex-direction: column;
-  gap: 198px;
-`
-
-const ProductsHeading = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-`
-
-const ProductsHeadingTitle = styled.h2`
-  background: var(--1, linear-gradient(180deg, #EA1313 0%, #AF0B0E 65.1%));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-align: center;
-  font-family: ${tokens.fontSans};
-  font-size: ${tokens.fontSize46};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightBold};
-  line-height: normal;
-  margin: 0;
-`
-
-const ProductsHeadingDescWrapper = styled.span`
-  font-family: ${tokens.fontSans};
-  text-align: center;
-
-  p {
-    display: inline-block;
-    margin-top: 0;
-    margin-bottom: 0;
-  }
-`
-
-const ProductsHeadingDesc1 = styled.p`
-  color: ${tokens.textSlate};
-  font-size: ${tokens.fontSize28};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightBold};
-  line-height: 38px;
-  margin: 0;
-`
-
-const ProductsHeadingDesc2 = styled.p`
-  background: var(--1, linear-gradient(180deg, #EA1313 0%, #AF0B0E 65.1%));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-family: ${tokens.fontSans};
-  font-size: ${tokens.fontSize36};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightBold};
-  line-height: 38px;
-  margin-left: 8px;
-  margin-right: 8px;
-`
-
-const ProductsHeadingDesc3 = styled.p`
-  color: ${tokens.textSlate};
-  font-family: ${tokens.fontSans};
-  font-size: ${tokens.fontSize28};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightSemibold};
-  line-height: 38px;
-  text-decoration: line-through;
-`
-
-const ProductsHeadingAbout = styled.p`
-  color: ${tokens.textSlate};
-  text-align: center;
-  font-size: ${tokens.fontSize24};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightRegular};
-  line-height: 36px; /* 150% */
-  
-  max-width: 1282px;
-  margin: 0 auto;
-`
-
-const ProductsHeadingButtonsWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  padding-top: 32px;
-  
-  .buy-now {
-    text-decoration: none;
-    border-radius: ${tokens.radiusMd};
-    background: #A8240F;
-    box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.25);
-    padding: 10px 72px;
-    color: ${tokens.textOnDark};
-    text-align: center;
-    font-size: ${tokens.fontSize20};
-    font-style: normal;
-    font-weight: ${tokens.fontWeightBold};
-    line-height: 38px; /* 190% */
-    text-transform: uppercase;
-
-    &:hover {
-      text-decoration: none;
-    }
-  }
-`
-
-const ProductsHeadingButton1 = styled.a`
-  border-radius: ${tokens.radiusMd};
-  background: ${tokens.surfaceHeader};
-  padding: 10px 32px;
-  color: ${tokens.textOnDark};
-  text-align: center;
-  font-size: ${tokens.fontSize20};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightBold};
-  line-height: 38px; /* 190% */
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.25);
-  
-  &:hover {
-    text-decoration: none;
-  }
-`
-
-
-const ProductsImg = styled.img`
-    
-`
-
-const ProductsList = styled.ul`
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 198px;
-`
-
-const ProductsItem = styled.li`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 76px;
-
-  &:nth-child(2n) {
-    flex-direction: row-reverse;
-  }
-  
-  @media screen and (max-width: ${tokens.bpLaptop}) {
-    flex-direction: column;
-    align-items: flex-start;
-    &:nth-child(2n) {
-      flex-direction: column;
-    }
-  }
-`
-
-const ProductsItemBox = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;
-  
-  min-width: 420px;
-
-`
-
-const ProductsItemTitle = styled.h3`
-  margin: 0;
-  color: ${tokens.textInk};
-  font-family: ${tokens.fontSans};
-  font-size: ${tokens.fontSize28};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightBold};
-  line-height: 38px;
-`
-
-const ProductsItemDesc = styled.p`
-  margin: 0;
-  font-family: ${tokens.fontSans};
-  color: ${tokens.textInk};
-  font-size: ${tokens.fontSize24};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightSemibold};
-  line-height: 32px;
-`
-
-const ProductsItemList = styled.ul`
-  margin: 0;
-  padding: 0 0 16px;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-`
-
-const ProductsItemListItem = styled.li`
-  color: ${tokens.textBody};
-  font-size: 19px;
-  font-style: normal;
-  font-weight: ${tokens.fontWeightRegular};
-  line-height: normal;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-family: ${tokens.fontSans};
-  width: inherit;
-
-
-  &:before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    display: block;
-    background-color: #A8240F;
-    border-radius: ${tokens.radiusRound};
-    flex-shrink: 0;
-  }
-`
-
-const ProductsItemLink = styled.a`
-  text-decoration: none;
-  border-radius: ${tokens.radiusMd};
-  background: ${tokens.surfaceHeader};
-  padding: 12px 44px;
-
-  color: ${tokens.textOnDark};
-  text-align: center;
-  font-size: ${tokens.fontSize18};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightSemibold};
-  line-height: 38px; /* 211.111% */
-  text-transform: uppercase;
-  font-family: ${tokens.fontSans};
-
-  &:hover {
-    text-decoration: none;
-  }
-`
-
-const ProductsItemImg = styled.img`
-  flex-grow: 1;
-  width: 100%;
-  min-width: 100px;
-  max-width: 767px;
-`
-
 export const ProductsSection = () => {
     const [shift, setShift] = useState(0)
     useEffect(() => {
@@ -472,57 +94,57 @@ export const ProductsSection = () => {
         })
     }, [])
     return (
-        <ProductsStyled shift={shift}>
-            <ProductsContainer>
-                <ProductsHeading>
-                    <ProductsHeadingTitle>AVS4YOU Full Pack</ProductsHeadingTitle>
-                    <ProductsHeadingDescWrapper>
-                        <ProductsHeadingDesc1>
+        <section className={styles.products} style={{ "--leaf-shift": `${shift}px` }}>
+            <div className={styles.productsContainer}>
+                <div className={styles.productsHeading}>
+                    <h2 className={styles.productsHeadingTitle}>AVS4YOU Full Pack</h2>
+                    <span className={styles.productsHeadingDescWrapper}>
+                        <p className={styles.productsHeadingDesc1}>
                             Get 70% OFF on AVS4YOU Full Pack for
-                        </ProductsHeadingDesc1>
-                        <ProductsHeadingDesc2>$79</ProductsHeadingDesc2>
-                        <ProductsHeadingDesc3>$279</ProductsHeadingDesc3>
-                    </ProductsHeadingDescWrapper>
-                    <ProductsHeadingAbout>
+                        </p>
+                        <p className={styles.productsHeadingDesc2}>$79</p>
+                        <p className={styles.productsHeadingDesc3}>$279</p>
+                    </span>
+                    <p className={styles.productsHeadingAbout}>
                         A complete set of programs for working with video files, slideshows and soundtracks. Manage your
                         video/audio collections, improve their quality and create stunning video projects!
-                    </ProductsHeadingAbout>
-                    <ProductsHeadingButtonsWrapper>
-                        <ProductsHeadingButton1 id="download-now_special-offer-autumn" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe">Download now</ProductsHeadingButton1>
+                    </p>
+                    <div className={styles.productsHeadingButtonsWrapper}>
+                        <a className={styles.productsHeadingButton1} id="download-now_special-offer-autumn" href="https://downloads.avs4you.com/distributives/AVSInstallPack_x64.exe">Download now</a>
                         <Link className="buy-now" id="buy-now2_special-offer-autumn" to="/register.aspx">
                             Buy NOW
                         </Link>
-                    </ProductsHeadingButtonsWrapper>
-                </ProductsHeading>
-                <ProductsImg src={products} />
-                <ProductsList>
+                    </div>
+                </div>
+                <img src={products} />
+                <ul className={styles.productsList}>
                     {
                         list.map(item => (
-                            <ProductsItem key={item.title}>
-                                <ProductsItemImg src={item.img}/>
-                                <ProductsItemBox>
-                                    <ProductsItemTitle>{item.title}</ProductsItemTitle>
-                                    <ProductsItemDesc>{item.desc}</ProductsItemDesc>
-                                    <ProductsItemList>
+                            <li className={styles.productsItem} key={item.title}>
+                                <img className={styles.productsItemImg} src={item.img}/>
+                                <div className={styles.productsItemBox}>
+                                    <h3 className={styles.productsItemTitle}>{item.title}</h3>
+                                    <p className={styles.productsItemDesc}>{item.desc}</p>
+                                    <ul className={styles.productsItemList}>
                                         {
-                                            item.list.map(name => <ProductsItemListItem>{name}</ProductsItemListItem>)
+                                            item.list.map(name => <li className={styles.productsItemListItem} key={name}>{name}</li>)
                                         }
-                                    </ProductsItemList>
-                                    <ProductsItemLink id={item.id} href={item.href}>Download now</ProductsItemLink>
-                                </ProductsItemBox>
-                            </ProductsItem>
+                                    </ul>
+                                    <a className={styles.productsItemLink} id={item.id} href={item.href}>Download now</a>
+                                </div>
+                            </li>
                         ))
                     }
-                </ProductsList>
-            </ProductsContainer>
-            <ProductsLeaf className="leaf10 leaf" src={leaf10} />
-            <ProductsLeaf className="leaf3 leaf" src={leaf3} />
-            <ProductsLeaf className="leaf9 leaf" src={leaf9} />
-            <ProductsLeaf className="leaf10-reverted leaf" src={leaf10} />
-            <ProductsLeaf className="leaf3-reverted leaf" src={leaf3} />
-            <ProductsLeaf className="leaf9-reverted leaf" src={leaf9} />
-            <ProductsLeaf className="leaf10-copy leaf" src={leaf10} />
-            <ProductsLeaf className="leaf3-copy leaf" src={leaf3} />
-        </ProductsStyled>
+                </ul>
+            </div>
+            <img className={`${styles.productsLeaf} leaf10 leaf`} src={leaf10} />
+            <img className={`${styles.productsLeaf} leaf3 leaf`} src={leaf3} />
+            <img className={`${styles.productsLeaf} leaf9 leaf`} src={leaf9} />
+            <img className={`${styles.productsLeaf} leaf10-reverted leaf`} src={leaf10} />
+            <img className={`${styles.productsLeaf} leaf3-reverted leaf`} src={leaf3} />
+            <img className={`${styles.productsLeaf} leaf9-reverted leaf`} src={leaf9} />
+            <img className={`${styles.productsLeaf} leaf10-copy leaf`} src={leaf10} />
+            <img className={`${styles.productsLeaf} leaf3-copy leaf`} src={leaf3} />
+        </section>
     )
 }

@@ -1,0 +1,225 @@
+@use "../../styles/tokens" as *;
+
+.card {
+    outline: none;
+    background-color: $surface-white;
+    width: 340px;
+    height: 210px;
+    overflow: hidden;
+    word-wrap: break-word;
+    position: relative;
+    text-align: left;
+    cursor: pointer;
+    perspective: 1000px;
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid $surface-grey-xs;
+    border-radius: $radius-md;
+    box-shadow: 5px 5px 30px rgba(0,0,0,0.25);
+    font-family: $font-sans;
+}
+
+.cardImage {
+    height: 30%;
+    padding-left: 15px;
+    padding-bottom: 10px;
+    padding-top: 15px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    word-wrap: break-word;
+    position: absolute;
+    text-align: left;
+    top: 35px;
+    left: 25px;
+    right: 15px;
+    outline: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    backface-visibility: hidden;
+    transition: all .25s ease-in-out;
+}
+
+.cardTitle {
+    padding-top: 90px;
+    padding-left: 15px;
+    width: 90%;
+    word-wrap: break-word;
+    font-size: $font-size-20;
+    font-weight: $font-weight-bold;
+}
+
+.cardDescription {
+    padding-left: 15px;
+    padding-top: 20px;
+    padding-bottom: 10px;
+    width: 90%;
+    word-wrap: break-word;
+    font-size: $font-size-16;
+}
+
+.cinemaSlider {
+    :global(.CCinemaSlider) {
+        position: center center;
+        background: $surface-white;
+        overflow: none;
+        padding-top: 45px;
+        outline: none;
+
+        :global(.imgSlider) {
+            margin-left: auto;
+            margin-right: auto;
+            width: 1000px;
+            background-color: $surface-white;
+            height: 410px;
+
+            :global(.effectsSliderItem) {
+                outline: none;
+
+                :global(.imgpadSlider) {
+                    :global(.imgdetails) {
+                        position: relative;
+                        display: inline-block;
+                        width: 700px;
+                        height: 400px;
+                        z-index: 3;
+                        top: 0px;
+                        left: 35px;
+                        float: right;
+                    }
+                }
+
+                :global(.CardsItem) {
+                    position: absolute;
+                    z-index: 5;
+                    width: 340px;
+                    height: 210px;
+                    top: 15%;
+                    left: -35px;
+                    float: left;
+                    outline: none;
+                }
+            }
+        }
+    }
+
+    :global(.headerDescriptionSlider) {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        padding-left: 25%;
+        padding-right: 25%;
+        line-height: 22px;
+    }
+
+    :global(.headerDescription) {
+        padding-top: 25px;
+    }
+
+    :global(.affilSlider) {
+        outline: none;
+        position: center center;
+        background: $surface-white;
+        overflow: none;
+        padding-top: 25px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1141px;
+
+        :global(.affilSliderItem) {
+            outline: none;
+        }
+
+        :global(.scrollToButton) {
+            border: none;
+            width: 88px;
+            height: 23px;
+            padding-left: 10px;
+            padding-right: 10px;
+
+            :global(.scrollToSlideText) {
+                outline: none;
+                width: 108px;
+                font-size: $font-size-12;
+                font-family: $font-sans;
+            }
+        }
+    }
+
+    :global(.slick-slider) :global(.slick-dots) li:global(.slick-active) button:before {
+        color: $orange-red;
+    }
+
+    @media (max-width: 1080px) {
+        :global(.affilSlider) {
+            position: center center;
+            background: $surface-white;
+            overflow: none;
+            padding-top: 10px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 780px;
+        }
+    }
+
+    @media (min-width: 1560px) {
+        :global(.headerDescriptionSlider) {
+            margin-top: 1%;
+            padding-left: 30%;
+            padding-right: 30%;
+        }
+    }
+}
+
+.buttonSlider {
+    :global(.BtnGroupSlider) {
+        outline: none;
+        position: absolute;
+        z-index: 5;
+        top: 85%;
+
+        :global(.slideIdSlider) {
+            margin-left: 5px;
+            margin-right: 5px;
+            outline: none;
+        }
+
+        :global(.Sliderbutton) {
+            text-decoration: none;
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: $radius-round;
+            border: none;
+            box-shadow: 0 0 2px rgba(0,0,0,.15);
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        :global(.btnPrevArrow) {
+            outline: none;
+            font-size: $font-size-15;
+            background-image: url("../../images/avs-video-editor-final/cinema-slider/cinema-slider/arrow.svg");
+            background-color: $surface-white;
+            background-repeat: no-repeat;
+            vertical-align: middle;
+            text-align: center;
+            background-position: center;
+            margin-right: 20px;
+        }
+
+        :global(.btnNextArrow) {
+            outline: none;
+            font-size: $font-size-15;
+            background-image: url("../../images/avs-video-editor-final/cinema-slider/cinema-slider/arrow.svg");
+            transform: rotate(180deg);
+            background-color: $surface-white;
+            background-repeat: no-repeat;
+            vertical-align: middle;
+            text-align: center;
+            background-position: center;
+            margin-left: 35px;
+        }
+    }
+}

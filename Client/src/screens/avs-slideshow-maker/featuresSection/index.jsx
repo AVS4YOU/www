@@ -1,26 +1,19 @@
 import React from "react";
-
-import {
-    FeaturesSectionStyled,
-    FeaturesSectionContainer,
-    FeaturesSectionTitleWrapper,
-    FeaturesSectionTitle,
-    FeaturesSectionDesc
-} from './featuresSection.styled'
 import { FeaturesSectionCarousel } from './featuresSectionCarousel'
+import styles from "./featuresSection.module.scss";
 
 export const FeaturesSection = ({t}) => {
     return (
-        <FeaturesSectionStyled>
-            <FeaturesSectionContainer>
-                <FeaturesSectionTitleWrapper>
-                    <FeaturesSectionTitle>{t("Give a professional look to your slideshow")}</FeaturesSectionTitle>
-                    <FeaturesSectionDesc>
+        <section className={styles.featuresSection}>
+            <div className={styles.featuresSectionContainer}>
+                <div className={styles.featuresSectionTitleWrapper}>
+                    <h2 className={styles.featuresSectionTitle}>{t("Give a professional look to your slideshow")}</h2>
+                    <p className={styles.featuresSectionDesc}>
                         {t("Add some flair to the footage with 3D captions, themed stickers, a rich library of effects and transitions.")}
-                    </FeaturesSectionDesc>
-                </FeaturesSectionTitleWrapper>
+                    </p>
+                </div>
                 <FeaturesSectionCarousel t={t} />
-            </FeaturesSectionContainer>
-        </FeaturesSectionStyled>
+            </div>
+        </section>
     )
 }

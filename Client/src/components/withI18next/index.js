@@ -1,6 +1,5 @@
 import React, { Component } from "react";
 import { I18nextProvider, Translation } from "react-i18next";
-import { I18nProvider } from "gatsby-i18n";
 import setupI18next from "../../i18n";
 
 const lngFormat = locale => locale.replace(/-[a-z]{2}$/, e => e.toUpperCase());
@@ -49,17 +48,15 @@ const withI18next = (options = {}) => Comp => {
       const { ns } = this.state;
       return (
         <I18nextProvider i18n={this.i18n} defaultNS={ns}>
-          <I18nProvider {...this.props.pageContext}>
-            <Translation>
-              {t => (
-                <Comp
-                  {...this.props}
-                  t={t}
-                  locale={this.props.pageContext.locale}
-                />
-              )}
-            </Translation>
-          </I18nProvider>
+          <Translation>
+            {t => (
+              <Comp
+                {...this.props}
+                t={t}
+                locale={this.props.pageContext.locale}
+              />
+            )}
+          </Translation>
         </I18nextProvider>
       );
     }

@@ -1,0 +1,54 @@
+@use "../../styles/tokens" as *;
+@use "tools-slider" as *;
+
+.cinemaSlider {
+    :global(.velfb_description_Text) {
+        font-size: $font-size-24;
+    }
+
+    :global(.slick-list) {
+        margin: 0 150px;
+        width: 850px;
+        padding: 0;
+    }
+
+    :global(.slick-slide) {
+        width: 1000px;
+        margin-left: 0px;
+        margin-right: 0px;
+        overflow: hidden;
+    }
+
+    :global(.slick-slide) > div {
+        padding-bottom: 80px;
+        width: 100%;
+        margin: 0;
+    }
+
+    :global(.slick-active) {
+        z-index: 10;
+    }
+
+    @include tools-slider(50px);
+
+    @media screen and (max-width: 1130px) {
+        :global(.slick-list) {
+            margin: auto;
+        }
+    }
+
+    @media screen and (max-width: 900px) {
+        :global(.slick-list) {
+            margin: auto;
+            width: 560px;
+        }
+
+        :global(.velfb_description) {
+            height: 60px;
+        }
+
+        :global(.velfb_description_Text) {
+            font-size: $font-size-14;
+        }
+    }
+}

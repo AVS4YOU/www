@@ -3,7 +3,6 @@ import UAParser from "ua-parser-js";
 import withI18next from "../components/withI18next";
 import Link from '../components/link';
 import Layout from "../components/layout";
-import "../styles/download.less";
 import ImageGQL from "../components/image-gql";
 import HeaderDownloadButtons from "../components/header-download-buttons";
 import ScrollUpButton from '../components/scroll-up-button';
@@ -78,7 +77,7 @@ class Download extends React.PureComponent {
     return (
       <div className="dwn-card" key={product.id}>
         <div className="dwn-card__media">
-          <ImageGQL className="dwn-card__image" imageName={`${product.image}.png`} objectFit="contain" />
+          <ImageGQL className="dwn-card__image" imageName={`${product.image}.png`} />
           {product.badge &&
             <div className="dwn-card__badge-slot">
               {this.renderBadge(product.badge, "dwn-badge")}

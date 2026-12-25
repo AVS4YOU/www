@@ -1,12 +1,10 @@
 ﻿import React, { useState, useEffect, useRef } from "react";
-import { Helmet } from "react-helmet";
 import { Trans } from "react-i18next";
-import { TwitterShareButton, FacebookShareButton } from "react-share";
+import { XShareButton, FacebookShareButton } from "react-share";
 import { withSoundCloudAudio } from "react-soundplayer/addons";
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
 import CalendarItem, { getDayStatus } from "../components/calendar-item";
-import "../styles/advent-calendar.less";
 
 import MusicIcon from "../images/advent-calendar/music.svg";
 import AudioCalendar from "../images/advent-calendar/christmas.wav";
@@ -101,9 +99,9 @@ const Rich = ({ k, components = RICH }) => <Trans i18nKey={k} components={compon
 
 const ShareLinks = ({ t }) => (
   <div className="ac-popup__share">
-    <TwitterShareButton id="first-twitter_advent-calendar" url={SHARE_URL} title="AVS4YOU Advent Calendar">
+    <XShareButton id="first-twitter_advent-calendar" url={SHARE_URL} text="AVS4YOU Advent Calendar">
       <img src={IconX} alt="X" width="48" height="48" />
-    </TwitterShareButton>
+    </XShareButton>
     <FacebookShareButton id="first-facebook_advent-calendar" url={SHARE_URL}>
       <img src={IconFacebook} alt="Facebook" width="48" height="48" />
     </FacebookShareButton>
@@ -332,9 +330,8 @@ class AdventCalendar extends React.PureComponent {
         metaDescription={t("advent26MetaDescription")}
         metaKeywords=""
       >
-        <Helmet>
-          <link href="https://fonts.googleapis.com/css2?family=Bad+Script&display=swap" rel="stylesheet" />
-        </Helmet>
+        {/* The font of the greeting in the popup, only this page uses it */}
+        <link href="https://fonts.googleapis.com/css2?family=Bad+Script&display=swap" rel="stylesheet" />
         <div className="advent-page">
           <CustomPlayer streamUrl={AudioCalendar} preloadType="auto" t={t} />
           <div className="advent-heading">

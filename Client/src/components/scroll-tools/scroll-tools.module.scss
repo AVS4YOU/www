@@ -1,0 +1,110 @@
+@use "../../styles/tokens" as *;
+
+.wrapper {
+    :global(.scrollWrapper) {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    :global(.rightSide) {
+        position: relative;
+    }
+
+    :global(.scrollItem) {
+        display: flex;
+        align-items: center;
+        height: 100vh;
+        position: relative;
+
+        :global(.trigger) {
+            position: absolute;
+            height: 1px;
+            width: 1px;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+        }
+
+        :global(.textItem) {
+            width: 90%;
+            max-width: 425px;
+            margin: auto;
+        }
+
+        :global(.textItem__heading) {
+            font-size: $font-size-40;
+            color: #00819f;
+            font-weight: $font-weight-semibold;
+            margin-bottom: 1em;
+        }
+
+        :global(.textItem__paragraph) {
+            font-size: $font-size-20;
+            line-height: 24px;
+            margin-bottom: 1em;
+        }
+    }
+
+    :global(.scrolledImages) {
+        position: absolute;
+        width: 100%;
+        top: 0px;
+        right: 0;
+        background-repeat: no-repeat;
+        height: 100vh;
+        background-size: contain;
+        transition: opacity 0.3s;
+        opacity: 1;
+        background-color: #4eb0c7;
+        background-position: 50%;
+
+        &:global(.videoEditor) {
+            background-image: url("../../images/installed-pack/video-editor-slide.jpg");
+            z-index: 5;
+        }
+
+        &:global(.videoConverter) {
+            background-image: url("../../images/installed-pack/video-converter-slide.jpg");
+            z-index: 4;
+        }
+
+        &:global(.videoRemaker) {
+            background-image: url("../../images/installed-pack/video-remaker-slide.jpg");
+            z-index: 3;
+        }
+
+        &:global(.audioConverter) {
+            background-image: url("../../images/installed-pack/audio-converter-slide.jpg");
+            z-index: 2;
+        }
+
+        &:global(.audioEditor) {
+            background-image: url("../../images/installed-pack/audio-editor-slide.jpg");
+            z-index: 1;
+        }
+
+        &:global(.fadeOut) {
+            opacity: 0;
+        }
+    }
+
+    :global(.imagesContainer) {
+        background-color: #4eb0c7;
+        width: 50%;
+        height: 100vh;
+
+        &:global(.pinned) {
+            position: fixed;
+            top: 0;
+        }
+
+        &:global(.endScroll) {
+            position: absolute;
+            top: auto;
+            bottom: 0;
+            width: 100%;
+        }
+    }
+}

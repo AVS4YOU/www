@@ -1,0 +1,78 @@
+@use "../src/styles/tokens" as *;
+
+// The tables of the design tokens and the catalogue of pictures: pages of Storybook, not of the site
+
+.table {
+  width: 100%;
+  margin: 0 0 $space-40;
+  border-collapse: collapse;
+  font-size: $font-size-14;
+  text-align: left;
+
+  th, td {
+    padding: $space-10 $space-15 $space-10 0;
+    border-bottom: 1px solid $border-control;
+    vertical-align: middle;
+  }
+}
+
+.title {
+  margin: 0 0 $space-10;
+  font-size: $font-size-24;
+}
+
+.name {
+  display: block;
+  font-weight: $font-weight-bold;
+}
+
+.colour {
+  width: 120px;
+  height: 44px;
+  border: 1px solid $border-control;
+  background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+
+  > div {
+    height: 100%;
+  }
+}
+
+.box {
+  width: 120px;
+  height: 60px;
+  margin: $space-10;
+  background: $surface-white;
+}
+
+.outlined {
+  border: 1px solid $brand-blue;
+}
+
+.bar {
+  height: 12px;
+  background: $brand-blue;
+}
+
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: $space-20;
+  margin-bottom: $space-40;
+  font-size: $font-size-13;
+  overflow-wrap: anywhere;
+}
+
+// Some icons are white and some are black: both are seen on grey
+.picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  margin-bottom: $space-10;
+  background: #999;
+
+  img, svg {
+    max-width: 90%;
+    max-height: 90%;
+  }
+}

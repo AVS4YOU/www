@@ -1,11 +1,9 @@
 import React from 'react';
-import { css } from "styled-components";
 import ReCAPTCHA from "react-google-recaptcha";
 import Text from '../text';
 import Input from '../input';
 import iconNotice from '../../images/common/icons/alert-icon.svg'
 import {RecaptchaKeys, AjaxUrls} from '../../../static/static-data';
-import tokens from "../../styles/tokens";
 
 // What all forms of the site share: the state of the fields, their checks, reCAPTCHA and the
 // requests to the forms API. A form extends FormBase, names its fields and has its own
@@ -22,91 +20,6 @@ export const ErrorStatus = Object.freeze({
 });
 
 const regexpEmail = new RegExp('^(([^<>()[\\]\\\\.,;:\\s@\\"]+(\\.[^<>()[\\]\\\\.,;:\\s@\\"]+)*)|(\\".+\\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$', 'i');
-
-// The styles of the forms with the "Write a message" layout: education, partners, support
-export const messageFormStyles = css`
-    box-shadow: ${tokens.shadowPanel};
-    padding: 40px;
-    width: 100%;
-    box-sizing: border-box;
-    margin: auto;
-    margin-top: 30px;
-    display: block;
-
-    .notice{
-        display: grid;
-        grid-gap: 14px;
-        grid-template-columns: 12px 1fr;
-        align-items: center;
-        padding-left: 12px;
-        margin-top: -15px;
-        padding-bottom: 20px;
-    }
-
-    .notice.sendError{
-        margin-top: 15px;
-        padding-bottom: 0;
-    }
-
-    .formHeader{
-        color:#161922;
-        font-size:${tokens.fontSize24};
-        padding-bottom: 25px;
-        font-weight:${tokens.fontWeightSemibold};
-    }
-
-    .recaptchaWrapper{
-        margin-bottom: 24px
-    }
-
-    .inputsWrapper{
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        grid-gap: 20px;
-    }
-
-    .formInput{
-        width: 100%;
-        margin: 0;
-        margin-bottom: 25px;
-
-        &.textArea .main-input{
-            max-width: 100%;
-            min-width: 100%;
-            height:160px;
-        }
-    }
-
-    .main-input{
-        border-color: ${tokens.borderControl};
-    }
-
-    .errorBlock{
-
-        &:before{
-            content: none;
-        }
-    }
-
-    @media (max-width: ${tokens.bpTabletS}) {
-        .inputsWrapper{
-            grid-template-columns: 1fr;
-            grid-gap:0;
-        }
-
-        .formHeader{
-            font-size:${tokens.fontSize18};
-        }
-    }
-
-    @media (max-width: ${tokens.bpPhone}) {
-        padding: 20px;
-
-        .formHeader{
-            text-align:center;
-        }
-    }
-`;
 
 export class FormBase extends React.Component {
     // fieldNames: the text fields of the form

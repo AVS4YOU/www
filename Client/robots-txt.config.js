@@ -1,11 +1,13 @@
-// The site address comes from siteMetadata.siteUrl of gatsby-config.js only
-const { siteUrl } = require('./gatsby-config').siteMetadata;
+// The rules of robots.txt, the one place for them: scripts/build-sitemaps.js writes the file
+const { siteUrl } = require('./src/site-url');
 const { availableLocales, defaultLocale } = require('./src/locale-list');
 
 const userAgentID = ['Googlebot', 'Yandex', '*'];
 // The default locale first (its pages are at the root), then the others by name
 const langID = [defaultLocale, ...availableLocales.map(({ value }) => value).filter(value => value !== defaultLocale).sort()];
-const disFolderId = ['/*?', '/static', '/page-data'];
+// '/_next/data' holds the data of the pages as JSON, for clicks inside the site: not pages to list.
+// '/_next/static' stays open: a search engine needs the scripts, styles and pictures to draw a page.
+const disFolderId = ['/*?', '/_next/data'];
 const pageID = [
     '/advent-calendar.aspx',
     '/mov-video-editor.aspx',

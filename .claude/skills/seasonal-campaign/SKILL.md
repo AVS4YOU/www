@@ -57,8 +57,8 @@ Change the constant in `promo-banners/campaigns.js` only, never `display: none` 
   needs its two sector images), and the texts (`edit-text`).
 - **Halloween side banner**: `SHOW_HALLOWEEN_SIDE_BANNER = true / false`,
   independent of the two top-banner constants. When it is `false` the banner is not rendered at
-  all. The `display: none` inside `@media (max-width: 1023px)` of `StyledSideBanner`
-  (`src/components/halloween-side-banner/index.js`) hides it on narrow screens and stays. Before
+  all. The `display: none` inside `@media (max-width: $bp-1024)`
+  (`src/components/halloween-side-banner/halloween-side-banner.module.scss`) hides it on narrow screens and stays. Before
   switching on, check the coupon in `halloweenBannerLinks` (section 4).
 - **Switching off at the end** of any campaign, also check:
   - its store links and coupons, which stop working in the store after the end date
@@ -124,14 +124,14 @@ added `christmas-planner.pdf` and nothing else).
 2. Copy it under the name `FILES` expects, or add a `FILES` entry and point the day's `button` at
    it. A replaced file whose name changes: remove the old file (`b628b954` replaced
    `my-year-in-review-2026.pdf` with a zip) and list it under `### Removed`.
-3. Check: `yarn develop`, `/advent-calendar.aspx?preview=1`, open the day, the button downloads
+3. Check: `npm run dev`, `/advent-calendar.aspx?preview=1`, open the day, the button downloads
    the file (`/advent-calendar-2026/<file>` answers 200); `/de/advent-calendar.aspx?preview=1`.
 4. Changelog, as in 1.0.125: `` * `advent-calendar.aspx`: day 4 gift file (Christmas planner,
    `static/advent-calendar-2026/christmas-planner.pdf`) ``, in the same commit as the file.
 
 ## 6. Check, commit, report
 
-- Check per `CLAUDE.md` ("Before saying a change is done"; a part of the page frame changed, so `yarn build`
+- Check per `CLAUDE.md` ("Before saying a change is done"; a part of the page frame changed, so `npm run build`
   too). Open `/`, `/downloads.aspx`, `/de/` and `/jp/` (long texts) at 1440, 1024, 768 and 375 px
   (the top banners change at 1250, 1050, 750 and 600 px, the side banner hides below 1024 px), a
   page with

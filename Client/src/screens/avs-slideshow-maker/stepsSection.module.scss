@@ -1,0 +1,80 @@
+@use "../../styles/tokens" as *;
+
+.stepsSection {
+    padding: 112px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        padding: 80px 40px;
+        gap: 40px;
+    }
+
+    @media screen and (max-width: $bp-phone) {
+        padding: 48px 16px;
+    }
+}
+
+.stepsSectionTitle {
+    margin: 0;
+    color: $text-black;
+    text-align: center;
+    font-size: $font-size-32;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-phone) {
+        font-size: $font-size-24;
+    }
+}
+
+.stepsSectionCardsList {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    list-style: none;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+
+    @media screen and (max-width: $bp-1000) {
+        flex-direction: column;
+    }
+}
+
+.stepsSectionCard {
+    flex-grow: 1;
+    border-radius: $radius-15;
+    background: #FEF3ED;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+
+    @media screen and (max-width: $bp-phone) {
+        padding: 24px;
+        gap: 24px;
+    }
+}
+
+.stepsSectionCardTitle {
+    margin: 0;
+    color: $text-black;
+    text-align: center;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-phone) {
+        font-size: $font-size-16;
+    }
+}

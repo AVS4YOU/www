@@ -1,0 +1,81 @@
+@use "../../../styles/tokens" as *;
+
+.getStartedSection {
+    padding: 114px 0 113px 0;
+    background-image: url("../../../images/avs-video-maker/hero-bg.png");
+    background-position: center;
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+
+    @media screen and (max-width: $bp-800) {
+        padding: 80px 16px 77px 16px;
+    }
+
+    @media screen and (max-width: $bp-400) {
+        padding: 80px 15.5px 72px 16.5px;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+}
+
+.getStartedSectionContainer {
+    max-width: 603px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.getStartedSectionTitle {
+    color: $text-on-dark;
+    text-align: center;
+    font-family: $font-sans;
+    font-size: $font-size-36;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+    margin: 0;
+
+    @media screen and (max-width: $bp-800) {
+        font-size: $font-size-32;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        font-size: $font-size-24;
+    }
+}
+
+.getStartedSectionLink {
+    display: flex;
+
+    a {
+        display: block;
+        text-decoration: none;
+        border-radius: $radius-sm;
+        background: var(--bg-white, $surface-white);
+        color: var(--text-grey-s, $text-muted);
+        font-size: $font-size-18;
+        font-style: normal;
+        font-weight: $font-weight-semibold;
+        line-height: normal;
+        width: max-content;
+        padding: 16px 32px;
+        text-align: center;
+        flex-grow: 1;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    @media screen and (max-width: $bp-400) {
+        width: 100%;
+
+        a {
+            padding: 13px 32px;
+        }
+    }
+}

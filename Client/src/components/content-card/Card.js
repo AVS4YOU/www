@@ -2,13 +2,13 @@ import React from 'react';
 import classNames from 'classnames';
 import Text from '../../components/text';
 
-import {GridContainer, GridRow, GridColumn, Card, CardCenter, CardImage, CardNumber, CardTitle, CardDescription, CardTitleCenter, CardDescriptionCenter, CardImageCenter} from './styles/card';
+import styles from './content-card.module.scss';
 
 export function GroupCard({ classes, children, ...restProps }) {
     return (
-      <GridContainer className={classNames('groupCard', classes)} {...restProps}>
+      <div className={classNames(styles.gridContainer, 'groupCard', classes)} {...restProps}>
         {children}
-      </GridContainer>
+      </div>
     );
   }
 
@@ -20,91 +20,103 @@ export function GroupCard({ classes, children, ...restProps }) {
     );
   };
 
-  GroupCard.GridColumn = function CardGridColumn({ classes, children, ...restProps }) {
+  // xs, sm, md, lg, xl: the width of the column from a screen width on, in twelfths
+  GroupCard.GridColumn = function CardGridColumn({ classes, children, className, style, xs, sm, md, lg, xl, ...restProps }) {
+    const values = {};
+    Object.entries({ xs, sm, md, lg, xl }).forEach(([name, value]) => {
+      if (!value) return;
+      values[`--${name}-flex`] = `5 5 ${value / 12 * 100}%`;
+      values[`--${name}-width`] = `${value / 15 * 100}%`;
+    });
+
     return (
-      <GridColumn className={classNames('groupCard__gridColumn', classes)} {...restProps}>
+      <div
+        className={classNames(styles.gridColumn, sm && styles.sm, md && styles.md, lg && styles.lg, xl && styles.xl, 'groupCard__gridColumn', classes, className)}
+        style={{ ...values, ...style }}
+        {...restProps}
+      >
         {children}
-      </GridColumn>
+      </div>
     );
   };
 
   GroupCard.GridRow = function CardGridRow({ classes, children, ...restProps }) {
     return (
-      <GridRow className={classNames('groupCard__gridRow', classes)} {...restProps}>
+      <div className={classNames(styles.gridRow, 'groupCard__gridRow', classes)} {...restProps}>
         {children}
-      </GridRow>
+      </div>
     );
   };
   
   GroupCard.Card = function Card_Card({ classes, children, ...restProps }) {
     return (
-      <Card className={classNames('groupCard__card', classes)} {...restProps}>
+      <article className={classNames(styles.card, 'groupCard__card', classes)} {...restProps}>
         {children}
-      </Card>
+      </article>
     );
   };
   
   GroupCard.CardCenter = function Card_CardCenter({ classes, children, ...restProps }) {
     return (
-      <CardCenter className={classNames('groupCard__cardCenter', classes)} {...restProps}>
+      <article className={classNames(styles.cardCenter, 'groupCard__cardCenter', classes)} {...restProps}>
         {children}
-      </CardCenter>
+      </article>
     );
   }; 
 
   GroupCard.CardImage = function Card_CardImage({ classes, children, ...restProps }) {
     return (
-      <CardImage className={classNames('groupCard__cardImage', classes)} {...restProps}>
+      <div className={classNames(styles.cardImage, 'groupCard__cardImage', classes)} {...restProps}>
         {children}
-      </CardImage>
+      </div>
     );
   }; 
 
 
   GroupCard.CardNumber = function Card_CardNumber({ classes, children, ...restProps }) {
     return (
-      <CardNumber className={classNames('groupCard__cardNumber', classes)} {...restProps}>
+      <span className={classNames(styles.cardNumber, 'groupCard__cardNumber', classes)} {...restProps}>
         {children}
-      </CardNumber>
+      </span>
     );
   }; 
 
   GroupCard.CardTitle = function Card_CardTitle({ classes, children, ...restProps }) {
     return (
-      <CardTitle className={classNames('groupCard__cardTitle', classes)} {...restProps}>
+      <div className={classNames(styles.cardTitle, 'groupCard__cardTitle', classes)} {...restProps}>
         {children}
-      </CardTitle>
+      </div>
     );
   }; 
 
   GroupCard.CardDescription = function Card_CardDescription({ classes, children, ...restProps }) {
     return (
-      <CardDescription className={classNames('groupCard__cardDescription', classes)} {...restProps}>
+      <div className={classNames(styles.cardDescription, 'groupCard__cardDescription', classes)} {...restProps}>
         {children}
-      </CardDescription>
+      </div>
     );
   }; 
 
   GroupCard.CardImageCenter = function Card_CardImageCenter({ classes, children, ...restProps }) {
     return (
-      <CardImageCenter className={classNames('groupCard__cardImageCenter', classes)} {...restProps}>
+      <div className={classNames(styles.cardImageCenter, 'groupCard__cardImageCenter', classes)} {...restProps}>
         {children}
-      </CardImageCenter>
+      </div>
     );
   }; 
 
   GroupCard.CardTitleCenter = function Card_CardTitleCenter({ classes, children, ...restProps }) {
     return (
-      <CardTitleCenter className={classNames('groupCard__cardTitleCenter', classes)} {...restProps}>
+      <div className={classNames(styles.cardTitleCenter, 'groupCard__cardTitleCenter', classes)} {...restProps}>
         {children}
-      </CardTitleCenter>
+      </div>
     );
   }; 
 
   GroupCard.CardDescriptionCenter = function Card_CardDescriptionCenter({ classes, children, ...restProps }) {
     return (
-      <CardDescriptionCenter className={classNames('groupCard__cardDescriptionCenter', classes)} {...restProps}>
+      <div className={classNames(styles.cardDescriptionCenter, 'groupCard__cardDescriptionCenter', classes)} {...restProps}>
         {children}
-      </CardDescriptionCenter>
+      </div>
     );
   }; 

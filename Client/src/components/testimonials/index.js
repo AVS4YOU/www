@@ -1,6 +1,6 @@
 import React from "react";
 
-// "avatar" is the class of the photo in youtube-video-editor.less
+// "avatar" is the class of the photo in youtube-video-editor.scss
 const testimonials = [
   {
     name: "Andy Stephens",
@@ -20,7 +20,7 @@ const testimonials = [
 ];
 
 // The customer reviews of the YouTube video editor landings, side by side, in English in every locale.
-// The slick class names only carry the styles of youtube-video-editor.less: this is not a slider.
+// The slick class names only carry the styles of youtube-video-editor.scss: this is not a slider.
 const Testimonials = () => (
   <div className="testimonials" id="to_testimonials">
     <div className="lfb_ocs">Our customers say</div>

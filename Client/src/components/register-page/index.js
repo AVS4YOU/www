@@ -1,6 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet";
-import { withPrefix } from "gatsby";
+import Head from "next/head";
 import Cookies from 'universal-cookie';
 import Text from '../text';
 import Layout from "../layout";
@@ -14,7 +13,6 @@ import Link from '../link';
 import { UpsellModal, upsellModalStyles } from './upsell-modal';
 import affiliateHref, { ONE_YEAR } from "../../affiliate-href";
 import tokens from "../../styles/tokens";
-import "../../styles/register.less";
 
 import VideoIcon from '../../images/register/register-video-icon.svg';
 import GuaranteeIcon from '../../images/register/register-guarantee-icon.svg';
@@ -124,8 +122,8 @@ class RegisterPage extends React.PureComponent {
         metaDescription={t("registerMetaDescription")}
         metaKeywords=""
       >
-        <Helmet>
-          {<script type='text/javascript'>{`
+        <Head>
+          <script type='text/javascript' dangerouslySetInnerHTML={{ __html: `
                   window._vwo_code = window._vwo_code || (function(){
                   var account_id=279977,
                   settings_tolerance=5000,
@@ -137,12 +135,11 @@ class RegisterPage extends React.PureComponent {
                   /* DO NOT EDIT BELOW THIS LINE */
                   f=false,d=document,code={use_existing_jquery:function(){return use_existing_jquery;},library_tolerance:function(){return library_tolerance;},finish:function(){if(!f){f=true;var a=d.getElementById('_vis_opt_path_hides');if(a)a.parentNode.removeChild(a);}},finished:function(){return f;},load:function(a){var b=d.createElement('script');b.src=a;b.type='text/javascript';b.innerText;b.onerror=function(){_vwo_code.finish();};d.getElementsByTagName('head')[0].appendChild(b);},init:function(){
                   window.settings_timer=setTimeout(function () {_vwo_code.finish() },settings_tolerance);var a=d.createElement('style'),b=hide_element?hide_element+'{opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;}':'',h=d.getElementsByTagName('head')[0];a.setAttribute('id','_vis_opt_path_hides');a.setAttribute('type','text/css');if(a.styleSheet)a.styleSheet.cssText=b;else a.appendChild(d.createTextNode(b));h.appendChild(a);this.load('https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&f='+(+is_spa)+'&r='+Math.random());return settings_timer; }};window._vwo_settings_timer = code.init(); return code; }());
-              `}
-          </script>}
-          {this.state.documentLoaded && <script src={withPrefix('impact-affiliates-run.js')} type="text/javascript" />}
-          <style>{upsellModalStyles(upsellModalPhoneTop)}</style>
+              ` }} />
+          {this.state.documentLoaded && <script src="/impact-affiliates-run.js" type="text/javascript" />}
+          <style dangerouslySetInnerHTML={{ __html: upsellModalStyles(upsellModalPhoneTop) }} />
           <script type='text/javascript' src='https://secure.2checkout.com/checkout/client/twoCoInlineCart.js' />
-        </Helmet>
+        </Head>
 
         <div className="screen-wrapper first">
           <Text className="get-tools-text" as="h5" style={{marginTop:"5px"}}>{t("Get 5 professional multimedia programs in 1 package + Free upgrades + Free support")}</Text>
@@ -204,7 +201,7 @@ class RegisterPage extends React.PureComponent {
             {t("Why choose AVS4YOU?")}
           </Text>
           <div className="why-choose-wrapper">
-            <tr className="first-tr">
+            <div className="why-choose-row first-tr">
               <div className="why-choose-item">
                 <img src={VideoIcon} className="icon" alt="Video Icon"/>
                 <Text className="text">{t("5 multimedia programs in 1 package")}</Text>
@@ -222,9 +219,9 @@ class RegisterPage extends React.PureComponent {
                   </Link>
                 </Text>
               </div>
-            </tr>
+            </div>
 
-            <tr>
+            <div className="why-choose-row">
               <div className="why-choose-item">
                 <img src={ManyYearsIcon} className="icon" alt="Many Years Icon"/>
                 <Text className="text">{t("No watermark")}</Text>
@@ -237,7 +234,7 @@ class RegisterPage extends React.PureComponent {
                 <img src={PeopleIcon} className="icon" alt="People Icon"/>
                 <Text className="text">{t("20M happy users worldwides")}</Text>
               </div>
-            </tr>
+            </div>
           </div>
         </div>
         <div>

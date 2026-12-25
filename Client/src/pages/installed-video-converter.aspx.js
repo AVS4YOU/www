@@ -1,8 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import { InstalledPage, InstalledHeader, InstalledBenefits, GiftPrograms, GiftProgram, HelpfulResources } from "../components/installed-page";
-import "../styles/installed-video-converter.less";
-import "../styles/installed-audio-converter.less";
 
 const installedVideoConverter = ({ t, pageContext }) => (
   <InstalledPage

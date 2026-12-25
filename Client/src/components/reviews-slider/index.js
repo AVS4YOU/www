@@ -1,71 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
-import styled, { css } from 'styled-components';
+import classNames from "classnames";
+
 import GartnerSnippet from '../gartner-snippet';
 import ReviewCarouselItem from '../review-carousel-item';
 import { useTranslation } from "react-i18next";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import tokens from "../../styles/tokens";
-
-const widgetsStyle = css`
-  .slick-next:before, .slick-prev {
-    filter: brightness(0.5);
-  }
-
-  @media (max-width: ${tokens.bp750}) {
-    .slick-list{
-      padding-bottom: 10px;
-    }
-  }
-
-  @media (max-width: ${tokens.bpPhoneL}) {
-    .slick-slider{
-      width: 360px;
-      margin: auto;
-    }
-  }
-
-  @media (max-width: ${tokens.bp400}) {
-    .slick-slider{
-      width: 100%;
-    }
-  }
-`;
-
-const StyledCarouselWrapper = styled.div`
-.slick-slider .slick-track,
-    .slick-slider .slick-list {
-      transform: translate3d(0, 0, 0);
-      touch-action: pan-y;
-    }
-  .slick-dots li button:before{
-    color: ${tokens.controlDot};
-    opacity: 1;
-    font-size: 10px;
-  }
-
-  .slick-dots li.slick-active button:before{
-    color: ${tokens.brandBlue};
-    opacity: 1;
-  }
-
-  .slick-dots li{
-    margin: 0;
-  }
-
-  .slick-list{
-    padding-bottom: 20px;
-  }
-
-  ${props => props.widgets && widgetsStyle}
-`;
-
-const StyledWidget = styled(GartnerSnippet)`
-    position: relative;
-    z-index: -1;
-    border: none;
-`;
+import styles from "./reviews-slider.module.scss";
 
 // Gartner reviews: of AVS Video Editor on its own page, of the other programs elsewhere
 const videoEditorWidgets = [
@@ -145,10 +85,10 @@ const ReviewsSlider = ({ reviews, widgets }) => {
     />;
 
   const renderWidget = (snippetId, index) =>
-    <StyledWidget key={index} snippetId={snippetId} scrolling="no" height="330px" />;
+    <GartnerSnippet className={styles.widget} key={index} snippetId={snippetId} scrolling="no" height="330px" />;
 
   return (
-    <StyledCarouselWrapper widgets={widgets}>
+    <div className={classNames(styles.carouselWrapper, widgets && styles.widgets)}>
       {widgets
         ? <Slider key={isVideoEditor ? "videoEditor" : "common"} {...widgetsSettings} style={{touchAction:"pan-y"}}>
             {(isVideoEditor ? videoEditorWidgets : commonWidgets).map(renderWidget)}
@@ -157,7 +97,7 @@ const ReviewsSlider = ({ reviews, widgets }) => {
             {reviews.map(renderReview)}
           </Slider>
       }
-    </StyledCarouselWrapper>
+    </div>
   );
 }
 

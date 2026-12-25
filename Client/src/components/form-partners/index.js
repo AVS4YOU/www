@@ -1,15 +1,9 @@
 import React from 'react';
-import styled from "styled-components";
 import Text from '../text';
 import Button from '../button';
 import InfoPopupForm from '../info-popup-form';
-import { FormBase, messageFormStyles } from "../form-base";
-import tokens from "../../styles/tokens";
-
-const StyledForm = styled.div`
-    ${messageFormStyles}
-    background-color: ${tokens.surfaceWhite};
-`;
+import { FormBase } from "../form-base";
+import styles from "./form-partners.module.scss";
 
 class FormPartners extends FormBase {
     constructor(props) {
@@ -40,7 +34,7 @@ class FormPartners extends FormBase {
     render() {
 
         return (
-            <StyledForm>
+            <div className={styles.form}>
                 {this.state.formSended
                     ?
                     <InfoPopupForm />
@@ -73,7 +67,7 @@ class FormPartners extends FormBase {
                     </div>
 
                 }
-            </StyledForm>
+            </div>
         )
     }
 }

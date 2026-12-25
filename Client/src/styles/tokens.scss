@@ -1,0 +1,172 @@
+// Design tokens of the AVS4YOU site: the one place where the values of the design system are written.
+//
+//   In a SCSS file:      @use "tokens" as *;        color: $text-body;
+//   In a script:         import tokens from "../../styles/tokens";  <Text color={tokens.textBody}>
+//
+// tokens.js is generated from this file. After a change here run in Client/:
+//   node scripts/design-tokens.js           writes tokens.js
+//   node scripts/design-tokens.js --check   fails if tokens.js is stale or the code uses an unknown token
+//   node scripts/design-system-page.js      writes the page with all tokens, their roles and uses
+//
+// Format, read by those scripts: one token per line, "$name: value; // where it is used". A line
+// "// ## Group: Title" starts a group. Colours are lower case with six digits;
+// with transparency #rrggbbaa or rgba(r, g, b, a), as the code already writes it: IE 11 knows only rgba().
+// A token never refers to another token. The names are those of the published design system; the lines
+// marked "Site:" are values the code uses widely (10 times or more in 5 files or more; a shadow, 5 in 5)
+// that the published design system does not have yet.
+// A one-off value stays a literal where it is used and does not become a token.
+
+// ## colour: Brand and accents
+$brand-blue: #1373e2; // Main call to action: Download now, the blue Button
+$brand-blue-hover: #428fe8; // Hover fill of the blue Button
+$brand-blue-link: #1e72d2; // Text links and list bullets on light bands
+$brand-blue-accent: #157bf2; // Blue of the Figma palette: secondary blue buttons and hover rules, not body text
+$blue-sky: #009fff; // Link inside the cookie bar
+$blue-focus: #2a9ee5; // Border of a focused Input
+$blue-label: #1296e6; // Floating label of a focused Input
+$blue-cyan: #38add8; // Site: marks and buttons of the installed-* and offer pages, active dot of the benefits carousel
+$brand-orange: #fe9235; // Orange Button, selected item of the category selector, promo buttons
+$orange-soft: #fda050; // Body of the Free flag, hover of menu items, stars; never body text
+$orange-deep: #fb8a29; // Fold of the Free flag, orange borders and prices
+$orange-hover: #f7a966; // Hover fill of the orange Button
+$orange-check: #f59541; // Tick of a checked Checkbox
+$orange-red: #fc4b15; // Site: accent of the video editor and screen recorder pages, active slider dot
+$navy-promo: #012a5a; // Background of the promo announce bar
+$gold-promo: #f4be30; // Highlighted words of the promo announce bar
+$icon-sky: #299bef; // Light blue of icons (Figma palette)
+$grey-light: #bbbbbb; // Disabled controls and dividers
+$control-neutral: #676767; // "I Agree" button of the cookie bar
+$control-dot: #9a9997; // Site: dots of the sliders at rest, grey text and price tags of the installed-pack and offer pages
+
+// ## colour: Status
+$danger: #ff0c3e; // Error border and error label of Input
+$red-strong: #cc0000; // Alerts and destructive marks (Figma palette)
+$red-bright: #ee0000; // Sale and alert accents (Figma palette)
+$success: #83b92e; // Success and "safe" marks (Figma palette)
+$success-mark: #21ce71; // Green disc of check-mark-icon.svg
+
+// ## colour: Backgrounds
+$surface-white: #ffffff; // Page and card background
+$surface-header: #32393e; // Header bar, footer, cookie bar and dark bands
+$surface-cream: #fff9f1; // Warm band
+$surface-sky: #eef8ff; // Light blue band, hover tint of white buttons
+$surface-green: #f4fbe9; // Light green band (Figma palette)
+$surface-grey-xs: #f9f9f9; // Faintest grey panel
+$surface-grey-s: #eeeeee; // Track of the category selector, grey bands
+$surface-grey-table: #e8e8e8; // Header row of the download table
+$overlay-hero: rgba(0, 0, 0, 0.4); // Scrim over the photo of a hero, 40% black
+$overlay-header-from: #000000cc; // Site: gradient behind the header text of inner pages, first stop
+$overlay-header-via: #131313ab; // Site: the same gradient, middle stop
+$overlay-header-to: #54545400; // Site: the same gradient, last stop
+
+// ## colour: Text
+$text-black: #000000; // Product names and titles on light bands
+$text-ink: #333333; // Section titles, the default colour of Text, text and links of the installed-* and offer pages
+$text-body: #555555; // Body copy and list items
+$text-muted: #666666; // Placeholders, input labels, descriptions
+$text-slate: #32393e; // Site: titles and text of the product pages; the value of surface-header, used as a text colour
+$text-navy: #130d3d; // Site: titles and text of the installed-* and offer pages
+$text-grey-s: #888f95; // Reviewer names
+$text-reviews: #505b63; // Review count under the stars
+$text-on-dark: #ffffff; // Text and icons on blue, on dark bands and on photos
+$text-on-dark-soft: #dbdbdb; // Base text of the footer
+$text-on-dark-muted: #8e999f; // Copyright line under the footer
+
+// ## colour: Borders
+$border-card: #eceff5; // Frame of product screenshots
+$border-control: #c2c2c2; // Box of the Checkbox, borders of form fields, thin dividing lines
+$border-on-dark: #898d90; // Lines of the collapsed mobile footer
+
+// ## font-family: Font families
+$font-sans: 'Open Sans', sans-serif, Arial; // The font of every page
+
+// ## font-size: Font sizes
+$font-size-11: 11px; // Label of a focused Input
+$font-size-12: 12px; // Header menu, second line of a button
+$font-size-13: 13px; // Free flag, licence line under the Download button
+$font-size-14: 14px; // Small text: footer, inputs, dropdowns, compact buttons
+$font-size-15: 15px; // Site: small text of inner pages
+$font-size-16: 16px; // Plain links, form labels, mobile menu
+$font-size-17: 17px; // Site: text of the offer and installed-* pages
+$font-size-18: 18px; // Body text and button labels, the default of Text
+$font-size-20: 20px; // Lead line of a band
+$font-size-22: 22px; // Site: subtitles
+$font-size-24: 24px; // Section title at 700px and below
+$font-size-26: 26px; // Site: subtitles
+$font-size-28: 28px; // Product title
+$font-size-30: 30px; // Block title: reviews, awards
+$font-size-32: 32px; // Section title; hero title at 470px and below
+$font-size-34: 34px; // Site: titles of inner pages
+$font-size-36: 36px; // Site: titles of inner pages
+$font-size-38: 38px; // Site: titles of inner pages
+$font-size-40: 40px; // Site: titles of inner pages
+$font-size-42: 42px; // Site: titles of inner pages
+$font-size-46: 46px; // Big statement above a product list
+$font-size-48: 48px; // Hero title at 1200px and below
+$font-size-55: 55px; // Hero title
+
+// ## font-weight: Font weights
+$font-weight-regular: 400; // Plain links
+$font-weight-medium: 500; // Body text, the default of Text
+$font-weight-semibold: 600; // Hero, block titles, subtitles
+$font-weight-bold: 700; // Section and product titles
+
+// ## breakpoint: Breakpoints
+$bp-400: 400px; // Site: small phones
+$bp-phone: 470px; // Hero text is centred, buttons stretch
+$bp-500: 500px; // Site: phones
+$bp-phone-l: 600px; // Large phones; smaller text of the cookie bar
+$bp-650: 650px; // Site: large phones
+$bp-tablet-s: 700px; // Titles step down
+$bp-750: 750px; // Site: smaller band padding
+$bp-768: 768px; // Site: tablets, upright
+$bp-800: 800px; // Site: tablets, upright
+$bp-1000: 1000px; // Site: tablets, on the side
+$bp-1024: 1024px; // Site: tablets, on the side
+$bp-tablet: 1050px; // The header becomes the burger menu, rows stack
+$bp-1100: 1100px; // Site: small laptops
+$bp-laptop: 1200px; // Smaller hero title
+$bp-1300: 1300px; // Site: laptops
+$bp-desktop: 1400px; // Width of the menu grid
+$bp-1500: 1500px; // Site: wide screens
+
+// ## container: Content widths
+$container-hero-copy: 750px; // Text block of a hero
+$container-content: 1180px; // Cards and product rows
+$container-footer: 1210px; // Footer
+$container-menu: 1550px; // Header menu
+
+// ## radius: Corner radii
+$radius-xs: 1px; // Box of the Checkbox
+$radius-sm: 3px; // Tags and chips
+$radius-md: 5px; // Buttons, inputs, panels: the standard radius
+$radius-lg: 6px; // Promo button of the announce bar, outlined buttons of the installed-* pages
+$radius-10: 10px; // Site: cards of inner pages
+$radius-15: 15px; // Site: cards and pictures of the landing pages
+$radius-20: 20px; // Site: large cards
+$radius-50: 50px; // Site: pill buttons of the landing pages
+$radius-pill: 60px; // Category selector and its options
+$radius-round: 50%; // Round arrows, avatars, dots
+
+// ## shadow: Shadows
+$shadow-dropdown: 0px 3px 12px #00000029; // Header dropdown
+$shadow-panel: 3px 3px 24px #9a9a9a29; // Panels: FAQ, forms, contact and register blocks
+$shadow-table: 0 5px 7px rgba(0, 0, 0, 0.2); // Download table
+$shadow-card: 0 5px 15px rgba(0, 0, 0, 0.08); // Site: cards of the installed-* pages
+$shadow-glass: 0 0 8px 0 #ffffff inset, 0 8px 24px 0 rgba(0, 0, 0, 0.08); // Site: half-transparent cards over pictures on the landing pages
+
+// ## spacing: Spacing (for new blocks; the paddings and margins of the old pages are not on this scale)
+$space-5: 5px; // Bullet mark to text, button text to its second line
+$space-10: 10px; // Between list items
+$space-15: 15px; // Side padding of the footer, gutter of cards
+$space-16: 16px; // Side padding of a band on phones
+$space-20: 20px; // Heading to description, vertical padding of a button
+$space-25: 25px; // Horizontal padding of a button
+$space-30: 30px; // Title to a block of content
+$space-40: 40px; // Side padding of a section on tablets
+$space-50: 50px; // Band padding on phones
+$space-60: 60px; // Header height, gap between blocks
+$space-80: 80px; // Trust band at 800px and below
+$space-100: 100px; // Band padding on desktop
+$space-112: 112px; // Trust band on desktop
+$space-180: 180px; // Between two product rows on desktop

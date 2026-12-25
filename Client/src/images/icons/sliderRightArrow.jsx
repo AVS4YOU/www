@@ -1,7 +1,8 @@
 import React from "react";
 
-export const SliderRightArrow = (props) => {
-    if(props.isDisabled) {
+// slick adds currentSlide and slideCount to its arrows: an <svg> has no such attributes
+export const SliderRightArrow = ({isDisabled, currentSlide, slideCount, ...props}) => {
+    if(isDisabled) {
         return (
             <svg
                 xmlns="http://www.w3.org/2000/svg"

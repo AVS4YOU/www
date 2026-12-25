@@ -11,7 +11,7 @@ export const SHOW_BLACK_FRIDAY = false;
 export const SHOW_HALLOWEEN_SIDE_BANNER = false;
 
 // Fonts of the seasonal banners, each loaded only while its switch above is on. The font of the site,
-// Open Sans, comes from gatsby-config.js. With all switches off there is no stylesheet to link: null.
+// Open Sans, comes from pages/_document.js. With all switches off there is no stylesheet to link: null.
 const BANNER_FONTS = [
     SHOW_HALLOWEEN_SIDE_BANNER && "family=Creepster",
     SHOW_BLACK_FRIDAY && "family=Sora:wght@700",

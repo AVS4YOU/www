@@ -13,7 +13,7 @@ import HeaderDownloadButtons from '../components/header-download-buttons';
 import DownloadScrollButton from '../components/download-scroll-button';
 import {VideoEditor, shortVersion} from '../../static/products-info';
 import ScrollUpButton from '../components/scroll-up-button';
-import styled from 'styled-components';
+
 import videoHeaderMP from '../images/avs-video-editor/avs_video_editor_page.mp4'
 import AiPluginsBlock from '../components/ai-plugins-block';
 import { ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
@@ -27,89 +27,14 @@ import awardRating from '../images/avs-video-editor/award-rating.png'
 import awardFDM from '../images/avs-video-editor/award-fdm-video-editor.png'
 import awardGetApp from '../images/avs-video-editor/award-getapp.png'
 
-import RightArrow from '../images/common/icons/slider_arrow_right.svg';
 import tokens from "../styles/tokens";
-
-const StyledArrow = styled.div`
-
-  .headerArrow {
-    background-image: url(${RightArrow});
-    transform: rotate(90deg);
-    background-repeat: no-repeat;
-    width: 45px;
-    max-width: 45px;
-    background-position-x: 50%;
-    cursor: pointer;
-    z-index: 0;
-    height: 45px;
-    display: table;
-    margin: auto;
-    margin-top: 200px;
-  }
-
-  @media (max-width: ${tokens.bp1024}) {
-    .headerArrow {
-      display: none;
-    }
-  }
-`;
-
-const StyledVideo = styled.div`
-
-.headerBackground {
-  overflow: hidden;
-}
-
-video {
-  object-fit: fill;
-  height: auto;
-  width: 100%;
-}
-
-@media (max-width: 1920px) {
-  video {
-    width: auto;
-  }
-}
-
-@media (max-width: 1368px) {
-  .headerBackground {
-    max-height: auto !important;
-  }
-  video {
-    height: 100%;
-  }
-
-  .visibleSlider {
-    margin: 20px auto;
-  }
-}
-
-@media (max-width: ${tokens.bp1024}) {
-  .headerBackground {
-    height: 732px !important;
-  }
-}
-
-@media (max-width: ${tokens.bp500}) {
-  .headerBackground {
-    height: auto !important;
-    padding-bottom: 50px;
-  }
-  video {
-    height: 100%;
-    left: -50%;
-  }
-}
-`;
-
+import styles from "./avs-video-editor-other-content.module.scss";
 
 const lang = ['de','es','fr','it','jp']
 
-
 export const AvsVideoEditorOtherContent = (props) => (
   <ProductPagesWrapper>
-  <StyledVideo><div className="headerBackground" style={{height: "900px"}}>
+  <div className={styles.video}><div className="headerBackground" style={{height: "900px"}}>
     <video autoPlay loop muted style={{position: "absolute"}}>
     <source src={videoHeaderMP} type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"' />
             Your browser does not support HTML5 video.
@@ -129,11 +54,11 @@ export const AvsVideoEditorOtherContent = (props) => (
         />
       </div>
     </PageContentWrapper>
-    <StyledArrow>
+    <div className={styles.arrow}>
       <ScrollLink id="scroll-to-main_avs-video-editor" to="overview" spy={true} smooth={true}  offset={-70} duration={500} className="headerArrow"></ScrollLink>
-    </StyledArrow>
+    </div>
   </div>
-  </StyledVideo>
+  </div>
   <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain" />
   <ScrollLinks t={props.t} page="avs-video-editor"/>
 

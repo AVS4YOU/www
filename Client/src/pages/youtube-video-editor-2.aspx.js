@@ -1,8 +1,6 @@
 import React from "react";
 import withI18next from "../components/withI18next";
-import "../styles/youtube-video-editor.less";
 import ImageGQL from '../components/image-gql';
-import { ScrollLink } from "react-scroll";
 import Layout from "../components/layout";
 import Testimonials from "../components/testimonials";
 import Link from "../components/link";
@@ -55,12 +53,6 @@ class avsYoutubeVideoEditor extends React.PureComponent {
     <Link id="home1_youtube-video-editor-2" className="lfb_logo" to="/" target="_blank" rel="noreferrer noopener"></Link>
         <ul className="topmainmenu max-width-1">
             <li className="topmenuoption"><Link id="home2_youtube-video-editor-2" to="/" target="_blank" rel="noreferrer noopener">Main</Link></li>
-            <ScrollLink to="to_easy_steps" spy={true} smooth={true}>
-            <li className="topmenuoption to_easy_steps">Steps</li>
-            </ScrollLink>
-            <ScrollLink to="to_testimonials" spy={true} smooth={true}>
-            <li className="topmenuoption to_testimonials">Testimonials</li>
-            </ScrollLink>
             <li className="topmenuoption with_link"><a id="download1_youtube-video-editor-2" className="lfb_download_btn" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">Download</a></li>
             <li className="aclose">×</li>
         </ul>
@@ -101,9 +93,6 @@ class avsYoutubeVideoEditor extends React.PureComponent {
         <div className="lfb_s_text">
             <div className="lfb_st_h">Prepare your material</div>
             <div className="lfb_st_sh">Capture video from your DV/HDV cameras, webcams or VHS cameras. Upload video recordings and video files stored on your PC.</div>
-            <ScrollLink to="lfb_step_2" spy={true} smooth={true}>
-            <div className="lfb_st_btn to_2">Step 1</div>
-            </ScrollLink>
             
         </div>
     </div>
@@ -112,9 +101,6 @@ class avsYoutubeVideoEditor extends React.PureComponent {
         <div className="lfb_s_text">
             <div className="lfb_st_h">Clean and assemble</div>
             <div className="lfb_st_sh">Cut unnecessary parts, trim or join video. Remove defects with smart color correction tools and video stabilization.</div>
-            <ScrollLink to="lfb_step_3" spy={true} smooth={true}>
-            <div className="lfb_st_btn to_3">Step 2</div>
-            </ScrollLink>
             
         </div>
     </div>
@@ -123,9 +109,6 @@ class avsYoutubeVideoEditor extends React.PureComponent {
         <div className="lfb_s_text">
             <div className="lfb_st_h">Convert details into engagement</div>
             <div className="lfb_st_sh">Apply 300+ impressive video, audio and draw effects and transitions (play with 300+ impressive effects and colorful transitions).</div>
-            <ScrollLink to="lfb_step_4" spy={true} smooth={true}>
-            <div className="lfb_st_btn to_4">Step 3</div>
-            </ScrollLink>
             
         </div>
     </div>

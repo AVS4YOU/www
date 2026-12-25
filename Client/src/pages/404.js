@@ -3,7 +3,6 @@ import withI18next from "../components/withI18next";
 import Link from '../components/link';
 import Text from '../components/text';
 import Layout from "../components/layout";
-import "../styles/error404page.less";
 
 import ImageMain from '../images/404/error-unfound-main.svg';
 

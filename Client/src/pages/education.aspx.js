@@ -4,29 +4,14 @@ import { Link } from "react-scroll";
 import Text from '../components/text';
 import Button from '../components/button';
 import Layout from "../components/layout";
-import "../styles/education.less";
 import ImageGQL from "../components/image-gql";
 import mailIcon from "../images/partners/email.svg";
 import Form from '../components/form-education';
 import ContentSelector from '../components/content-selector';
 import ContentRowItem from '../components/content-row-item';
 import ScrollUpButton from '../components/scroll-up-button';
-import styled from 'styled-components';
 import tokens from "../styles/tokens";
-
-const StyledBlock = styled.div`
-
- .tableCell {
-  text-align: center;
- }
-
- .itemContent {
-   width: 100%;
-  background-position-x: 50% !important;
-  background-position-y: 35px !important;
-}
-`;
-
+import styles from "./education.module.scss";
 
 class education extends React.PureComponent {
   constructor(props) {
@@ -65,7 +50,7 @@ render(){
                 </div>
             </div>
         </div>
-        <StyledBlock>
+        <div className={styles.block}>
         <div className="body-education screen-wrapper">
           <Text as="h2" className="common__heading">
           {this.props.t("Advantages of AVS4YOU software")}
@@ -116,7 +101,7 @@ render(){
             </div>
           </div>
         </div>
-        </StyledBlock>
+        </div>
         <div className="education-solution screen-wrapper">
             <Text as="h2" className="common__heading">
             {this.props.t("Why AVS4YOU is a perfect solution?")}
@@ -183,7 +168,6 @@ render(){
                     fontSize={18} 
                     href={this.props.t("https_onlinehelpstaticcontents_avs4you_com/downloads/schools/avs4you_price_list_for_schoolspdf")}
                     textTransform="uppercase"
-                    t={this.props.t}
                     id="download-education-price-list_education"
                   >
                       {this.props.t("Download education price list")}

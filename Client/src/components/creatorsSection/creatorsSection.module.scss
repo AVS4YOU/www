@@ -1,0 +1,26 @@
+@use "../../styles/tokens" as *;
+
+.section {
+    background-color: $surface-grey-xs;
+    padding-top: 112px;
+
+    :global(.creators-section__header) {
+        padding-bottom: 72px;
+    }
+
+    @media screen and (max-width: $bp-800) {
+        padding-top: 80px;
+
+        :global(.creators-section__header) {
+            padding-bottom: 56px;
+        }
+    }
+
+    @media screen and (max-width: $bp-500) {
+        padding: 48px 0 0;
+
+        :global(.creators-section__header) {
+            padding-bottom: 24px;
+        }
+    }
+}

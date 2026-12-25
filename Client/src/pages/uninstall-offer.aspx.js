@@ -1,35 +1,13 @@
 import React from "react";
-import styled from "styled-components";
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
+import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
-import "../styles/uninstall-offer.less";
 import Link from '../components/link';
 import affiliateHref from "../affiliate-href";
 import tokens from "../styles/tokens";
-
-const GetItNowLink = styled.a`
-  font-size: ${tokens.fontSize20};
-  font-weight: ${tokens.fontWeightSemibold};
-  line-height: 1em;
-  text-transform: uppercase;
-  color: ${tokens.textOnDark};
-  text-align: center;
-
-  background: ${tokens.orangeDeep};
-  border-radius: ${tokens.radiusMd};
-  -moz-border-radius: ${tokens.radiusMd};
-  -webkit-border-radius: ${tokens.radiusMd};
-  cursor: pointer;
-  padding: 15px 0;
-  display: block;
-  
-  &:hover {
-    text-decoration: none;
-  }
-`
-
+import styles from "./uninstall-offer.module.scss";
 
 class uninstallOffer extends React.PureComponent {
 
@@ -71,14 +49,16 @@ render(){
                 <div className="after-text-box"></div>
                 <Text className="text-info-landing-box-gray">{this.props.t("Time-limited offer")}</Text>
                 <Text className="header__old__price">{this.props.t("$59/00")}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a href={this.props.t(`${this.state.hrefGetIt}`)} style={{color: tokens.textOnDark}}>{this.props.t("Buy")}</a></Text></table>
+                <table className="header__buy__gray"><SingleCell><Text as="h2" className="header__buy__now"><a href={this.props.t(`${this.state.hrefGetIt}`)} style={{color: tokens.textOnDark}}>{this.props.t("Buy")}</a></Text></SingleCell></table>
                 </div>
                 <div className="landing-two-offer-block"><Text as="h3" className="text-landing-box">{this.props.t("AVS4YOU Unlimited Subscription")}</Text>
                 <div className="after-text-box"></div>
                 <Text as="h4" className="text-info-landing-box">{this.props.t("24-hour exclusive offer")}</Text>
                 <Text as="h4" className="header__new__price">{this.props.t("29/00")}</Text>
                 <table className="header__buy" style={{backgroundColor: 'transparent', padding: 0}}>
-                    <GetItNowLink id="get-it-now1_uninstall-offer" href={this.props.t(`${this.state.hrefGetIt}`)}>{this.props.t("Get It Now")}</GetItNowLink>
+                    <SingleCell>
+                        <a className={styles.getItNowLink} id="get-it-now1_uninstall-offer" href={this.props.t(`${this.state.hrefGetIt}`)}>{this.props.t("Get It Now")}</a>
+                    </SingleCell>
                 </table>
                 </div>
                 </div>
@@ -106,7 +86,7 @@ render(){
                 {this.props.t("unlimited access to 5 professional multimedia tools")}
             </div>
             <div className="ub-box">
-                <div class="free-upgrades"></div>
+                <div className="free-upgrades"></div>
                 {this.props.t("free upgrades")}
             </div>
             </div>
@@ -120,14 +100,16 @@ render(){
                 {this.props.t("100% secure, ad-free, virus-free software")}
             </div>
             <div className="ub-box">
-                <div class="money-back-guarant"></div>
+                <div className="money-back-guarant"></div>
                 <Link id="moneyback_uninstall-offer" to="/moneyback.aspx">
                   {this.props.t("30- day Money-back guarantee")}
                 </Link>
             </div>
             </div>
             <table className="header__buy__orange" style={{padding: 0, backgroundColor: 'transparent', width: '234px'}}>
-                <GetItNowLink id="get-it-now2_uninstall-offer" href={this.props.t("getItHref")} style={{padding: '18px'}}>{this.props.t("Get It Now")}</GetItNowLink>
+                <SingleCell>
+                    <a className={styles.getItNowLink} id="get-it-now2_uninstall-offer" href={this.props.t("getItHref")} style={{padding: '18px'}}>{this.props.t("Get It Now")}</a>
+                </SingleCell>
             </table>
         </div>
 
@@ -147,7 +129,6 @@ render(){
                 <li><span>{this.props.t("Play media files, create personal playlists and more useful features")}.</span></li>
     </div>
     </div>
-
 
         <div className="resourcesTable" style={{margin: "auto"}}> 
 <div className="helpful">{this.props.t("Helpful resources")}</div>

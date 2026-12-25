@@ -1,0 +1,312 @@
+@use "../../styles/tokens" as *;
+
+.carousel {
+    position: relative;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    :global(.slick-initialized) :global(.slick-slide):global(.slick-current) {
+        z-index: 3 !important;
+    }
+
+    :global(.slider2) {
+        :global(.slick-dots) li {
+            width: 25px;
+
+            button {
+                margin: 0 auto;
+            }
+
+            button:before {
+                font-size: $font-size-11;
+                color: $control-dot;
+            }
+
+            &:global(.slick-active) button:before {
+                color: $brand-orange;
+            }
+        }
+
+        :global(.slick-list) {
+            padding: 40px 0 48px 0;
+        }
+    }
+
+    :global(.slick-current) a {
+        background-color: $surface-white;
+        filter: drop-shadow(0px 5px 20px rgba(0, 0, 0, 0.25));
+    }
+
+    @media screen and (min-width: 1386px) {
+        :global(.slider2) {
+            :global(.slick-slide) {
+                &:last-child a {
+                    margin-right: 46px;
+                    margin-left: 0;
+                }
+
+                &:first-child a {
+                    margin-left: 46px;
+                    margin-right: 0;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 1386px) {
+        :global(.visibleSlider) {
+            max-width: 100%;
+        }
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        :global(.slider1) {
+            :global(.slick-list) {
+                padding-bottom: 150px;
+            }
+        }
+    }
+
+    @media screen and (max-width: $bp-800) {
+        :global(.slider2) {
+            max-width: 700px;
+            margin: 0 auto;
+
+            :global(.slick-list) {
+                padding: 33px 0 40px 0;
+            }
+        }
+
+        :global(.slick-current) a {
+            margin-left: 38px;
+        }
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        :global(.slider2) {
+            max-width: 100%;
+
+            :global(.slick-list) {
+                padding: 35px 0;
+            }
+
+            :global(.slick-slide) a {
+                margin: 0 auto;
+            }
+        }
+    }
+
+    @media screen and (max-width: $bp-500) {
+        :global(.slider1) {
+            :global(.slick-list) {
+                padding-bottom: 200px;
+            }
+        }
+    }
+}
+
+.item {
+    position: relative;
+}
+
+.image {
+    margin: 0 210px 0 auto;
+
+    @media screen and (max-width: $bp-laptop) {
+        margin: 0 auto;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        width: 100%;
+    }
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-24;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    line-height: normal;
+
+    @media screen and (max-width: $bp-tablet-s) {
+        font-size: $font-size-16;
+    }
+}
+
+.desc {
+    margin: 0 0 16px 0;
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 24px;
+    color: $text-black;
+    max-width: 284px;
+
+    @media screen and (max-width: $bp-tablet-s) {
+        font-size: $font-size-14;
+        line-height: normal;
+    }
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 16px;
+    align-items: center;
+    text-decoration: none;
+    color: $text-black;
+    min-height: 98px;
+    border-radius: $radius-md;
+    margin: 0 14px;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        max-width: 120px;
+    }
+}
+
+.pageText {
+    margin: 0;
+    text-align: center;
+    font-size: $font-size-14;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: normal;
+}
+
+.box {
+    position: absolute;
+    border-radius: $radius-15;
+    background: rgba(255, 255, 255, 0.56);
+    box-shadow: $shadow-glass;
+    backdrop-filter: blur(4px);
+    padding: 30px 32px 15px 33px;
+    color: $text-black;
+    max-width: 348px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    top: 58px;
+    left: calc(50% - 470px);
+
+    @media screen and (max-width: $bp-desktop) {
+        left: auto;
+        right: 815px;
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        right: calc(50% - 174px);
+        top: 260px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        gap: 12px;
+        bottom: -95px;
+        top: auto;
+    }
+
+    @media screen and (max-width: $bp-500) {
+        bottom: -160px;
+    }
+
+    @media screen and (max-width: 350px) {
+        width: calc(100% - 30px);
+        right: 15px;
+        left: 15px;
+    }
+}
+
+.arrow {
+    width: max-content;
+    height: max-content;
+    z-index: 10;
+
+    &:before {
+        content: none;
+    }
+
+    &:global(.slick-prev) {
+        top: calc(50% + 142px);
+        left: calc(50% - 465px);
+
+        svg {
+            transform: rotate(180deg);
+        }
+    }
+
+    &:global(.slick-next) {
+        top: calc(50% + 150px);
+        left: calc(50% - 305px);
+    }
+
+    @media screen and (max-width: $bp-desktop) {
+        &:global(.slick-prev) {
+            left: auto;
+            right: 1050px;
+        }
+
+        &:global(.slick-next) {
+            left: auto;
+            right: 900px;
+        }
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        &:global(.slick-prev) {
+            top: auto;
+            bottom: -60px;
+            right: auto;
+            left: calc(50% - 130px);
+        }
+
+        &:global(.slick-next) {
+            top: auto;
+            bottom: -66px;
+            right: auto;
+            left: calc(50% + 37px);
+        }
+    }
+}
+
+.index {
+    position: absolute;
+    z-index: 11;
+    display: flex;
+    gap: 5px;
+    color: $text-body;
+    font-size: $font-size-16;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 24px;
+    bottom: 46px;
+    left: calc(50% - 380px);
+
+    :global(.carousel-index-bold) {
+        margin: 0;
+        font-weight: $font-weight-bold;
+    }
+
+    @media screen and (max-width: $bp-desktop) {
+        right: 980px;
+        left: auto;
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        right: auto;
+        left: calc(50% - 40px);
+        bottom: 0;
+    }
+}
+
+.sliderWrapper {
+    position: relative;
+}

@@ -1,0 +1,231 @@
+@use "../../styles/tokens" as *;
+
+.wrapper {
+    table {
+        height: 100%;
+        width: 907px;
+        border-collapse: collapse;
+        margin: 50px auto;
+        box-shadow: $shadow-table;
+    }
+
+    /* a row group would centre its cells: keep them on the text line */
+    tbody {
+        vertical-align: baseline;
+    }
+
+    tr {
+        background: $surface-white;
+        height: 180px;
+    }
+
+    :global(.tableTitle) {
+        width: 50%;
+        text-align: left;
+    }
+
+    :global(.tableTitleDesc) {
+        vertical-align: text-bottom;
+    }
+
+    :global(.tableId) {
+        width: 25%;
+        text-align: center;
+        vertical-align: middle;
+        font-size: $font-size-22;
+        font-weight: $font-weight-bold;
+    }
+
+    :global(.tableDwn) {
+        width: 25%;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    :global(.hrfTableDwn) {
+        padding-left: 5%;
+    }
+
+    :global(.tbImg) {
+        width: 20px;
+        position: center;
+        vertical-align: middle;
+    }
+
+    th {
+        background: #3498db;
+        color: $text-on-dark;
+        font-weight: bold;
+    }
+
+    :global(.hDataTitle) {
+        padding-top: 10px;
+        font-size: $font-size-22;
+        color: $text-ink;
+    }
+
+    :global(.tableTitle) a :hover {
+        text-decoration: underline;
+        text-decoration-color: $text-ink;
+    }
+
+    td,
+    th {
+        padding: 10px;
+        /*border: 1px solid #ccc; */
+        text-align: left;
+        font-size: $font-size-16;
+    }
+
+    :global(.hrfTableTitle) {
+        text-decoration: none;
+    }
+
+    tr:first-child {
+        height: auto;
+        vertical-align: middle;
+    }
+
+    tr:first-child td {
+        image-rendering: none;
+        font-size: $font-size-22;
+        color: $text-black;
+        background-color: $surface-grey-table;
+        vertical-align: middle;
+    }
+
+    tr:first-child td img {
+        display: none;
+    }
+
+    tr:first-child td a {
+        text-decoration: none;
+        color: $text-black;
+    }
+
+    tr:first-child :global(.tableDwn) {
+        text-align: left;
+        padding-left: 5%;
+        font-weight: 0;
+        border-radius: 0px $radius-md $radius-md 0px;
+    }
+
+    tr:first-child :global(.tableId) {
+        text-align: center;
+        font-weight: $font-weight-medium;
+        border-radius: $radius-md 0px 0px $radius-md;
+    }
+
+    tr:first-child :global(.hDataTitle) {
+        text-align: left;
+        padding-top: 0px;
+        font-weight: $font-weight-medium;
+        text-decoration: none;
+    }
+
+    :global(.TextTable) {
+        width: 904px;
+        font-size: $font-size-16;
+        margin: 50px auto;
+    }
+
+    :global(.headerTable) {
+        width: 90%;
+        font-size: $font-size-48;
+        margin: 50px auto;
+        text-align: center;
+    }
+
+    @media only screen and (max-width: 760px), (min-device-width: $bp-768) and (max-device-width: $bp-1024) {
+        table {
+            width: 90%;
+        }
+
+        :global(.TextTable) {
+            width: 90%;
+        }
+
+        :global(.headerTable) {
+            width: 90%;
+        }
+
+        th,
+        td,
+        tr {
+            font-size: $font-size-14;
+        }
+
+        td {
+            position: cover;
+            font-size: $font-size-14;
+        }
+
+        td:before {
+            position: absolute;
+            width: 20%;
+            white-space: nowrap;
+            content: attr(data-column);
+            color: $text-black;
+            font-weight: bold;
+        }
+    }
+
+    @media only screen and (max-device-width: $bp-phone-l) {
+        :global(.headerTable) {
+            text-align: center;
+            font-size: 25px;
+            font-weight: $font-weight-semibold;
+            width: 90%;
+        }
+
+        :global(.TextTable) {
+            width: 340px;
+        }
+
+        table {
+            width: 90%;
+        }
+
+        :global(.TextTable) {
+            width: 90%;
+        }
+
+        th,
+        td,
+        tr {
+            font-size: $font-size-14;
+        }
+
+        td {
+            position: relative;
+            font-size: $font-size-14;
+            padding-left: 5px;
+        }
+
+        :global(.hDataTitle) {
+            font-size: $font-size-14;
+            width: 85%;
+        }
+
+        :global(.tableTitleDesc) {
+            font-size: $font-size-14;
+        }
+
+        :global(.tableId) {
+            font-size: $font-size-14;
+            width: 5%;
+        }
+
+        :global(.tableDwn) {
+            width: 10%;
+            font-size: $font-size-14;
+        }
+
+        tr:first-child td {
+            image-rendering: none;
+            font-size: $font-size-14;
+            color: $text-black;
+            vertical-align: middle;
+        }
+    }
+}

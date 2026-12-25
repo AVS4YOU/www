@@ -1,0 +1,1060 @@
+// Shared styles of the pages a visitor sees after installing or removing a program: installed-*.aspx,
+// uninstall-offer.aspx and upgrade-now.aspx. Only mixins: nothing here reaches the CSS until a page file calls it,
+// inside its own `.<page>-page{ }`. A parameter is a real difference between the pages.
+@use "tokens" as *;
+
+@mixin unselectable {
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+// ---------- Blocks used by several of the pages ----------
+
+@mixin installed-subtitle {
+    .header__subtitle.installed {
+        padding: 17px;
+        font-size: $font-size-26;
+        letter-spacing: 1px;
+        font-weight: $font-weight-regular;
+        text-align: center;
+        margin: auto;
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+}
+
+@mixin installed-old-price {
+    .header__price{
+        font-size: $font-size-28;
+        color: #AA9494;
+        display: table-cell;
+        vertical-align: bottom;
+        padding: 7px 15px;
+        text-decoration: line-through;
+        text-align: center;
+    }
+}
+
+// Slider of five to seven cards; the content block is a set of benefits-card() calls
+@mixin installed-benefits {
+    .benefitsCarousel{
+        .active .carouselItem{
+            padding: 238px 25px 62px;
+        }
+
+        .carouselItem{
+            width: 225px;
+            margin: 0 7px;
+            transition: 0.3s;
+            background-repeat: no-repeat;
+            background-position: 50% 30%;
+            background-color:$surface-white;
+            box-shadow: $shadow-card;
+            border-radius: $radius-15;
+            height: 70px;
+            padding: 208px 10px 32px;
+            -moz-user-select: none;
+            -khtml-user-select: none;
+            user-select: none;
+            cursor: pointer;
+            background-size: 95px;
+
+            @content;
+
+            p{
+                text-align: center;
+                margin: 0 auto;
+                font-weight: $font-weight-semibold;
+                color: $text-ink;
+            }
+        }
+    }
+}
+
+@mixin benefits-card($name, $image) {
+    &.#{$name}{
+        background-image: url("../images/#{$image}");
+    }
+}
+
+@mixin installed-company($background: $surface-white, $padding: 30px 0, $height: 570px) {
+    .body-company{
+        background: $background;
+        padding: $padding;
+        width: 100%;
+        margin: auto;
+        box-sizing: border-box;
+        height: $height;
+
+        .screenshotImage{
+            height: 526px;
+        }
+
+        .body-company__text{
+            color: $text-body;
+            font-size: $font-size-20;
+            padding-top: 40px;
+            max-width: 678px;
+            margin: auto;
+            line-height: 1.6;
+        }
+    }
+}
+
+@mixin installed-info-headline {
+    .common-info-block__headline {
+        color: $text-black;
+        font-size: $font-size-28;
+        padding-bottom: 20px;
+        font-weight: $font-weight-semibold;
+    }
+}
+
+// "Helpful resources": knowledge center, tips and tricks, support
+@mixin installed-resources {
+    .resourcesTable{
+        align-items: center;
+        justify-content: center;
+        padding: 45px 0 39px;
+        display: flex;
+        background: $surface-grey-xs;
+        margin: auto;
+        margin-bottom: 40px;
+    }
+
+    .helpful{
+        width: 58%;
+        text-transform: uppercase;
+        font-size: $font-size-34;
+        font-weight: $font-weight-regular;
+        text-align: center;
+        color: $text-navy;
+        line-height: 43px;
+    }
+
+    .knowledge{
+        width: 42%;
+        padding: 7px 0 0 52px;
+        border-left: 3px solid $border-control;
+        display: block;
+        font-size: $font-size-17;
+        line-height: 22px;
+        color: $text-ink;
+        font-weight: $font-weight-semibold;
+        a{
+            margin: 0 auto;
+            text-decoration: underline;
+        }
+    }
+
+    .knowledgeIcon{
+        background-image: url(../images/installed-video-editor/knowledge.png);
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        height: 32px;
+        padding-left: 65px;
+        margin-bottom: 29px;
+        a{
+            margin: 0;
+            text-decoration: underline;
+        }
+    }
+
+    .tipsIcon{
+        background-image: url(../images/installed-video-editor/tips-tricks.png);
+        background-repeat: no-repeat;
+        align-items: center;
+        height: 44px;
+        padding-left: 63px;
+        margin-bottom: 34px;
+        display: flex;
+        a{
+            margin: 0;
+            text-decoration: underline;
+        }
+    }
+
+    .questionIcon{
+        background-image: url(../images/installed-video-editor/question.png);
+        background-repeat: no-repeat;
+        align-items: center;
+        height: 40px;
+        padding-left: 65px;
+    }
+}
+
+// Parts of the block "contact-body", called inside it
+@mixin installed-contact-wrapper {
+    .contact-body__wrapper{
+        display:flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        padding-top: 80px;
+    }
+}
+
+@mixin installed-contact-texts($color, $weight) {
+    .common-info-block__text{
+        text-align: center;
+        width: 100%;
+    }
+
+    .common__heading{
+        text-align: center;
+        font-size: $font-size-38;
+        letter-spacing: 1px;
+        line-height: 43px;
+        color: $color;
+        font-weight: $weight;
+        width: 700px;
+        margin: 0 auto 0px;
+    }
+}
+
+@mixin installed-contact-headline {
+    .common-info-block__headline{
+        width: 100%;
+        padding-top: 200px;
+        text-align: center;
+    }
+}
+
+@mixin installed-gift-and-download($display, $margin-top) {
+    .gift{
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 7px 27px 5px;
+        background-color: #8db523;
+        color: $text-on-dark;
+        font-size: $font-size-16;
+        font-weight: $font-weight-regular;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+
+    .download-product {
+        display: $display;
+        font-size: $font-size-17;
+        color: $text-on-dark;
+        text-transform: uppercase;
+        background-color: $blue-cyan;
+        margin: 0 auto;
+        height: 48px;
+        width: 264px;
+        padding-top: 13px;
+        text-align: center;
+        align-items: center;
+        white-space: nowrap;
+        box-sizing: border-box;
+        margin-bottom: 20px;
+        margin-top: $margin-top;
+
+        a{
+            text-decoration: none;
+        }
+    }
+}
+
+// The rules for windows up to 1350px and up to 650px, called inside those media queries
+@mixin installed-up-to-1350 {
+    .body-company,
+    .map-body,
+    .stats-wrapper,
+    .unique-body .unique-body__max-width,
+    .contact-body .contact-body__max-width{
+        padding: 65px 15px;
+    }
+
+    .download-product {
+        width: 213px;
+    }
+
+    .round-and-number{
+        max-width: 57px;
+        margin: auto;
+    }
+
+    .common-info-block{
+        width:45%;
+        margin-bottom: 30px;
+        max-width: 450px;
+    }
+}
+
+@mixin installed-up-to-650 {
+    .body-company,
+    .map-body,
+    .stats-wrapper,
+    .unique-body .unique-body__max-width,
+    .contact-body .contact-body__max-width{
+        padding: 45px 15px;
+    }
+    .download-product {
+        width: 213px;
+    }
+
+    .common-info-block{
+        width:100%;
+    }
+
+    .header .header__background-gradient{
+        background: radial-gradient(closest-side at 37% 52%, $overlay-header-from 0%, $overlay-header-via 162%, $overlay-header-to 362%) 0% 0% no-repeat padding-box;
+    }
+
+    .header{
+        background-position: -224px;
+    }
+
+    .body-company .body-company__text{
+        font-size: $font-size-14;
+        padding-top:30px;
+    }
+
+    .contact-body .contact-body__wrapper{
+        display:block;
+        padding-top:40px;
+    }
+}
+
+// ---------- The five pages "installed-<program>.aspx" ----------
+
+// Picture of one of the four other programs on the page
+@mixin other-program($number, $image) {
+    &:nth-child(#{$number}):before{
+        background-image: url("../images/#{$image}");
+        height: 216px;
+        width: 100%;
+        background-repeat: no-repeat;
+        background-position: 50% 50%;
+        margin-top: 40px;
+    }
+}
+
+// Content block: the benefits-card() calls; $program-1 to $program-4: pictures of the four other programs, in the order of the page
+@mixin installed-program($screenshot, $program-1, $program-2, $program-3, $program-4,
+                   $header-height: 960px, $price-gap: 50px, $screenshot-width: 70%, $company-padding: 80px 0px 0) {
+
+    main .header .header__body{
+        padding-bottom: 40px;
+        padding-top: 80px;
+        max-width: 1120px;
+        position: relative;
+    }
+
+    .avs-logo{
+        display: block;
+        position: absolute;
+        top: 14px;
+        left: 20px;
+        width: 71px;
+        height: 41px;
+    }
+
+    .installedSuper{
+        width: 106px;
+        text-align: center;
+    }
+
+    .headerBackgroundImage{
+        height: $header-height;
+    }
+
+    .header__heading.installed{
+        font-size: $font-size-38;
+        color: $text-on-dark;
+        font-weight: $font-weight-regular;
+        line-height: 44px;
+        text-align: center;
+        max-width: 550px;
+        margin: auto;
+        padding-top: 25px;
+        padding-bottom: 55px;
+    }
+
+    .header__heading.exclusive{
+        background-color: $blue-cyan;
+        color: $text-on-dark;
+        text-decoration: none;
+        padding: 3px 9px 3px 9px;
+        margin: auto;
+        font-size: $font-size-17;
+        letter-spacing: 1.5px;
+        font-weight: $font-weight-regular;
+
+        a{
+            text-decoration: none;
+        }
+    }
+
+    .header__buy{
+        background-color: $blue-cyan;
+        color: $text-on-dark;
+        text-decoration: none;
+        padding: 12px 50px 12px;
+        border-radius: $radius-md;
+        margin: auto;
+        letter-spacing: 1.5px;
+        font-weight: $font-weight-regular;
+
+        .header__buy__now{
+            font-size: $font-size-22;
+            text-transform: uppercase;
+            font-weight: 100;
+        }
+
+        a{
+            text-decoration: none;
+        }
+    }
+
+    @include installed-subtitle;
+    @include installed-old-price;
+
+    .header__new__price{
+        display: table-cell;
+        font-size: 60px;
+        color: $text-on-dark;
+        vertical-align: top;
+        line-height: 73.93px;
+        text-align: center;
+    }
+
+    .header__price__block{
+        margin: auto;
+        margin-bottom: $price-gap;
+    }
+
+    main .common__heading {
+        font-size: $font-size-42;
+        color: $text-ink;
+        text-align: center;
+        font-weight: $font-weight-regular;
+        text-transform: uppercase;
+    }
+
+    .screenshotImageBlock{
+        background-image: url("../images/#{$screenshot}");
+        background-repeat: no-repeat;
+        margin: auto;
+        height: 70%;
+        width: $screenshot-width;
+        background-size: contain;
+        background-position-y: 40%;
+    }
+
+    @include installed-benefits { @content; }
+    @include installed-company($surface-grey-s, $company-padding, 1170px);
+
+    .common-info-block__headline {
+        color: $text-black;
+        font-size: $font-size-28;
+        margin-top: -240px;
+        font-weight: $font-weight-semibold;
+    }
+
+    @include installed-resources;
+
+    .contact-body{
+        background-color:$surface-white;
+
+        .contact-body__max-width{
+            position: relative;
+            padding: 80px 30px;
+            margin:auto;
+        }
+
+        @include installed-contact-wrapper;
+
+        .common-info-block__headline{
+            width: 100%;
+            text-align: center;
+        }
+
+        @include installed-contact-texts($text-navy, $font-weight-regular);
+
+        .common__heading{
+            text-transform: uppercase;
+        }
+
+        @include installed-gift-and-download(table, 360px);
+
+        .common-info-block{
+            border: solid 1px;
+            border-color: #a9a9a9;
+            min-width: 24%;
+            height: 564px;
+
+            @include other-program(1, $program-1);
+            @include other-program(2, $program-2);
+            @include other-program(3, $program-3);
+            @include other-program(4, $program-4);
+        }
+    }
+
+}
+
+// Their second look (classes ending in "_other"): the two converter pages, for the languages that have it
+@mixin installed-program-other($header-image, $header-image-height: 779px, $logo-right: 0px) {
+    .header_other {
+        background: linear-gradient(180deg, $surface-white 9.44%, rgba(250, 243, 232, 0.12) 77.19%), linear-gradient(255.16deg, #FFE1B4 2.02%, #FFE5BE 41.35%, #FED9F4 66.65%, #CCF9FF 98.61%);
+        height: 779px;
+    }
+
+    .avs-logo_other {
+        display: block;
+        position: absolute;
+        top: 14px;
+        right: $logo-right;
+        width: 71px;
+        height: 41px;
+        z-index: 3;
+    }
+
+    .header_image_other {
+        background-image: url("../images/#{$header-image}");
+        background-repeat: no-repeat;
+        position: absolute;
+        z-index: 2;
+        background-color: transparent;
+        background-position-x: 100%;
+        height: $header-image-height;
+        width: 100%;
+    }
+
+
+    .header__body_other {
+        padding-bottom: 40px;
+        padding-top: 80px;
+        margin-left: 10%;
+        max-width: 1170px;
+        margin: auto;
+        position: relative;
+        z-index: 3;
+        padding-left: 32px;
+    }
+
+    .header__heading_installed_other {
+        font-size: 44px;
+        color: $text-black;
+        font-weight: 800;
+        line-height: 60px;
+        padding: 25px 0;
+        max-width: 720px;
+    }
+
+    .installed_special_offer_other {
+        text-transform: uppercase;
+        font-size: $font-size-14;
+        font-weight: $font-weight-bold;
+        color: $brand-blue-link;
+        letter-spacing: 0.05em;
+        border: 2px solid $brand-blue-link;
+        box-sizing: border-box;
+        border-radius: $radius-lg;
+        padding: 0 10px;
+        display: inline-block;
+    }
+
+    .header__buy_other {
+        background-color: $brand-blue-link;
+        color: $text-on-dark;
+        text-decoration: none;
+        padding: 12px 50px 12px;
+        border-radius: $radius-md;
+        letter-spacing: 1.5px;
+        font-weight: $font-weight-bold;
+        margin-top: 40px;
+
+        .header__buy__now_other {
+            font-size: $font-size-20;
+            text-transform: uppercase;
+            font-weight: $font-weight-bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    }
+
+    .header__subtitle_installed_other {
+        padding: 17px 0;
+        font-size: $font-size-26;
+        font-weight: $font-weight-semibold;
+        max-width: 100%;
+        color: $text-ink;
+        margin-bottom: 15px;
+        line-height: 39px;
+        max-width: 700px;
+    }
+
+    .header__price_other {
+        font-size: $font-size-28;
+        color: #818181;
+        display: block;
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-34;
+        text-decoration: line-through;
+    }
+
+    .header__new__price_other {
+        display: block;
+        font-size: 82px;
+        color: $text-black;
+        line-height: 73.93px;
+        letter-spacing: 0.5%;
+        font-weight: $font-weight-bold;
+    }
+
+    .header__price__block_other {
+        margin-bottom: 20px;
+        max-width: 550px;
+    }
+
+    .plus-header {
+        display: inline-block;
+        color: $brand-blue-link;
+    }
+
+    .common__heading_other {
+        font-size: $font-size-48;
+        font-weight: $font-weight-semibold;
+        text-align: center;
+        color: $text-navy;
+        line-height: 65px;
+    }
+
+    .installed-carousel {
+        background: linear-gradient(360deg, $surface-white 11.27%, rgba(250, 243, 232, 0.12) 103.55%), linear-gradient(287.68deg, rgba(255, 249, 219, 0.7) -4.04%, rgba(254, 217, 239, 0.7) 47.63%, rgba(204, 243, 255, 0.7) 93.06%);
+        margin-top: -50px;
+
+        .title-image {
+            font-size: $font-size-48;
+            font-weight: $font-weight-semibold;
+            text-align: center;
+            color: $text-navy;
+            line-height:65px;
+        }
+
+        .description-image {
+            color: $text-black;
+            line-height: 32px;
+        }
+
+        .slick-arrow {
+            background-color: #E6F1FE;
+        }
+    }
+
+    .benefitsCarousel_other {
+        margin: auto;
+        display: flex;
+        max-width: 1170px;
+
+        .active .carouselItem_other {
+            padding: 238px 25px 62px;
+        }
+
+        .carouselItem_other {
+            width: 227px;
+            margin: 0 7px;
+            transition: 0.3s;
+            background-repeat: no-repeat;
+            background-position: 50% 30%;
+            background-color:$surface-white;
+            height: 70px;
+            padding: 208px 10px 32px;
+            background-size: 95px;
+
+            &.unlimited_other {
+                background-image: url(../images/installed-video-converter/icon-no-restrictions.svg);
+            }
+            &.free_other {
+                background-image: url(../images/installed-video-converter/icon-free-upgrades.svg);
+            }
+            &.noWatermark_other {
+                background-image: url(../images/installed-video-converter/icon-no-watermark.svg);
+            }
+            &.package_other {
+                background-image: url(../images/installed-video-converter/icon-pro-tools.svg);
+            }
+            &.secure_other {
+                background-image: url(../images/installed-video-converter/icon-secure.svg);
+            }
+
+            p {
+                text-align: center;
+                margin: 0 auto;
+                font-weight: $font-weight-semibold;
+                color: $text-black;
+                font-size: 21px;
+            }
+        }
+    }
+
+    .body-company_other {
+        background: $surface-white;
+        padding: 80px 0;
+        width: 100%;
+        margin: auto;
+        box-sizing: border-box;
+    }
+
+    .resourcesTable_other {
+        align-items: center;
+        justify-content: center;
+        padding: 100px 0 100px;
+        background: linear-gradient(0deg, $surface-white -3.76%, rgba(250, 243, 232, 0.12) 92.07%), rgba(245, 240, 231, 0.4);
+        margin: auto !important;
+        display: table;
+        margin-bottom: 40px;
+        width: 100%;
+    }
+
+    .helpful_other {
+        font-size: $font-size-48;
+        font-weight: $font-weight-semibold;
+        text-align: center;
+        color: $text-black;
+        line-height:65px;
+        margin-bottom: 50px;
+    }
+
+    .helpful-block {
+        height: 162px;
+        width: 312px;
+        background-color: $surface-white;
+        border-radius: 28px;
+        box-shadow: 0px 45px 49px rgb(209 153 9 / 13%);
+        margin: 15px;
+        padding: 29px;
+
+        a{
+            display: table;
+            text-align: center;
+        }
+    }
+
+    .blue-bg-helpful {
+        background-color: #C9E5FF;
+        border-radius: $radius-round;
+        width: 80px;
+        height: 80px;
+        z-index: 1;
+        position: relative;
+        margin: auto;
+    }
+
+    .knowledge_other {
+        padding: 7px 0 0 0;
+        display: flex;
+        font-size: $font-size-17;
+        line-height: 22px;
+        color: $text-ink;
+        font-weight: $font-weight-semibold;
+        max-width: 1170px;
+        margin: auto;
+        a {
+            margin: 0 auto;
+            text-decoration: underline;
+            margin-top: 27px;
+        }
+    }
+
+    .knowledgeIcon_other {
+        background-image: url(../images/installed-video-converter/knowledge-icon.svg);
+        background-repeat: no-repeat;
+        align-items: center;
+        height: 73px;
+        background-position: 50%;
+        a {
+            margin: 0;
+            text-decoration: underline;
+        }
+    }
+
+    .tipsIcon_other {
+        background-image: url(../images/installed-video-converter/tips-tricks-icon.svg);
+        background-repeat: no-repeat;
+        align-items: center;
+        height: 73px;
+        background-position: 50%;
+        a {
+            margin: 0;
+            text-decoration: underline;
+        }
+    }
+
+    .questionIcon_other {
+        background-image: url(../images/installed-video-converter/support-icon.svg);
+        background-repeat: no-repeat;
+        align-items: center;
+        height: 73px;
+        background-position: 50%;
+    }
+}
+
+@mixin installed-program-other-up-to-768 {
+    .benefitsCarousel_other {
+        display: table;
+    }
+
+    .carouselItem_other {
+        padding: 180px 10px 32px !important;
+        height: 40px !important;
+    }
+
+    .header_image_other {
+        background-position-x: -50% !important;
+    }
+}
+
+@mixin installed-program-other-up-to-659 {
+    .header__heading_installed_other {
+        text-align: left !important;
+    }
+
+    .header__subtitle_installed_other {
+        text-align: left !important;
+        margin: 0 !important;
+    }
+
+    .header_image_other {
+        background-position-x: -400% !important;
+    }
+
+    .header_other {
+        height: 100%;
+    }
+}
+
+// ---------- The offers: uninstall-offer.aspx and upgrade-now.aspx ----------
+
+@mixin offer-orange-button {
+    .header__buy{
+        background: $orange-deep;
+        border-radius: $radius-md;
+        -moz-border-radius: $radius-md;
+        -webkit-border-radius: $radius-md;
+        color: $text-on-dark;
+        cursor: pointer;
+        font-weight: $font-weight-semibold;
+        line-height: 1em;
+        margin: 40px auto;
+        padding: 10px 0;
+        width: 210px;
+
+        .header__buy__now{
+            font-size: $font-size-20;
+            font-weight: $font-weight-semibold;
+            text-transform: uppercase;
+
+            a{
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+@mixin offer-old-price-badge {
+    .old_price_container {
+        background: $control-dot;
+        color: $text-on-dark;
+        font-weight: $font-weight-semibold;
+        text-align: center;
+        line-height: 32px;
+        position: absolute;
+        width: 120px;
+        height: 30px;
+        margin-left: 150px;
+        margin-top: -15px;
+    }
+}
+
+@mixin offer-wide-orange-button($padding) {
+    .header__buy__orange{
+        background-color: $orange-deep;
+        color: $text-on-dark;
+        padding: $padding;
+        border-radius: $radius-md;
+        margin: auto;
+        margin-top: 20px;
+        margin-bottom: 100px;
+
+        .header__buy__orange__now{
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: $font-weight-semibold;
+            text-decoration: none;
+            font-size: $font-size-20;
+
+            a{
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+@mixin offer-heading-with {
+    .common__heading__with{
+        font-size: $font-size-36;
+        font-weight: $font-weight-semibold;
+        line-height: 1em;
+        margin: 0 auto;
+        padding: 80px 0;
+        text-align: center;
+    }
+}
+
+@mixin offer-buy-now-text {
+    .header__buy__now{
+        text-transform: uppercase;
+        font-size: $font-size-20;
+        font-weight: $font-weight-semibold;
+        color: $text-on-dark;
+        @include unselectable;
+
+        a{
+            text-decoration: none;
+        }
+    }
+}
+
+// The two boxes "1 year" and "unlimited"
+@mixin offer-box($width, $height) {
+    text-align: center;
+    height: $height;
+    width: $width;
+    background-color: $surface-grey-xs;
+    border-radius: $radius-10;
+    -webkit-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
+    -moz-box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
+    box-shadow: 0px 0px 29px -5px rgba(173,173,173,1);
+}
+
+@mixin offer-first-box($width, $height) {
+    .landing-one-offer-block{
+        @include offer-box($width, $height);
+        left: 0;
+        color: $control-dot;
+        overflow: hidden;
+    }
+}
+
+@mixin offer-box-title($font-size, $color) {
+    font-size: $font-size;
+    font-weight: $font-weight-semibold;
+    line-height: 1em;
+    color: $color;
+    margin: auto;
+    padding: 35px 0 0;
+    width: 350px;
+}
+
+@mixin offer-box-text {
+    font-size: $font-size-15;
+    display: block;
+    padding: 0;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+    font-weight: $font-weight-bold;
+    padding-top: 25px;
+}
+
+@mixin offer-grey-box-title {
+    .text-landing-box-gray{
+        @include offer-box-title($font-size-28, $control-dot);
+        @include unselectable;
+    }
+}
+
+@mixin offer-price {
+    font-size: $font-size-46;
+    font-weight: $font-weight-bold;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+@mixin offer-prices {
+    @include installed-old-price;
+
+    .header__new__price{
+        @include offer-price;
+        color: $orange-deep;
+        margin-bottom: 20px;
+    }
+
+    .header__old__price{
+        @include offer-price;
+        color: $control-dot;
+        margin-bottom: 20px;
+        text-decoration: line-through;
+        @include unselectable;
+    }
+
+    .header__price__block{
+        margin: auto;
+        margin-bottom: 20px;
+    }
+
+    .common__heading {
+        font-size: $font-size-42;
+        color: $text-ink;
+        text-align: center;
+        font-weight: $font-weight-semibold;
+    }
+}
+
+// "Benefits": six icons with a text
+@mixin offer-benefit($name, $image) {
+    .#{$name}{
+        background-image: url("../images/uninstall-offer/#{$image}");
+        background-size: 90px 90px;
+        background-repeat: no-repeat;
+        height: 100px;
+        margin: 0 auto;
+        width: 90px;
+    }
+}
+
+@mixin offer-benefits {
+    .ubc-benefits{
+        background-position-x: 50%;
+        color: $text-ink;
+        font-size: $font-size-20;
+        font-weight: $font-weight-semibold;
+        line-height: 1.5em;
+        padding-bottom: 50px;
+        vertical-align: top;
+        display: table;
+        max-width: 0px;
+        margin: auto;
+
+        .ubc-row{
+            display: flex;
+            color: $text-ink;
+            font-size: $font-size-20;
+            font-weight: $font-weight-semibold;
+            line-height: 1.5em;
+            padding-bottom: 50px;
+            vertical-align: top;
+            text-align: center;
+
+            .ub-box{
+                width: 206px;
+                margin: auto;
+                padding: 0 30px;
+
+                @include offer-benefit(save-price, "save_price.png");
+                @include offer-benefit(prof-tools, "prof_tools.png");
+                @include offer-benefit(free-upgrades, "free_upgrades.png");
+                @include offer-benefit(tech-support, "tech_support.png");
+                @include offer-benefit(secure-software, "secure_software.png");
+                @include offer-benefit(money-back-guarant, "money_back_guarant.png");
+            }
+        }
+    }
+}

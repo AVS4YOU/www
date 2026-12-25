@@ -1,0 +1,66 @@
+@use "../../styles/tokens" as *;
+
+.form {
+    :global(.checkBoxWrapper) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-gap: 5px;
+        margin-top: 10px;
+        position: relative;
+    }
+
+    :global(.inputsWrapper),
+    :global(.formCheckbox) {
+        :global(.focus) {
+            :global(.label-input) {
+                font-size: $font-size-11;
+                top: 2px;
+                left: 17px;
+                color: $blue-label;
+                padding: 0;
+            }
+        }
+
+        :global(.error) {
+            color: $danger;
+        }
+
+        :global(.errorBlock) {
+            bottom: -57px;
+            padding: 15px;
+            background-color: $surface-white;
+            background-position: 12px 50%;
+            border-radius: $radius-md;
+            padding-left: 37px;
+            border: none;
+            padding: 15px 15px 15px 37px;
+            background-size: 15px;
+
+            p {
+                color: $text-ink;
+            }
+        }
+
+        :global(.main-input) {
+            padding: 16px 16px 8px;
+        }
+    }
+
+    :global(.formCheckbox) {
+        :global(.errorBlock) {
+            bottom: -80px;
+        }
+    }
+
+    :global(.recaptchaWrapper) {
+        margin-top: 18px;
+    }
+
+    :global(.sendError) {
+        display: grid;
+        grid-gap: 10px;
+        grid-template-columns: 15px 1fr;
+        align-items: center;
+        margin-top: 12px;
+    }
+}

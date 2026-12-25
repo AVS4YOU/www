@@ -1,0 +1,8 @@
+@use "../../styles/tokens" as *;
+@use "../form-base/message-form" as *;
+
+.form {
+    background-color: $surface-white;
+
+    @include message-form;
+}

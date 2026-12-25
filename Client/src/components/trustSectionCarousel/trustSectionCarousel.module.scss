@@ -1,0 +1,65 @@
+@use "../../styles/tokens" as *;
+
+.carousel {
+    position: relative;
+    padding: 47px 22px 18px 22px;
+    width: 100%;
+
+    :global(.quote) {
+        position: absolute;
+
+        &:nth-child(1) {
+            left: 35px;
+            top: 0;
+        }
+
+        &:nth-child(2) {
+            right: 40px;
+            bottom: 3px;
+            transform: rotate(180deg);
+        }
+    }
+
+    :global(.slick-list) {
+        padding-bottom: 36px;
+    }
+
+    :global(.slick-dots) li {
+        width: 25px;
+
+        button {
+            margin: 0 auto;
+        }
+
+        button:before {
+            font-size: $font-size-15;
+            color: $control-dot;
+        }
+
+        &:global(.slick-active) button:before {
+            color: $brand-orange;
+        }
+    }
+
+    :global(.visibleSlider) {
+        max-width: 100%;
+        margin: 0 25px;
+    }
+
+    @media screen and (max-width: $bp-laptop) {
+        max-width: 620px;
+    }
+
+    @media screen and (max-width: $bp-tablet-s) {
+        padding: 0;
+        max-width: 100%;
+
+        :global(.quote) {
+            display: none;
+        }
+    }
+}
+
+.item {
+    text-align: center;
+}

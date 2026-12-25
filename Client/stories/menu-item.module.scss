@@ -1,0 +1,20 @@
+.menu {
+  height: 60px;
+  padding: 0;
+  background-color: #32393e;
+}
+
+// The look of an open menu, without a mouse
+.hovered > div {
+  background-color: rgba(253, 160, 78, .986);
+
+  > div {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:after {
+    transform: rotate(45deg);
+    top: 28px;
+  }
+}

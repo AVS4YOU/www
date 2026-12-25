@@ -1,47 +1,25 @@
-import React from 'react';
-import { storiesOf } from '@storybook/react';
-import MenuItem from '../src/components/menu-item';
-import MenuDropdown from '../src/components/menu-dropdown';
-import DropdownElement from '../src/components/dropdown-element';
-import { withKnobs, text, boolean } from '@storybook/addon-knobs/react';
-import Section from '../.storybook/decorators/section';
-import styled, {css} from 'styled-components';
+import React from "react";
+import classNames from "classnames";
+import MenuItem from "../src/components/menu-item";
+import DropdownElement from "../src/components/dropdown-element";
+import styles from "./menu-item.module.scss";
 
-const HoveredStyles = css`
-    &>div{
-        background-color: rgba(253,160,78,.986);
+export default {
+  title: "Navigation/Menu item",
+  component: MenuItem,
+  parameters: { outsideMain: true },
+  args: { hovered: false },
+  render: ({ hovered }, { t }) => (
+    <div className={classNames(styles.menu, hovered && styles.hovered)}>
+      <MenuItem menuItemText={t("Video software")}>
+        <DropdownElement path="/avs-video-editor.aspx" headerText="AVS Video Editor" descriptionText={t("Easily edit and create videos")} />
+        <DropdownElement path="/avs-free-video-converter.aspx" headerText="AVS Video Converter" descriptionText={t("Convert all key video formats")} />
+      </MenuItem>
+      <MenuItem path="/downloads.aspx" menuItemText={t("Download")} isDropdown={false} />
+    </div>
+  ),
+};
 
-        &>div {
-            opacity: 1;
-            visibility: visible;
-        }
+export const Base = {};
 
-        &:after{
-            transform: rotate(45deg);
-            top: 28px;
-        }
-    }
-`;
-
-const StorybookWrapper = styled.div`
-    height: 60px;
-    padding:0;
-    background-color: #32393e;
-
-    ${props => props.hovered ? HoveredStyles : ""}
-
-`;
-
-storiesOf('Components|Menu Item', module)
-    .addDecorator(withKnobs)
-    .add('base', () => {
-
-        return(
-            <StorybookWrapper hovered={boolean("hovered" , false)}>
-                <MenuItem menuItemText={text("menuItemName", "Free software")}>
-                    <DropdownElement path="/" headerText={text("headerText", "AVS Video Editor")} descriptionText={text("descriptionText", "Easily edit and create videos")}/>
-                </MenuItem>
-                <MenuItem menuItemText={text("menuItemName2", "Video software")}></MenuItem>
-            </StorybookWrapper>
-        ); 
-    });
+export const OpenMenu = { args: { hovered: true } };

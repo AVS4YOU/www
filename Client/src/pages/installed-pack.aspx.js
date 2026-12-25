@@ -1,44 +1,13 @@
 import React from "react";
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
+import SingleCell from "../components/single-cell";
 import ImageGQL from "../components/image-gql";
 import { InstalledPage, HelpfulResources } from "../components/installed-page";
 import ScrollTools from '../components/scroll-tools';
-import "../styles/installed-pack.less";
 import BenefitsCarousel from '../components/benefits-carousel';
-import { Link as GatsbyLink } from 'gatsby';
-import styled from 'styled-components';
-import bg from '../images/installed-pack/button.png'
-import tokens from "../styles/tokens";
-
-const LogoWrapper = styled.div`
-    width: 69px;
-    height: 60px;
-    display: table;
-`;
-
-const GetItNowLink = styled.a`
-  padding: 10px;
-  font-size: ${tokens.fontSize20};
-  font-weight: ${tokens.fontWeightRegular};
-  
-  text-transform: none;
-  line-height: normal;
-  background: url(${bg}) no-repeat;
-  background-color: transparent;
-  background-position: 50% 0;
-  color: ${tokens.textOnDark};
-  
-  box-sizing: border-box;
-  
-  width: 215px;
-  display: block;
-  margin: 40px auto 0;
-  
-  &:hover {
-    text-decoration: none;
-  }
-`
+import NextLink from 'next/link';
+import styles from "./installed-pack.module.scss";
 
 const installedPack = ({ t, pageContext }) => (
   <InstalledPage
@@ -54,17 +23,17 @@ const installedPack = ({ t, pageContext }) => (
           <ImageGQL className="headerBackgroundImage" imageName="installed-pack-header.jpg" style={{position: "absolute", height: "665px"}}/>
             <div className="header__body">
             <div className="avs-logo">
-          <GatsbyLink className="headerLogo" to="/" id="main_installed-pack">
-              <LogoWrapper href="/">
-              </LogoWrapper>
-          </GatsbyLink>
+          <NextLink className="headerLogo" href="/" prefetch={false} id="main_installed-pack">
+              <div className={styles.logoWrapper} href="/">
+              </div>
+          </NextLink>
           </div>
               <Text as="h1" className="header__heading installed">{t("Thank you for installing AVS4YOU Installation Package")}</Text>
                 <div className="landing-block"><div className="landing-one-offer-block"><Text className="text-landing-box-gray">{t("AVS4YOU Unlimited Subscription")}</Text>
                 <div className="after-text-box"></div>
                 <Text className="text-info-landing-box-gray">{t("Timelimited offer")}</Text>
                 <Text className="header__old__price">{t("199")}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now">{t("Buy")}</Text></table>
+                <div className="header__buy__gray" style={{boxSizing: 'border-box'}}><Text as="h2" className="header__buy__now">{t("Buy")}</Text></div>
                 <div className="landing-one-offer-block-cross"></div>
                 </div>
                 <div className="landing-two-offer-block"><Text as="h3" className="text-landing-box">{t("AVS4YOU Unlimited Subscription")}</Text>
@@ -72,9 +41,11 @@ const installedPack = ({ t, pageContext }) => (
                 <Text as="h4" className="text-info-landing-box">{t("24hour exclusive offer")}</Text>
                 <Text as="h4" className="header__new__price">{t("59")}</Text>
                     <table style={{margin: '0 auto'}}>
-                        <GetItNowLink id="get-it-now_installed-pack" href={t(hrefUnlim)}>
-                            {t("Get It Now")}
-                        </GetItNowLink>
+                        <SingleCell>
+                            <a className={styles.getItNowLink} id="get-it-now_installed-pack" href={t(hrefUnlim)}>
+                                {t("Get It Now")}
+                            </a>
+                        </SingleCell>
                     </table>
                 </div></div>
             </div>

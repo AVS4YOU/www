@@ -10,8 +10,7 @@ readonly start_message="Deploy from ${BRANCH_NAME} is starting."
 readonly uniq_number=$(date +"%Y%m%d%H%M%S")
 readonly name_new_bucket="${FIND_NAME_BUCKET}.${uniq_number}"
 name_old_bucket=''
-
-node -v 
+new_bucket_created=''
 
 export AWS_ACCESS_KEY_ID="$1"
 export AWS_SECRET_ACCESS_KEY="$2"
@@ -81,7 +80,9 @@ prep_bucket_policy_acl() {
 }
 
 create_new_bucket() {
-  aws s3api create-bucket --bucket ${name_new_bucket} --region ${REGION}
+  aws s3api create-bucket --bucket ${name_new_bucket} --region ${REGION} \
+    || fail "the bucket ${name_new_bucket} was not created"
+  new_bucket_created='yes'
   aws s3 website s3://${name_new_bucket}/ \
     --index-document index.html \
     --error-document error.html
@@ -99,21 +100,79 @@ create_new_bucket() {
     --access-control-policy file://bucket_acl.json
 }
 
+# Stops the deploy: says why in the log and in Telegram, removes the new bucket if it was already
+# created, and ends with an error, so that Jenkins shows the build as failed. The site keeps
+# running from the old bucket.
+fail() {
+  echo "ERROR: $1"
+  notify_telegram "${CHAT_ID}" "Deploy from ${BRANCH_NAME} failed: $1"
+  if [[ -n "${new_bucket_created}" ]]; then
+    echo "=== delete new bucket ==="
+    delete_bucket "${name_new_bucket}"
+  fi
+  exit 1
+}
+
+node_major() {
+  node -v 2>/dev/null | sed 's/^v//; s/\..*//'
+}
+
+# The site is built with the Node version named in Client/.nvmrc. When the Node of the agent is
+# another one and nvm is installed for the Jenkins user, nvm switches to it for this build only
+# (and installs it the first time). Without that Node the deploy stops before anything is built.
+use_node() {
+  local wanted
+  local nvm_sh
+  wanted=$(tr -d 'v \r\n' < "${WORKSPACE}/Client/.nvmrc")
+  wanted=${wanted%%.*}
+  nvm_sh="${NVM_DIR:-${HOME}/.nvm}/nvm.sh"
+  if [[ "$(node_major)" != "${wanted}" && -s "${nvm_sh}" ]]; then
+    source "${nvm_sh}"
+    nvm install "${wanted}"
+  fi
+  if [[ "$(node_major)" != "${wanted}" ]]; then
+    fail "the build needs Node ${wanted}, the agent has $(node -v 2>/dev/null || echo 'no Node')"
+  fi
+  echo "node $(node -v), npm $(npm -v)"
+}
+
+# Client/public is a link to Client/static that the build makes. It is removed after the deploy,
+# so that an older commit built in the same workspace (a rollback to the Gatsby build, which
+# writes its output into public/) does not write into static/ through the link.
+remove_public_link() {
+  if [[ -L "${WORKSPACE}/Client/public" ]]; then
+    rm "${WORKSPACE}/Client/public"
+  fi
+}
+trap remove_public_link EXIT
+
 build_site() {
   echo "=== build site ==="
-  cd ${WORKSPACE}/Client
-  yarn
-  yarn build
+  cd "${WORKSPACE}/Client" || fail "there is no Client folder in the workspace"
+  use_node
+
+  # What the old Gatsby build left in a workspace it was run in: its output and its cache.
+  if [[ -d public && ! -L public ]]; then
+    rm -rf public
+  fi
+  rm -rf .cache out
+
+  export NEXT_TELEMETRY_DISABLED=1
+  npm ci || fail "npm ci did not finish"
+  npm run build || fail "the build of the site did not finish"
+
+  if [[ ! -f out/index.html || ! -f out/de/index.html || ! -d out/_next ]]; then
+    fail "the build finished, but Client/out does not hold the site"
+  fi
+  echo "Client/out: $(find out -type f | wc -l) files"
+  cd "${WORKSPACE}"
 }
 
 deploy_site() {
   echo "=== deploy site ==="
-  if [[ -d "${WORKSPACE}/Client/public" ]]; then
-    echo "=== write files to bucket ==="
-    aws s3 cp ${WORKSPACE}/Client/public/ s3://${name_new_bucket}/ --recursive
-  else
-    echo 'No directory'
-  fi
+  echo "=== write files to bucket ==="
+  aws s3 cp "${WORKSPACE}/Client/out/" "s3://${name_new_bucket}/" --recursive --only-show-errors \
+    || fail "the files were not written to the bucket ${name_new_bucket}"
 }
 
 copy_sitemap() {
@@ -206,10 +265,10 @@ notify_telegram() {
 main() {
   echo "${start_message}"
   notify_telegram ${CHAT_ID} "${start_message}"
+  build_site
   get_old_backet_name ${FIND_NAME_BUCKET}
   prep_bucket_policy_acl 
   create_new_bucket
-  build_site
   deploy_site
   copy_sitemap
   check_deploy

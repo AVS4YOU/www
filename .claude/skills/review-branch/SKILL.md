@@ -28,7 +28,7 @@ git fetch
 node .claude/skills/review-branch/scripts/review-branch.js                       # HEAD against origin/test.teststatic
 node .claude/skills/review-branch/scripts/review-branch.js develop               # against another base
 node .claude/skills/review-branch/scripts/review-branch.js --head feature/x      # a branch that is not checked out
-node .claude/skills/review-branch/scripts/review-branch.js --allow Client/yarn.lock,Client/package.json
+node .claude/skills/review-branch/scripts/review-branch.js --allow Client/package-lock.json,Client/package.json
 ```
 
 It reads git objects only (uncommitted changes are not reviewed; it says so), compares the head
@@ -41,7 +41,7 @@ and deploy"); `develop` when the branch will be merged into `develop` first. Sta
 merge-base and the head in the report: the review is relative to them.
 
 `--allow <paths>` is for a protected or large file that is the point of the branch (a dependency
-update changes `yarn.lock`; a Node change touches `.nvmrc` and `engines`). Pass it only when the
+update changes `package-lock.json`; a Node change touches `.nvmrc` and `engines`). Pass it only when the
 branch's request says so, and name it in the report.
 
 `--skip commits,changelog` leaves those two checks out and lists them under `NOT CHECKED`. It is for
@@ -56,15 +56,17 @@ pull request check of GitHub uses it for `test.teststatic` into `production.avs4
 | `[translations]` | `node scripts/check-i18n.js` fails on the head (its own baseline); the branch adds a missing, extra or empty value, a tag or placeholder difference, or a duplicate key that the merge-base did not have; `i18n-baseline.json` gained entries | values identical to English were added; the baseline lists problems fixed now | `translations.md`; translate with `edit-text` section 3; `--update-baseline` only for fixed problems |
 | `[pages]` | a new page passes `title` or `metaDescription` to `<Layout>` empty or not at all | a new page passes a literal English title; an edited page lacks them | `pages.md`, "Required shape" |
 | `[names]` | an added file in `src/images` or `static` differs only in case from another (path or file name); an import names a file in another case | a file name is not lower case ASCII; an `ImageGQL` name now exists twice | `images-and-static.md`, "File names" |
-| `[files]` | build output, cache, `node_modules`, editor files; a file over 10 MB | a binary file over 1 MB | `git-commits.md` section 5; `images-and-static.md`, "Size" |
+| `[files]` | build output, generated routes, cache, `node_modules`, a `yarn.lock`, editor files; a file over 10 MB | a binary file over 1 MB | `git-commits.md` section 5; `images-and-static.md`, "Size" |
 | `[secrets]` | an added line looks like a key, token or password | | stop and tell the person; never print the value in the report |
 | `[attribution]` | a commit message or an added line carries AI attribution | | `git-commits.md` section 1; a pushed commit cannot be rewritten: tell the person |
 | `[commits]` | | a subject is not `type: summary`, is longer than 72 characters or ends with a period | `git-commits.md` section 2 |
 | `[changelog]` | a visitor-visible commit and no new line in `Client/Changelog.md`; a new line under the wrong version | the line is in another commit than the change; a line is not `* ...` or under no `###` | section 4 |
-| `[protected]` | `.jenkins/`, `Server/Web.config`, `Server/AppSettings.config`, `Client/yarn.lock`, `Client/.nvmrc`, or dependencies or `engines` in `Client/package.json` changed | analytics lines of `analytics-scripts/index.js` or `gatsby-ssr.js` changed; an `id` was removed from a page or component | `CLAUDE.md`, "Do not touch without an explicit request" |
+| `[protected]` | `.jenkins/`, `Server/Web.config`, `Server/AppSettings.config`, `Client/package-lock.json`, `Client/.nvmrc`, or dependencies or `engines` in `Client/package.json` changed | analytics lines of `analytics-scripts/index.js` or `pages/_document.js` changed; an `id` was removed from a page or component | `CLAUDE.md`, "Do not touch without an explicit request" |
 
 "Visitor-visible" means a commit of type `feat`, `fix` or without a type that changes
-`Client/src`, `Client/static`, `Client/gatsby-*.js` or `Client/robots-txt.config.js`. A locale
+`Client/src`, `Client/static`, `Client/lib`, `Client/loaders`, `Client/pages/_app.js` or `_document.js`,
+`Client/next.config.js`, `Client/robots-txt.config.js` or a build script (`Client/scripts/build-*.js`,
+`finish-export.js`). A locale
 file whose parsed content did not change (keys reordered, a duplicate removed that `JSON.parse`
 already ignored) does not count. A `docs`, `chore`, `build` or `refactor` commit never counts: if
 one of them does change what a visitor sees, that is a finding of section 3.
@@ -90,6 +92,11 @@ Check, and cite the rule for each finding:
   literals in JSX; translations that are plainly English or machine-like in a locale.
 - **Pages** (`pages.md`): `Link` from `src/components/link` for site pages, `id` on new links and
   buttons, the list "When you add or remove a page, also check" done for a new or removed page.
+- **Styles** (`Client/README.md`, "Component styles"): a module next to its component, tokens instead of literals,
+  no new plain class name in a global file; a new shared component has a story.
+- **Design system** (`.claude/ds-artifact/CONTRACT.md`, "When to rebuild"): a `project/` older than the
+  components is neither a blocker nor a remark. If the branch changes a shared component, a story, a token or
+  a shared style, offer the rebuild in one line after the report; do not run it without a yes.
 - **Images** (`images-and-static.md`): the right folder, `alt` on every `<img>`, sizes.
 - **Seasonal switches**: a banner switched with a constant, not `display: none` (`CLAUDE.md`,
   "Frequently edited data"; `seasonal-campaign`).
@@ -98,7 +105,7 @@ Check, and cite the rule for each finding:
 - **`Server/`**: a change there does not reach the server by itself (`deploy-and-server.md`).
 - **Commits**: one logical change each; changelog lines readable by the person who checks the site.
 - **Checks the author claims**: the report or PR says which pages were opened, in which locales and
-  widths, and whether `yarn build` ran where `CLAUDE.md` requires it. Missing evidence is a remark.
+  widths, and whether `npm run build` ran where `CLAUDE.md` requires it. Missing evidence is a remark.
 
 ## 4. The changelog
 
@@ -131,7 +138,7 @@ Remarks (<n>)
 1. ...
 
 Not checked
-- <what and why: pages not opened, yarn build not run, a store link, a form>
+- <what and why: pages not opened, npm run build not run, a store link, a form>
 ```
 
 A finding the script reported and you judge wrong goes into the report as "script finding

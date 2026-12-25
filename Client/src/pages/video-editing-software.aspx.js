@@ -1,5 +1,4 @@
 import React from "react";
-import styled from 'styled-components';
 import withI18next from "../components/withI18next";
 import Text from '../components/text';
 import Layout from "../components/layout";
@@ -8,17 +7,10 @@ import ProductPagesWrapper from '../components/product-pages-wrapper';
 import ScrollUpButton from '../components/scroll-up-button';
 import HeaderRowItem from '../components/header-row-item';
 import Button from '../components/button';
-import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, mainPageStyles, videoEditorDownloadHref } from '../components/video-editor-blocks';
+import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, videoEditorDownloadHref } from '../components/video-editor-blocks';
 import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
 import tokens from "../styles/tokens";
-
-const MainPageWrapper = styled.div`
-  .bgOrange {
-    left: -33px !important;
-  }
-
-  ${mainPageStyles("150px")}
-`;
+import styles from "./video-editing-software.module.scss";
 
 const AvsVideoEditorSoftware = ({ t, pageContext }) => (
   <Layout
@@ -30,7 +22,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
     headerIsDisabled
   >
     <ProductPagesWrapper>
-      <MainPageWrapper>
+      <div className={styles.mainPageWrapper}>
         <div className="headerBackground">
           <div className="headerBackgroundImage">
             <img className="headerBackgroundImageVES" src={HeaderBackgroundImage} alt=""/>
@@ -44,7 +36,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
             >
               <div className="tableWrapperHeader">
                 <Text align="left" className="headerDescription" as="h5" color={tokens.textSlate} fontSize={28} fontWeight={700}>AVS Video Editor</Text>
-                <Text align="left" className="headerText headerTextSoftWare" paddingLeft="15px" lineHeight="45px" color={tokens.textSlate} fontSize={45} fontWeight={600} as="h1">{t("Create impressive videos - no experience required")}</Text>
+                <Text align="left" className="headerText headerTextSoftWare" lineHeight="45px" color={tokens.textSlate} fontSize={45} fontWeight={600} as="h1">{t("Create impressive videos - no experience required")}</Text>
                 <KeyFeatures t={t} style={{paddingLeft:"15px", paddingBottom:"10px"}} />
                 <div className="buttonsWrapper">
                   <Button
@@ -70,7 +62,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
         />
 
         <BecomeAnExpert t={t} buttonId="download-now2_video-editing-software" />
-      </MainPageWrapper>
+      </div>
     </ProductPagesWrapper>
   </Layout>
 );

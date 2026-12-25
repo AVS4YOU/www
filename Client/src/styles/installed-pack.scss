@@ -1,0 +1,289 @@
+@use "tokens" as *;
+@use "installed-pages" as *;
+
+.installed-pack-page{
+
+    main .header .header__body{
+        padding-bottom: 80px;
+        padding-top: 94px;
+        max-width: 1100px;
+        position: relative;
+    }
+
+    .avs-logo{
+        background-image: url(../images/installed-pack/logo-gray.png);
+        display: block;
+        position: absolute;
+        top: 14px;
+        left: 20px;
+        width: 78px;
+        height: 43px;
+        z-index: 1;
+    }
+
+    .headerBackgroundImage{
+        max-height: 665px;
+        overflow: hidden;
+    }
+
+    .header__heading.installed{
+        width: 650px;
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-42;
+        margin: 0;
+        padding-top: 100px;
+        text-align: left;
+        color: #120c28;
+        line-height: 1.1;
+        margin-bottom: 80px;
+    }
+
+    .header__buy{
+        position: absolute;
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        bottom: 35px;
+        display: block;
+        border: 0 none;
+        font-size: $font-size-20;
+        margin: 40px auto 0;
+        padding: 10px 20px;
+        color: $text-on-dark;
+        background: url(../images/installed-pack/button.png) no-repeat;
+        background-color: transparent;
+        background-position: 50% 0;
+        max-width: 215px;
+        height: 50px;
+        line-height: 48px;
+        padding: 0;
+
+        .header__buy__now{
+            padding: 10px;
+            font-size: $font-size-20;
+            font-weight: $font-weight-regular;
+        }
+
+        a{
+            text-decoration: none;
+        }
+    }
+
+    .header__buy__gray{
+        display: block;
+        position: absolute;
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        bottom: 35px;
+        border: 0 none;
+        font-size: $font-size-20;
+        margin: 40px auto 0;
+        padding: 10px 20px;
+        color: $text-on-dark;
+        background-color: $control-dot;
+        background-position: 50% 0;
+        width: 165px;
+        height: 50px;
+        line-height: 48px;
+        padding: 0;
+
+    .header__buy__now{
+        padding: 10px;
+        font-size: $font-size-20;
+        font-weight: $font-weight-regular;
+        color: $text-on-dark;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+    @include installed-subtitle;
+
+    .landing-block{
+        display: flex;
+    }
+
+    .landing-one-offer-block{
+        position: relative;
+        text-align: center;
+        left: 0;
+        width: 300px;
+        height: 370px;
+        background-color: $surface-grey-xs;
+        border-radius: $radius-10;
+        box-shadow: $shadow-card;
+        color: $control-dot;
+        overflow: hidden;
+    }
+
+        .landing-one-offer-block-cross{
+        background: url(../images/installed-pack/cross.png) no-repeat;
+        margin-top: -337px;
+        margin-left: 5px;
+        width: 300px;
+        height: 370px;
+        z-index: 1;
+    }
+
+    .landing-two-offer-block{
+        position: relative;
+        text-align: center;
+        margin-left: 50px;
+        width: 300px;
+        height: 370px;
+        background-color: $surface-grey-xs;
+        border-radius: $radius-10;
+        box-shadow: $shadow-card;
+        color: $text-ink;
+    }
+    .text-landing-box{
+        font-size: $font-size-24;
+        line-height: 1.1;
+        font-weight: $font-weight-semibold;
+        color: #120c28;
+        margin: 0;
+        padding: 35px 0 0;
+    }
+
+    .text-info-landing-box{
+        font-size: $font-size-15;
+        display: block;
+        padding: 0;
+        letter-spacing: 1px;
+        font-weight: $font-weight-regular;
+        padding-top: 25px;
+    }
+
+    .text-info-landing-box-gray{
+        font-size: $font-size-15;
+        display: block;
+        padding: 0;
+        letter-spacing: 1px;
+        font-weight: $font-weight-regular;
+        padding-top: 25px;
+        color: $control-dot;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .text-landing-box-gray{
+        font-size: $font-size-24;
+        line-height: 1.1;
+        font-weight: $font-weight-semibold;
+        color: $control-dot;
+        margin: 0;
+        padding: 35px 0 0;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .after-text-box{
+        background-color: $surface-grey-s;
+        height: 3px;
+        width: 300px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    @include installed-old-price;
+
+    .header__new__price{
+        color: #1f9eb0;
+        font-size: $font-size-46;
+        font-weight: $font-weight-bold;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .header__old__price{
+        color: $control-dot;
+        font-size: $font-size-46;
+        font-weight: $font-weight-bold;
+        display: inline-block;
+        margin-top: 20px;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .header__price__block{
+        margin: auto;
+        margin-bottom: 20px;
+    }
+
+    main .common__heading {
+        font-size: $font-size-42;
+        color: $text-ink;
+        text-align: center;
+        font-weight: $font-weight-regular;
+    }
+
+    .benefitsCarousel{
+        margin: auto;
+    }
+
+    @include installed-benefits {
+        @include benefits-card(unlimited, "installed-video-editor/card-1.png");
+        @include benefits-card(correct, "installed-video-converter/card-2.png");
+        @include benefits-card(cut, "installed-video-converter/card-3.png");
+        @include benefits-card(export, "installed-video-converter/card-4.png");
+        @include benefits-card(free, "installed-video-editor/card-2.png");
+        @include benefits-card(noWatermark, "installed-video-editor/card-3.png");
+        @include benefits-card(support, "installed-video-editor/card-4.png");
+    }
+
+    @include installed-company;
+
+    @include installed-info-headline;
+
+    @include installed-resources;
+
+    .contact-body{
+        background-color:$surface-white;
+
+        .contact-body__max-width{
+            position: relative;
+            padding: 80px 30px;
+            margin: auto;
+        }
+
+        @include installed-contact-wrapper;
+
+        @include installed-contact-headline;
+
+        @include installed-contact-texts($text-navy, $font-weight-regular);
+
+        @include installed-gift-and-download(block, 80px);
+    }
+
+@media (max-width: 1350px) {
+    .installed-pack-page{
+        @include installed-up-to-1350;
+    }
+}
+
+@media (max-width: $bp-1024) {
+    .installed-pack-page {
+        .avs-logo {
+            left: 5% !important;
+            top: 14px !important;
+        }
+    }
+}
+
+@media (max-width: $bp-650) {
+    .installed-pack-page{
+        @include installed-up-to-650;
+    }
+}
+}

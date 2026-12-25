@@ -1,154 +1,124 @@
 # AVS4YOU site (client)
 
-The static marketing site www.avs4you.com, built with Gatsby 2 and React 16.
-Every page in `src/pages` is generated once per locale: English at the root
-(`/video-editor.aspx/`) and the other 11 locales under a prefix
-(`/de/video-editor.aspx/`). See `gatsby-node.js`; the locale texts are in
-`src/locales/<locale>/common.json`.
+The marketing site www.avs4you.com: a static site built with Next 16 (Pages Router, static export) and
+React 19. Every page in `src/pages` is built once per locale: English at the root (`/video-editor.aspx`) and
+the other 11 locales under a prefix (`/de/video-editor.aspx`). The locales are listed in
+`src/locale-list.js`, their texts are in `src/locales/<locale>/common.json`.
 
 ## Requirements
 
-- **Node.js 16.20.2**, the version in [`.nvmrc`](.nvmrc): the last 16.x and the
-  newest Node that builds the site without a workaround. The `engines` field
-  of `package.json` allows Node 16.x only, and yarn refuses to install or run
-  scripts on any other version. The build machine of the deploy runs 16.20.2
-  by default (`node -v` there, checked on 23.12.2026). Node 14 built the same
-  site and was allowed until that was known; Node 12 never worked
-  (`gatsby-source-filesystem` 4.x needs Node 14.15 or later). Node 18 and later cannot build
-  the site as it is (webpack 4 in Gatsby 2 fails with
-  `error:0308010C:digital envelope routines::unsupported`); for local work on
-  them see [Local work on Node 18 and later](#local-work-on-node-18-and-later-not-for-deploy).
-- On Linux, zlib 1.2.9 or later (Debian 10, Ubuntu 18.04 or newer). The
-  prebuilt `mozjpeg` binary needs it; on older systems `yarn install` tries
-  to compile mozjpeg from source and fails unless `nasm` is installed.
-- **Yarn 1** (classic, tested with 1.22.19). `yarn.lock` is the only lock file;
-  do not use npm.
-- Git. Nothing else needs to be installed globally (no global `gatsby-cli`).
+**Node.js 24**, the version in [`.nvmrc`](.nvmrc) and in `engines` of `package.json`, with the npm that
+comes with it. `package-lock.json` is the only lock file; do not use Yarn. Nothing is installed globally.
 
-Switch to the pinned version before installing, for example:
+## Commands
 
 ```sh
 cd Client
-nvm install && nvm use    # nvm reads .nvmrc
-fnm install && fnm use    # so does fnm
+npm ci            # once, and after a change of package-lock.json
+npm run dev       # http://localhost:3100/ , rebuilds when a file of src/ is saved
+npm run build     # writes out/ : the static files for the hosting
+npm run serve     # http://localhost:3101/ , serves out/ the way S3 + CloudFront do
 ```
 
-With nvm-windows, which does not read `.nvmrc`, run
-`nvm install 16.20.2` and `nvm use 16.20.2`. If that Node has no `yarn`,
-install it for that version: `npm install -g yarn@1.22.19`.
+`dev` and `build` first run `npm run generate` (below). Restart `dev` after adding or deleting a page, after a
+change in a SCSS or CSS file, and after giving `ImageGQL` a new picture name: those lists are written once,
+at the start.
 
-## Local work on Node 18 and later (not for deploy)
+The first build takes about a minute on a 24-core machine, because it makes the smaller copies of the
+pictures; the next ones take about 30 seconds, because the copies are kept in `.cache/`. Keep that folder
+between builds on a build machine; it can be deleted at any time.
 
-If you only have a newer Node, you can still install, run and build the site
-locally with a workaround. Verified (install and build) with Node 18.20.8 on
-Linux after the dependency refresh of `yarn.lock`; before it, also with Node
-20.20.2, 22.24.0 and 24.24.0 on Linux and with Node 24.22.1 on Windows
-(install, build and `yarn develop`).
+`out/` has about 4,200 files, 630 MB: 252 MB of pictures, video and sound that the code imports, 180 MB of
+`ImageGQL` pictures, 140 MB from `static/`, 50 MB of HTML, 3 MB of texts.
 
-Webpack 4 in Gatsby 2 hashes with MD4, which OpenSSL 3 in Node 17+ disables
-unless Node runs with `--openssl-legacy-provider`; without that flag the build
-fails with `error:0308010C:digital envelope routines::unsupported`.
-`--ignore-engines` is needed because `engines` does not list these versions.
+**After the old Gatsby build.** If `Client/` still has the folder `public/` of that build, `npm run dev` and
+`npm run build` stop with a message: delete `public/`, `.cache/` and `node_modules/` and run `npm ci`.
 
-PowerShell:
+## How the build works
 
-```powershell
-cd Client
-yarn install --frozen-lockfile --ignore-engines
-$env:NODE_OPTIONS = "--openssl-legacy-provider"
-yarn --ignore-engines develop
-yarn --ignore-engines build
-Remove-Item Env:NODE_OPTIONS    # before switching back to the pinned Node
-```
+Nothing in this table is in git; `npm run generate` writes it before every `dev` and `build`.
 
-bash:
+| Written | By | What it is |
+|---|---|---|
+| `pages/*.js`, `pages/[locale]/*.js` | `scripts/build-routes.js` | The routes, two small files for every file of `src/pages`. Only `_app.js` and `_document.js` are written by hand |
+| `public` | `scripts/link-static.js` | A link (on Windows a junction) to `static/`: Next takes the files of the site root only from a folder of that name |
+| `generated/site.css` | `scripts/build-css.js` | All styles of the site in one file, in the order of `src/styles/style-files.js`. A style file that is missing in that list stops the build |
+| `generated/pictures.js`, `.cache/pictures/` | `scripts/build-pictures.js` | The hash and size of every picture that `ImageGQL` can ask for by name, and its smaller copies |
 
-```sh
-cd Client
-yarn install --frozen-lockfile --ignore-engines
-NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines develop
-NODE_OPTIONS=--openssl-legacy-provider yarn --ignore-engines build
-```
+After the export `npm run build` runs `scripts/finish-export.js` (names, the 404 pages),
+`scripts/build-sitemaps.js` and `scripts/check-lower-case.js`.
 
-Limits:
+**Why there are two folders of pages.** `src/pages` has the pages that people write, one file per page.
+`pages/` has the routes that Next reads. Next makes one address of one file and has no locales in a static
+export (its `i18n` setting does not work with `output: "export"`), so every page needs a second file under
+`pages/[locale]/` for the 11 prefixed addresses. The files say only which page to show and at which path, so
+a script writes them. Next ignores `src/pages` when there is a folder `pages`, so nothing in it needs to know
+about routes. A new page appears by itself, a deleted one disappears.
 
-- Never set the flag with the pinned version. Node 16 refuses to
-  start with it (`--openssl-legacy-provider is not allowed in NODE_OPTIONS`).
-- `engines` stays `16.x` on purpose, so that Jenkins stops at
-  `yarn` with a clear error instead of failing later in the build when its
-  Node is wrong.
-- Do not deploy a build made on Windows. A case-insensitive file system merges
-  two pictures of the same content whose names differ only in case (such a pair,
-  `ve.png` and `VE.png`, was removed in December 2026; none is left), and S3 is
-  case-sensitive, so a merged file would make one of the two URLs return 404.
-  Never add a picture whose name differs from another one only in case.
-- The translation check needs neither the flag nor `--ignore-engines` when you
-  run it as `node scripts/check-i18n.js` (see
-  [Check the translations](#check-the-translations)).
+**Texts.** A page does not carry the texts of its locale. Each `common.json` becomes one script,
+`_next/static/texts/<locale>.<hash>.js` (about 50 KB gzip, 80 for Japanese), that the browser downloads
+once and keeps for all pages. It is loaded before the scripts of Next, and `pages/_app.js` gives the texts to
+the page. A click that leads to another locale without a reload loads its texts first (`lib/texts.js`).
 
-## Install
+**Pictures.** `import pic from "../images/x.png"` gives the address of the file. `ImageGQL` finds a picture by
+its file name and shows a copy that fits the screen: 480, 960, 1920, 2880 or 3840 px, none wider than the
+source, or the source's own width; quality 90. The rules are in `lib/picture-sizes.js`. After a change in how
+a copy is made, raise `SETTINGS` in `scripts/build-pictures.js`. A name without a picture shows nothing and is
+reported by the build.
 
-```sh
-cd Client
-yarn install --frozen-lockfile
-```
+**Styles.** Pages have global styles in `src/styles/`, components have a style module next to them ("Component
+styles" below). The global SCSS and CSS files are listed in `src/styles/style-files.js`; a page or component does not
+import them, because Next takes global styles only from `pages/_app.js`. A new file goes to the end of the list.
+`scripts/build-css.js` compiles them with the `sass` package, one by one, and joins them in that order. A file
+takes the tokens with `@use "tokens" as *;` and the mixins of the installed-* pages with
+`@use "installed-pages" as *;`. Keep the declarations of a rule above its nested rules: Sass writes each where
+it stands, so one that follows a nested rule becomes a second rule after it.
 
-`--frozen-lockfile` installs exactly what `yarn.lock` records and fails instead
-of changing it. A clean install takes about 2-3 minutes. The peer dependency
-warnings it prints are known and harmless.
+**Why one stylesheet.** Rules written for one page also reach others: the heading of the home page on a phone
+takes its size from `avs-special-offer.scss`. Styles can be split by page only after such leaks are found.
 
-## Run the development server
+**The not-found page.** `404.js` is served at `/404` and `/404.html` in every locale; the hosting shows
+the second one for an unknown address.
 
-```sh
-yarn develop
-```
+### Lower-case names
 
-The site is at http://localhost:8000/ (GraphiQL at
-http://localhost:8000/___graphql). Pages rebuild when you save a file.
+The site lowercases the path of a request before it looks the file up in S3, where names are case-sensitive.
+A file with a capital letter in its path never opens (403). So:
 
-## Build
+- the build id, a folder name in `out/_next`, is the hash of the commit;
+- pictures and sound get lower-case names whatever the source file is called (`next.config.js`);
+- `scripts/finish-export.js` renames two files that Next always calls `_buildManifest.js` and
+  `_ssgManifest.js`, and corrects their addresses in the pages;
+- `scripts/check-lower-case.js` ends every build and fails it when a capital letter is left. It has no
+  exceptions.
 
-```sh
-yarn build
-```
+`npm run serve` compares names the same way, also on Windows.
 
-The site is written to `Client/public/`: about 4,940 files, 1.5 GB, including
-734 HTML files (60 page files x 12 locales, the 404 pages, and the HTML files
-copied from `static/`). Files in `static/` are copied to `public/` as they
-are. `public/` and `.cache/` are not committed; delete both to build from
-scratch.
+### Libraries that are held back
 
-Pictures are never put into the code as base64: `onCreateWebpackConfig` in
-`gatsby-node.js` sets the limit of Gatsby's `url-loader` to one byte. With
-Gatsby's default (10,000 bytes) every small background picture of the site was
-repeated in the HTML of every page, because the whole CSS is inlined there: a
-page was about 1 MB of HTML instead of about 300 KB.
+- **react-slick 0.29.0**, not older: before it a carousel with `responsive` settings differs from the ready
+  HTML, and React then throws the whole HTML away and draws the page again.
 
-A clean build took about 2.5 minutes on a 24-core machine. Most of that time
-goes to generating 2,887 image thumbnails with sharp, so expect it to take
-longer on fewer cores. Two warnings are expected and do not fail the build:
-`Plugin gatsby-source-filesystem is not compatible with your gatsby version`
-and `` `isModuleDeclaration` has been deprecated, please migrate to
-`isImportOrExportDeclaration` `` (a Babel notice from a build plugin).
-
-To check the result locally, run `yarn gatsby serve` after the build: it
-serves `public/` at http://localhost:9000/.
+`.npmrc` sets `legacy-peer-deps`, because these packages name other versions as the only ones they accept:
+`react-cookie-consent`, `react-scrollmagic`, `react-swipeable` (React 16 or 17), `react-slick` (up to 18),
+`react-i18next` (i18next 17, the site has 15), `slick-carousel` (jQuery, which the site does not need: it uses
+only the CSS). None of them calls anything that React 19 removed.
 
 ### Sitemap and robots.txt
 
-`public/sitemap.xml` is a sitemap index of two files. `sitemap-pages.xml` is written by the build
-(`onPostBuild` in `gatsby-node.js`): every page in every locale with its hreflang links, without
+`out/sitemap.xml` is a sitemap index of two files. `sitemap-pages.xml` is written by the build
+(`scripts/build-sitemaps.js`): every page in every locale with its hreflang links, without
 the 404 pages and the paths that `robots-txt.config.js` disallows. `sitemap-guides.xml` is the list
 of the `/guides/` addresses, which this site does not build; it is kept by hand in
-`static/sitemap-guides.xml` (change `GUIDES_SITEMAP_LASTMOD` in `gatsby-node.js` when you change
+`static/sitemap-guides.xml` (change `GUIDES_SITEMAP_LASTMOD` in `scripts/build-sitemaps.js` when you change
 it). The blog is WordPress and keeps its own sitemap, `/blog/sitemap_index.xml`; `robots.txt`
 (generated from `robots-txt.config.js`) names both `sitemap.xml` and that one.
 
 ## Check the translations
 
 ```sh
-yarn check-i18n                       # on the pinned Node
-node scripts/check-i18n.js            # on any Node from 12 to 24, no install needed
+npm run check-i18n
+node scripts/check-i18n.js            # the same, no install needed
 node scripts/check-i18n.js --locale de,fr
 node scripts/check-i18n.js --strict   # ignore the baseline, list every problem
 node scripts/check-i18n.js --json     # machine-readable, e.g. the list of missing keys per locale
@@ -214,31 +184,31 @@ duplicate keys now and the default mode exits 0; a key added twice to a file
 ## Design tokens
 
 The colours, fonts, font sizes, breakpoints, radii, shadows and widths the site
-shares are written once, in `src/styles/tokens.less`, each with a note on where
-it is used. LESS files import that file; styled-components and inline styles use
-`src/styles/tokens.js`, which a script generates from it:
+shares are written once, in `src/styles/tokens.scss`, each with a note on where
+it is used. SCSS files use that file; scripts and `style` attributes
+take `src/styles/tokens.js`, which a script generates from it:
 
 ```sh
-node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.less
+node scripts/design-tokens.js           # writes src/styles/tokens.js after a change of tokens.scss
 node scripts/design-tokens.js --check   # fails if tokens.js is stale or the code uses an unknown token
-node scripts/design-system-page.js      # writes design-system.html, the page with all tokens
 ```
 
-In a LESS file of `src/styles/` (`reference` adds no CSS of its own):
+In a SCSS file of `src/styles/`:
 
-```less
-@import (reference) "tokens.less";
-.page { color: @text-body; @media (max-width: @bp-phone-l) { font-size: @font-size-16; } }
+```scss
+@use "tokens" as *;
+.page { color: $text-body; @media (max-width: $bp-phone-l) { font-size: $font-size-16; } }
 ```
 
-In a component (`text-body` is `textBody`, `font-size-16` is `fontSize16`):
+In a style module of a component: `@use "../../styles/tokens" as *;`. Where a script needs the value
+(`text-body` is `textBody`):
 
 ```js
 import tokens from "../../styles/tokens";
-const Title = styled.p`color: ${tokens.textBody}; @media (max-width: ${tokens.bpPhoneL}) { font-size: ${tokens.fontSize16}; }`;
+<Text color={tokens.textBody}>
 ```
 
-- Commit `tokens.less` and `tokens.js` together; never edit `tokens.js` by hand.
+- Commit `tokens.scss` and `tokens.js` together; never edit `tokens.js` by hand.
 - Choose a token by its role, not only by its value: `text-on-dark` and
   `surface-white` are both white, but one is a text colour and the other a
   background.
@@ -247,22 +217,111 @@ const Title = styled.p`color: ${tokens.textBody}; @media (max-width: ${tokens.bp
 - The size props of `Text` and `Button` (`fontSize={18}`) are numbers and take
   no token.
 
-`design-system-page.js` shows every token with a sample, its value, its role and
-the files that use it most. Pass a path to write it somewhere else. The page is
-not part of the site and is in `.gitignore`: it repeats the tokens and counts
-their uses, so a committed copy would be out of date after the next change.
+Storybook shows every token with a sample, its value, its role and the files that use it most: the group
+Foundations (`npm run storybook`). It reads `tokens.scss` itself, so there is nothing to update there.
+
+## Component styles
+
+A component keeps its styles in a SCSS module next to it: `src/components/text/index.js` and
+`src/components/text/text.module.scss`, named after the folder (after the page file for a page). The build makes its
+class names unique, so its rules reach no other component. The site used styled-components until December 2026; the package is
+removed and must not come back.
+
+```scss
+@use "../../styles/tokens" as *;
+
+.card {
+    --card-fill: #{$surface-white};      // a value that a prop may set
+    padding: 20px;
+    background-color: var(--card-fill);
+
+    &:where(.open) {                     // on or off by a prop
+        padding: 40px;
+    }
+
+    :global(.card-title) {               // a plain class name, also known outside this file
+        color: $text-ink;
+    }
+
+    @media (max-width: $bp-tablet) {
+        padding: 10px;
+    }
+}
+```
+
+```js
+import classNames from "classnames";
+import Text from "../text";
+import styles from "./card.module.scss"; // always the last import
+
+<div className={classNames(styles.card, open && styles.open, className)} style={fill && { "--card-fill": fill }}>
+    <Text className="card-title">...</Text>
+</div>
+```
+
+**Rules of a module** (they also say how each styled-components form was moved)
+
+- **One styled block, one class.** Its rules keep their selectors, so they stay as strong as they were. Do not nest
+  the class of one block in another and do not repeat a class to win.
+- **Plain class names** (`className="card-title"`) stay in the markup as they are: global styles, scripts and
+  Google Tag Manager may know them. In the module they are written `:global(.card-title)`, always under
+  a class of the module.
+- **A prop with a few values** becomes a modifier class, written `&:where(.open)`. `:where()` adds no strength: the
+  rule wins and loses by its place in the file, as an interpolation did. **A prop with any value** (a number, a
+  colour, a size) sets a custom property in `style`. Its default stands in the class itself, not in the script:
+  otherwise a component inside another one of its kind takes the value of the outer one. Never set the CSS property
+  itself in `style`: no rule of a page could change it then.
+- **A declaration that was there only with the prop** (`props.border && ...`) needs a modifier class, not a custom
+  property with an empty default: a declared value also hides the rules under it.
+- **Order inside a class:** declarations, then modifiers, then nested rules and `@media`. styled-components moved
+  declarations above nested rules by itself, Sass does not.
+- **Pass on only the attributes that the element needs.** styled-components left out unknown props; React writes
+  them into the HTML. Name the props of the component, the rest may go on as `{...rest}` (see `text/index.js`).
+- **Tokens:** `$text-ink` in the module. `tokens.js` stays only for a value that a script passes on
+  (`<Text color={tokens.textInk}>`) or compares.
+- **Pictures:** `url("../../images/x.svg")`, relative to the module.
+- **A selector by `id`** (`#IdheaderText`) is written `:global(#IdheaderText)`, like a plain class name: the build
+  would rename it too.
+- **Rules that several modules share** are a `@mixin` in a partial next to the component that owns them
+  (`header-row-item/_header-row-text.scss`, `form-base/_message-form.scss`); the others `@use` it and `@include` it
+  under their own class. A folder with several components has one module per component.
+- **Gradient stops `0%`, `1%` and `100%`** are written `#{"calc(0%)"}`: the CSS minifier rewrites the plain form,
+  and the computed style then differs from the one the site had.
+- Prefixes of old browsers (`-ms-grid`, `-o-transition`) are not copied; the build adds those that are needed.
+
+| styled-components | Instead |
+|---|---|
+| `css` helper | The declarations in place; shared by several classes: a `@mixin` in the same file |
+| `keyframes` | `@keyframes` in the module; its name becomes unique like a class |
+| `as` | `const Card = ({ as: Tag = "div", ...rest }) => <Tag ...>`; the prop keeps its name (`Text`, `Button`) |
+| `forwardedAs` | `as`: there is no wrapper left between the page and the component |
+| `styled(Button)` | `<Button className={styles.buyButton}>` with the class in the module of the page |
+| `createGlobalStyle` | Not in a module. A rule for the elements of the page goes under a class of the page; a change of the header, menu or footer becomes a prop of that component |
+| theme | The site has none |
+
+**Which rule wins.** The stylesheets come in this order, and of two equally strong rules the later one wins:
+
+1. the global styles, `src/styles/style-files.js`;
+2. the modules of the components that every page shows (`Text`, `Button`, header, footer, banners), in the order of
+   `src/styles/base-modules.js`, which `pages/_app.js` imports;
+3. the modules of the page and its other components: a component before the ones that use it, the page last, because
+   a file imports its own module last. So a class that a page gives to a component beats the component's own rule.
+   Two components that do not use each other have no fixed order and must not style the same element.
+
+So a component beats the global styles, and a page beats its components.
 
 ## Pull request check
 
 [`.github/workflows/pull-request-check.yml`](../.github/workflows/pull-request-check.yml)
 runs on every pull request into `develop`, `test.teststatic`, `production.avs4you` and
-`master`, and again on every push to it. It shows as three checks on the pull request:
+`master`, and again on every push to it. It shows as four checks on the pull request:
 
 | Check | What it runs | Fails when |
 | --- | --- | --- |
 | **Translations** | `node scripts/check-i18n.js` in `Client/` | the translation check above reports a new error |
+| **Design tokens** | `node scripts/design-tokens.js --check` in `Client/` | `tokens.js` is not up to date with `tokens.scss`, or the code uses a token that does not exist |
 | **Branch review** | `node .claude/skills/review-branch/scripts/review-branch.js origin/<base branch>` | the review prints a **BLOCK**. Remarks and notes only inform |
-| **Build** | `yarn install --frozen-lockfile` and `yarn build` in `Client/` on the Node version of `.nvmrc`, then a count of the HTML files | the install or the build fails, or `public/` has fewer HTML files than 12 times the page files in `src/pages` (one per locale; adding or removing a page moves the floor) |
+| **Build** | `npm ci` and `npm run build` in `Client/` on the Node version of `.nvmrc`, then a count of the HTML files | `package-lock.json` does not fit `package.json`, the build fails, a file of `out/` has a capital letter in its path, or `out/` has fewer HTML files than 12 times the page files in `src/pages` (one per locale; adding or removing a page moves the floor) |
 
 The workflow only reads the repository: it has no secrets, never pushes, never uploads
 the site and does not touch `.jenkins/`. Deploy is still Jenkins, by push.
@@ -272,6 +331,8 @@ the site and does not touch `.jenkins/`. Deploy is still Jenkins, by push.
 - Click **Details** next to the failed check on the pull request.
 - **Translations**: the log is the table of `check-i18n.js` ("Check the translations"
   above); fix the errors it lists under "new errors".
+- **Design tokens**: after a change of `tokens.scss` run `node scripts/design-tokens.js` and commit
+  `tokens.js` too; an unknown token is listed with its file.
 - **Branch review**: the blocks are shown as red lines on the check, and the whole review is
   on the **Summary** page of the run (left side, above the jobs): BLOCKS, REMARKS, NOTES, what
   was not checked. How to fix each tag: `.claude/skills/review-branch/SKILL.md`, section 2.
@@ -287,16 +348,17 @@ the site and does not touch `.jenkins/`. Deploy is still Jenkins, by push.
 ```sh
 cd Client
 node scripts/check-i18n.js                      # Translations
+node scripts/design-tokens.js --check           # Design tokens
 cd ..
 git fetch
 node .claude/skills/review-branch/scripts/review-branch.js origin/test.teststatic   # Branch review: use the base of your pull request
 cd Client
-yarn install --frozen-lockfile && yarn build    # Build, on the pinned Node (see Requirements)
+npm ci && npm run build                         # Build, on Node 24
 ```
 
 ### A pull request whose point is a protected file
 
-The review blocks changes to files that are only changed on request (`Client/yarn.lock`,
+The review blocks changes to files that are only changed on request (`Client/package-lock.json`,
 `Client/package.json` dependencies and `engines`, `Client/.nvmrc`, `.jenkins/`,
 `Server/Web.config`, `Server/AppSettings.config`) and files over 10 MB. When that is what the pull request is for, a
 person with triage access or more (not the author of a fork) adds one of these **labels** to
@@ -304,7 +366,7 @@ the pull request, and the check runs again by itself:
 
 | Label | Lets through (only these paths) | Typical pull request |
 | --- | --- | --- |
-| `allow-dependencies` | `Client/yarn.lock`, `Client/package.json` | a dependency update, including Dependabot's |
+| `allow-dependencies` | `Client/package-lock.json`, `Client/package.json` | a dependency update, including Dependabot's |
 | `allow-node-version` | `Client/.nvmrc`, `Client/package.json` | a Node upgrade |
 | `allow-deploy-pipeline` | `.jenkins/` | a change to the deploy pipeline |
 | `allow-server-config` | `Server/Web.config`, `Server/AppSettings.config` | a change to the forms server config |
@@ -330,36 +392,121 @@ that is merely named like a long-lived branch gets no such treatment.
 
 ### What it runs on
 
-Hosted `ubuntu-24.04` runners, Node and the Yarn download cache from `actions/setup-node`.
-The cache is keyed by `Client/yarn.lock` and, because the workflow runs only on pull
-requests, is shared only between the runs of one pull request.
-Measured for this repository in Docker (`node:14.21.3`, before the pin moved to 16.20.2; limited to 4 CPUs, the size of a runner
-of a public repository: 4 CPUs, 16 GB RAM, 14 GB disk): `yarn install` 2.4 minutes and
-`yarn build` 10.2 minutes, about 13 minutes for the whole Build check. It uses about 5 GB of
-disk (`public/` 1.5 GB, `node_modules/` 0.9 GB, `.cache/` 0.2 GB, the Yarn cache 0.65 GB, the
-sources the rest) and about 6 GB of memory at its peak. A private repository gets 2 CPUs and
-8 GB, where the build would take roughly twice as long. The job stops after 30 minutes. The
-Summary page of every run lists the real times and sizes.
+Hosted `ubuntu-24.04` runners, Node and the npm download cache from `actions/setup-node`.
+The cache is keyed by `Client/package-lock.json` and, because the workflow runs only on pull
+requests, is shared only between the runs of one pull request. `.cache/` is not kept, so every
+run makes the smaller copies of the pictures again. The job stops after 30 minutes. The Summary
+page of every run lists the real times and sizes.
 
 ### Once, by people with admin rights on GitHub
 
 - Settings, Actions: Actions are enabled; "Require approval for first-time contributors" (or
   for all outside collaborators) is on, because the build runs the code of the pull request.
 - Settings, Branches (or Rules): for `develop`, `test.teststatic`, `production.avs4you` and
-  `master` require the status checks `Translations`, `Branch review` and `Build` before merging,
-  and at least one approval.
+  `master` require the status checks `Translations`, `Design tokens`, `Branch review` and `Build`
+  before merging, and at least one approval.
 - Create the five labels of the table above.
 
 ## Deploy
 
-Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) runs `yarn` and
-`yarn build` in this folder for the branches `test.new`, `test.teststatic` and
-`production.avs4you`, then uploads `public/` to S3 behind CloudFront. The
-Jenkins agent has to run a Node version that `engines` allows (16.x);
-its default Node is 16.20.2 (checked on 23.12.2026), the version of `.nvmrc` and the one the
-build is tested with. `deploy.sh` prints `node -v` at the start of the build log.
+Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) deploys every push to `test.new`
+(new.avs4you.com), `test.teststatic` (teststatic.avs4you.com) and `production.avs4you` (www.avs4you.com).
+`deploy.sh` does it in this order:
+
+1. builds the site in `Client/`: `npm ci`, then `npm run build`, on the Node version of `Client/.nvmrc`;
+2. creates a new S3 bucket with the policy and ACL of the current one and uploads `Client/out/` to it;
+3. checks that the new bucket answers, points CloudFront at it, clears the CloudFront cache and deletes
+   the old bucket.
+
+When the build, the upload or the check of the new bucket fails, the deploy stops, Jenkins shows the build
+as failed, and the site keeps running from the old bucket; for a failed build or upload the Telegram chat
+of the site gets a line with the reason. A failed build creates no bucket.
+
+**What the build machine needs.** The Jenkins agent (label `ubuntu`) must have:
+
+- **Node 24** for the Jenkins user. The default Node of the agent was 16.20.2 on 23.12.2026, and other
+  jobs of the agent may need it. `deploy.sh` uses the Node it finds when its major version is the one
+  in `.nvmrc`; otherwise, when nvm is installed for the Jenkins user (`~/.nvm` or `NVM_DIR`), it runs
+  `nvm install 24` for this build only, which leaves the default Node of the agent as it is. With
+  neither, the deploy stops before the build with "the build needs Node 24".
+- **npm** that comes with that Node, and access to `registry.npmjs.org` for `npm ci`. Yarn is not used
+  any more.
+- `aws`, `jq` and `curl`, as before. The Jenkins credentials (`aws-s3`,
+  `token_bot_jenkins_notifier`), the buckets and the CloudFront distributions do not change.
+
+The first build in a workspace where the old Gatsby build ran removes what it left there
+(`Client/public/` as a real folder, `Client/.cache/`). After every deploy the script removes the link
+`Client/public` that the build makes, so that a rollback to a Gatsby commit in the same workspace does
+not write its output into `Client/static/`.
+
+**First deploy.** Push this build to `test.new` first: it is the first time the site is built on Linux
+and served by S3 and CloudFront. Compare new.avs4you.com with the test site
+(`tools/site-compare`) before the build goes to `test.teststatic` and `production.avs4you`.
+
+**Rollback.** Push the previous commit of the deploy branch again (a revert commit); Jenkins builds and
+deploys it the same way.
 
 ## Storybook
 
-`package.json` also has `storybook` and `build-storybook` scripts for the
-components in `stories/`. They are not part of the site build.
+Storybook 11 shows components one by one, outside the pages. It is a tool for work on the site and not part of
+the site build.
+
+```sh
+npm run storybook         # http://localhost:6006/ , rebuilds when a component or a story is saved
+npm run storybook-build   # writes storybook-static/ : the same as static files (not in git)
+```
+
+Both first write `generated/site.css` and the pictures of `ImageGQL`, as the site build does. Restart
+`npm run storybook` after a change in a style file of `src/styles/`.
+
+Every component of `src/components/` that more than one page or component uses has a story in `stories/`, in one
+of these groups: Base, Forms, Navigation, Page frame, Product page, Carousels, Campaigns. A block of a single page
+has none. The panel under a story changes the properties of the component, the globe in the toolbar the locale.
+
+Three groups are not components. Foundations: the design tokens. Assets: the icons and logos that two or more files
+use, with their names and users; look there before you add a picture. Templates: one real page of each kind. The lists
+of the first two, and the pages named in "Page frame/Layout", are read from the code when Storybook starts
+(`site-data.mjs`): after a new use of a token or a picture restart it.
+
+**How to add a story.** Make `stories/<component>.stories.js`, named after the folder of the component; it appears
+by itself. A story gets what a page gives to its components: `t` and `pageContext` are in the second argument of
+`render`.
+
+```js
+import React from "react";
+import FreeFlag from "../src/components/free-flag";
+import { onPhone } from "../.storybook/states";
+
+export default { title: "Base/Free flag", component: FreeFlag };
+
+export const Base = { render: (args, { t }) => <FreeFlag {...args}>{t("Free")}</FreeFlag> };
+
+export const Phone = { ...Base, ...onPhone };
+```
+
+- Show the states that pages really use, with the properties and texts of a page. Do not copy markup or styles of
+  the site into `stories/`: import them.
+- Write each story as `export const Name = ...`: Storybook does not see `export const { A, B } = ...`.
+- A story stands inside `<main>`, where the font and many styles of a page come from. A part of the frame around it
+  (header, footer, banner) needs `parameters: { outsideMain: true }`. A block that gets its look from the class of a
+  page needs that class around it, see `installed-page.stories.js`.
+- `.storybook/states.js` has the other states: a narrow screen (`onPhone`, `onTablet`), the browser of a phone
+  (`inPhoneBrowser`), the answer of the forms API (`formsAnswer`). `stories/form-states.js` has the stories every
+  form needs.
+
+No story sends a form or loads analytics. The page has a Content-Security-Policy (`main.mjs`) with which the browser
+refuses every address but Storybook itself and Google Fonts; the forms get a made-up answer; reCAPTCHA, the analytics
+scripts and the review pages of Gartner are replaced (`stand-ins.mjs`).
+
+| File of `.storybook/` | What it does |
+|---|---|
+| `main.mjs` | The framework, `@storybook/nextjs-vite`, and what Vite needs to know about this site. Not `@storybook/nextjs`: that one brings an old `domutils` with known vulnerabilities |
+| `preview.js` | What every page has: the styles in the order of the site, `withI18next`, the page context, `<main>`. All of it is the code of the site |
+| `stand-ins.mjs`, `stand-ins/` | What stories get instead of reCAPTCHA, analytics and the pages of Gartner |
+| `site-data.mjs` | The lists of tokens, shared pictures and uses of `Layout`, read from the code |
+| `states.js` | States that do not come from properties: a phone, an answer of the API |
+| `texts.js` | Loads the texts of the chosen locale |
+| `site-react.mjs` | Keeps the React of the site. Without it the stories would run on the React that is inside Next |
+| `commonjs-sources.mjs` | Lets Vite read the CommonJS files of `src/` and `lib/` (`locale-list.js` and others) |
+
+Storybook builds with Vite, not with `next.config.js`: a new webpack rule there has no effect on the stories.

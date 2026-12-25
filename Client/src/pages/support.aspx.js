@@ -4,7 +4,6 @@ import Link from '../components/link';
 import { Link as ScrollLink } from "react-scroll";
 import Text from '../components/text';
 import Layout from "../components/layout";
-import "../styles/support.less";
 import ImageGQL from "../components/image-gql";
 import mailIcon from "../images/partners/email.svg";
 import Form from '../components/form-support';
@@ -86,7 +85,7 @@ render(){
                 <Text className="common-info-block__text">{this.props.t("Online Help")}</Text>
               </a>
             </div>
-            <input type="checkbox" class="read-more-state" id="read-more-input" />
+            <input type="checkbox" className="read-more-state" id="read-more-input" />
             <div className="common-info-block">
               <Text as="h4" className="common-info-block__headline">
               {this.props.t("Download now")}

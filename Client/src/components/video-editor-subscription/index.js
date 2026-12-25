@@ -1,5 +1,5 @@
 import React from "react";
-import styled from 'styled-components';
+
 import Text from '../text';
 import Layout from "../layout";
 import PageContentWrapper from "../page-content-wrapper";
@@ -7,36 +7,9 @@ import ProductPagesWrapper from '../product-pages-wrapper';
 import ScrollUpButton from '../scroll-up-button';
 import HeaderRowItem from '../header-row-item';
 import Button from '../button';
-import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, mainPageStyles, videoEditorDownloadHref } from '../video-editor-blocks';
+import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, videoEditorDownloadHref } from '../video-editor-blocks';
 import tokens from "../../styles/tokens";
-
-const MainPageWrapper = styled.div`
-  ${mainPageStyles("50px")}
-
-  footerInfoAVS35 {
-    font-family:${tokens.fontSans};
-    .headerDescriptionTitleAVS {
-      padding-top: 15px;
-      padding-left: 33%;
-      padding-right: 33%;
-      padding-bottom: 40px;
-    }
-  }
-
-  @media (max-width: ${tokens.bp1500}) {
-    .headerBackground .footerInfoAVS35 .headerDescriptionTitleAVS {
-      padding-left: 25%;
-      padding-right: 25%;
-    }
-  }
-
-  @media (max-width: 1290px) {
-    .headerBackground .footerInfoAVS35 .headerDescriptionTitleAVS {
-      padding-left: 20%;
-      padding-right: 20%;
-    }
-  }
-`;
+import styles from "./video-editor-subscription.module.scss";
 
 // A page that sells one subscription of AVS Video Editor: avs-video-editor-year.aspx, avs-video-editor-unlimited.aspx.
 //   name                 name of the page, the end of the ids of its buttons
@@ -98,12 +71,12 @@ const VideoEditorSubscription = ({ t, pageContext, name, title, metaDescription,
 
       <VideoEditorFeatures t={t} transformationText={transformationText} />
 
-      <MainPageWrapper>
+      <div className={styles.mainPageWrapper}>
         <BecomeAnExpert t={t} buttonId={`download-now2_${name}`} />
         <div className="footerInfoAVS35">
           {children}
         </div>
-      </MainPageWrapper>
+      </div>
     </ProductPagesWrapper>
   </Layout>
 );

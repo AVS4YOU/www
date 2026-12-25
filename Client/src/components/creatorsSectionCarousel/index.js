@@ -1,222 +1,27 @@
 import React, {useState} from "react";
-import styled from "styled-components";
+import classNames from "classnames";
+
 import Carousel from 'react-slick'
 
 import Image2 from '../../images/video-editing/pic1.1.png'
 import Image1 from '../../images/video-editing/pic1.2.png'
 import Image3 from '../../images/video-editing/pic1.3.png'
-import Elements from '../../images/video-editing/carousel-elements.png'
 import {ChevronLeftDisabled, ChevronRight} from "../../images/video-editing/icons";
-import tokens from "../../styles/tokens";
+import styles from "./creatorsSectionCarousel.module.scss";
 
-
-const CreatorsSectionCarouselStyled = styled.div`
-  * {
-    box-sizing: border-box;
-  }
-
-  .slider1 {
-    max-width: 456px;
-    margin: 0 auto 50px auto;
-    padding-bottom: 40px;
-
-    .slick-dots li {
-      width: 25px;
-
-      button {
-        margin: 0 auto;
-      }
-
-      button:before {
-        font-size: ${tokens.fontSize11};
-        color: ${tokens.controlDot};
-      }
-
-      &.slick-active button:before {
-        color: ${tokens.brandOrange};
-      }
-    }
-  }
-
-  .slider2 {
-    max-width: 100%;
-
-    .slick-center .creators-section__item-mask {
-      opacity: 0;
-    }
-  }
-
-  .slick-initialized .slick-slide.slick-current {
-    z-index: 3 !important;
-  }
-
-  @media screen and (max-width: ${tokens.bp800}) {
-    .slider1 {
-      margin-bottom: 90px;
-      padding-bottom: 32px;
-    }
-  }
-  @media screen and (max-width: ${tokens.bpPhoneL}) {
-    .slider1 {
-      max-width: 100%;
-      margin-bottom: 55px;
-      padding-bottom: 36px;
-    }
-  }
-`
-
-const CreatorsSectionCarouselWrapper = styled.div`
-  padding: 48px 0;
-  background-color: ${tokens.surfaceGreyS};
-  background-image: url("${Elements}"), url("${Elements}");
-  background-repeat: no-repeat, no-repeat;
-  background-position: center calc(100% - 17px), center 17px;
-  background-size: auto 15px;
-
-  @media screen and (min-width: 1900px) {
-    background-size: 100% 15px;
-  }
-
-  @media screen and (max-width: ${tokens.bp800}) {
-    padding: 54px 0;
-  }
-
-  @media screen and (max-width: ${tokens.bp500}) {
-    padding: 32px 0;
-    background-position: center calc(100% - 8px), center 8px;
-    background-size: auto 8px;
-  }
-`
-
-const CreatorsSectionCarouselItem = styled.div`
-
-`
-
-const CreatorsSectionCarouselItemTitle = styled.h3`
-  margin: 0 0 16px 0;
-  color: ${tokens.textBlack};
-  text-align: center;
-  font-size: ${tokens.fontSize24};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightBold};
-  line-height: normal;
-
-  @media screen and (max-width: ${tokens.bp500}) {
-    font-size: ${tokens.fontSize16};
-    line-height: 30px;
-  }
-`
-
-const CreatorsSectionCarouselItemDesc = styled.p`
-  color: ${tokens.textBlack};
-  text-align: center;
-  font-family: ${tokens.fontSans};
-  font-size: ${tokens.fontSize16};
-  font-style: normal;
-  font-weight: ${tokens.fontWeightRegular};
-  line-height: 28px;
-  max-width: calc(100% - 70px);
-  margin: 0 auto;
-
-  @media screen and (max-width: ${tokens.bpPhoneL}) {
-    font-size: ${tokens.fontSize14};
-    line-height: normal;
-  }
-`
-
-const ArrowStyled = styled.a`
-  width: max-content;
-  height: max-content;
-  z-index: 10;
-
-  &:before {
-    content: none;
-  }
-
-  &.slick-next {
-
-    svg:first-child {
-      display: block;
-      transform: translate(40px, -32px);
-    }
-
-    svg:last-child {
-      display: none;
-      transform: rotate(-180deg) translate(-20px, 34px);
-    }
-
-    &.slick-disabled {
-      svg:first-child {
-        display: none;
-      }
-
-      svg:last-child {
-        display: block;
-      }
-    }
-  }
-
-  &.slick-prev {
-    svg:first-child {
-      display: block;
-      transform: rotate(180deg) translate(25px,36px);
-    }
-
-    svg:last-child {
-      display: none;
-      transform: translate(-2px,-31px);
-    }
-
-    &.slick-disabled {
-      svg:first-child {
-        display: none;
-      }
-
-      svg:last-child {
-        display: block;
-      }
-    }
-  }
-
-  @media screen and (max-width: ${tokens.bpPhoneL}) {
-    &.slick-next {
-      transform: translate(-10px, -32px);
-    }
-
-    &.slick-prev {
-      transform: translate(10px, -45px);
-    }
-  }
-`
-
-const CreatorsSectionCarouselImage = styled.img`
-  width: 100%;
-  height: 100%;
-`
-
-const CreatorsSectionCarouselImageWrapper = styled.div`
-  position: relative;
-`
-
-const CreatorsSectionCarouselImageMask = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #D9D9D9;
-  opacity: 0.7;
-  transition: opacity, 300ms ease-in-out;
-`
-
-const Arrow = (props) => {
+// react-slick also gives the arrow currentSlide and slideCount, which are no attributes of a link
+const Arrow = ({ currentSlide, slideCount, className, ...rest }) => {
     return (
-        <ArrowStyled {...props}>
+        <a className={classNames(styles.arrow, className)} {...rest}>
             <ChevronRight/>
             <ChevronLeftDisabled />
-        </ArrowStyled>
+        </a>
     )
 }
+
+// react-slick gives every slide a style and a tabIndex; a slide of this component takes neither, so its
+// picture stands in the track without a wrapper of its own, and React.Fragment is not asked to take them
+const BareSlide = ({ children }) => <>{children}</>
 
 const data = [
     {
@@ -296,31 +101,31 @@ export const CreatorsSectionCarousel = () => {
 
     }
     return (
-        <CreatorsSectionCarouselStyled>
+        <div className={styles.carousel}>
             <Carousel {...settings1}>
                 {
                     data.map(item => (
-                        <CreatorsSectionCarouselItem>
-                            <CreatorsSectionCarouselItemTitle>{item.title}</CreatorsSectionCarouselItemTitle>
-                            <CreatorsSectionCarouselItemDesc>{item.desc}</CreatorsSectionCarouselItemDesc>
-                        </CreatorsSectionCarouselItem>
+                        <div key={item.title}>
+                            <h3 className={styles.itemTitle}>{item.title}</h3>
+                            <p className={styles.itemDesc}>{item.desc}</p>
+                        </div>
                     ))
                 }
             </Carousel>
-            <CreatorsSectionCarouselWrapper>
+            <div className={styles.stage}>
                 <Carousel {...settings2}>
                     {
                         data.map(item => (
-                            <>
-                                <CreatorsSectionCarouselImageWrapper>
-                                    <CreatorsSectionCarouselImage src={item.image}/>
-                                    <CreatorsSectionCarouselImageMask className="creators-section__item-mask"/>
-                                </CreatorsSectionCarouselImageWrapper>
-                            </>
+                            <BareSlide key={item.title}>
+                                <div className={styles.imageWrapper}>
+                                    <img className={styles.image} src={item.image}/>
+                                    <div className={`${styles.imageMask} creators-section__item-mask`}/>
+                                </div>
+                            </BareSlide>
                         ))
                     }
                 </Carousel>
-            </CreatorsSectionCarouselWrapper>
-        </CreatorsSectionCarouselStyled>
+            </div>
+        </div>
     )
 }

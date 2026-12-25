@@ -1,5 +1,4 @@
 import React from "react";
-import { css } from 'styled-components';
 import Text from '../text';
 import PageContentWrapper from "../page-content-wrapper";
 import VideoEditorSlider from '../cinema-slider';
@@ -24,109 +23,6 @@ import Frame8Icon from '../../images/avs-video-editor-final/cinema-slider/cards-
 // video-editing-software.
 
 export const videoEditorDownloadHref = getDownloadLinks("AVSVideoEditor").x64;
-
-// Styles of the block with the download button at the end of the page
-export const mainPageStyles = (headerMarginBottom) => css`
-  .bodyHeader{
-    text-align: center; 
-  }
-
-  .headerContentWrapper{
-    max-width: 400px;
-    padding-left:45%;
-    font-family:${tokens.fontSans};
-  }
-
-  .headerBackground{
-    position:relative;
-    margin-bottom: ${headerMarginBottom};
-  }
-
-  .headerDescription{
-    padding-top:15px;
-    font-family:${tokens.fontSans};
-  }
-
-  .buttonsWrapper{
-    margin-top:35px;
-  }
-
-  @media (min-width: 2150px) {
-    .headerBackground{
-      .fonImage{
-        margin-bottom: 5%;
-        top: -55px;
-      }
-    }
-  }
-
-  @media (max-width: ${tokens.bpTablet}) {
-    .headerBackground {
-      background-image: none;
-      background-position: 0 0;
-    }
-
-    .fonImage{
-      padding-top: 7%;
-    }
-
-    .headerDownloadButtons{
-      .headerButtonsWrapper{
-        margin: auto;
-      }
-    }
-  }
-
-  @media (max-width: ${tokens.bp1500}) {
-    .headerBackground{
-      .fonImage{
-        padding-top: 8%;
-      }
-    }
-  }
-
-  @media (max-width: 1480px) {
-    .fonImage{
-      padding-top: 7%;
-    }
-    .headerText{
-      line-height: 53px;
-      font-size: 47px;
-    }
-    .headerContentWrapper{
-      padding-top: 115px;
-      padding-bottom: 160px;
-    }
-
-    .headerDownloadButtons{
-      margin-top:22px;
-    }
-  }
-
-  @media (max-width: 1290px) {
-    .headerBackground{
-      .fonImage{
-        right: -5%;
-      }
-    }
-  }
-
-  @media (max-width: ${tokens.bpLaptop}) {
-    .headerBackground{
-      .fonImage{
-        right: -35%;
-      }
-    }
-  }
-
-  @media (max-width: 1150px) {
-    .headerBackground{
-      .fonImage{
-        right: -40%;
-      }
-    }
-  }
-`;
 
 export const KeyFeatures = ({ t, style }) => (
   <div className="HeaderListItemTable" style={style}>

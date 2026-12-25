@@ -1,76 +1,65 @@
 import React from 'react';
-import styled, {css} from 'styled-components';
-import Text from '../text';
 import PropTypes from "prop-types";
+import classNames from "classnames";
+import Text from '../text';
 import tokens from "../../styles/tokens";
+import styles from "./button.module.scss";
 
-const backgroundColor = {
-    blue: tokens.brandBlue,
-    orange: tokens.brandOrange,
-    white: tokens.surfaceWhite,
-    none: "none",
-}
+const FILLS = ["blue", "orange", "white", "none"];
 
-const backgroundStylesButton = css`
-    background-color: ${props => backgroundColor[props.backgroundColor] || backgroundColor.blue};
-    ${props => props.padding && "padding:" + props.padding};
-    border-radius: ${tokens.radiusMd};
-    text-decoration: none;
-    ${(props) => props.border && "border:" + props.border};
-    &:hover{
-        background-color: ${props => props.backgroundColorHover ? props.backgroundColorHover : (props.backgroundColor === "blue" ? tokens.brandBlueHover : tokens.orangeHover)}
+const Button = ({
+    as: Tag = "a",
+    fontSize,
+    color = tokens.textOnDark,
+    padding,
+    border,
+    // a name of FILLS; anything else gives the blue button with the hover of the orange one
+    backgroundColor = "blue",
+    backgroundColorHover,
+    background = true,
+    textTransform,
+    textClassName,
+    secondaryText,
+    className,
+    style,
+    children,
+    ...rest
+}) => {
+    const values = {};
+    const classes = [];
+
+    if (background) {
+        classes.push(styles.filled, styles[FILLS.includes(backgroundColor) ? backgroundColor : "blue"]);
+        if (backgroundColorHover !== "none") classes.push(backgroundColor === "blue" ? styles.hoverBlue : styles.hoverOrange);
+        if (padding) values["--button-padding"] = padding;
+        if (border) {
+            classes.push(styles.bordered);
+            values["--button-border"] = border;
+        }
     }
 
-    .buttonText{
-        text-decoration: none;
-    }
-`;
-
-const StyledButton = styled.a`
-    
-    display: inline-block;
-    cursor: pointer;
-    text-decoration: none;
-
-    &:hover{
-        text-decoration:none;
-    }
-
-    .buttonText{
-        text-decoration: underline;
-    }
-    ${props => props.background && backgroundStylesButton}
-`;
-
-const Button = (props) => {
-    return(
-        <StyledButton className={props.className} href={props.href} {...props}>
-            <Text className={"buttonText " + props.textClassName && props.textClassName} textTransform={props.textTransform} fontSize={props.fontSize ? props.fontSize : 18} color={props.color}>
-                {props.children}
+    return (
+        <Tag className={classNames(styles.button, classes, className)} style={{ ...values, ...style }} {...rest}>
+            <Text className={textClassName} textTransform={textTransform} fontSize={fontSize} color={color}>
+                {children}
             </Text>
-            {props.secondaryText && <Text color={props.color} fontSize={12} align="center">{props.secondaryText}</Text>}
-        </StyledButton>
-    )
-}
+            {secondaryText && <Text color={color} fontSize={12} align="center">{secondaryText}</Text>}
+        </Tag>
+    );
+};
 
 Button.propTypes = {
     fontSize: PropTypes.number,
     color: PropTypes.string,
     padding: PropTypes.string,
     border: PropTypes.string,
-    backgroundColorHover: PropTypes.string,
+    // "none": the fill stays the same under the mouse
+    backgroundColorHover: PropTypes.oneOf(["none"]),
     backgroundColor: PropTypes.string,
-    background: PropTypes.bool,
+    // false: a plain link without fill and padding
+    background: PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
     href: PropTypes.string,
     textClassName: PropTypes.string
 };
 
-Button.defaultProps = {
-    fontSize: 18,
-    color: tokens.textOnDark,
-    padding: "20px 25px",
-    backgroundColor: "blue",
-    background: true
-};
-
-export default Button
+export default Button;

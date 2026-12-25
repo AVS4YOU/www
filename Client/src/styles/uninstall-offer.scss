@@ -1,0 +1,158 @@
+@use "tokens" as *;
+@use "installed-pages" as *;
+
+.uninstall-offer-page{
+
+    main .header .header__body{
+        padding-bottom: 80px;
+        padding-top: 94px;
+        display: table;
+        max-width: 0px;
+        margin: auto;
+    }
+
+    .headerBackgroundImage{
+        max-height: 665px;
+        overflow: hidden;
+    }
+
+    .header__heading.installed{
+        font-size: $font-size-48;
+        font-weight: $font-weight-semibold;
+        line-height: 1.6em;
+        margin: 0;
+        text-align: center;
+        text-transform: none;
+        color: $orange-deep;
+        line-height: 1.1;
+
+        .installedBig{
+            text-transform: uppercase;
+        }
+    }
+
+    .header__heading.get{
+        color: $text-ink;;
+        font-size: $font-size-30;
+        font-weight: $font-weight-regular;
+        margin: 30px auto 50px;
+        text-align: center;
+        }
+
+    @include offer-orange-button;
+
+    @include offer-old-price-badge;
+
+    @include offer-wide-orange-button(12px 50px 12px);
+
+    .uninstall-you-can-container{
+        display: table;
+        background-repeat: no-repeat;
+        padding: 0 0 112px;
+
+        .youCanBackgroundImage{
+            display: flex;
+            width: 599px;
+            height: 706px;
+            margin-left: 800px;
+        }
+
+    .youCan{
+        text-align: left;
+        padding: 0 0 0 160px;
+        width: 700px;
+
+        li{
+            padding: 20px 0;
+            font-size: $font-size-24;
+            font-weight: $font-weight-regular;
+            color: $brand-blue-link;
+        }
+
+        span{
+            color: $text-ink;
+        }
+    }
+}
+
+    @include offer-heading-with;
+
+    .header__buy__gray{
+        background: $control-dot;
+        border-radius: $radius-md;
+        -moz-border-radius: $radius-md;
+        -webkit-border-radius: $radius-md;
+        color: $text-on-dark;
+        cursor: pointer;
+        font-size: $font-size-20;
+        line-height: 1em;
+        margin: 40px auto;
+        padding: 10px 0;
+        width: 210px;
+
+        @include offer-buy-now-text;
+}
+
+    @include installed-subtitle;
+
+    .landing-block{
+        display: flex;
+    }
+
+    @include offer-first-box(420px, 480px);
+
+    .landing-two-offer-block{
+        @include offer-box(420px, 480px);
+        margin-left: 50px;
+        color: $text-ink;
+    }
+    .text-landing-box{
+        @include offer-box-title($font-size-28, $text-ink);
+    }
+
+    .text-info-landing-box{
+        @include offer-box-text;
+    }
+
+    .text-info-landing-box-gray{
+        @include offer-box-text;
+        color: #6f6f6f;
+        @include unselectable;
+    }
+
+    @include offer-grey-box-title;
+
+    .after-text-box{
+        background-color: $border-control;
+        height: 1px;
+        width: 420px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    @include offer-prices;
+
+    @include installed-company;
+
+    @include installed-info-headline;
+
+    @include offer-benefits;
+
+    .ubc-benefits .ubc-row .ub-box{
+        height: 200px;
+    }
+
+    @include installed-resources;
+
+    .contact-body{
+        background-color:$surface-white;
+
+        @include installed-contact-wrapper;
+
+        @include installed-contact-headline;
+
+        @include installed-contact-texts($text-ink, $font-weight-semibold);
+
+        @include installed-gift-and-download(block, 80px);
+    }
+}

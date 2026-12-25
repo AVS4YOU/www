@@ -1,0 +1,20 @@
+<!-- @dsCard height=288 -->
+<style>html,body{margin:0;background:var(--surface-white)}svg{display:block}
+.brand{fill:var(--brand-blue)}.accent{fill:var(--brand-orange)}.deep{fill:var(--surface-header)}.dot{fill:var(--orange-soft)}
+.tile{rx:var(--radius-md)}.name{font:700 96px/1 var(--font-sans);fill:var(--text-black)}.tag{font:500 14px var(--font-sans);fill:var(--text-muted)}</style>
+<svg width="960" height="288" viewBox="0 0 960 288" role="img" aria-label="AVS4YOU design system cover">
+<!-- derivation
+blocks: brand-blue 200x200 slab, brand-orange 140x140 square, surface-header 360x80 (space-80) bar bleeding off the bottom; sides are multiples of space-20
+arrangement: a staggered stack, slab top-left of the zone, orange stepped down on its right, dark bar under both, as the site stacks screenshot, flag and footer
+pattern: literal motif, the dotted grid the site puts behind screenshot corners: 4 x 10 dots in orange-soft on the 20px pitch (space-20)
+radii: radius-md 5px on every block, as buttons and panels -->
+<rect class="brand tile" x="500" y="0" width="200" height="200"/>
+<rect class="accent tile" x="720" y="40" width="140" height="140"/>
+<rect class="deep tile" x="500" y="208" width="360" height="80"/>
+<g class="dot">
+<g id="r"><circle cx="880" cy="48" r="3"/><circle cx="900" cy="48" r="3"/><circle cx="920" cy="48" r="3"/><circle cx="940" cy="48" r="3"/></g>
+<use href="#r" y="20"/><use href="#r" y="40"/><use href="#r" y="60"/><use href="#r" y="80"/><use href="#r" y="100"/><use href="#r" y="120"/><use href="#r" y="140"/><use href="#r" y="160"/><use href="#r" y="180"/>
+</g>
+<text class="name" x="32" y="222">AVS4YOU</text>
+<text class="tag" x="34" y="256">Ultimate multimedia editing family</text>
+</svg>

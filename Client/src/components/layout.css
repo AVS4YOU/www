@@ -3,7 +3,8 @@ body{
     overflow-x:hidden ;
 }
 
-#___gatsby{
+/* The element that Next puts the whole page into */
+#__next{
     overflow-x: hidden;
     /* clip cuts off horizontal overflow like hidden but keeps the sticky header working */
     overflow-x: clip;

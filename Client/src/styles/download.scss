@@ -1,0 +1,817 @@
+@use "sass:math";
+@use "tokens" as *;
+
+$dwn-blue: $brand-blue-accent;
+$dwn-text: #1E272E;
+$dwn-grey: $text-body;
+$dwn-border: #EEEEEE;
+$dwn-light-blue: $surface-sky;
+$dwn-orange: $orange-deep;
+$dwn-max: 1520px;
+$dwn-program-col: 640px;
+
+.download {
+    font-family: $font-sans;
+    color: $dwn-text;
+
+    *, *:before, *:after {
+        box-sizing: border-box;
+    }
+
+    h1, h2, h3, p, ul {
+        margin: 0;
+    }
+
+    // Buttons
+    .dwn-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 57px;
+        padding: 0 32px;
+        border: 1px solid $dwn-blue;
+        border-radius: $radius-sm;
+        font-size: $font-size-18;
+        font-weight: $font-weight-semibold;
+        line-height: normal;
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+        &--blue {
+            background-color: $dwn-blue;
+            color: $text-on-dark;
+
+            &:hover {
+                background-color: $brand-blue;
+                border-color: $brand-blue;
+            }
+        }
+
+        &--border {
+            background-color: $surface-white;
+            color: $dwn-blue;
+
+            &:hover {
+                background-color: $dwn-blue;
+                color: $text-on-dark;
+            }
+        }
+
+        &--white {
+            background-color: $surface-white;
+            color: $dwn-blue;
+
+            &:hover {
+                background-color: $dwn-light-blue;
+            }
+        }
+
+        &--hero {
+            width: 232px;
+            height: 53px;
+        }
+
+        &--table {
+            width: 160px;
+        }
+
+        .dwn-btn__light {
+            font-weight: $font-weight-regular;
+            margin-right: 5px;
+        }
+    }
+
+    .dwn-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 26px;
+        padding: 0 20px;
+        background-color: $dwn-orange;
+        color: $text-on-dark;
+        font-size: $font-size-14;
+        font-weight: $font-weight-bold;
+        line-height: 26px;
+        white-space: nowrap;
+
+        &--small {
+            padding: 0 12px;
+        }
+    }
+
+    // Hero
+    .dwn-hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 599px;
+        padding: 80px 250px;
+        overflow: hidden;
+        background-color: #1E1A16;
+    }
+
+    .dwn-hero__background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        img {
+            object-position: right center !important;
+        }
+    }
+
+    .dwn-hero__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg,
+            rgba(0, 0, 0, .8) 0%,
+            rgba(8, 8, 8, .63) 33%,
+            rgba(10, 10, 10, .56) 45%,
+            rgba(12, 12, 12, .42) 58%,
+            rgba(17, 17, 17, .04) 80%,
+            rgba(19, 19, 19, .01) 100%);
+    }
+
+    .dwn-hero__content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        max-width: 650px;
+    }
+
+    .dwn-hero__title {
+        font-size: 64px;
+        overflow-wrap: anywhere;
+        font-weight: $font-weight-semibold;
+        line-height: normal;
+        color: $text-on-dark;
+    }
+
+    .dwn-hero__subtitle {
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+        color: $text-on-dark;
+    }
+
+    .dwn-hero__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .dwn-hero__coupon .headerButtonsWrapper {
+        padding-top: 0;
+    }
+
+    // Product sections
+    .dwn-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 48px;
+        padding: 80px 16px;
+        background-color: $surface-white;
+    }
+
+    .dwn-section__heading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .dwn-section__icon {
+        width: 64px;
+        height: 64px;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+
+        &--video {
+            background-image: url(../images/download/video-icon.svg);
+        }
+
+        &--audio {
+            background-image: url(../images/download/audio-icon.svg);
+        }
+
+        &--image {
+            background-image: url(../images/download/image-icon.svg);
+        }
+    }
+
+    .dwn-section__title {
+        font-size: $font-size-32;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+        text-align: center;
+    }
+
+    .dwn-section__grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 48px 80px;
+        width: 100%;
+        max-width: $dwn-max;
+    }
+
+    // Audio and image sections share one row: each takes half of it
+    .dwn-sections-row {
+        display: flex;
+        justify-content: center;
+        background-color: $surface-white;
+
+        .dwn-section {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: math.div($dwn-max, 2);
+        }
+
+        .dwn-section__grid {
+            column-gap: 40px;
+        }
+    }
+
+    .dwn-card {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 320px;
+    }
+
+    .dwn-card__media {
+        position: relative;
+        height: 258px;
+        padding-top: 38px;
+    }
+
+    .dwn-card__image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .dwn-card__badge-slot {
+        position: absolute;
+        top: 50px;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding-left: 30px;
+    }
+
+    .dwn-card__details {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dwn-card__name {
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+    }
+
+    .dwn-card__sizes,
+    .dwn-card__meta {
+        font-size: $font-size-14;
+        line-height: normal;
+        color: $dwn-grey;
+    }
+
+    .dwn-card__meta + .dwn-card__meta {
+        margin-top: 8px;
+    }
+
+    .dwn-card__actions {
+        display: flex;
+        gap: 20px;
+
+        .dwn-btn {
+            width: 150px;
+        }
+    }
+
+    // 64-bit / 32-bit hint
+    .dwn-hint-wrapper {
+        padding: 0 16px;
+        background-color: $surface-white;
+    }
+
+    .dwn-hint {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: $dwn-max;
+        margin: 0 auto;
+        padding: 32px;
+        background-color: $dwn-light-blue;
+    }
+
+    .dwn-hint__title {
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+    }
+
+    .dwn-hint__text {
+        font-size: $font-size-16;
+        line-height: 24px;
+    }
+
+    // Installation options table
+    .dwn-options {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 60px 16px;
+        background-color: $surface-white;
+    }
+
+    .dwn-options__intro {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        max-width: $dwn-max;
+    }
+
+    .dwn-options__title {
+        font-size: $font-size-32;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+    }
+
+    .dwn-options__text {
+        font-size: $font-size-16;
+        line-height: 24px;
+    }
+
+    .dwn-options__list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 0;
+        list-style: none;
+
+        li {
+            font-size: $font-size-16;
+            line-height: 24px;
+
+            &:before {
+                content: "• ";
+            }
+        }
+
+        b {
+            font-weight: $font-weight-bold;
+        }
+    }
+
+    .dwn-table {
+        width: 100%;
+        max-width: $dwn-max;
+    }
+
+    .dwn-table__head,
+    .dwn-table__row {
+        display: grid;
+        grid-template-columns: $dwn-program-col repeat(3, minmax(0, 1fr));
+        border-bottom: 1px solid $dwn-border;
+    }
+
+    .dwn-table__head {
+        min-height: 112px;
+
+        .dwn-table__cell--program {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            padding-left: 32px;
+            font-size: $font-size-18;
+        }
+    }
+
+    .dwn-table__head-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 16px;
+        text-align: center;
+
+        &--active {
+            border-top: 3px solid $dwn-blue;
+        }
+    }
+
+    .dwn-table__head-title {
+        font-size: $font-size-18;
+        font-weight: $font-weight-semibold;
+        line-height: normal;
+    }
+
+    .dwn-table__head-note {
+        font-size: $font-size-16;
+        line-height: 24px;
+        color: $dwn-grey;
+    }
+
+    .dwn-table__row {
+        min-height: 112px;
+
+        &--package {
+            min-height: 128px;
+            background-color: $dwn-light-blue;
+        }
+    }
+
+    .dwn-table__cell--program {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 24px 16px 32px;
+    }
+
+    .dwn-table__product {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .dwn-table__product-name {
+        font-size: $font-size-18;
+        line-height: normal;
+    }
+
+    .dwn-table__package-name {
+        font-size: $font-size-18;
+        font-weight: $font-weight-semibold;
+        line-height: normal;
+    }
+
+    .dwn-table__package-note {
+        font-size: $font-size-16;
+        line-height: 24px;
+        color: $dwn-grey;
+    }
+
+    .dwn-table__cell--installer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 8px;
+    }
+
+    .dwn-table__cell-label {
+        display: none;
+    }
+
+    .dwn-table__size {
+        font-size: $font-size-14;
+        line-height: normal;
+        color: $dwn-grey;
+    }
+
+    .dwn-table__group {
+        display: flex;
+        align-items: center;
+        min-height: 64px;
+        padding-left: 32px;
+        border-bottom: 1px solid $dwn-border;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+    }
+
+    // FAQ
+    .dwn-faq {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 48px;
+        padding: 80px 16px;
+        background-color: $surface-grey-xs;
+    }
+
+    .dwn-faq__title {
+        font-size: $font-size-32;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+        text-align: center;
+    }
+
+    .dwn-faq__list {
+        width: 100%;
+        max-width: 1120px;
+    }
+
+    .dwn-faq__item {
+        background-color: $surface-white;
+        border: 1px solid $dwn-border;
+
+        & + .dwn-faq__item {
+            border-top: none;
+        }
+    }
+
+    .dwn-faq__question {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        padding: 32px;
+        border: none;
+        background: none;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        color: $dwn-text;
+
+        &:hover .dwn-faq__question-text {
+            color: $dwn-blue;
+        }
+    }
+
+    .dwn-faq__question-text {
+        flex: 1;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
+        line-height: normal;
+        transition: color .2s ease;
+    }
+
+    .dwn-faq__toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        font-size: $font-size-24;
+        font-weight: $font-weight-bold;
+        color: $dwn-grey;
+    }
+
+    .dwn-faq__item.is-open .dwn-faq__question {
+        padding-bottom: 16px;
+    }
+
+    .dwn-faq__answer {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 0 32px 32px;
+        font-size: $font-size-14;
+        line-height: normal;
+
+        a {
+            color: $dwn-text;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        .dwn-faq__more {
+            align-self: flex-start;
+            color: $dwn-blue;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+@media (max-width: 1600px) {
+    .download {
+        .dwn-hero {
+            padding-left: 120px;
+            padding-right: 120px;
+        }
+
+        .dwn-section__grid {
+            max-width: 1120px;
+        }
+
+        .dwn-table__head,
+        .dwn-table__row {
+            grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+        }
+    }
+}
+
+@media (max-width: 1439px) {
+    .download .dwn-sections-row {
+        display: block;
+
+        .dwn-section {
+            max-width: none;
+        }
+    }
+}
+
+@media (max-width: $bp-1100) {
+    .download {
+        .dwn-hero {
+            padding-left: 40px;
+            padding-right: 40px;
+            min-height: 520px;
+        }
+
+        .dwn-hero__title {
+            font-size: 52px;
+        }
+
+        .dwn-table__head,
+        .dwn-table__row {
+            grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+        }
+
+        .dwn-btn--table {
+            width: 100%;
+            max-width: 160px;
+            padding: 0 12px;
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    .download {
+        .dwn-table__head {
+            display: none;
+        }
+
+        .dwn-table__row {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            padding: 16px 0;
+        }
+
+        .dwn-table__cell--program {
+            grid-column: 1 / -1;
+            padding: 0 16px 8px;
+        }
+
+        .dwn-table__cell--installer {
+            justify-content: flex-start;
+            padding: 8px;
+        }
+
+        .dwn-table__cell-label {
+            display: block;
+            min-height: 34px;
+            font-size: $font-size-13;
+            line-height: 17px;
+            text-align: center;
+            color: $dwn-grey;
+        }
+
+        .dwn-table__group {
+            padding-left: 16px;
+        }
+    }
+}
+
+@media (max-width: $bp-phone-l) {
+    .download {
+        .dwn-hero {
+            min-height: 0;
+            padding: 80px 16px 120px;
+        }
+
+        .dwn-hero__overlay {
+            background: rgba(0, 0, 0, .6);
+        }
+
+        .dwn-hero__title {
+            font-size: $font-size-40;
+        }
+
+        .dwn-hero__subtitle {
+            font-size: $font-size-20;
+        }
+
+        .dwn-section,
+        .dwn-faq {
+            padding: 56px 16px;
+            gap: 32px;
+        }
+
+        .dwn-section__title,
+        .dwn-options__title,
+        .dwn-faq__title {
+            font-size: $font-size-26;
+        }
+
+        .dwn-card {
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .dwn-hint {
+            padding: 24px 16px;
+        }
+
+        .dwn-hint__title {
+            font-size: $font-size-20;
+        }
+
+        .dwn-options {
+            padding: 48px 16px;
+        }
+
+        .dwn-table__row {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .dwn-badge {
+            height: auto;
+            min-height: 26px;
+            white-space: normal;
+            line-height: 18px;
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
+
+        .dwn-table__cell--installer {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+                "label button"
+                "size button";
+            align-items: center;
+            justify-items: start;
+            column-gap: 12px;
+            row-gap: 2px;
+            padding: 8px 16px;
+
+            .dwn-table__cell-label {
+                grid-area: label;
+                min-height: 0;
+                text-align: left;
+            }
+
+            .dwn-table__size {
+                grid-area: size;
+            }
+
+            .dwn-btn {
+                grid-area: button;
+                height: 48px;
+                width: 140px;
+                font-size: $font-size-16;
+            }
+        }
+
+        .dwn-table__group {
+            font-size: $font-size-20;
+        }
+
+        .dwn-faq__question {
+            padding: 20px 16px;
+        }
+
+        .dwn-faq__item.is-open .dwn-faq__question {
+            padding-bottom: 12px;
+        }
+
+        .dwn-faq__question-text {
+            font-size: $font-size-18;
+        }
+
+        .dwn-faq__answer {
+            padding: 0 16px 20px;
+        }
+    }
+}
+
+@media (max-width: $bp-400) {
+    .download {
+        .dwn-card__actions .dwn-btn {
+            width: auto;
+            flex: 1;
+        }
+
+        .dwn-hero__buttons .dwn-btn--hero {
+            width: 100%;
+        }
+    }
+}

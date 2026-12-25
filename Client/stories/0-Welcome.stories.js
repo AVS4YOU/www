@@ -1,13 +1,16 @@
-import React from 'react';
-import { linkTo } from '@storybook/addon-links';
-import { Welcome } from '@storybook/react/demo';
+import React from "react";
+import Text from "../src/components/text";
 
-export default {
-  title: 'Welcome',
-};
+const Welcome = () => (
+  <>
+    <Text as="h1" fontSize={28} fontWeight={700}>Components of www.avs4you.com</Text>
+    <br />
+    <Text>The parts the pages are built of, shown one by one and grouped in the list on the left.</Text>
+    <Text>The panel below a story changes its properties. The globe in the toolbar changes the language, the next button the width of the screen.</Text>
+    <Text>Nothing here reaches the forms API or the analytics: the forms get a made-up answer.</Text>
+  </>
+);
 
-export const toStorybook = () => <Welcome showApp={linkTo('Button')} />;
+export default { title: "Welcome", component: Welcome };
 
-toStorybook.story = {
-  name: 'to Storybook',
-};
+export const ToStorybook = { name: "to Storybook" };

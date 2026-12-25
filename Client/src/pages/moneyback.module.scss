@@ -1,0 +1,648 @@
+@use "../styles/tokens" as *;
+
+.moneyback {
+    :global(.header) {
+        :global(.flagBackgroundFlipped) {
+            background-color: $orange-soft;
+            padding: 8px 10px;
+            font-size: $font-size-16;
+            position: relative;
+            top: -16px;
+            color: $text-on-dark;
+            padding-right: 17px;
+            display: table;
+            margin-right: 0;
+            margin-left: auto;
+
+            &:after {
+                content: '';
+                position: absolute;
+                display: block;
+                top: 0;
+                left: -19px;
+                margin: 0em;
+                border: 19px solid $orange-soft;
+                border-left-color: transparent;
+                border-right-width: 0em;
+            }
+
+            & > div {
+                content: '';
+                border: 10px solid transparent;
+                border-top: 10px solid $orange-deep;
+                border-left: 10px solid $orange-deep;
+                position: absolute;
+                top: auto;
+                right: 0;
+                bottom: -20px;
+            }
+        }
+
+        :global(.colorMoneyback) {
+            color: $orange-check;
+        }
+
+        :global(.header__body-wrapper) {
+            margin-left: 0;
+            display: table;
+        }
+
+        :global(.header__heading) {
+            padding-right: 35px;
+            max-width: 630px;
+        }
+
+        :global(.header__subtitle) {
+            max-width: 540px;
+            padding-top: 15px;
+            font-size: $font-size-18;
+        }
+
+        :global(.header__button) {
+            margin-top: 65px;
+            padding: 18px 50px;
+        }
+
+        :global(.header__button-text) {
+            text-transform: uppercase;
+        }
+    }
+
+    :global(.review-wrapper) {
+        display: block;
+    }
+
+    :global(.screen-wrapper) {
+        padding: 120px 30px;
+    }
+
+    :global(.screen-wrapper-wp) {
+        padding: 10px 5px;
+    }
+
+    :global(.choose-program) {
+        &:global(.screen-wrapper) {
+            background-color: $surface-cream;
+            padding: 120px 0;
+        }
+
+        :global(.choose-program__round-wrapper-wp) {
+            display: table;
+            margin: auto;
+            width: 100px;
+            height: 100px;
+            background-color: none;
+            background-image: url("../images/moneyback/icon-rules.svg");
+            background-repeat: no-repeat;
+        }
+
+        :global(.choose-program__round-wrapper-wp-st) {
+            display: table;
+            margin: auto;
+            width: 100px;
+            height: 100px;
+            background-color: none;
+            background-image: url("../images/moneyback/icon-moneyback.svg");
+            background-repeat: no-repeat;
+        }
+
+        :global(.choose-program__content-wrapper) {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        :global(.choose-program__content-text) {
+            font-size: $font-size-24;
+            text-align: center;
+        }
+
+        :global(.choose-program__contact-us) {
+            font-size: $font-size-18;
+            color: #707070;
+            padding-top: 64px;
+            text-align: center;
+        }
+
+        :global(.choose-program__wrapper) {
+            max-width: 695px;
+            box-sizing: border-box;
+            margin: auto;
+
+            :global(.common__heading) {
+                padding-bottom: 30px;
+            }
+        }
+
+        :global(.choose-program__list) {
+            color: $text-body;
+            padding-bottom: 20px;
+            position: relative;
+
+            &:before {
+                content: "";
+                width: 5px;
+                height: 5px;
+                background-color: $brand-blue-link;
+                border-radius: $radius-sm;
+                left: -20px;
+                top: 10px;
+                display: block;
+                position: absolute;
+            }
+        }
+
+        :global(.choose-program__round-wrapper) {
+            display: block;
+            margin: auto;
+            padding-bottom: 15px;
+
+            :global(.round-and-number) {
+                padding: 0px;
+                padding-left: 25px;
+                font-size: $font-size-40;
+
+                &:before {
+                    width: 50px;
+                    height: 50px;
+                }
+            }
+        }
+
+        :global(.choose-program__buttons-wrapper) {
+            display: table;
+            margin: auto;
+            padding-top: 20px;
+        }
+
+        :global(.choose-program__button-blue),
+        :global(.choose-program__button-transparent) {
+            padding: 10px 60px;
+        }
+
+        :global(.choose-program__button-blue) {
+            margin-right: 20px;
+        }
+
+        :global(.choose-program__button-transparent) {
+            background-color: transparent;
+            text-decoration: underline;
+            color: $brand-blue;
+            border: 1px solid $brand-blue;
+
+            :global(.choose-program__button-text) {
+                color: $brand-blue;
+            }
+        }
+
+        :global(.choose-program__item) {
+            padding-top: 60px;
+
+            :global(.common__heading) {
+                font-size: $font-size-28;
+                padding-bottom: 23px;
+            }
+        }
+    }
+
+    :global(.body-reasons) {
+        max-width: 1420px;
+        width: 100%;
+        margin: auto;
+        box-sizing: border-box;
+
+        :global(.hrefMoneyback) {
+            text-decoration: underline;
+        }
+
+        :global(.body-reasons__wrapper) {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        :global(.common-info-block) {
+            width: 30%;
+            margin: 50px;
+            margin-bottom: 30px;
+            max-width: 365px;
+            padding-top: 30px;
+
+            :global(.common-info-block__headline) {
+                font-size: $font-size-28;
+            }
+
+            :global(.common-info-block__text) {
+                font-size: $font-size-16;
+            }
+        }
+
+        :global(.body-reasons__button-text) {
+            font-size: $font-size-28;
+            text-transform: uppercase;
+        }
+
+        :global(.body-reasons__button-wrapper) {
+            display: table;
+            margin: auto;
+        }
+    }
+
+    :global(.form) {
+        background-color: $surface-cream;
+
+        & > img {
+            display: block;
+            margin: auto;
+            margin-bottom: 20px;
+        }
+    }
+
+    :global(.contact-us-text) {
+        font-size: $font-size-16;
+        padding-top: 40px;
+    }
+
+    :global(.panelCollapse) {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+        border-radius: 0;
+        border-bottom: 1px solid #E4E4E4;
+
+        &:first-child {
+            border-top-left-radius: $radius-md;
+            border-top-right-radius: $radius-md;
+        }
+
+        &:last-child {
+            margin-bottom: 0px;
+            border: none;
+            border-bottom-left-radius: $radius-md;
+            border-bottom-right-radius: $radius-md;
+        }
+    }
+
+    :global(.questions-wrapper) {
+        background-color: $surface-cream;
+        padding-bottom: 70px;
+    }
+
+    :global(.common__heading-quest) {
+        padding-top: 60px;
+    }
+
+    :global(.questions-block) {
+        max-width: 944px;
+        margin: auto;
+        margin-top: 90px;
+        box-shadow: $shadow-panel;
+
+        :global(.panelName) {
+            padding: 30px 70px;
+            padding-left: 40px;
+            font-size: $font-size-22;
+            text-align: left;
+            font-weight: $font-weight-bold;
+            color: $text-black;
+            cursor: pointer;
+
+            &:before {
+                width: 16px;
+                height: 24px;
+                top: 34px;
+                right: 25px;
+            }
+        }
+
+        :global(.collapseContent) {
+            padding: 35px 40px;
+            padding-top: 0px;
+        }
+
+        :global(.hiddenText) {
+            color: $text-muted;
+            font-size: $font-size-16;
+        }
+    }
+
+    @media (max-width: $bp-1300) {
+        :global(.common-info-block) {
+            max-width: 285px;
+        }
+    }
+
+    @media (max-width: $bp-800) {
+        :global(.screen-wrapper):global(.choose-program) {
+            padding: 70px 30px;
+        }
+
+        :global(.headerBackgroundImage) {
+            right: -45%;
+        }
+
+        :global(.header) {
+            background-position: 50%;
+        }
+
+        :global(.choose-program) {
+            :global(.choose-program__wrapper) {
+                padding: 50px 30px 10px;
+
+                :global(.common__heading) {
+                    font-size: $font-size-28;
+                }
+            }
+
+            :global(.choose-program__contact-us) {
+                font-size: $font-size-12;
+            }
+
+            :global(.choose-program__content-text) {
+                font-size: $font-size-18;
+            }
+
+            :global(.choose-program__content-wrapper) {
+                box-sizing: border-box;
+            }
+
+            :global(.choose-program__item) {
+                padding-left: 28px;
+                padding-right: 28px;
+            }
+
+            :global(.top-selector-buttons-wrapper) {
+                width: auto;
+                font-size: $font-size-14;
+                display: table;
+            }
+
+            :global(.top-button) {
+                padding: 0 20px;
+                line-height: 35px;
+            }
+
+            :global(.previous-button),
+            :global(.next-button) {
+                display: none;
+            }
+
+            :global(.choose-program__buttons-wrapper) {
+                display: block;
+                margin: auto;
+                max-width: 350px;
+            }
+
+            :global(.choose-program__button-blue) {
+                display: block;
+                text-align: center;
+                margin: auto;
+                margin-bottom: 20px;
+            }
+
+            :global(.choose-program__button-transparent) {
+                display: block;
+                text-align: center;
+            }
+        }
+
+        :global(.body-reasons) {
+            :global(.body-reasons__button) {
+                padding: 15px 20px;
+            }
+
+            :global(.body-reasons__button-text) {
+                font-size: $font-size-14;
+            }
+
+            :global(.common-info-block) {
+                width: 45%;
+                margin: 10px;
+                margin-bottom: 30px;
+                max-width: none;
+                padding: 5px;
+            }
+        }
+    }
+
+    :global(.questions-wrapper) {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    :global(.questions-block) {
+        margin-top: 64px;
+
+        :global(.panelName) {
+            font-size: $font-size-18;
+            padding: 30px 43px;
+            padding-left: 16px;
+
+            &:before {
+                width: 16px;
+                height: 16px;
+                top: 36px;
+                right: 13px;
+            }
+        }
+
+        :global(.collapseContent) {
+            padding: 25px 16px;
+            padding-top: 0;
+        }
+    }
+
+    @media (max-width: $bp-phone-l) {
+        :global(.questions-wrapper) {
+            display: none;
+        }
+
+        :global(.headerBackgroundImage) {
+            right: -560px;
+        }
+
+        :global(.screen-wrapper) {
+            padding: 30px 15px;
+        }
+
+        :global(.body-reasons) {
+            :global(.body-reasons__wrapper) {
+                padding-top: 30px;
+            }
+
+            :global(.common-info-block) {
+                width: 100%;
+            }
+        }
+
+        :global(.header) {
+            :global(.flagBackgroundFlipped) {
+                display: table;
+                position: relative;
+                top: auto;
+                margin: auto;
+                width: auto;
+                padding: 4px 16px;
+                margin-bottom: 45px;
+                border-radius: $radius-15;
+                font-size: $font-size-14;
+
+                &:after {
+                    display: none;
+                }
+
+                &:before {
+                    display: none;
+                }
+
+                & > div {
+                    display: none;
+                }
+            }
+
+            :global(.header__body-wrapper) {
+                display: block;
+                width: 100%;
+            }
+
+            :global(.header__heading) {
+                padding-right: 0;
+            }
+
+            :global(.header__button) {
+                margin: auto;
+                margin-top: 50px;
+                padding: 12px 50px;
+                display: table;
+            }
+
+            :global(.header__button-text) {
+                font-size: $font-size-14;
+            }
+
+            :global(.header__body) {
+                padding-top: 60px;
+                padding-bottom: 170px;
+            }
+        }
+
+        :global(.screen-wrapper):global(.choose-program) {
+            padding: 35px 0px;
+        }
+
+        :global(.choose-program) {
+            :global(.choose-program__wrapper) {
+                padding: 25px 20px 10px;
+            }
+
+            :global(.common__heading) {
+                padding-bottom: 40px;
+            }
+
+            :global(.choose-program__list) {
+                font-size: $font-size-14;
+            }
+
+            :global(.choose-program__button-text) {
+                font-size: $font-size-14;
+            }
+
+            :global(.choose-program__content-text) {
+                font-size: $font-size-14;
+            }
+
+            :global(.choose-program__item) {
+                padding-top: 42px;
+
+                :global(.common__heading) {
+                    font-size: $font-size-18;
+                    font-weight: $font-weight-semibold;
+                }
+            }
+        }
+    }
+
+    @media (max-width: $bp-phone) {
+        :global(.header) :global(.header__background-gradient) {
+            background: rgb(0,0,0);
+            background: -moz-linear-gradient(90deg, rgba(0,0,0,0.6446953781512605) 100%, rgba(255,255,255,0) 100%);
+            background: -webkit-linear-gradient(90deg, rgba(0,0,0,0.6446953781512605) 100%, rgba(255,255,255,0) 100%);
+            background: linear-gradient(90deg, rgba(0,0,0,0.6446953781512605) 100%, rgba(255,255,255,0) 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endColorstr="#ffffff",GradientType=1);
+        }
+
+        :global(.contact-us-text) {
+            padding-left: 15px;
+            padding-right: 15px;
+            font-size: $font-size-14;
+            text-align: center;
+        }
+
+        :global(.header__body) {
+            padding-top: 100px;
+            padding-bottom: 200px;
+
+            :global(.header__heading) {
+                text-align: center;
+            }
+
+            :global(.header__subtitle) {
+                text-align: center;
+            }
+        }
+
+        :global(.form) {
+            & > img {
+                max-width: 60px;
+                margin-bottom: 10px;
+            }
+
+            :global(.common__heading) {
+                padding: 0 15px;
+            }
+        }
+
+        :global(.choose-program) {
+            :global(.choose-program__round-wrapper) {
+                display: table;
+            }
+
+            :global(.top-selector-buttons-wrapper) {
+                :global(.top-button) {
+                    padding: 0 10px;
+                    line-height: 20px;
+                }
+
+                :global(.selectorText) {
+                    font-size: $font-size-14;
+                    line-height: 27px;
+                }
+            }
+        }
+
+        :global(.choose-program__contact-us) {
+            font-size: $font-size-12;
+        }
+
+        :global(.screen-wrapper) {
+            padding: 50px 15px;
+
+            &:global(.form) {
+                padding: 30px 0 50px;
+            }
+        }
+
+        :global(.body-reasons) {
+            :global(.common-info-block) {
+                width: 100%;
+                padding-left: 0;
+                padding-right: 0;
+
+                :global(.common-info-block__headline) {
+                    font-size: $font-size-18;
+                }
+
+                :global(.common-info-block__text) {
+                    font-size: $font-size-14;
+                }
+            }
+        }
+    }
+}

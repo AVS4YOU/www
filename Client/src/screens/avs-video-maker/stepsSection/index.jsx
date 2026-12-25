@@ -1,22 +1,8 @@
 import React, {useState} from "react";
 import cn from "classnames";
 
-import {
-    StepsSectionStepsControl,
-    StepsSectionStepsItem,
-    StepsSectionStepsItemTitle,
-    StepsSectionStepsItemSubtitle,
-    StepsSectionStepsStyled,
-    StepsSectionStyled,
-    StepsSectionTitle,
-    StepsSectionStepsItemCard,
-    StepsSectionStepsItemCardWrapper,
-    StepsSectionStepsItemCardImg,
-    StepsSectionStepsItemCardElem,
-    StepsSectionStepsItemIndex,
-    StepsSectionStepsControlWrapper, StepsSectionStepsItemMobileSubtitle,
-} from './stepsSection.styled'
 import steps from "./stepsSection.data";
+import styles from "./stepsSection.module.scss";
 
 const StepsSectionSteps = ({t}) => {
     const [activeStepIndex, setActiveStepIndex] = useState(0)
@@ -26,61 +12,61 @@ const StepsSectionSteps = ({t}) => {
     }
 
     return (
-        <StepsSectionStepsStyled>
-            <StepsSectionStepsControlWrapper>
-                <StepsSectionStepsControl>
+        <div className={styles.stepsSectionSteps}>
+            <div className={styles.stepsSectionStepsControlWrapper}>
+                <ol className={styles.stepsSectionStepsControl}>
                     {
                         steps.map((step, idx) => (
-                            <StepsSectionStepsItem
+                            <li
                                 key={step.id}
-                                className={cn({
+                                className={cn(styles.stepsSectionStepsItem, cn({
                                     'active': idx === activeStepIndex,
                                     'active-mobile': idx <= activeStepIndex,
-                                })}
+                                }))}
                                 onClick={() => onClick(idx)}
                             >
-                                <StepsSectionStepsItemIndex>{idx}</StepsSectionStepsItemIndex>
-                                <StepsSectionStepsItemTitle>{t(step.title)}</StepsSectionStepsItemTitle>
-                                <StepsSectionStepsItemSubtitle>{t(step.subtitle)}</StepsSectionStepsItemSubtitle>
-                            </StepsSectionStepsItem>
+                                <span className={styles.stepsSectionStepsItemIndex}>{idx}</span>
+                                <h3 className={styles.stepsSectionStepsItemTitle}>{t(step.title)}</h3>
+                                <p className={styles.stepsSectionStepsItemSubtitle}>{t(step.subtitle)}</p>
+                            </li>
                         ))
                     }
-                </StepsSectionStepsControl>
-                <StepsSectionStepsItemMobileSubtitle>{t(steps[activeStepIndex].subtitle)}</StepsSectionStepsItemMobileSubtitle>
-            </StepsSectionStepsControlWrapper>
-            <StepsSectionStepsItemCardWrapper>
+                </ol>
+                <p className={styles.stepsSectionStepsItemMobileSubtitle}>{t(steps[activeStepIndex].subtitle)}</p>
+            </div>
+            <div className={styles.stepsSectionStepsItemCardWrapper}>
                 {
                     steps.map((step, idx) => (
-                        <StepsSectionStepsItemCard
-                            className={idx === activeStepIndex ? 'active' : undefined}
+                        <div
+                            className={cn(styles.stepsSectionStepsItemCard, idx === activeStepIndex ? 'active' : undefined)}
                             key={step.id}
                         >
-                            <StepsSectionStepsItemCardImg
-                                autoplay muted loop
+                            <video
+                                muted loop
                                 ref={(ref) => ref?.play()}
                                 poster={step.poster}
-                                className="img"
+                                className={`${styles.stepsSectionStepsItemCardImg} img`}
                             >
                                 <source src={step.video}/>
-                            </StepsSectionStepsItemCardImg>
-                            <StepsSectionStepsItemCardElem
+                            </video>
+                            <img
                                 srcSet={`${step.elem2x}`}
                                 src={step.elem}
-                                className="elem"
+                                className={`${styles.stepsSectionStepsItemCardElem} elem`}
                             />
-                        </StepsSectionStepsItemCard>
+                        </div>
                     ))
                 }
-            </StepsSectionStepsItemCardWrapper>
-        </StepsSectionStepsStyled>
+            </div>
+        </div>
     )
 }
 
 export const StepsSection = ({t}) => {
     return (
-        <StepsSectionStyled>
-            <StepsSectionTitle>{t('Make Your Video in 3 Steps')}</StepsSectionTitle>
+        <section className={styles.stepsSection}>
+            <h2 className={styles.stepsSectionTitle}>{t('Make Your Video in 3 Steps')}</h2>
             <StepsSectionSteps t={t}/>
-        </StepsSectionStyled>
+        </section>
     )
 }

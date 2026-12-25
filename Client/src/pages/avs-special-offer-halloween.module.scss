@@ -1,0 +1,125 @@
+@use "../styles/tokens" as *;
+
+.table {
+    :global(.bgBlue),
+    :global(.bgOrange) {
+        width: 50%;
+    }
+
+    :global(.flexWrapper) {
+        padding: 0 20px;
+    }
+
+    h3 {
+        color: #6332A0;
+        font-weight: $font-weight-bold;
+        font-family: $font-sans;
+    }
+
+    :global(.HeaderListItem) {
+        padding-bottom: 0px;
+        font-weight: $font-weight-bold;
+    }
+
+    :global(.ListTitle) {
+        padding: 32px 0;
+        line-height: 32px;
+    }
+
+    p {
+        font-family: $font-sans;
+        color: $text-ink;
+    }
+
+    :global(.ListItem) {
+        padding-bottom: 24px;
+    }
+
+    :global(.ListItem):before {
+        background-color: #6332A0;
+    }
+
+    :global(.mainButton) {
+        border-radius: $radius-md;
+        background: radial-gradient(65.92% 91.38% at 50% 50%, #A45AFF #{"calc(0%)"}, #943FFE 20.83%, #8D3DF0 57.29%, #542D85 93.23%);
+        background-color: #943FFE;
+        padding: 20px 25px !important;
+
+        p {
+            color: $text-on-dark;
+            text-transform: uppercase;
+            font-weight: $font-weight-medium;
+            font-size: $font-size-18;
+            width: 209px;
+            text-align: center;
+
+            a {
+                padding: 13px 25px!important;
+            }
+        }
+
+        &:hover {
+            border-radius: $radius-md;
+            background: #943FFE;
+            transition: background 2s;
+        }
+    }
+
+    @media (max-width: $bp-1024) {
+        :global(.ListTitle) {
+            padding: 14px 0;
+            line-height: 22px;
+        }
+
+        :global(.imgRight),
+        :global(.imgLeft) {
+            padding-top: 50px;
+        }
+
+        :global(.ListItem) {
+            padding-bottom: 14px !important;
+        }
+    }
+
+    @media (max-width: $bp-768) {
+        padding: 0px !important;
+
+        :global(.imgLeft) {
+            background-color: $surface-grey-xs;
+        }
+    }
+}
+
+.buyButton {
+    padding: 5px 0;
+    display: inline-block;
+
+    :global(.style-button) {
+        padding: 0px;
+        max-width: 242px;
+        text-align: center;
+        border-radius: $radius-md;
+        background: var(--Halloween, radial-gradient(63.83% 93.1% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%));
+
+        &:hover {
+            border-radius: $radius-md;
+            background: radial-gradient(94.56% 137.93% at 50% 20.69%, #FF8C01 49.04%, #FB7601 70.27%, #F13F01 100%);
+        }
+    }
+}
+
+.downloadNowButton {
+    width: max-content;
+
+    :global(.style-button) {
+        height: max-content;
+    }
+}
+
+.saleWrapper {
+    display: flex;
+
+    &:global(.precent) {
+        align-items: baseline;
+    }
+}

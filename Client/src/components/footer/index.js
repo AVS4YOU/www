@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 import Logo from '../../images/common/logo.svg';
 import facebook from '../../images/common/social/facebook.svg';
 import twitter from '../../images/common/social/twitter.svg';
@@ -9,83 +8,7 @@ import Text from '../text';
 import Link from '../link';
 import FooterItem from '../footer-item';
 import tokens from "../../styles/tokens";
-
-const FooterGridContainer = styled.div`
-    display: table;
-    width: 100%;
-    max-width: ${tokens.containerFooter};
-    margin: auto;
-    padding: 0px 15px;
-    box-sizing: border-box;
-
-    @media (max-width: ${tokens.bpTablet}) {
-        display: block;
-		padding-top: 30px;
-    }
-`;
-
-const StyledFooter = styled.footer`
-
-    clear: both;
-    width: 100%;
-    display: block;
-    background: ${tokens.surfaceHeader};
-    color: ${tokens.textOnDarkSoft};
-    font-size: ${tokens.fontSize11};
-    height:auto;
-
-    .footerLogoLink{
-        display: inline-block;
-        margin-top: 40px;
-        margin-bottom: 60px;
-    }
-
-    .footerSocialLink{
-        display: inline-block;
-        margin-right: 15px;
-        width: 24px;
-        height: 24px;
-    }
-
-    .footerSocial{
-        display: inline-block;
-        margin-right: 15px;
-        margin-top: 15px;
-    }
-    .footerSocialIcon{
-        width: 24px;
-        height: 24px;
-    }
-
-    .footerLogo{
-        display: block;
-    }
-
-    .rights{
-        text-align: center;
-        padding: 20px;
-        color: ${tokens.textOnDarkMuted};
-        font-size: ${tokens.fontSize14};
-
-        &>a{
-            color: ${tokens.textOnDarkMuted};
-            text-decoration:none;
-        }
-    }
-
-    .footer-link-text{
-        text-align: left;
-        text-decoration:none;
-        padding-bottom: 12px;
-        font-size: ${tokens.fontSize14};
-        color:${tokens.textOnDark};
-
-        &:hover{
-            text-decoration: underline;
-        }
-    }
-
-`;
+import styles from "./footer.module.scss";
 
 const date = new Date();
 const currentYear = date.getFullYear();
@@ -95,8 +18,8 @@ class Footer extends React.Component{
 
     render(){
         return(
-            <StyledFooter className="footerStyles">
-                <FooterGridContainer>
+            <footer className={`${styles.footer} footerStyles`}>
+                <div className={styles.footerGridContainer}>
                     <FooterItem header={this.props.t("Windows Software")}>
                         <Link to="/avs-video-editor.aspx" id="video-editor_footer">
                             <Text className="footer-link-text">{this.props.t("Video Editor")}</Text>
@@ -171,9 +94,9 @@ class Footer extends React.Component{
                             </a>
                         </div>
                     </div>
-                </FooterGridContainer>
+                </div>
                 <Text className="rights"><Link id="desc-link-to-main_footer" to="/">{this.props.t("Ascensio System SIA")}</Link> {currentYear} {this.props.t("All rights reserved")}</Text>
-            </StyledFooter>
+            </footer>
         )
     }
 }

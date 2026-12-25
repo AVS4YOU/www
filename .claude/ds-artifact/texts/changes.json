@@ -1,0 +1,168 @@
+{
+  "The value is the same; the note follows the code of today": [
+    "brand-blue",
+    "brand-orange",
+    "surface-cream",
+    "surface-sky",
+    "bp-phone",
+    "bp-laptop"
+  ],
+  "The order of the spare fonts is the one of tokens.scss": [
+    "family sans"
+  ],
+  "The same style; the note names the components of the code and its breakpoints of today": [
+    "style "
+  ],
+  "Describes the new version: real components from the code, their numbers and sources": [
+    "README.md: **Status",
+    "README.md: See **Not synced",
+    "README.md: **Components** are",
+    "README.md: The site itself",
+    "README.md: The live site",
+    "README.md: The site repository",
+    "README.md: Each has",
+    "README.md: Built on",
+    "README.md: When the site changes"
+  ],
+  "The home page changed: the cream band is under the reviews, the Trust band is on the landing pages": [
+    "README.md: Most are white",
+    "README.md: The page frame",
+    "README.md: See the **Page"
+  ],
+  "The fonts: Poppins, Montserrat and Magnolia Script left the code, the font files are inside the system": [
+    "README.md: **Open Sans**",
+    "README.md: **Poppins**",
+    "README.md: **Segoe UI"
+  ],
+  "The sizes and breakpoints of the home page and of the landing pages are given apart, as in the code": [
+    "README.md: Hero 55",
+    "README.md: Page break",
+    "figma-diff.md: | Hero title"
+  ],
+  "The same rule, and the larger radii of the landing pages are added": [
+    "README.md: **Radius 5px"
+  ],
+  "The list has the names of the code and more components": [
+    "README.md: `ArrowButton`",
+    "README.md: **Forms.",
+    "README.md: **Content.",
+    "README.md: **Navigation and",
+    "README.md: **Sections.",
+    "README.md: | "
+  ],
+  "These components are in the system now": [
+    "README.md: Components that exist",
+    "README.md: Other `form-*`",
+    "README.md: The product-page mockup",
+    "README.md: Which product and",
+    "README.md: Product screenshots",
+    "figma-diff.md: New to this"
+  ],
+  "The same rule in other words: the focus outline is advice for new work, the site has none": [
+    "README.md: **Hover is not",
+    "README.md: **`#3498db`**",
+    "ArrowButton: Focus",
+    "Button: Focus",
+    "Button: Disabled",
+    "Checkbox: Focus"
+  ],
+  "More files than before": [
+    "README.md: **Icons**",
+    "README.md: **Awards**",
+    "assets "
+  ],
+  "The bands of the home page of today, with the names of the code": [
+    "page-composition.md: "
+  ],
+  "The bar has no fixed width, it is at least 64px high": [
+    "AdventAnnounce: `1425"
+  ],
+  "On phones the site hides the button of the bar": [
+    "AdventAnnounce: On phones"
+  ],
+  "The code has no such rule": [
+    "ArrowButton: Hover",
+    "Hero: At 470px",
+    "CategorySelector: At 520px",
+    "Button: In a Hero"
+  ],
+  "A real component takes properties, not classes; the README says which": [
+    "ArrowButton: **",
+    "Button: **Consumer",
+    "Button: | ",
+    "Button: Padding",
+    "CategorySelector: **",
+    "Footer: **Consumer",
+    "Header: **Consumer",
+    "Input: **Consumer",
+    "Input: Put",
+    "LanguageSelector: **Consumer",
+    "ReviewQuote: **Consumer",
+    "SpecTable: **Consumer",
+    "SupportForm: **Consumer",
+    "TrustBand: **Consumer",
+    "Link: | ",
+    "Text: | ",
+    "Link: **Source"
+  ],
+  "The code does not set capitals: a page asks for them with textTransform": [
+    "Button: The call",
+    "Button: **Source"
+  ],
+  "The home page has two tabs now, Video and Audio": [
+    "CategorySelector: A pill"
+  ],
+  "The site hides the real input, so the README asks for a focusable one in new work": [
+    "Checkbox: "
+  ],
+  "The logo, the social icons and the flags are drawn now, and Twitter is X": [
+    "Footer: ",
+    "LanguageSelector: The preview"
+  ],
+  "The sizes of today": [
+    "FreeFlag: ",
+    "Header: **Source",
+    "Heading: ",
+    "Hero: H1",
+    "Hero: Title",
+    "TrustBand: `surface"
+  ],
+  "The open menu of the phone is drawn too": [
+    "Header: **Responsive"
+  ],
+  "The copy of the hero is at the left on a wide screen": [
+    "Hero: The home"
+  ],
+  "The border at rest comes from the form; a filled field keeps the look of a focused one": [
+    "Input: | "
+  ],
+  "The site has no Russian any more; the open list leaves out the current language": [
+    "LanguageSelector: **Source",
+    "LanguageSelector: The language"
+  ],
+  "The component of the site is not made of <details>": [
+    "PanelCollapse: Built"
+  ],
+  "The site does not do this yet, the README says so": [
+    "PanelCollapse: With"
+  ],
+  "The screenshot is in the preview now": [
+    "ProductRow: "
+  ],
+  "The stars stand beside the reviews; the old files are gone, the look is described": [
+    "Rating: "
+  ],
+  "The reviews of today have a photo and stand beside the stars; the old files are gone": [
+    "ReviewQuote: A",
+    "ReviewQuote: **Source"
+  ],
+  "The table of today has a grey first row and becomes narrower on tablets": [
+    "SpecTable: "
+  ],
+  "The badges moved from the dark band to the white band of the home page; the dark band has reviews": [
+    "TrustBand: "
+  ],
+  "The repository has a smaller copy of the same picture since 9de0b218 (the pictures were compressed)": [
+    "Awards/award-softonic.png"
+  ]
+}

@@ -1,6 +1,6 @@
-// The one list of the site's locales, in the order the pages are built in. gatsby-node.js makes the
-// pages and the sitemap from it and puts it into the context of every page (pageContext.availableLocales);
-// robots-txt.config.js takes the locale folders from it. The texts of a locale are in
+// The one list of the site's locales, in the order the pages are built in. lib/page-context.js makes
+// the addresses of the pages from it and puts it into the context of every page (pageContext.availableLocales);
+// scripts/build-sitemaps.js and robots-txt.config.js take the locales from it. The texts of a locale are in
 // src/locales/<value>/common.json. "value" is also the folder in the address ("/de/..."); the default
 // locale is at the root. Plain CommonJS, because Node reads it before the build starts.
 const defaultLocale = "en";

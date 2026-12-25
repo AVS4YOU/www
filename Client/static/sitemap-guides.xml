@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The /guides/ addresses, which this site does not build; kept by hand.
      Checked on 22.12.2026: every address answered 200 without a redirect.
-     When you change this list, change GUIDES_SITEMAP_LASTMOD in gatsby-node.js. -->
+     When you change this list, change GUIDES_SITEMAP_LASTMOD in scripts/build-sitemaps.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.avs4you.com/de/guides/apply-effect-to-video.aspx</loc></url>
   <url><loc>https://www.avs4you.com/de/guides/audio.aspx</loc></url>
