@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 
 // The carousel goes before the styles: the look of the section must win over the carousel's own
 import ReviewsCarousel from "../reviewsCarousel";
+import { SHOW_GARTNER_REVIEWS } from "../gartner-snippet";
 import {
     ReviewsSectionCarouselWrapper,
     ReviewsSectionContainer,
@@ -69,9 +70,9 @@ const ReviewsSection = ({t, look, heading, title}) => {
                 <span>421937</span>
                 {t("Reviews")}
             </ReviewsSectionCount>
-            <ReviewsSectionCarouselWrapper look={look}>
+            {SHOW_GARTNER_REVIEWS && <ReviewsSectionCarouselWrapper look={look}>
                 <ReviewsCarousel settings={carouselSettings} framed/>
-            </ReviewsSectionCarouselWrapper>
+            </ReviewsSectionCarouselWrapper>}
         </>
     );
 

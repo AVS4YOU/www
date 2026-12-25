@@ -1,10 +1,11 @@
 # Changelog
 
-## 1.0.129 (24.12.2026)
+## 1.0.129 (25.12.2026)
 ### New
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
 
 ### Fixes
+* `avs-video-editor.aspx` (EN), `avs-audio-editor.aspx` and `avs-editor.aspx` (EN, PL, KO, DA, NL, PT, ZH; the written reviews on the other languages stay), `avs-slideshow-maker.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `video-editing.aspx`: the Gartner review carousel is hidden, because Gartner's widget server no longer opens; the stars, titles and review counts stay
 * `upgrade-now.aspx`: the page fits phones and tablets (narrower than 1050px): the header, the program tabs, the comparison tables, the two price boxes and the block about a free key are no longer cut off on the right
 * `audio-editor.aspx`, `video-editing.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-special-offer-autumn.aspx`: pictures with capital letters in their file names open (the site looks a file up by its lower-case name, so the build now writes every picture under a lower-case name)
 * `upgrade-now.aspx`: the heading "In ... only!" is translated in full in every language, and the page has a title of its own in the browser tab instead of the "About us" sentence; in Polish the month in this heading is in the right form, also on the `register*.aspx` pages
