@@ -409,14 +409,42 @@ page of every run lists the real times and sizes.
 
 ## Deploy
 
-**A branch with this build cannot be deployed yet.** Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`)
-deploys every push to `test.new`, `test.teststatic` and `production.avs4you`, and `deploy.sh` still expects the
-old build: it runs `yarn` and `yarn build` and uploads `Client/public/` to S3 behind CloudFront. Do not merge
-this build into those branches until `deploy.sh`:
+Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) deploys every push to `test.new`
+(new.avs4you.com), `test.teststatic` (teststatic.avs4you.com) and `production.avs4you` (www.avs4you.com).
+`deploy.sh` does it in this order:
 
-- runs on Node 24 (the default Node of the agent was 16.20.2 on 23.12.2026);
-- runs `npm ci` and `npm run build`, and stops when one of them fails;
-- uploads `Client/out/`. `Client/public` is now a link to `static/`, without the pages.
+1. builds the site in `Client/`: `npm ci`, then `npm run build`, on the Node version of `Client/.nvmrc`;
+2. creates a new S3 bucket with the policy and ACL of the current one and uploads `Client/out/` to it;
+3. checks that the new bucket answers, points CloudFront at it, clears the CloudFront cache and deletes
+   the old bucket.
+
+When the build, the upload or the check of the new bucket fails, the deploy stops, Jenkins shows the build
+as failed, and the site keeps running from the old bucket; for a failed build or upload the Telegram chat
+of the site gets a line with the reason. A failed build creates no bucket.
+
+**What the build machine needs.** The Jenkins agent (label `ubuntu`) must have:
+
+- **Node 24** for the Jenkins user. The default Node of the agent was 16.20.2 on 23.12.2026, and other
+  jobs of the agent may need it. `deploy.sh` uses the Node it finds when its major version is the one
+  in `.nvmrc`; otherwise, when nvm is installed for the Jenkins user (`~/.nvm` or `NVM_DIR`), it runs
+  `nvm install 24` for this build only, which leaves the default Node of the agent as it is. With
+  neither, the deploy stops before the build with "the build needs Node 24".
+- **npm** that comes with that Node, and access to `registry.npmjs.org` for `npm ci`. Yarn is not used
+  any more.
+- `aws`, `jq` and `curl`, as before. The Jenkins credentials (`aws-s3`,
+  `token_bot_jenkins_notifier`), the buckets and the CloudFront distributions do not change.
+
+The first build in a workspace where the old Gatsby build ran removes what it left there
+(`Client/public/` as a real folder, `Client/.cache/`). After every deploy the script removes the link
+`Client/public` that the build makes, so that a rollback to a Gatsby commit in the same workspace does
+not write its output into `Client/static/`.
+
+**First deploy.** Push this build to `test.new` first: it is the first time the site is built on Linux
+and served by S3 and CloudFront. Compare new.avs4you.com with the test site
+(`tools/site-compare`) before the build goes to `test.teststatic` and `production.avs4you`.
+
+**Rollback.** Push the previous commit of the deploy branch again (a revert commit); Jenkins builds and
+deploys it the same way.
 
 ## Storybook
 

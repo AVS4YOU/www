@@ -30,7 +30,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 | `Client/Changelog.md` | What changed on the site, by version |
 | `Server/` | A separate ASP.NET Web API (.NET Framework 4.8) for the site forms; not part of the site build. How to build and run it: `Server/README.md`; how to deploy it by hand: `Server/DEPLOY.md` |
 | `tools/site-compare/` | Compares two running copies of the site page by page; how to run it: its `README.md` |
-| `.jenkins/` | Deploy pipeline to S3 + CloudFront; still made for the old build ("Branches and deploy") |
+| `.jenkins/` | Deploy pipeline to S3 + CloudFront; needs Node 24 on the build machine ("Branches and deploy") |
 
 There are no tests and no linter; the only CI check is the pull request workflow
 `.github/workflows/pull-request-check.yml` (`Client/README.md`, "Pull request check").
@@ -143,10 +143,11 @@ here: `Client/static/sitemap-guides.xml`, kept by hand (change `GUIDES_SITEMAP_L
   (`githubPush()` in `.jenkins/Jenkinsfile`): Jenkins builds `Client/` and switches CloudFront to
   a new S3 bucket. Claude never pushes or merges into these branches, and never pushes anything
   unless asked in this conversation.
-- **The Next build cannot be deployed yet.** `.jenkins/deploy.sh` still runs `yarn` and `yarn build` and
-  uploads `Client/public/`, the output of the old build. Until it is changed (Node 24, `npm ci`,
-  `npm run build`, upload of `Client/out/`), a branch with this build must not reach the three
-  deploy branches: `Client/README.md`, "Deploy".
+- **The first deploy of the Next build waits for the build machine.** `.jenkins/deploy.sh` runs
+  `npm ci` and `npm run build` on the Node of `Client/.nvmrc` (24), stops when one of them fails, and
+  uploads `Client/out/`. The Jenkins agent had Node 16.20.2 when last checked (23.12.2026); with it the
+  deploy stops before the build and the site stays as it was. A branch with this build goes to a
+  deploy branch only on the owner's word, `test.new` first: `Client/README.md`, "Deploy".
 - Work in the branch that is checked out; do not create, switch, rename or delete a branch
   without asking.
 
