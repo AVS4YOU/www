@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect, useRef } from "react";
 import { Trans } from "react-i18next";
-import { TwitterShareButton, FacebookShareButton } from "react-share";
+import { XShareButton, FacebookShareButton } from "react-share";
 import { withSoundCloudAudio } from "react-soundplayer/addons";
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
@@ -99,9 +99,9 @@ const Rich = ({ k, components = RICH }) => <Trans i18nKey={k} components={compon
 
 const ShareLinks = ({ t }) => (
   <div className="ac-popup__share">
-    <TwitterShareButton id="first-twitter_advent-calendar" url={SHARE_URL} title="AVS4YOU Advent Calendar">
+    <XShareButton id="first-twitter_advent-calendar" url={SHARE_URL} text="AVS4YOU Advent Calendar">
       <img src={IconX} alt="X" width="48" height="48" />
-    </TwitterShareButton>
+    </XShareButton>
     <FacebookShareButton id="first-facebook_advent-calendar" url={SHARE_URL}>
       <img src={IconFacebook} alt="Facebook" width="48" height="48" />
     </FacebookShareButton>
