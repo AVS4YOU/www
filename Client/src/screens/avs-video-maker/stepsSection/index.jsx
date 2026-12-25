@@ -42,7 +42,7 @@ const StepsSectionSteps = ({t}) => {
                             key={step.id}
                         >
                             <video
-                                autoplay muted loop
+                                muted loop
                                 ref={(ref) => ref?.play()}
                                 poster={step.poster}
                                 className={`${styles.stepsSectionStepsItemCardImg} img`}
