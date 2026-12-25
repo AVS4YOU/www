@@ -6,6 +6,7 @@
 * All pages load lighter: the HTML of a page is about 50 KB on average, and the texts of a language are downloaded once for all pages
 
 ### Fixes
+* `advent-calendar.aspx`: the X button of the share window opens a post on x.com (before: twitter.com); screen readers call the two share buttons "Share on X" and "Share on Facebook"
 * `upgrade-now.aspx`: the page fits phones and tablets (narrower than 1050px): the header, the program tabs, the comparison tables, the two price boxes and the block about a free key are no longer cut off on the right
 * `audio-editor.aspx`, `video-editing.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-special-offer-autumn.aspx`: pictures with capital letters in their file names open (the site looks a file up by its lower-case name, so the build now writes every picture under a lower-case name)
 * `upgrade-now.aspx`: the heading "In ... only!" is translated in full in every language, and the page has a title of its own in the browser tab instead of the "About us" sentence; in Polish the month in this heading is in the right form, also on the `register*.aspx` pages
