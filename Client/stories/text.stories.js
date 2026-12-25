@@ -41,3 +41,21 @@ export const MenuTextWithArrow = {
   args: { arrow: true, arrowDeg: 225, arrowColor: tokens.textInk, fontSize: 14, fontWeight: 600, textTransform: "uppercase", as: "span" },
   render: (args, { t }) => <Text {...args}>{t("Video software")}</Text>,
 };
+
+// The sizes of the headings of the site, from the title of the main page to a small title
+const HEADINGS = [
+  { as: "h1", fontSize: 55, fontWeight: 600, text: "Ultimate multimedia editing family" },
+  { as: "h2", fontSize: 46, fontWeight: 600, text: "Turn your ideas into exciting content" },
+  { as: "h2", fontSize: 32, fontWeight: 700, text: "Frequently asked questions" },
+  { as: "h3", fontSize: 30, fontWeight: 600, text: "Our customers say" },
+  { as: "h3", fontSize: 28, fontWeight: 700, text: "AVS Video Converter" },
+  { as: "h5", fontSize: 20, fontWeight: 600, text: "Convert all key video formats and file sizes" },
+];
+
+export const Headings = {
+  render: (args, { t }) => HEADINGS.map(({ text, ...heading }) => <Text key={text} {...heading}>{t(text)}</Text>),
+};
+
+export const SmallTexts = {
+  render: (args, { t }) => [18, 16, 14, 13].map(fontSize => <Text key={fontSize} fontSize={fontSize} color={tokens.textBody}>{t("Convert all key video formats and file sizes")}</Text>),
+};

@@ -19,6 +19,13 @@ export const Blue = { ...withText("Download now"), args: { fontSize: 18, padding
 
 export const Orange = { ...withText("Buy now"), args: { backgroundColor: "orange" } };
 
+// On a photo or a dark band
+export const White = {
+  ...withText("Learn more"),
+  args: { backgroundColor: "white", color: tokens.textInk },
+  globals: { backgrounds: { value: "dark" } },
+};
+
 export const WithSecondLine = {
   ...withText("download now"),
   args: { backgroundColor: "orange", padding: "12px 37px", textTransform: "uppercase", secondaryText: "Windows 11/10/8/7" },

@@ -1,6 +1,7 @@
 import React from "react";
-import { BecomeAnExpert, VideoEditorFeatures } from "../src/components/video-editor-blocks";
+// First, as on the pages: where both style one element, the later module wins
 import ProductPagesWrapper from "../src/components/product-pages-wrapper";
+import { BecomeAnExpert, VideoEditorFeatures } from "../src/components/video-editor-blocks";
 import styles from "../src/pages/video-editing-software.module.scss";
 import { onPhone } from "../.storybook/states";
 

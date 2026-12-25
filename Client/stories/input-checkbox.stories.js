@@ -1,4 +1,4 @@
-import { fn } from "storybook/test";
+import { fn, userEvent } from "storybook/test";
 import InputCheckbox from "../src/components/input-checkbox";
 
 export default {
@@ -9,4 +9,7 @@ export default {
 
 export const Base = {};
 
+export const Checked = { play: ({ canvasElement }) => userEvent.click(canvasElement.querySelector("input")) };
+
+// The form was sent without the tick
 export const NotChecked = { args: { inputClassName: "error" } };

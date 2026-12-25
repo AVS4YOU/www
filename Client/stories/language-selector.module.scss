@@ -1,0 +1,13 @@
+// The look of the open list, without a mouse
+.open {
+  height: 480px;
+
+  :global(.desktopBlock.languageSelector) {
+    background-color: rgba(253, 160, 78, .986);
+
+    > div {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}

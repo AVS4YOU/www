@@ -2,6 +2,7 @@ import React from "react";
 import { userEvent } from "storybook/test";
 import LanguageSelector from "../src/components/language-selector";
 import tokens from "../src/styles/tokens";
+import styles from "./language-selector.module.scss";
 import { onPhone } from "../.storybook/states";
 
 export default {
@@ -14,6 +15,12 @@ export default {
 export const Header = {
   args: { className: "desktopBlock" },
   decorators: [Story => <div style={{ background: tokens.surfaceHeader, height: 60 }}><Story /></div>],
+};
+
+// The list opens under the mouse
+export const HeaderOpen = {
+  ...Header,
+  decorators: [Story => <div className={styles.open}><Story /></div>, ...Header.decorators],
 };
 
 // In the menu of a phone
