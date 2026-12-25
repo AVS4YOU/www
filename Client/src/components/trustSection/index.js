@@ -4,6 +4,7 @@ import { Star} from "../../images/video-editing/icons";
 import users from '../../images/video-editing/users.png'
 import Text from "../text";
 import {TrustSectionCarousel} from "../trustSectionCarousel";
+import { SHOW_GARTNER_REVIEWS } from "../gartner-snippet";
 import tokens from "../../styles/tokens";
 
 
@@ -128,7 +129,7 @@ export const TrustSection = () => {
                     color={tokens.textMuted}
                     className="trust-section__reviews"
                 >421937 Reviews</Text>
-                <TrustSectionCarousel />
+                {SHOW_GARTNER_REVIEWS && <TrustSectionCarousel />}
             </TrustSectionContainer>
         </TrustSectionStyled>
     )

@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import ReviewsCarousel from "../../components/reviewsCarousel";
+import { SHOW_GARTNER_REVIEWS } from "../../components/gartner-snippet";
 import {Star} from "../../images/video-editing/icons";
 import users from "../../images/video-editing/users.png";
 import tokens from "../../styles/tokens";
@@ -160,9 +161,9 @@ export const ReviewsSection = ({t}) => {
                     <ReviewsSectionUsers src={users} />
                     <ReviewsSectionReviews>421937 {t("Reviews")}</ReviewsSectionReviews>
                 </ReviewsSectionBox>
-                <ReviewsSectionCarouselWrapper>
+                {SHOW_GARTNER_REVIEWS && <ReviewsSectionCarouselWrapper>
                     <ReviewsCarousel settings={settings}/>
-                </ReviewsSectionCarouselWrapper>
+                </ReviewsSectionCarouselWrapper>}
             </ReviewsSectionContainer>
         </ReviewsSectionStyled>
     )
