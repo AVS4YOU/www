@@ -1,0 +1,1 @@
+The other small pictures that more than one file of the site uses: marks, arrows, bullets, badges. The card `IconsAndLogos` names the files that use each. Take one from here before you draw a new one.

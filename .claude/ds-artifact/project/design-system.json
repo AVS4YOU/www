@@ -1,0 +1,210 @@
+{
+ "v": 3,
+ "layout": "files",
+ "title": "AVS4You — дизайн-система",
+ "namespace": "AVS4YOU",
+ "libraries": [
+  {
+   "name": "pictures-1",
+   "version": "1.0.0",
+   "global": "AVS4YOU_PICTURES",
+   "file": "components/lib/pictures-1.js"
+  },
+  {
+   "name": "pictures-2",
+   "version": "1.0.0",
+   "global": "AVS4YOU_PICTURES",
+   "file": "components/lib/pictures-2.js"
+  },
+  {
+   "name": "pictures-3",
+   "version": "1.0.0",
+   "global": "AVS4YOU_PICTURES",
+   "file": "components/lib/pictures-3.js"
+  },
+  {
+   "name": "pictures-4",
+   "version": "1.0.0",
+   "global": "AVS4YOU_PICTURES",
+   "file": "components/lib/pictures-4.js"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Icons",
+  "Awards",
+  "Flags",
+  "Social",
+  "Program pictures",
+  "Shared pictures"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "avs4you-logo-black.svg",
+    "avs4you-logo-white.svg"
+   ],
+   "files": {}
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "m",
+   "order": [
+    "alert-icon.svg",
+    "alert.svg",
+    "arrow-left.svg",
+    "arrow-right.svg",
+    "audio_icon_grey.svg",
+    "audio_icon_white.svg",
+    "buy.svg",
+    "check-mark-icon.svg",
+    "close-popup.svg",
+    "download.svg",
+    "image_icon_grey.svg",
+    "image_icon_white.svg",
+    "left-arrow.svg",
+    "music.svg",
+    "newsletter.svg",
+    "overview.svg",
+    "path-16954.svg",
+    "red_ring.svg",
+    "reviews.svg",
+    "screentour.svg",
+    "scroll_up.svg",
+    "slider_arrow_left.svg",
+    "slider_arrow_right.svg",
+    "slider_close.svg",
+    "star.svg",
+    "video.svg",
+    "video_icon.svg",
+    "video_icon_for_slider.svg",
+    "video_icon_grey.svg"
+   ],
+   "files": {}
+  },
+  "Awards": {
+   "name": "Awards",
+   "tile": "m",
+   "order": [
+    "award-capterra.png",
+    "award-chip.png",
+    "award-clean.png",
+    "award-epick.png",
+    "award-getapp.png",
+    "award-safety.png",
+    "award-softonic.png",
+    "softonic-award.png"
+   ],
+   "files": {}
+  },
+  "Flags": {
+   "name": "Flags",
+   "tile": "s",
+   "order": [
+    "china.svg",
+    "danish.svg",
+    "english.svg",
+    "france.svg",
+    "germany.svg",
+    "italy.svg",
+    "japan.svg",
+    "korea-flag.svg",
+    "language-icon-black.svg",
+    "language-icon-white.svg",
+    "netherlands.svg",
+    "polish-flag.svg",
+    "portugal-flag.svg",
+    "red_ring@1x.svg",
+    "russian.svg",
+    "selected.svg",
+    "spain.svg"
+   ],
+   "files": {}
+  },
+  "Social": {
+   "name": "Social",
+   "tile": "s",
+   "order": [
+    "facebook.svg",
+    "pinterest.svg",
+    "twitter.svg",
+    "youtube.svg"
+   ],
+   "files": {}
+  },
+  "Program pictures": {
+   "name": "Program pictures",
+   "tile": "m",
+   "order": [
+    "audio-converter-special-offer.png",
+    "audio-converter.png",
+    "audio-editor-special-offer.png",
+    "audio-editor.png",
+    "video-converter-special-offer.png",
+    "video-editor-special-offer.png",
+    "video-editor.png",
+    "video-remaker.png",
+    "video_converter.png"
+   ],
+   "files": {}
+  },
+  "Shared pictures": {
+   "name": "Shared pictures",
+   "tile": "m",
+   "order": [
+    "01.svg",
+    "02.svg",
+    "03.svg",
+    "05.svg",
+    "affiliates.svg",
+    "award-getapp.png",
+    "award-rating.png",
+    "award-softchecker.svg",
+    "back_picture_blue.svg",
+    "back_picture_orange.svg",
+    "button.png",
+    "card-1.png",
+    "card-2.png",
+    "card-3.png",
+    "card-4.png",
+    "card-5.png",
+    "chroma-key.svg",
+    "commission.svg",
+    "customers-icon.png",
+    "day-1.svg",
+    "day-24.svg",
+    "education.svg",
+    "email.svg",
+    "file-02-2.svg",
+    "frame5.svg",
+    "frame6.svg",
+    "frame7.svg",
+    "frame8.svg",
+    "free-join.svg",
+    "indicator-check.svg",
+    "installed-video-editor-card-2.png",
+    "installed-video-editor-card-3.png",
+    "installed-video-editor-card-4.png",
+    "leaf10.png",
+    "leaf3.png",
+    "leaf9.png",
+    "line-why-choose-block.png",
+    "logo-gray.png",
+    "market-icon.png",
+    "power-section-bg.png",
+    "register-available-carts.png",
+    "sales.svg",
+    "secure-icon.png",
+    "support-icon.png",
+    "text-graphics.svg",
+    "updates-icon.png",
+    "users.png"
+   ],
+   "files": {}
+  }
+ },
+ "blobs": {}
+}

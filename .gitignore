@@ -19,7 +19,12 @@ node_modules/
 
 # --- Tools ---
 /tools/site-compare/reports/
-/tools/design-system/out/
+
+# --- Design system artifact: its CONTRACT.md says what is in git ---
+/.claude/ds-artifact/tools/out/
+# Copies of pictures of Client/, listed in asset-sources.json
+/.claude/ds-artifact/project/assets/*/*
+!/.claude/ds-artifact/project/assets/*/README.md
 
 # --- Forms API (Server/): .NET Framework ---
 /Server/.vs/
