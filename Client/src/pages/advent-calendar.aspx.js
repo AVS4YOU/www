@@ -1,5 +1,4 @@
 ﻿import React, { useState, useEffect, useRef } from "react";
-import Head from "next/head";
 import { Trans } from "react-i18next";
 import { TwitterShareButton, FacebookShareButton } from "react-share";
 import { withSoundCloudAudio } from "react-soundplayer/addons";
@@ -331,9 +330,8 @@ class AdventCalendar extends React.PureComponent {
         metaDescription={t("advent26MetaDescription")}
         metaKeywords=""
       >
-        <Head>
-          <link href="https://fonts.googleapis.com/css2?family=Bad+Script&display=swap" rel="stylesheet" />
-        </Head>
+        {/* The font of the greeting in the popup, only this page uses it */}
+        <link href="https://fonts.googleapis.com/css2?family=Bad+Script&display=swap" rel="stylesheet" />
         <div className="advent-page">
           <CustomPlayer streamUrl={AudioCalendar} preloadType="auto" t={t} />
           <div className="advent-heading">
