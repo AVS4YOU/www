@@ -50,10 +50,23 @@
 * `upgrade-now.aspx`: the line "Offer prices valid till ..." shows the last day of the current month in the language of the page, as the register pages do (it showed the number of the weekday instead of the day, with the month in English, and the first of the two lines was in English in every language); the month in the heading "In ... only!" is translated too
 * `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`: a visitor who came from an affiliate (cookie `Site_Tracing`) gets the buy links with the affiliate id, in every language; on these pages the links stayed the ordinary store links. The other `installed*.aspx` pages and `uninstall-offer.aspx` already did this and work as before
 * All pages: small pictures are no longer embedded into the HTML of every page, they are loaded as separate files. The HTML of a page is about 300 KB instead of about 1 MB; the pages look the same
+* `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`, `installed-pack.aspx`, `uninstall-offer.aspx`: the page is no longer blank for a visitor whose `Site_Tracing` cookie names no RegNow affiliate (e.g. `Site_Tracing=other`); such a visitor gets the usual buy links
+* `register-ac.aspx`, `register-vc.aspx`: the heading "In December only!" ends with "!" in DE, ES, IT, PL and PT, as on `register.aspx`
+* `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the window that offers to switch from 1 Year to Unlimited is translated in the 11 non-English languages, and a longer translation no longer runs out of the window
+* `upgrade-now.aspx`: the heading "Discover the difference between Free and Full versions", the heading "Want to get the full version for free?", the tabs "All software" (was "All softaware"), "Audio Converter" and "Video ReMaker" and the line "Use multi-thread conversion" are translated in the 11 non-English languages; "1 year access" and "Unlimited access" are translated in PT and ZH; the heading and the buttons say "Actualiza ahora" in ES (was "M ahora")
+* `avs-special-offer.aspx`: the line "The offer is valid till December 31, ..." is translated in ES, IT, JP, NL, DA, PL, PT, KO and ZH; in DE the sentence is complete
+* `partners.aspx`: the line with the address sales@avs4you.com under the form is translated in FR, PT and ZH
+* `support.aspx`: the form is translated in the 11 non-English languages: the heading, the fields, the file upload block, the button and the line about the Terms of Service
+* `education.aspx`, `support.aspx`: the line about the Terms of Service under the form is a correct sentence in DE (it spoke of a download button) and JP (it ended with two full stops)
+* `partners.aspx`, `support.aspx`, `education.aspx`, `avs-video-remaker-giveaway.aspx`, `padfiles.aspx` (JP): the label "Name" has no second asterisk
+* The Trustpilot button "Review us on" is translated in NL, DA, PL, PT and KO: the home page, `avs-video-editor.aspx` and the other product pages
+* `uninstall-offer.aspx`: the page title in EN and ZH names the offer ("AVS4YOU: Special price for Unlimited Subscription") instead of the "About us" sentence
+* `installed-video-editor.aspx`: the page title in EN says "Downloader" (was "Dowloader"); in JP it is the title of this page instead of the one of the affiliate program
+* Double spaces are removed from the page title of `about-us.aspx` (IT), `avs-free-video-converter.aspx` (ES), `avs-free-audio-converter.aspx` and `avs-free-registry-cleaner.aspx` (JP), and from the meta description of `avs-free-video-converter.aspx` (EN), `avs-free-document-converter.aspx` (ES), `avs-editor.aspx`, `avs-video-editor.aspx`, `video-editing-software.aspx` and `video-editor.aspx` (ES)
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
-* Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `layout.js` switches it, the code stays for the next Halloween
+* Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `src/components/promo-banners/campaigns.js` switches it, the code stays for the next Halloween
 
 ## 1.0.128 (22.12.2026)
 ### New

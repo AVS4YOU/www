@@ -82,7 +82,6 @@ const Screenshots = ({ t }) => {
 //   name                  end of the ids of the links
 //   oneYearButtonId       id of the button "Buy now" of the 1 year subscription
 //   refundHref            address of the refund policy
-//   saleTextSign          text after the month in "70% OFF! In December only!"
 //   hasFrenchPrices       monthly prices on the French page
 //   hasScreenshots        the slider with the five programs
 //   upsellModalPhoneTop   place of the window "Upgrade now" on a phone
@@ -112,7 +111,7 @@ class RegisterPage extends React.PureComponent {
   }
 
   render(){
-    const { t, pageContext, name, oneYearButtonId, refundHref, saleTextSign, hasFrenchPrices, hasScreenshots, upsellModalPhoneTop } = this.props;
+    const { t, pageContext, name, oneYearButtonId, refundHref, hasFrenchPrices, hasScreenshots, upsellModalPhoneTop } = this.props;
     const pricesAreFrench = hasFrenchPrices && pageContext.locale === 'fr';
 
     return (
@@ -147,7 +146,7 @@ class RegisterPage extends React.PureComponent {
         <div className="screen-wrapper first">
           <Text className="get-tools-text" as="h5" style={{marginTop:"5px"}}>{t("Get 5 professional multimedia programs in 1 package + Free upgrades + Free support")}</Text>
           <div className="sale-text">
-            <Text as="h1">{t("70% OFF!")} <br className="mobile-br"/> {t("In")} {t(currentMonth)}{saleTextSign} {t("only!")}</Text>
+            <Text as="h1">{t("70% OFF!")} <br className="mobile-br"/> {t("In")} {t(currentMonth)}{t("saleTextSign")} {t("only!")}</Text>
           </div>
           <Text className="get-tools-text" as="h5">{t("AVS4YOU Multimedia Suite for Windows")}</Text>
           <div className="buy-block-wrapper">
@@ -261,7 +260,7 @@ class RegisterPage extends React.PureComponent {
             </div>
           </div>
         </div>
-        <UpsellModal />
+        <UpsellModal t={t} />
       </Layout>
     );
   }

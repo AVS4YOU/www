@@ -9,7 +9,6 @@ const Register = ({ t, pageContext }) => (
     name="register"
     oneYearButtonId="1year_button"
     refundHref={t("register-support-avs4you-refund")}
-    saleTextSign={t("saleTextSign")}
     hasFrenchPrices
   />
 );
