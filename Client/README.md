@@ -439,9 +439,10 @@ The first build in a workspace where the old Gatsby build ran removes what it le
 `Client/public` that the build makes, so that a rollback to a Gatsby commit in the same workspace does
 not write its output into `Client/static/`.
 
-**First deploy.** Push this build to `test.new` first: it is the first time the site is built on Linux
-and served by S3 and CloudFront. Compare new.avs4you.com with the test site
-(`tools/site-compare`) before the build goes to `test.teststatic` and `production.avs4you`.
+**First deploy.** This build goes to `test.teststatic` first: it is the first time the site is served by S3
+and CloudFront. After it teststatic.avs4you.com is the new build itself, so compare it with the live
+site, which still runs the old build (`tools/site-compare` with `--a https://www.avs4you.com`), before
+the build goes to `production.avs4you`.
 
 **Rollback.** Push the previous commit of the deploy branch again (a revert commit); Jenkins builds and
 deploys it the same way.

@@ -147,7 +147,7 @@ here: `Client/static/sitemap-guides.xml`, kept by hand (change `GUIDES_SITEMAP_L
   `npm ci` and `npm run build` on the Node of `Client/.nvmrc` (24), stops when one of them fails, and
   uploads `Client/out/`. The Jenkins agent had Node 16.20.2 when last checked (23.12.2026); with it the
   deploy stops before the build and the site stays as it was. A branch with this build goes to a
-  deploy branch only on the owner's word, `test.new` first: `Client/README.md`, "Deploy".
+  deploy branch only on the owner's word, `test.teststatic` first: `Client/README.md`, "Deploy".
 - Work in the branch that is checked out; do not create, switch, rename or delete a branch
   without asking.
 

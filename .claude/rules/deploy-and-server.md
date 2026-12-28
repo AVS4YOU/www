@@ -28,7 +28,7 @@ Neither is changed without an explicit request. Both act on live systems the mom
 - The build needs the Node of `Client/.nvmrc` (24). The agent's default was 16.20.2 on 23.12.2026;
   `deploy.sh` takes Node 24 from nvm when the Jenkins user has it, and stops before the build when
   it finds no Node 24. What the agent needs: `Client/README.md`, "Deploy".
-- A branch with the Next build goes to a deploy branch only on the owner's word, `test.new` first.
+- A branch with the Next build goes to a deploy branch only on the owner's word, `test.teststatic` first.
 - Why hands off: a mistake here takes down or overwrites the live site, deletes a bucket, or
   leaks credentials into the build log. Changes are reviewed by the people who run Jenkins.
 
