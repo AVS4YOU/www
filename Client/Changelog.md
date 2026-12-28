@@ -1,12 +1,24 @@
 # Changelog
 
+## 1.0.130 (28.12.2026)
+### New
+* All pages load lighter: the HTML of a page is about 50 KB on average, and the texts of a language are downloaded once for all pages
+### Fixes
+* `advent-calendar.aspx`: the X button of the share window opens a post on x.com (before: twitter.com); screen readers call the two share buttons "Share on X" and "Share on Facebook"
+* `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-maker.aspx` (phones), `video-editing.aspx`, `video-editing-software.aspx`: the carousels stand in the right place also when the page is opened by its address or reloaded; before, the slides were shifted to the side
+* Home page, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `partners.aspx`, `moneyback.aspx`, `padfiles.aspx`: buttons no longer stand inside a second, empty link; they look the same and lead to the same addresses
+* `robots.txt`: the lines `/static` and `/page-data` are replaced by `/_next/data`: the first two folders do not exist any more
+* `upgrade-now.aspx`, `installed-audio-converter.aspx` (FR): the line "Use multi-thread conversion" says so ("Utiliser la conversion multithread") instead of "Convertir des fichiers audio"
+* `avs-special-offer.aspx` (DE): the banner says "Multimedia Suite" instead of a sentence about multitrack audio projects
+* The Trustpilot button in ZH no longer names Trustpilot twice: the home page and the product pages
+### Removed
+* `pads/en/Paths.docx`, `pads/icons/Thumbs.db`, `pads/screenshots/Thumbs.db`: working files that were on the site by mistake
+
 ## 1.0.129 (25.12.2026)
 ### New
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)
-* All pages load lighter: the HTML of a page is about 50 KB on average, and the texts of a language are downloaded once for all pages
 
 ### Fixes
-* `advent-calendar.aspx`: the X button of the share window opens a post on x.com (before: twitter.com); screen readers call the two share buttons "Share on X" and "Share on Facebook"
 * `avs-video-editor.aspx` (EN), `avs-audio-editor.aspx` and `avs-editor.aspx` (EN, PL, KO, DA, NL, PT, ZH; the written reviews on the other languages stay), `avs-slideshow-maker.aspx`, `avs-video-cutter.aspx`, `avs-video-editor-imovie.aspx`, `avs-video-maker.aspx`, `video-editing.aspx`: the Gartner review carousel is hidden, because Gartner's widget server no longer opens; the stars, titles and review counts stay
 * `upgrade-now.aspx`: the page fits phones and tablets (narrower than 1050px): the header, the program tabs, the comparison tables, the two price boxes and the block about a free key are no longer cut off on the right
 * `audio-editor.aspx`, `video-editing.aspx`, `video-editing-software.aspx`, `avs-video-screen-recorder.aspx`, `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-special-offer-autumn.aspx`: pictures with capital letters in their file names open (the site looks a file up by its lower-case name, so the build now writes every picture under a lower-case name)
@@ -52,9 +64,6 @@
 * `upgrade-now.aspx`: the line "Offer prices valid till ..." shows the last day of the current month in the language of the page, as the register pages do (it showed the number of the weekday instead of the day, with the month in English, and the first of the two lines was in English in every language); the month in the heading "In ... only!" is translated too
 * `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`: a visitor who came from an affiliate (cookie `Site_Tracing`) gets the buy links with the affiliate id, in every language; on these pages the links stayed the ordinary store links. The other `installed*.aspx` pages and `uninstall-offer.aspx` already did this and work as before
 * All pages: small pictures are no longer embedded into the HTML of every page, they are loaded as separate files. The HTML of a page is about 300 KB instead of about 1 MB; the pages look the same
-* `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-maker.aspx` (phones), `video-editing.aspx`, `video-editing-software.aspx`: the carousels stand in the right place also when the page is opened by its address or reloaded; before, the slides were shifted to the side
-* Home page, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `partners.aspx`, `moneyback.aspx`, `padfiles.aspx`: buttons no longer stand inside a second, empty link; they look the same and lead to the same addresses
-* `robots.txt`: the lines `/static` and `/page-data` are replaced by `/_next/data`: the first two folders do not exist any more
 * `register.aspx`, `register-ac.aspx`, `register-vc.aspx`, `installed.aspx`, `installed-pack.aspx`, `uninstall-offer.aspx`: the page is no longer blank for a visitor whose `Site_Tracing` cookie names no RegNow affiliate (e.g. `Site_Tracing=other`); such a visitor gets the usual buy links
 * `register-ac.aspx`, `register-vc.aspx`: the heading "In December only!" ends with "!" in DE, ES, IT, PL and PT, as on `register.aspx`
 * `register.aspx`, `register-ac.aspx`, `register-vc.aspx`: the window that offers to switch from 1 Year to Unlimited is translated in the 11 non-English languages, and a longer translation no longer runs out of the window
@@ -68,14 +77,10 @@
 * `uninstall-offer.aspx`: the page title in EN and ZH names the offer ("AVS4YOU: Special price for Unlimited Subscription") instead of the "About us" sentence
 * `installed-video-editor.aspx`: the page title in EN says "Downloader" (was "Dowloader"); in JP it is the title of this page instead of the one of the affiliate program
 * Double spaces are removed from the page title of `about-us.aspx` (IT), `avs-free-video-converter.aspx` (ES), `avs-free-audio-converter.aspx` and `avs-free-registry-cleaner.aspx` (JP), and from the meta description of `avs-free-video-converter.aspx` (EN), `avs-free-document-converter.aspx` (ES), `avs-editor.aspx`, `avs-video-editor.aspx`, `video-editing-software.aspx` and `video-editor.aspx` (ES)
-* `upgrade-now.aspx`, `installed-audio-converter.aspx` (FR): the line "Use multi-thread conversion" says so ("Utiliser la conversion multithread") instead of "Convertir des fichiers audio"
-* `avs-special-offer.aspx` (DE): the banner says "Multimedia Suite" instead of a sentence about multitrack audio projects
-* The Trustpilot button in ZH no longer names Trustpilot twice: the home page and the product pages
 
 ### Removed
 * `Client/sitemap.xml` (an old copy from 2021 that no build used) and `Client/sitemap-xml.config.js` (settings of a sitemap plugin that is not installed)
 * Halloween side banner: it is no longer written into the HTML of every page (it was hidden by CSS); `SHOW_HALLOWEEN_SIDE_BANNER = false` in `src/components/promo-banners/campaigns.js` switches it, the code stays for the next Halloween
-* `pads/en/Paths.docx`, `pads/icons/Thumbs.db`, `pads/screenshots/Thumbs.db`: working files that were on the site by mistake
 
 ## 1.0.128 (22.12.2026)
 ### New
