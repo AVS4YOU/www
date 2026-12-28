@@ -9,18 +9,19 @@ import MoneybackProcedure from '../images/moneyback/icon-moneyback.svg';
 import MoneybackRules from '../images/moneyback/icon-rules.svg';
 import styled from 'styled-components';
 import { Link as ScrollLink } from "react-scroll";
+import tokens from "../styles/tokens";
 
 const MoneybackStyled = styled.div`
 
   .header{
 
       .flagBackgroundFlipped{
-          background-color: #FDA050;
+          background-color: ${tokens.orangeSoft};
           padding: 8px 10px;
-          font-size: 16px;
+          font-size: ${tokens.fontSize16};
           position: relative;
           top: -16px;
-          color: #fff;
+          color: ${tokens.textOnDark};
           padding-right: 17px;
           display: table;
           margin-right: 0;
@@ -33,7 +34,7 @@ const MoneybackStyled = styled.div`
               top: 0;
               left: -19px;
               margin: 0em;
-              border: 19px solid #FDA050;
+              border: 19px solid ${tokens.orangeSoft};
               border-left-color: transparent;
               border-right-width: 0em;
           }
@@ -41,8 +42,8 @@ const MoneybackStyled = styled.div`
           &>div{
               content: '';
               border: 10px solid transparent;
-              border-top: 10px solid #FB8A29;
-              border-left: 10px solid #FB8A29;
+              border-top: 10px solid ${tokens.orangeDeep};
+              border-left: 10px solid ${tokens.orangeDeep};
               position: absolute;
               top: auto;
               right: 0;
@@ -50,7 +51,7 @@ const MoneybackStyled = styled.div`
           }
       }
       .colorMoneyback{
-          color:#F59541;
+          color:${tokens.orangeCheck};
       }
       .header__body-wrapper{
           margin-left: 0;
@@ -65,7 +66,7 @@ const MoneybackStyled = styled.div`
       .header__subtitle {
           max-width: 540px;
           padding-top:15px;
-          font-size:18px;
+          font-size:${tokens.fontSize18};
       }
 
       .header__button{
@@ -92,7 +93,7 @@ const MoneybackStyled = styled.div`
   .choose-program{
 
       &.screen-wrapper{
-          background-color: #FFF9F1;
+          background-color: ${tokens.surfaceCream};
           padding: 120px 0;
       }
 
@@ -121,12 +122,12 @@ const MoneybackStyled = styled.div`
       }
 
       .choose-program__content-text{
-          font-size:24px;
+          font-size:${tokens.fontSize24};
           text-align: center;
       }
 
       .choose-program__contact-us{
-          font-size:18px;
+          font-size:${tokens.fontSize18};
           color:#707070;
           padding-top:64px;
           text-align: center;
@@ -143,7 +144,7 @@ const MoneybackStyled = styled.div`
       }
 
       .choose-program__list{
-          color:#555555;
+          color:${tokens.textBody};
           padding-bottom: 20px;
           position: relative;
 
@@ -151,8 +152,8 @@ const MoneybackStyled = styled.div`
               content:"";
               width:5px;
               height:5px;
-              background-color:#1E72D2;
-              border-radius: 3px;
+              background-color:${tokens.brandBlueLink};
+              border-radius: ${tokens.radiusSm};
               left: -20px;
               top: 10px;
               display:block;
@@ -166,7 +167,7 @@ const MoneybackStyled = styled.div`
       .round-and-number{
           padding: 0px;
           padding-left: 25px;
-          font-size: 40px;
+          font-size: ${tokens.fontSize40};
           &:before{
               width: 50px;
               height: 50px;
@@ -191,10 +192,10 @@ const MoneybackStyled = styled.div`
       .choose-program__button-transparent{
           background-color: transparent;
           text-decoration: underline;
-          color: #1373E2;
-          border: 1px solid #1373E2;
+          color: ${tokens.brandBlue};
+          border: 1px solid ${tokens.brandBlue};
           .choose-program__button-text{
-              color:#1373E2;
+              color:${tokens.brandBlue};
           }
       }
 
@@ -202,7 +203,7 @@ const MoneybackStyled = styled.div`
           padding-top:60px;
 
           .common__heading{
-              font-size:28px;
+              font-size:${tokens.fontSize28};
               padding-bottom: 23px;
           }
       }
@@ -232,15 +233,15 @@ const MoneybackStyled = styled.div`
           max-width: 365px;
           padding-top: 30px;
           .common-info-block__headline{
-              font-size: 28px;
+              font-size: ${tokens.fontSize28};
           }
           .common-info-block__text{
-              font-size: 16px;
+              font-size: ${tokens.fontSize16};
           }
       }
 
       .body-reasons__button-text{
-          font-size: 28px;
+          font-size: ${tokens.fontSize28};
           text-transform: uppercase;
       }
 
@@ -251,7 +252,7 @@ const MoneybackStyled = styled.div`
   }
 
   .form{
-      background-color: #FFF9F1;
+      background-color: ${tokens.surfaceCream};
 
       &>img{
           display: block;
@@ -261,7 +262,7 @@ const MoneybackStyled = styled.div`
   }
 
   .contact-us-text{
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       padding-top:40px;
 
   }
@@ -274,19 +275,19 @@ const MoneybackStyled = styled.div`
       border-bottom: 1px solid #E4E4E4;
 
       &:first-child{
-          border-top-left-radius: 5px;
-          border-top-right-radius: 5px;
+          border-top-left-radius: ${tokens.radiusMd};
+          border-top-right-radius: ${tokens.radiusMd};
       }
 
       &:last-child{
           margin-bottom:0px;
           border:none;
-          border-bottom-left-radius: 5px;
-          border-bottom-right-radius: 5px;
+          border-bottom-left-radius: ${tokens.radiusMd};
+          border-bottom-right-radius: ${tokens.radiusMd};
       }
   }
   .questions-wrapper{
-      background-color: #FFF9F1;
+      background-color: ${tokens.surfaceCream};
       padding-bottom: 70px;
   }
   .common__heading-quest{
@@ -296,15 +297,15 @@ const MoneybackStyled = styled.div`
       max-width: 944px;
       margin: auto;
       margin-top: 90px;
-      box-shadow: 3px 3px 24px rgb(240, 240, 240);
+      box-shadow: ${tokens.shadowPanel};
 
       .panelName{
           padding: 30px 70px;
           padding-left: 40px;
-          font-size: 22px;
+          font-size: ${tokens.fontSize22};
           text-align: left;
-          font-weight: 700;
-          color:#000000;
+          font-weight: ${tokens.fontWeightBold};
+          color:${tokens.textBlack};
           cursor: pointer;
 
           &:before{
@@ -321,17 +322,17 @@ const MoneybackStyled = styled.div`
       }
 
       .hiddenText{
-          color:#666666;
-          font-size: 16px;
+          color:${tokens.textMuted};
+          font-size: ${tokens.fontSize16};
       }
   }
 
-  @media (max-width: 1300px){
+  @media (max-width: ${tokens.bp1300}){
     .common-info-block{
         max-width:285px;
     }
   }
-  @media (max-width: 850px) {
+  @media (max-width: ${tokens.bp800}) {
  
         .screen-wrapper.choose-program{
             padding: 70px 30px;
@@ -351,16 +352,16 @@ const MoneybackStyled = styled.div`
                 padding: 50px 30px 10px;
 
                 .common__heading{
-                    font-size: 28px;
+                    font-size: ${tokens.fontSize28};
                 }
             }
 
             .choose-program__contact-us{
-                font-size:12px;
+                font-size:${tokens.fontSize12};
             }
 
             .choose-program__content-text{
-                font-size: 18px;
+                font-size: ${tokens.fontSize18};
             }
 
             .choose-program__content-wrapper{
@@ -374,7 +375,7 @@ const MoneybackStyled = styled.div`
 
             .top-selector-buttons-wrapper{
                 width: auto;
-                font-size: 14px;
+                font-size: ${tokens.fontSize14};
                 display: table;
             }
 
@@ -415,7 +416,7 @@ const MoneybackStyled = styled.div`
             }
 
             .body-reasons__button-text{
-                font-size: 14px;
+                font-size: ${tokens.fontSize14};
             }
 
             .common-info-block{
@@ -436,7 +437,7 @@ const MoneybackStyled = styled.div`
         margin-top:64px;
 
         .panelName{
-            font-size: 18px;
+            font-size: ${tokens.fontSize18};
             padding: 30px 43px;
             padding-left: 16px;
 
@@ -453,7 +454,7 @@ const MoneybackStyled = styled.div`
             padding-top:0;
         }
     }
-    @media (max-width: 620px) {
+    @media (max-width: ${tokens.bpPhoneL}) {
     
       .questions-wrapper{
           display: none;
@@ -486,8 +487,8 @@ const MoneybackStyled = styled.div`
               width: auto;
               padding: 4px 16px;
               margin-bottom: 45px;
-              border-radius: 15px;
-              font-size: 14px;
+              border-radius: ${tokens.radius15};
+              font-size: ${tokens.fontSize14};
 
               &:after{
                   display:none;
@@ -519,7 +520,7 @@ const MoneybackStyled = styled.div`
           }
 
           .header__button-text{
-              font-size: 14px;
+              font-size: ${tokens.fontSize14};
           }
 
           .header__body{
@@ -543,30 +544,30 @@ const MoneybackStyled = styled.div`
           }
 
           .choose-program__list{
-              font-size:14px;
+              font-size:${tokens.fontSize14};
           }
 
           .choose-program__button-text{
-              font-size:14px;
+              font-size:${tokens.fontSize14};
           }
 
           .choose-program__content-text{
-              font-size:14px;
+              font-size:${tokens.fontSize14};
           }
 
           .choose-program__item{
               padding-top: 42px;
 
               .common__heading{
-                  font-size:18px;
-                  font-weight: 600;
+                  font-size:${tokens.fontSize18};
+                  font-weight: ${tokens.fontWeightSemibold};
               }
           }
       }
   
 }
 
-@media (max-width: 460px) {
+@media (max-width: ${tokens.bpPhone}) {
  
       .header .header__background-gradient{
           background: rgb(0,0,0);
@@ -579,7 +580,7 @@ const MoneybackStyled = styled.div`
       .contact-us-text{
           padding-left:15px;
           padding-right:15px;
-          font-size:14px;
+          font-size:${tokens.fontSize14};
           text-align: center;
       }
 
@@ -616,13 +617,13 @@ const MoneybackStyled = styled.div`
               }
 
               .selectorText{
-                  font-size: 14px;
+                  font-size: ${tokens.fontSize14};
                   line-height: 27px;
               }
           }
       }
       .choose-program__contact-us{
-          font-size: 12px;
+          font-size: ${tokens.fontSize12};
       }
       
       .screen-wrapper{
@@ -639,10 +640,10 @@ const MoneybackStyled = styled.div`
               padding-right: 0;
               
             .common-info-block__headline{
-                font-size: 18px;
+                font-size: ${tokens.fontSize18};
             }
             .common-info-block__text{
-                font-size: 14px;
+                font-size: ${tokens.fontSize14};
             }
           }
         
@@ -663,8 +664,8 @@ render(){
         className="moneyback" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        title=""
-        metaDescription=""
+        title={this.props.t("moneybackMetaTitle")}
+        metaDescription={this.props.t("moneybackMetaDescription")}
         metaKeywords=""
       >
         <div className="header">
@@ -672,7 +673,7 @@ render(){
             <div className="header__background-gradient">
               <div className="header__body">
                 <div className="header__body-wrapper">
-                  <Text as="h1" className="header__heading">{this.props.t("30 Days")}<span className="colorMoneyback" color="#F59541">{this.props.t("Moneyback")}</span>{this.props.t("Guarantee")}</Text>
+                  <Text as="h1" className="header__heading">{this.props.t("30 Days")}<span className="colorMoneyback" color={tokens.orangeCheck}>{this.props.t("Moneyback")}</span>{this.props.t("Guarantee")}</Text>
                   <Text as="h3" className="header__subtitle">{this.props.t("In case you are not satisfied with the software bought from the wwwavs4youcom web site, you can have your money back within 30 days since the purchase")}</Text>
                
                   <ScrollLink id="scroll-to-down_moneyback" to="choose-program__info" spy={true} smooth={true} offset={0} duration={700} className="scrollToButton download">

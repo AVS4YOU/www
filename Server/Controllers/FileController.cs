@@ -1,16 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Web;
-using System.Web.Configuration;
 using System.Web.Http;
 using System.Web.Http.Cors;
-using System.Web.Mvc;
-using avs4youAPI.Models;
 using avs4youAPI.Classes;
-using HttpPostAttribute = System.Web.Http.HttpPostAttribute;
 
 namespace avs4youAPI.Controllers
 {
@@ -42,31 +35,20 @@ namespace avs4youAPI.Controllers
                     files.AddRange(request.Files.GetMultiple(key));
                 }
 
-                var result = new List<UploadedFile>();
-
                 foreach (var file in files)
                 {
-                    result.Add(new UploadedFile
-                    {
-                        FileName = file.FileName,
-                        FilePath = FileHelper.SaveFile(FileHelper.SupportRequestFolder, file),
-                        ContentLength = file.ContentLength
-                    });
+                    FileHelper.SaveFile(FileHelper.SupportRequestFolder, file);
                 }
+
+                UploadCleanup.Start();
 
                 return "file uploaded";
             }
-            catch
+            catch (Exception ex)
             {
+                ErrorLog.Write("api/file", ex);
                 return "file uploaded error";
             }
         }
-    }
-
-    class UploadedFile
-    {
-        public string FileName;
-        public string FilePath;
-        public int ContentLength;
     }
 }

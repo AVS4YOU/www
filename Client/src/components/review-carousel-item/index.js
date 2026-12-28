@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import Text from '../text'
 import Quote from '../../images/common/review-carousel/quote.svg'
+import tokens from "../../styles/tokens";
 
 const StyledItem = styled.div`
     &.rewWrapper{
@@ -58,7 +59,7 @@ const StyledItem = styled.div`
         line-height: 1.7;
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
         &.rewWrapper{
             display: block !important;
         }
@@ -70,10 +71,10 @@ const StyledItem = styled.div`
         }
 
         .reviewHeader{
-            font-size: 24px;
-            color: #FDA050;
+            font-size: ${tokens.fontSize24};
+            color: ${tokens.orangeSoft};
             text-align: center;
-            font-weight: 500;
+            font-weight: ${tokens.fontWeightMedium};
         }
 
         .reviewText{
@@ -87,11 +88,11 @@ const ReviewCarouselItem = (props) => {
         <StyledItem id={props.id} className="rewWrapper" {...props}>
             <div className="quote">
                 <div className="avatar"></div>
-                <Text className="name" color="#888F95" fontSize={16}>{props.name}</Text>
+                <Text className="name" color={tokens.textGreyS} fontSize={16}>{props.name}</Text>
             </div>
             <div className="rewTextWrapper">
-                <Text fontWeight={600} fontSize={30} color="#000000" className="reviewHeader">{props.revHeader}</Text>
-                <Text className="reviewText" color="#505B63">{props.revText}</Text>
+                <Text fontWeight={600} fontSize={30} color={tokens.textBlack} className="reviewHeader">{props.revHeader}</Text>
+                <Text className="reviewText" color={tokens.textReviews}>{props.revText}</Text>
             </div>
         </StyledItem>
     )

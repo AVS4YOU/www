@@ -4,10 +4,11 @@ import styled from "styled-components";
 import {ChevronRight, Device, Disc, Screen, Standard} from "../../images/video-editing/icons";
 import {SectionTitle} from "../sectionTitle";
 import Carousel from 'react-slick'
+import tokens from "../../styles/tokens";
 
 const SpecsSectionStyled = styled.div`
   padding: 112px 20px;
-  background-color: #32393E;
+  background-color: ${tokens.surfaceHeader};
 
   .visibleSlider {
     max-width: 1240px;
@@ -27,12 +28,12 @@ const SpecsSectionStyled = styled.div`
     }
 
     button:before {
-      font-size: 11px;
-      color: #9A9997;
+      font-size: ${tokens.fontSize11};
+      color: ${tokens.controlDot};
     }
 
     &.slick-active button:before {
-      color: #FE9235;
+      color: ${tokens.brandOrange};
     }
   }
 
@@ -50,7 +51,7 @@ const SpecsSectionStyled = styled.div`
     }
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 48px 0 90px 0;
   }
 `
@@ -78,36 +79,36 @@ const SpecsSectionItem = styled.div`
   height: 264px;
   margin: 0 30px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     height: 216px;
   }
 `
 
 const SpecsSectionItemTitle = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 30px;
   margin: 32px 0 16px 0;
   
-  @media screen and (max-width: 600px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    font-size: ${tokens.fontSize14};
     margin: 16px 0 8px 0;
   }
 `
 
 const SpecsSectionItemDesc = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
 
-  @media screen and (max-width: 600px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    font-size: ${tokens.fontSize14};
   }
 `
 

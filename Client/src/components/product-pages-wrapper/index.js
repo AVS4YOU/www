@@ -6,6 +6,7 @@ import Reviews from '../../images/common/icons/reviews.svg';
 import Screentour from '../../images/common/icons/screentour.svg';
 import Download from '../../images/common/icons/download.svg';
 import AttentionIcon from '../../images/common/icons/red_ring.svg';
+import tokens from "../../styles/tokens";
 
 const StyledPageWrapper = styled.div`
   .headerBackground{
@@ -25,7 +26,7 @@ const StyledPageWrapper = styled.div`
   .headerContentWrapper{
     padding-top: 120px;
     padding-bottom: 100px;
-    max-width: 750px;
+    max-width: ${tokens.containerHeroCopy};
     margin: auto;
   }
 
@@ -77,9 +78,9 @@ const StyledPageWrapper = styled.div`
 
   .carouselHeader{
       padding-top: 100px;
-      font-weight:600;
-      color:#000000;
-      font-size:32px;
+      font-weight:${tokens.fontWeightSemibold};
+      color:${tokens.textBlack};
+      font-size:${tokens.fontSize32};
       text-align:center;
   }
 
@@ -92,7 +93,7 @@ const StyledPageWrapper = styled.div`
     background-position: 50% 20px;
     background-repeat: no-repeat;
     cursor: pointer;
-    border-radius: 5px;   
+    border-radius: ${tokens.radiusMd};   
     box-shadow: 0px 3px 6px #ffffff;
     transition: 0.15s linear;
 
@@ -143,7 +144,7 @@ const StyledPageWrapper = styled.div`
     padding-top: 25px;
 
     a{
-      color: #1296E6;
+      color: ${tokens.blueLabel};
       text-decoration:none;
 
       &:hover{
@@ -159,7 +160,7 @@ const StyledPageWrapper = styled.div`
 
   .requirementsHeader{
     padding-bottom: 10px;
-    border-bottom: 1px solid #D1D1D1;
+    border-bottom: 1px solid ${tokens.borderControl};
     max-width: 407px;
     margin-bottom: 10px;
   }
@@ -190,25 +191,25 @@ const StyledPageWrapper = styled.div`
 
   .attentionBlock{
     background: url(${AttentionIcon}) no-repeat;
-    background-color: #ffffff;
+    background-color: ${tokens.surfaceWhite};
     background-position: 20px 15px;
     padding: 16px;
     padding-left: 55px;
     margin-top: 30px;
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: ${tokens.bp1024}) {
     .scrollLinksWrapper{
       display:none;
     }
 
     .headerText{
-      font-size: 48px;
+      font-size: ${tokens.fontSize48};
       padding-bottom: 25px;
     }
 
     .headerDescription{
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       font-weight: 300;
     }
 
@@ -217,7 +218,7 @@ const StyledPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 750px) {
+  @media (max-width: ${tokens.bp750}) {
 
     .specificationGrid>div{
       display:block;
@@ -239,7 +240,7 @@ const StyledPageWrapper = styled.div`
       &.mobile{
         display: block;
         box-sizing: border-box;
-        border-radius: 15px;
+        border-radius: ${tokens.radius15};
         margin: auto;
         padding: 10px;
         border-bottom-left-radius: 0;
@@ -252,11 +253,11 @@ const StyledPageWrapper = styled.div`
     }
 
     .headerText{
-      font-size: 34px;
+      font-size: ${tokens.fontSize34};
     }
 
     .carouselHeader{
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
       padding-top: 50px;
     }
 
@@ -265,15 +266,15 @@ const StyledPageWrapper = styled.div`
     }
 
     .downloadInfoParam{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     .downloadInfoText{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     .headerSpecification{
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
     }
 
     .specificationGrid{
@@ -281,13 +282,13 @@ const StyledPageWrapper = styled.div`
     }
 
     .requirementsHeader{
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       max-width:none;
       text-align:center;
     }
 
     .systemWrapper span{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
     }
 
     .attentionBlock{
@@ -295,7 +296,7 @@ const StyledPageWrapper = styled.div`
     }
 
     .systemInfo{
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
       font-style: italic;
     }
 

@@ -1,22 +1,34 @@
-# Avs4you site (client only)
+# AVS4YOU site
 
-### Requirements
+Source of www.avs4you.com.
 
-- [Node.js](http://nodejs.org)
-- [Gatsby](https://www.gatsbyjs.org/docs/)
+| Folder | What it is |
+| --- | --- |
+| [`Client/`](Client/) | The site: a Gatsby 2 + React 16 static site, one page per locale for 12 locales |
+| `Server/` | A separate ASP.NET API, not part of the static site build |
+| `.jenkins/` | The deploy pipeline: builds `Client/` and uploads `Client/public` to S3 |
 
-### Features
+## Build the site
 
-- Basic configuration and folder structure for internalization support
-- Server-Side i18n page generation, you end-up with one page per locale.
-- Based off of a gist provided by https://github.com/guibulator/gatsby-starter-i18next-ssr .
+You need **Node.js 16.20.2** (see [`Client/.nvmrc`](Client/.nvmrc); any 16.x
+also works, Node 14 and older do not) and **Yarn 1**. Node 18
+and later work only locally, with a
+[workaround](Client/README.md#local-work-on-node-18-and-later-not-for-deploy),
+and not for deploy. All commands run in `Client/`:
 
-### How to proceed
+```sh
+cd Client
+yarn install --frozen-lockfile   # about 2-3 minutes on a clean checkout
+yarn develop                      # dev server at http://localhost:8000/
+yarn build                        # static site into Client/public/, about 2.5 minutes
+```
 
-1.  Run: `yarn` to install the dependencies
-1.  Run: `yarn develop` to run Gatsby
-1.  You should see shortly some text that says `The development server is listening at: http://localhost:8000`.
+[`Client/README.md`](Client/README.md) has the details: how to switch Node
+versions, what the build produces, the expected warnings and how deploy works.
 
-### How to build
+Every pull request is checked automatically (translations, branch review, build); see
+[Pull request check](Client/README.md#pull-request-check).
 
-1.  Run: `yarn build` to build website into `/public` folder with one page per locale automatically generated.
+## License
+
+[GNU AGPL v3](LICENSE).

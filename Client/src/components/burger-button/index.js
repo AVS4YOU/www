@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import tokens from "../../styles/tokens";
 
 const StyledBurgerButton = styled.div`
     width: 19px;
@@ -20,7 +21,7 @@ const StyledBurgerButton = styled.div`
         display: block;
         width: 19px;
         height: 2px;
-        background-color: #fff;
+        background-color: ${tokens.surfaceWhite};
         top: 0;
         position: absolute;
 
@@ -28,7 +29,7 @@ const StyledBurgerButton = styled.div`
             display: block;
             width: 19px;
             height: 2px;
-            background-color: #fff;
+            background-color: ${tokens.surfaceWhite};
             position: absolute;
             content: '';
         }

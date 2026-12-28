@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import bg from '../../../images/avs-video-maker/hero-bg.png'
+import tokens from "../../../styles/tokens";
 
 export const GetStartedSectionStyled = styled.section`
   padding: 114px 0 113px 0;
@@ -8,11 +9,11 @@ export const GetStartedSectionStyled = styled.section`
   background-size: 250% 100%;
   background-repeat: no-repeat;
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 80px 16px 77px 16px;
   }
   
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     padding: 80px 15.5px 72px 16.5px;
   }
   
@@ -32,21 +33,21 @@ export const GetStartedSectionContainer = styled.div`
 `
 
 export const GetStartedSectionTitle = styled.h2`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-family: "Montserrat", sans-serif;
-  font-size: 36px;
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   margin: 0;
   
-  @media screen and (max-width: 800px) {
-    font-size: 32px;
+  @media screen and (max-width: ${tokens.bp800}) {
+    font-size: ${tokens.fontSize32};
   }
 
-  @media screen and (max-width: 800px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bp800}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -55,12 +56,12 @@ export const GetStartedSectionLink = styled.span`
   a {
     display: block;
     text-decoration: none;
-    border-radius: 3px;
-    background: var(--bg-white, #FFF);
-    color: var(--text-grey-s, #666);
-    font-size: 18px;
+    border-radius: ${tokens.radiusSm};
+    background: var(--bg-white, ${tokens.surfaceWhite});
+    color: var(--text-grey-s, ${tokens.textMuted});
+    font-size: ${tokens.fontSize18};
     font-style: normal;
-    font-weight: 600;
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
     width: max-content;
     padding: 16px 32px;
@@ -72,7 +73,7 @@ export const GetStartedSectionLink = styled.span`
     flex-grow: 1;
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     width: 100%;
     a {
       padding: 13px 32px;

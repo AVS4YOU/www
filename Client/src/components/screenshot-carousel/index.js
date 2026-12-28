@@ -11,6 +11,7 @@ import RightArrow from '../../images/common/icons/arrow-right.svg';
 import CloseButton from '../../images/common/icons/slider_close.svg';
 import LArrowPopup from '../../images/common/icons/slider_arrow_left.svg';
 import RArrowPopup from '../../images/common/icons/slider_arrow_right.svg';
+import tokens from "../../styles/tokens";
 
 const StyledCarouselWrapper = styled.div`
 
@@ -36,7 +37,7 @@ const StyledCarouselWrapper = styled.div`
 
         &:hover{
             box-shadow: 0 20px 40px rgba(0,0,0,.1);
-            background-color: #fff;
+            background-color: ${tokens.surfaceWhite};
             background-image: url(${LeftArrow});
             background-repeat: no-repeat;
             background-position: 45% 50%;
@@ -56,7 +57,7 @@ const StyledCarouselWrapper = styled.div`
         &:hover{
             background-image: url(${RightArrow});
             background-position: 55% 50%;
-            background-color: #ffffff;
+            background-color: ${tokens.surfaceWhite};
         }
     }
 
@@ -65,16 +66,16 @@ const StyledCarouselWrapper = styled.div`
     }
 
     .title-image{
-        font-weight: 400;
-        font-size: 48px;
+        font-weight: ${tokens.fontWeightRegular};
+        font-size: ${tokens.fontSize48};
         text-align: center;
         margin-top: 80px;
         margin-bottom: 30px;
     }
 
     .description-image{
-        font-weight: 400;
-        font-size: 24px;
+        font-weight: ${tokens.fontWeightRegular};
+        font-size: ${tokens.fontSize24};
         text-align: center;
         margin-bottom: 30px;
     }
@@ -95,14 +96,14 @@ const StyledCarouselWrapper = styled.div`
             cursor: pointer;
             box-shadow: 0px 3px 6px #ffffff;
             transition: 0.15s linear;
-            border: 1px solid #ECEFF5;
+            border: 1px solid ${tokens.borderCard};
         
             &:hover{ 
                 box-shadow: 0px 3px 6px #00000029;
             }
         }
     }
-    @media (max-width: 1024px) {
+    @media (max-width: ${tokens.bp1024}) {
         padding: 24px;
         box-sizing: border-box;
         padding-top:0;
@@ -113,7 +114,7 @@ const StyledCarouselWrapper = styled.div`
         }
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
         padding: 0px;
 
         .carouselImage.visible{
@@ -135,14 +136,14 @@ const StyledCarouselWrapper = styled.div`
         }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: ${tokens.bp500}) {
         .title-image{
             margin-top: 10px;
-            font-size: 28px;
+            font-size: ${tokens.fontSize28};
         }
     
         .description-image{
-            font-size: 18px;
+            font-size: ${tokens.fontSize18};
             max-width: 300px;
             margin: auto;
             margin-bottom: 30px;
@@ -220,7 +221,7 @@ const StyledPopupCarousel = styled.div`
         height: 40px;
         position: absolute;
         top: 30px;
-        font-size: 36px;
+        font-size: ${tokens.fontSize36};
         right: 30px;
         text-align: center;
         cursor: pointer;

@@ -14,6 +14,7 @@ import SideBat from "../../images/halloween-2026/side-bat.svg";
 import SideTabPumpkin from "../../images/halloween-2026/side-tab-pumpkin.svg";
 import SideChevron from "../../images/halloween-2026/side-chevron.svg";
 import SideChevronOpen from "../../images/halloween-2026/side-chevron-open.svg";
+import tokens from "../../styles/tokens";
 
 // "Tracking displacement" strips of the VHS logo effect (Figma frame "H 40 / logo white — VHS").
 const LOGO_STRIPS = [
@@ -27,7 +28,6 @@ const LOGO_STRIPS = [
 // The tab always stays flush with the right edge, and the banner opens to its left
 // with a 16px gap, as in the Figma "Banner preview" frame.
 const StyledSideBanner = styled.div`
-display: none;
 position: fixed;
 top: 50%;
 right: 0;
@@ -37,7 +37,7 @@ height: 350px;
 transform: translateY(-50%);
 pointer-events: none;
 
-@media (max-width: 1023px) {
+@media (max-width: ${tokens.bp1024}) {
     display: none;
 }
 
@@ -222,11 +222,11 @@ pointer-events: none;
 .hsb-title {
     margin: 0;
     font-family: "Creepster", "Segoe UI", sans-serif;
-    font-size: 30px;
-    font-weight: 400;
+    font-size: ${tokens.fontSize30};
+    font-weight: ${tokens.fontWeightRegular};
     line-height: normal;
     letter-spacing: 0.02em;
-    color: #FFFFFF;
+    color: ${tokens.textOnDark};
     text-shadow: 0 2px 4.3px rgba(34, 34, 34, 0.25);
     white-space: pre-line;
 }
@@ -244,11 +244,11 @@ pointer-events: none;
 
 .hsb-text {
     margin: 0;
-    font-family: "Open Sans", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
+    font-family: ${tokens.fontSans};
+    font-size: ${tokens.fontSize14};
+    font-weight: ${tokens.fontWeightSemibold};
     line-height: normal;
-    color: #FFFFFF;
+    color: ${tokens.textOnDark};
     opacity: 0.76;
 }
 
@@ -257,10 +257,10 @@ pointer-events: none;
     align-items: center;
     justify-content: center;
     padding: 8px 16px;
-    border-radius: 10px;
+    border-radius: ${tokens.radius10};
     background: linear-gradient(101.3deg, #FF6D00 1.71%, #FF9E00 53.53%, #FF6D00 101.27%);
     font-family: "Creepster", "Segoe UI", sans-serif;
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     line-height: normal;
     letter-spacing: 0.02em;
     color: #250543;
@@ -291,11 +291,11 @@ pointer-events: none;
     }
 
     .hsb-text {
-        font-size: 13px;
+        font-size: ${tokens.fontSize13};
     }
 
     .hsb-button {
-        font-size: 17px;
+        font-size: ${tokens.fontSize17};
         border: 1px solid #FF6D00;
     }
 }

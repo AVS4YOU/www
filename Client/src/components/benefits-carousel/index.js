@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from "prop-types";
 import { Swipeable } from 'react-swipeable';
+import tokens from "../../styles/tokens";
 
 const StyledCarousel = styled.div`
     position: relative;
@@ -37,8 +38,8 @@ const StyledCarouselButton = styled.div`
     display:inline-block;
     width: 8px;
     height: 8px;
-    border-radius: 4px;
-    background-color: ${props => !props.active ? "#808080" : "#38add8"};
+    border-radius: ${tokens.radiusRound};
+    background-color: ${props => !props.active ? "#808080" : tokens.blueCyan};
     margin: 6px;
     cursor: pointer;
 `;

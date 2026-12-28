@@ -4,9 +4,10 @@ import PropTypes from 'prop-types';
 import Text from '../text';
 import ImageGQL from '../image-gql';
 import bgOrange from '../../images/main-page/back_picture_orange.svg';
+import tokens from "../../styles/tokens";
 
-const BLUE = '#157BF2';
-const BLUE_HOVER = '#0F6AD6';
+const BLUE = tokens.brandBlueAccent;
+const BLUE_HOVER = tokens.brandBlue;
 
 const StyledBlock = styled.div`
     padding-top: 180px;
@@ -18,9 +19,9 @@ const StyledBlock = styled.div`
     .aiNew {
         flex: none;
         padding: 4px 10px;
-        background-color: #FE9235;
-        color: #fff;
-        font-weight: 700;
+        background-color: ${tokens.brandOrange};
+        color: ${tokens.textOnDark};
+        font-weight: ${tokens.fontWeightBold};
         line-height: 24.375px;
     }
 
@@ -41,12 +42,12 @@ const StyledBlock = styled.div`
     }
 
     .aiIntroInline {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .aiLink {
         color: ${BLUE};
-        font-weight: 400;
+        font-weight: ${tokens.fontWeightRegular};
         text-decoration: underline;
 
         &:hover {
@@ -69,12 +70,12 @@ const StyledBlock = styled.div`
         align-items: center;
         height: 57px;
         padding: 0 32px;
-        border-radius: 3px;
+        border-radius: ${tokens.radiusSm};
         background-color: ${BLUE};
-        color: #fff;
-        font-family: 'Open Sans', sans-serif, Arial;
-        font-size: 18px;
-        font-weight: 600;
+        color: ${tokens.textOnDark};
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize18};
+        font-weight: ${tokens.fontWeightSemibold};
         line-height: 24.375px;
         text-decoration: none;
 
@@ -84,8 +85,8 @@ const StyledBlock = styled.div`
     }
 
     .aiTextLink {
-        font-family: 'Open Sans', sans-serif, Arial;
-        font-size: 18px;
+        font-family: ${tokens.fontSans};
+        font-size: ${tokens.fontSize18};
         line-height: 24.375px;
         color: ${BLUE};
         text-decoration: underline;
@@ -157,7 +158,7 @@ const StyledBlock = styled.div`
             margin-left: auto;
             position: relative;
             z-index: 0;
-            border: 1px solid #ECEFF5;
+            border: 1px solid ${tokens.borderCard};
 
             &:before {
                 content: '';
@@ -209,11 +210,11 @@ const StyledBlock = styled.div`
         }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         padding-top: 120px;
     }
 
-    @media (max-width: 1300px) {
+    @media (max-width: ${tokens.bp1300}) {
         &.split .aiText {
             margin-left: 10px;
         }
@@ -223,21 +224,21 @@ const StyledBlock = styled.div`
         }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         &:first-child {
             padding-top: 120px;
         }
 
         .aiTitle,
         .aiFeatureTitle {
-            font-size: 24px;
+            font-size: ${tokens.fontSize24};
             line-height: 32px;
         }
 
         .aiIntro,
         .aiFeatureText,
         .aiTextLink {
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
             line-height: 22px;
         }
 
@@ -251,7 +252,7 @@ const StyledBlock = styled.div`
         }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: ${tokens.bp800}) {
         padding-top: 50px;
 
         &:first-child {
@@ -303,8 +304,8 @@ const StyledBlock = styled.div`
 
 const Feature = ({ title, text, as }) => (
     <div className="aiFeature">
-        <Text className="aiFeatureTitle" as={as} fontSize={28} fontWeight={700} color="#000000">{title}</Text>
-        <Text className="aiFeatureText" fontSize={18} fontWeight={400} color="#555555">{text}</Text>
+        <Text className="aiFeatureTitle" as={as} fontSize={28} fontWeight={700} color={tokens.textBlack}>{title}</Text>
+        <Text className="aiFeatureText" fontSize={18} fontWeight={400} color={tokens.textBody}>{text}</Text>
     </div>
 );
 
@@ -323,7 +324,7 @@ const AiPluginsBlock = (props) => {
             <div className="aiHeadBlock">
                 <div className="aiHead inline">
                     {newBadge}
-                    <Text className="aiIntro aiIntroInline" fontSize={18} fontWeight={700} color="#555555">{intro}</Text>
+                    <Text className="aiIntro aiIntroInline" fontSize={18} fontWeight={700} color={tokens.textBody}>{intro}</Text>
                 </div>
             </div>
         )
@@ -331,13 +332,13 @@ const AiPluginsBlock = (props) => {
             <div className={solo ? 'aiHeadBlock solo' : 'aiHeadBlock'}>
                 <div className="aiHead">
                     {newBadge}
-                    {title && <Text className="aiTitle" as={titleAs} fontSize={28} fontWeight={700} color="#000000">{title}</Text>}
+                    {title && <Text className="aiTitle" as={titleAs} fontSize={28} fontWeight={700} color={tokens.textBlack}>{title}</Text>}
                 </div>
-                {intro && <Text className="aiIntro" fontSize={18} fontWeight={400} color="#555555">{intro}</Text>}
+                {intro && <Text className="aiIntro" fontSize={18} fontWeight={400} color={tokens.textBody}>{intro}</Text>}
             </div>
         );
 
-    const noteNode = note && <Text className="aiNote" fontSize={14} fontWeight={400} color="#666666">{note}</Text>;
+    const noteNode = note && <Text className="aiNote" fontSize={14} fontWeight={400} color={tokens.textMuted}>{note}</Text>;
 
     const action = marketplaceText && marketplaceHref && (
         <div className="aiAction">

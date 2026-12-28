@@ -21,6 +21,7 @@ import mobileVELanding from "../images/avs-video-editor-landing/bg-landing-ve-mo
 import VELanding from "../images/avs-video-editor-landing/avs-video-editor-landing.svg";
 import MobileVELanding from "../images/avs-video-editor-landing/mobile-landing-video-editor.svg";
 import grayLogo from "../images/installed-pack/logo-gray.png";
+import tokens from "../styles/tokens";
 
 const StyledVideo = styled.div`
 
@@ -36,7 +37,7 @@ const StyledVideo = styled.div`
 }
 
 .headerBackground{
-  background: linear-gradient(180deg, #FFFFFF 0%, #EAF3F7 100%);
+  background: linear-gradient(180deg, ${tokens.surfaceWhite} 0%, #EAF3F7 100%);
 }
 
 #IDheaderContentWrapper{
@@ -107,8 +108,8 @@ const StyledVideo = styled.div`
   padding-left: 20px;
   padding-bottom: 10px;
   position:relative;
-  color:#000000;
-  font-weight: 500;
+  color:${tokens.textBlack};
+  font-weight: ${tokens.fontWeightMedium};
 
   &>span{
       display:block;
@@ -120,8 +121,8 @@ const StyledVideo = styled.div`
       content: '';
       width: 5px;
       height: 5px;
-      border-radius: 5px;
-      background-color: #1E72D2;
+      border-radius: ${tokens.radiusMd};
+      background-color: ${tokens.brandBlueLink};
       position: absolute;
       left:0;
       top: 10px;
@@ -136,13 +137,13 @@ const StyledVideo = styled.div`
   display: table-cell;
   max-width: 10%;
   padding: 15px 0;
-  border-bottom: 1px solid #CCCCCC;
+  border-bottom: 1px solid ${tokens.borderControl};
 }
 
 .tableText {
   display: table-cell;
   padding: 10px 15px 0;
-  border-bottom: 1px solid #CCCCCC;
+  border-bottom: 1px solid ${tokens.borderControl};
 }
 
 .block-awards {
@@ -262,11 +263,11 @@ const StyledVideo = styled.div`
   }
 
   .headerText {
-    font-size: 48px;
+    font-size: ${tokens.fontSize48};
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: ${tokens.bp1024}) {
   .headerContentWrapper{
     display: block;
     padding: 100px 16px 0;
@@ -277,13 +278,13 @@ const StyledVideo = styled.div`
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: ${tokens.bpTabletS}) {
   .headerBackgroundImage {
     background-position-x: 110%;
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: ${tokens.bp500}) {
 
   #IDheaderContentWrapper {
     position: static;
@@ -301,7 +302,7 @@ const StyledVideo = styled.div`
 
   .checkBoxWrapper {
     p {
-      color: #000000;
+      color: ${tokens.textBlack};
     }
   }
 
@@ -381,7 +382,7 @@ const StyledVideo = styled.div`
 const StyledButton = styled.div`
   margin-top: 20px;
 
-  @media (max-width: 500px) {
+  @media (max-width: ${tokens.bp500}) {
     text-align: center;
   }
 `;
@@ -411,6 +412,7 @@ class avsVideoEditor extends React.PureComponent {
         pageContext={this.props.pageContext}
         t={this.props.t}
         title={this.props.t("AVS Video Editor - easy video editing software for Windows")}
+        metaDescription={this.props.t("AVS Video Editor is an easy video editing program Create, edit video, capture video make a video slideshow cut, merge, trim video files save to any format")}
        >
         <StyledVideo>
           <ProductPagesWrapper>
@@ -421,14 +423,14 @@ class avsVideoEditor extends React.PureComponent {
                   <div className="textLanding">
                   <div className="headerBlock">
                   <GatsbyLink id="home_video-editor" className="avs-logo" to="/"></GatsbyLink>
-                  <Text color="#000000" align="left" className="headerText" id="IdheaderText" lineHeight="76px" fontSize={68} fontWeight={600} as="h1">{this.props.t("AVS Video Editor")}</Text>
-                  <Text color="#000000" align="left" className="headerDescription" lineHeight="32px" fontSize={24} fontWeight={400} as="h5">{this.props.t("Simple Video Editor for Windows")}</Text>
+                  <Text color={tokens.textBlack} align="left" className="headerText" id="IdheaderText" lineHeight="76px" fontSize={68} fontWeight={600} as="h1">{this.props.t("AVS Video Editor")}</Text>
+                  <Text color={tokens.textBlack} align="left" className="headerDescription" lineHeight="32px" fontSize={24} fontWeight={400} as="h5">{this.props.t("Simple Video Editor for Windows")}</Text>
 
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("Cut, trim, crop, merge, rotate video files")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("Capture screen, record video from webcams")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("Super fast with GPU acceleration")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("150+ Supported formats")}</Text>
-                          <Text className="ListItem" color="#000000" fontWeight={500}>{this.props.t("300+ Effects and transitions")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("Cut, trim, crop, merge, rotate video files")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("Capture screen, record video from webcams")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("Super fast with GPU acceleration")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("150+ Supported formats")}</Text>
+                          <Text className="ListItem" color={tokens.textBlack} fontWeight={500}>{this.props.t("300+ Effects and transitions")}</Text>
                       </div>
                       <div>
                         <StyledButton>
@@ -446,7 +448,7 @@ class avsVideoEditor extends React.PureComponent {
                         </StyledButton>
                     </div>
 
-                    <Text color="#000000" align="left" className="titleDescription" lineHeight="32px" fontSize={18} fontWeight={700} as="h5">{this.props.t("Trusted by 10 000 000 users worldwide")}</Text>
+                    <Text color={tokens.textBlack} align="left" className="titleDescription" lineHeight="32px" fontSize={18} fontWeight={700} as="h5">{this.props.t("Trusted by 10 000 000 users worldwide")}</Text>
                     <div className="tableUsers">
                       <div className="tableName">
                         <div className="imgWrapper">
@@ -455,7 +457,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Mike W.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I like AVS Video Editor because of the simplicity of making seamless videos from a variety of formats into one cohesive video")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I like AVS Video Editor because of the simplicity of making seamless videos from a variety of formats into one cohesive video")}.</Text>
                       </div>
                       </div>
 
@@ -467,7 +469,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Dean S.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I enjoy how easy it is to manipulate the video to fit the screen by rotating-zooming-trimming and changing the speed")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I enjoy how easy it is to manipulate the video to fit the screen by rotating-zooming-trimming and changing the speed")}.</Text>
                       </div>
                       </div>
 
@@ -479,7 +481,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Dann H.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("AVS4You is the easiest and fastest way that will provide a more professional presentation of what I want")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("AVS4You is the easiest and fastest way that will provide a more professional presentation of what I want")}.</Text>
                       </div>
                       </div>
 
@@ -491,7 +493,7 @@ class avsVideoEditor extends React.PureComponent {
                         <Text color="#737373" style={{paddingLeft:"5px"}} align="left" lineHeight="12px" fontSize={12} fontWeight={400}>{this.props.t("Devon R.")}</Text>
                       </div>
                       <div className="tableText">
-                        <Text color="#333333" align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I will recommend AVS to everyone I know because it's reliable and easy to understand and get the work done")}.</Text>
+                        <Text color={tokens.textInk} align="left" lineHeight="22px" fontSize={14} fontWeight={400}>{this.props.t("I will recommend AVS to everyone I know because it's reliable and easy to understand and get the work done")}.</Text>
                       </div>
                     </div>
                     

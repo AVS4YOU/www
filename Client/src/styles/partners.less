@@ -1,3 +1,5 @@
+@import (reference) "tokens.less";
+
 .partners{
 
     .screen-wrapper{
@@ -41,7 +43,7 @@
             }
 
             &:nth-child(2):before{
-                background-image: url(../images/partners/support.svg);
+                background-image: url(../images/affiliates/free-join.svg);
             }
 
             &:nth-child(3):before{
@@ -58,7 +60,7 @@
         }
 
         .body-reseller__button-text{
-            font-size: 18px;
+            font-size: @font-size-18;
             text-transform: uppercase;
         }
 
@@ -69,7 +71,7 @@
     }
 
     .form{
-        background-color: #FFF9F1;
+        background-color: @surface-cream;
 
         &>img{
             display: block;
@@ -79,13 +81,13 @@
     }
 
     .contact-us-text{
-        font-size: 16px;
+        font-size: @font-size-16;
         padding-top:40px;
 
     }
 }
 
-@media (max-width: 850px) {
+@media (max-width: @bp-800) {
     .partners{ 
         .screen-wrapper{
             padding: 70px 30px;
@@ -100,7 +102,7 @@
             }
 
             .body-reseller__button-text{
-                font-size: 14px;
+                font-size: @font-size-14;
             }
 
             .common-info-block{
@@ -113,7 +115,7 @@
     }
 }
 
-@media (max-width: 460px) {
+@media (max-width: @bp-phone) {
     .partners{ 
 
         .reseller-from-wrapper{
@@ -123,7 +125,7 @@
         .contact-us-text{
             padding-left:15px;
             padding-right:15px;
-            font-size:14px;
+            font-size:@font-size-14;
             text-align: center;
         }
 
@@ -136,7 +138,7 @@
             background-position: -100px 0;
 
             .header__background-gradient{
-                background: radial-gradient(closest-side at 26% 18%, #000000CC 0%, #131313AB 147%, #54545400 362%) 0% 0% no-repeat padding-box;
+                background: radial-gradient(closest-side at 26% 18%, @overlay-header-from 0%, @overlay-header-via 147%, @overlay-header-to 362%) 0% 0% no-repeat padding-box;
             }
         }
 

@@ -1,4 +1,5 @@
 import styled, {css} from 'styled-components';
+import tokens from "../../../styles/tokens";
 
 const remy = px => `${px / 18}rem`
 const getWidth = (value) => {
@@ -28,13 +29,13 @@ text-align: left;
 .headerDescription{
 padding-top:30px;
 padding-bottom:20px;
-font-family: 'Open Sans',sans-serif,Arial;
+font-family: ${tokens.fontSans};
 }
 @media (min-width: 576px) {
   max-width: ${remy(650)};
 }
 
-@media (min-width: 768px) {
+@media (min-width: ${tokens.bp768}) {
   max-width: ${remy(880)};
 }
 
@@ -44,7 +45,7 @@ font-family: 'Open Sans',sans-serif,Arial;
 @media (min-width: 1080px) {
   width: 100%;
 }
-@media (min-width: 1200px) {
+@media (min-width: ${tokens.bpLaptop}) {
   max-width: ${remy(1200)};
 }
 @media (min-width: 1440px){
@@ -72,7 +73,7 @@ ${({ xs }) => (xs ? getWidth(xs) : 'width: 100%')};
   ${({ sm }) => sm && getWidth(sm)};
 }
 
-@media (min-width: 768px) {
+@media (min-width: ${tokens.bp768}) {
   ${({ md }) => md && getFlex(md)};
   ${({ md }) => md && getWidth(md)};
 }
@@ -82,7 +83,7 @@ ${({ xs }) => (xs ? getWidth(xs) : 'width: 100%')};
   ${({ lg }) => lg && getWidth(lg)};
 }
 
-@media (min-width: 1200px) {
+@media (min-width: ${tokens.bpLaptop}) {
   ${({ xl }) => xl && getFlex(xl)};
   ${({ xl }) => xl && getWidth(xl)};
 }
@@ -111,7 +112,7 @@ perspective: 1000px;
 transition: all .25s ease-in-out;
 margin:2px;
 border: 1px solid #E2E2E2;
-font-family:'Open Sans',sans-serif,Arial;
+font-family:${tokens.fontSans};
 &:focus,
 &:hover {
   box-shadow: 0 0 ${remy(40)} rgba(0,0,0,.15);
@@ -157,7 +158,7 @@ export const CardFront = styled.div`
 
 export const CardNumber = styled.span`
 word-wrap: break-word;
-font-size: 18px;
+font-size: ${tokens.fontSize18};
 `
 
 export const CardTitle = styled.div`
@@ -165,9 +166,9 @@ export const CardTitle = styled.div`
   padding-left: 25px;
   width: 85%;
   word-wrap: break-word;
-  font-size: 18px;
-  font-weight: 700;
-  font-family:'Open Sans',sans-serif,Arial;
+  font-size: ${tokens.fontSize18};
+  font-weight: ${tokens.fontWeightBold};
+  font-family:${tokens.fontSans};
   opera:-o-prefocus {
     width: 80%;
   }
@@ -190,7 +191,7 @@ padding-left: 25px;
 padding-bottom:10px;
 width: 76%;
 word-wrap: break-word;
-font-size: 14px;
+font-size: ${tokens.fontSize14};
 line-height: 24px;
 @media (min-width: 1920px) {
   width: 80%;
@@ -210,12 +211,12 @@ perspective: 1000px;
 transition: all .25s ease-in-out;
 margin:2px;
 border: 1px solid #E2E2E2;
-font-family:'Open Sans',sans-serif,Arial;
+font-family:${tokens.fontSans};
 &:focus,
 &:hover {
   box-shadow: 0 0 ${remy(40)} rgba(0,0,0,.15);
 }
-@media (max-width: 1200px){
+@media (max-width: ${tokens.bpLaptop}){
   min-height: ${remy(515)};
 }
 @media (min-width: 1280px) {
@@ -253,7 +254,7 @@ export const CardTitleCenter = styled.div`
     padding-left: 15px;
     width: 84%;
     word-wrap: break-word;
-    font-size: 18px;
+    font-size: ${tokens.fontSize18};
     font-weight: bold;
     text-align: center;
 `
@@ -264,6 +265,6 @@ export const CardDescriptionCenter = styled.div`
   padding-left: 15px;
   width: 85%;
   word-wrap: break-word;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   line-height: 26px;
 `

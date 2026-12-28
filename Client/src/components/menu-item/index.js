@@ -4,6 +4,7 @@ import Text from '../text';
 import PropTypes from "prop-types";
 import MenuDropdown from '../menu-dropdown'
 import Link from '../link';
+import tokens from "../../styles/tokens";
 
 const MediaWidthStyle = css`
     padding: 0 10px;
@@ -14,12 +15,12 @@ const MediaWidthStyle = css`
     }
 
     .textStyles{
-        font-weight: 500;
-        font-size: 12px;
+        font-weight: ${tokens.fontWeightMedium};
+        font-size: ${tokens.fontSize12};
     }
     @media (max-width: 1255px){
         .textStyles{
-            font-size: 11px;
+            font-size: ${tokens.fontSize11};
         }
     }
     @media (max-width: 1182px){
@@ -62,9 +63,9 @@ const MediaMobileStyle = css`
     }
 
     .textStyles{
-        color:#333333;
-        font-weight: 600;
-        font-size: 16px;
+        color:${tokens.textInk};
+        font-weight: ${tokens.fontWeightSemibold};
+        font-size: ${tokens.fontSize16};
         display: table;
         position: relative;
     }
@@ -77,7 +78,7 @@ const BackSubmenuButtonShow = css`
 `;
 
 const BackSubmenuButton = styled.div`
-    color: #333;
+    color: ${tokens.textInk};
     position: absolute;
     top: 85px;
     left: 10px;
@@ -92,7 +93,7 @@ const BackSubmenuButton = styled.div`
     transition: none;
     opacity: 0;
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         display: block;
     }
 
@@ -162,7 +163,7 @@ const StyledMenuItem = styled.div`
         padding: 0 9px;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         ${MediaMobileStyle}
     }
 `;
@@ -192,7 +193,7 @@ class MenuItem extends React.PureComponent  {
                         <Text className={this.props.isDropdown ? "arrowStyle textStyles" : "textStyles"} 
                             arrow={this.props.isDropdown ? true : false}
                             arrowDeg={this.props.isDropdown && 225}
-                            color="#ffffff"
+                            color={tokens.textOnDark}
                             fontSize={12} 
                             fontWeight={600} 
                             textTransform="uppercase">
@@ -204,7 +205,7 @@ class MenuItem extends React.PureComponent  {
                     <Text className={this.props.isDropdown ? "arrowStyle textStyles" : "textStyles"} 
                         arrow={this.props.isDropdown ? true : false}
                         arrowDeg={this.props.isDropdown && 225}
-                        color="#ffffff"
+                        color={tokens.textOnDark}
                         fontSize={12} 
                         fontWeight={600} 
                         textTransform="uppercase">

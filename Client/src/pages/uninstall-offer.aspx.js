@@ -6,23 +6,21 @@ import ImageGQL from "../components/image-gql";
 import Layout from "../components/layout";
 import "../styles/uninstall-offer.less";
 import Link from '../components/link';
-import Cookies from 'universal-cookie';
-
-const shareItHrefUnlim = "https://order.shareit.com/cart/add?vendorid=200281390&PRODUCT[300919255]=1";
-const regExp = /=regnow:(.*):/;
+import affiliateHref from "../affiliate-href";
+import tokens from "../styles/tokens";
 
 const GetItNowLink = styled.a`
-  font-size: 20px;
-  font-weight: 600;
+  font-size: ${tokens.fontSize20};
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: 1em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: ${tokens.textOnDark};
   text-align: center;
 
-  background: #fb8a29;
-  border-radius: 5px;
-  -moz-border-radius: 5px;
-  -webkit-border-radius: 5px;
+  background: ${tokens.orangeDeep};
+  border-radius: ${tokens.radiusMd};
+  -moz-border-radius: ${tokens.radiusMd};
+  -webkit-border-radius: ${tokens.radiusMd};
   cursor: pointer;
   padding: 15px 0;
   display: block;
@@ -37,23 +35,18 @@ class uninstallOffer extends React.PureComponent {
 
   constructor(props) {
     super(props);
-    this.cookies = new Cookies();
-
-    this.affiliateID = "";
-    this.siteTrasingCookie = this.cookies.get("Site_Tracing"); 
-
-    if(this.siteTrasingCookie){
-        this.affiliateID = this.siteTrasingCookie.match(regExp)[1];
-    };
 
     this.state = {
-        hrefGetIt: this.cookies.get("Site_Tracing") ? shareItHrefUnlim + `&languageid=1&currency=USD&affiliate=${this.affiliateID}` : this.props.t("getItHref") + `&SRC=Uninstall_${this.props.t("en")}`,
+        hrefGetIt: this.props.t("getItHref") + `&SRC=Uninstall_${this.props.t("en")}`,
         documentLoaded: false,
       };
   }
 
   componentDidMount(){  
+    // The cookies are read after the first render: the built page has the links for everybody, and React
+    // changes a link of the built page only when the state changes
     this.setState({
+     hrefGetIt: affiliateHref(this.state.hrefGetIt),
      documentLoaded: true
    })
   }
@@ -65,7 +58,7 @@ render(){
         pageContext={this.props.pageContext} 
         t={this.props.t}
         title={this.props.t("AVS4YOU is the home of ultimate multimedia editing family learn more")}
-        metaDescription=""
+        metaDescription={this.props.t("uninstallOfferMetaDescription")}
         metaKeywords=""
       >
         <div className="header">
@@ -78,7 +71,7 @@ render(){
                 <div className="after-text-box"></div>
                 <Text className="text-info-landing-box-gray">{this.props.t("Time-limited offer")}</Text>
                 <Text className="header__old__price">{this.props.t("$59/00")}</Text>
-                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a href={this.props.t(`${this.state.hrefGetIt}`)} style={{color: "#fff"}}>{this.props.t("Buy")}</a></Text></table>
+                <table className="header__buy__gray"><Text as="h2" className="header__buy__now"><a href={this.props.t(`${this.state.hrefGetIt}`)} style={{color: tokens.textOnDark}}>{this.props.t("Buy")}</a></Text></table>
                 </div>
                 <div className="landing-two-offer-block"><Text as="h3" className="text-landing-box">{this.props.t("AVS4YOU Unlimited Subscription")}</Text>
                 <div className="after-text-box"></div>
@@ -158,10 +151,10 @@ render(){
 
         <div className="resourcesTable" style={{margin: "auto"}}> 
 <div className="helpful">{this.props.t("Helpful resources")}</div>
-<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_uninstall-offer" href={this.props.t("header_onlinehelp_avs4you")} style={{color: "#393939"}}>{this.props.t("Knowledge center")}</a></div>
-<div className="tipsIcon"><a id="tips_uninstall-offer" href={this.props.t("header_avs4you_guides")} style={{color: "#393939"}}>{this.props.t("Tips tricks")}</a></div>
+<div className="knowledge"><div className="knowledgeIcon"><a id="knowledge-center_uninstall-offer" href={this.props.t("header_onlinehelp_avs4you")} style={{color: tokens.textInk}}>{this.props.t("Knowledge center")}</a></div>
+<div className="tipsIcon"><a id="tips_uninstall-offer" href={this.props.t("header_avs4you_guides")} style={{color: tokens.textInk}}>{this.props.t("Tips tricks")}</a></div>
 <div className="questionIcon">{this.props.t("Got a question")}
-<br/>{this.props.t("Contact our")} <a id="support-team_uninstall-offer" href={this.props.t("header_support_avs4you")} style={{color: "#393939"}}>{this.props.t("support team")}</a> </div>
+<br/>{this.props.t("Contact our")} <a id="support-team_uninstall-offer" href={this.props.t("header_support_avs4you")} style={{color: tokens.textInk}}>{this.props.t("support team")}</a> </div>
 </div>
 </div>
 </Layout>

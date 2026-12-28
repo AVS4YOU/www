@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import {Photos, Musics, Share,} from "../../images/avs-slideshow-maker/illustrations";
+import tokens from "../../styles/tokens";
 
 const data = [
     {
@@ -30,12 +31,12 @@ const StepsSectionStyled = styled.section`
     box-sizing: border-box;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 80px 40px;
     gap: 40px;
   }
 
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 48px 16px;
   }
 `
@@ -43,16 +44,16 @@ const StepsSectionStyled = styled.section`
 
 const StepsSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
   
-  font-size: 32px;
+  font-size: ${tokens.fontSize32};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 450px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bpPhone}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -66,14 +67,14 @@ const StepsSectionCardsList = styled.ul`
   padding: 0;
   width: 100%;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     flex-direction: column;
   }
 `
 
 const StepsSectionCard = styled.li`
   flex-grow: 1;
-  border-radius: 16px;
+  border-radius: ${tokens.radius15};
   background: #FEF3ED;
   padding: 32px;
   
@@ -82,7 +83,7 @@ const StepsSectionCard = styled.li`
   align-items: center;
   gap: 48px;
 
-  @media screen and (max-width: 450px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 24px;
     gap: 24px;
   }
@@ -90,15 +91,15 @@ const StepsSectionCard = styled.li`
 
 const StepsSectionCardTitle = styled.h3`
   margin: 0;
-  color: #000;
+  color: ${tokens.textBlack};
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
-  @media screen and (max-width: 450px) {
-    font-size: 16px;
+  @media screen and (max-width: ${tokens.bpPhone}) {
+    font-size: ${tokens.fontSize16};
   }
 `
 

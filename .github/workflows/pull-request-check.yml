@@ -1,0 +1,201 @@
+# Checks every pull request into the branches that reach the site. What each job does, how to
+# read a red result and how to run the same checks locally: Client/README.md, "Pull request check".
+#
+# Safe on a public repository: the trigger is `pull_request` (never `pull_request_target`), the
+# token can only read the repository, there are no secrets, and nothing from the pull request is
+# written into a shell line (it goes through `env:`). This workflow never pushes, never uploads
+# the site anywhere and does not touch the deploy in `.jenkins/`.
+name: Pull request check
+
+on:
+  pull_request:
+    branches: [develop, test.teststatic, production.avs4you, master]
+    # labeled and unlabeled: a label such as `allow-dependencies` changes the verdict of the
+    # branch review, so adding or removing one runs the check again.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+# A new push or label cancels the run that is still going for the same pull request.
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GATSBY_TELEMETRY_DISABLED: "1"
+
+jobs:
+  translations:
+    name: Translations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: Client/.nvmrc
+
+      - name: Check the translation files
+        working-directory: Client
+        run: node scripts/check-i18n.js
+
+  review:
+    name: Branch review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # The whole history, because the review needs the merge-base with the base branch and
+      # origin/production.avs4you (changelog version). The checked-out commit is the merge of the
+      # pull request into its base, so the review sees what would land.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: Client/.nvmrc
+
+      - name: Review the branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          THIS_REPO: ${{ github.repository }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          # A pull request between the long-lived branches (test.teststatic into
+          # production.avs4you, production into develop) carries commits that were reviewed when
+          # they entered the branch: their messages and changelog lines cannot be fixed any more
+          # and protected files were allowed then. Only a branch of this repository counts, never
+          # a fork that merely names its branch like that.
+          mode=full
+          if [ "$HEAD_REPO" = "$THIS_REPO" ]; then
+            case "$HEAD_REF" in
+              develop|master|test.teststatic|test.new|production.avs4you) mode=promotion ;;
+            esac
+          fi
+
+          # Labels that let a protected file through (the people who may add a label are the
+          # people with triage access or more; a fork cannot add one).
+          allow=""
+          labels_used=""
+          allow_for() { # $1 = label, $2 = the paths it lets through
+            if [ "$mode" = promotion ]; then
+              allow="$allow,$2"
+            elif grep -Fq "\"$1\"" <<< "$LABELS"; then
+              allow="$allow,$2"
+              labels_used="$labels_used $1"
+            fi
+          }
+          allow_for allow-dependencies Client/yarn.lock,Client/package.json
+          allow_for allow-node-version Client/.nvmrc,Client/package.json
+          allow_for allow-deploy-pipeline .jenkins/
+          allow_for allow-server-config Server/Web.config,Server/AppSettings.config
+          allow_for allow-large-files Client/static/,Client/src/images/
+
+          args=("origin/$BASE_REF")
+          if [ -n "$allow" ]; then args+=(--allow "${allow#,}"); fi
+          if [ "$mode" = promotion ]; then args+=(--skip commits,changelog); fi
+
+          review="$RUNNER_TEMP/review.txt"
+          code=0
+          node .claude/skills/review-branch/scripts/review-branch.js "${args[@]}" > "$review" 2>&1 || code=$?
+
+          {
+            echo "## Branch review"
+            echo
+            if [ "$mode" = promotion ]; then
+              echo "A pull request between long-lived branches: commit messages and changelog lines were reviewed when they entered the branch and are not checked again; protected files are listed as notes. Everything else blocks as usual."
+            else
+              echo "BLOCKS fail the check. REMARKS and NOTES only inform. How to fix each tag: \`.claude/skills/review-branch/SKILL.md\`, section 2."
+            fi
+            if [ -n "$labels_used" ]; then echo; echo "Labels that let protected files through:$labels_used"; fi
+            echo
+            echo '```text'
+            cat "$review"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # The text holds commit subjects and file names from the pull request: print it where
+          # the runner cannot read it as a workflow command.
+          token=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
+          echo "::stop-commands::$token"
+          cat "$review"
+          echo "::$token::"
+
+          awk '/^BLOCKS/{f=1; next} /^$/{f=0} f' "$review" | sed -e 's/^  - //' -e 's/%/%25/g' |
+            while IFS= read -r line; do echo "::error title=Branch review::$line"; done
+          exit "$code"
+
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The Node version of Client/.nvmrc (the one the deploy builds with) and the Yarn
+      # download cache, keyed by Client/yarn.lock.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: Client/.nvmrc
+          cache: yarn
+          cache-dependency-path: Client/yarn.lock
+
+      - name: Install
+        working-directory: Client
+        run: |
+          start=$(date +%s)
+          yarn install --frozen-lockfile
+          echo "INSTALL_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      - name: Build the site
+        working-directory: Client
+        run: |
+          start=$(date +%s)
+          yarn build
+          echo "BUILD_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      # Every page file becomes one HTML file per locale, so public/ cannot have fewer HTML
+      # files than 12 times the page files of this very pull request (adding or removing a page
+      # moves the floor with it). A lost locale or a page that stopped being created fails here.
+      - name: Check the result
+        working-directory: Client
+        run: |
+          pages=$(find src/pages -maxdepth 1 -name '*.js' | wc -l)
+          floor=$(( pages * 12 ))
+          html=$(find public -name '*.html' -type f | wc -l)
+          echo "$html HTML files in public/; at least $floor expected ($pages page files x 12 locales)"
+          if [ "$html" -lt "$floor" ]; then
+            echo "::error title=Build::public/ has $html HTML files, fewer than the $floor that $pages page files in 12 locales produce"
+            exit 1
+          fi
+
+      - name: Build report
+        if: ${{ !cancelled() }}
+        working-directory: Client
+        run: |
+          {
+            echo "## Build"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| yarn install | ${INSTALL_SECONDS:-?} s |"
+            echo "| yarn build | ${BUILD_SECONDS:-?} s |"
+            echo "| HTML files in public/ | $(find public -name '*.html' -type f 2>/dev/null | wc -l) |"
+            echo "| public/ | $(du -sm public 2>/dev/null | cut -f1) MB |"
+            echo "| .cache/ | $(du -sm .cache 2>/dev/null | cut -f1) MB |"
+            echo "| node_modules/ | $(du -sm node_modules 2>/dev/null | cut -f1) MB |"
+            echo "| free disk on / | $(df -m --output=avail / | tail -n 1 | tr -d ' ') MB |"
+          } >> "$GITHUB_STEP_SUMMARY"

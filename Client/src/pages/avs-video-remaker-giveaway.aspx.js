@@ -11,6 +11,7 @@ import ImageGQL from '../components/image-gql';
 import backDots from "../images/giveaway/back-dots.svg";
 import orangeLine from "../images/giveaway/orange-line.svg";
 import blueLogo from "../images/giveaway/logo.svg";
+import tokens from "../styles/tokens";
 
 const StyledVideo = styled.div`
 
@@ -95,13 +96,13 @@ const StyledVideo = styled.div`
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: ${tokens.bp768}) {
     .headerBackground {
         display: block;
     }
 
     .imageBackground {
-        background: #FFFFFF;
+        background: ${tokens.surfaceWhite};
     }
 
     .headerMobile {
@@ -130,11 +131,11 @@ const StyledVideo = styled.div`
     }
 }
 
-@media (max-width: 500px) {
+@media (max-width: ${tokens.bp500}) {
 
   .checkBoxWrapper {
     p {
-      color: #000000;
+      color: ${tokens.textBlack};
     }
   }
 
@@ -156,14 +157,14 @@ const StyledVideo = styled.div`
   }
 
   .headerText {
-    font-size: 29px;
+    font-size: ${tokens.fontSize28};
     padding-top: 90px;
     padding-left: 0px;
   }
 
   .headerTextLine {
     padding-bottom: 0px !important;
-    font-size: 29px;
+    font-size: ${tokens.fontSize28};
     background-position: 0px 17px;
     background-size: 140px;
     padding-left: 0px;
@@ -197,6 +198,7 @@ class avsVideoRemakerGiveaway extends React.PureComponent {
         pageContext={this.props.pageContext}
         t={this.props.t}
         title={this.props.t("AVS Video ReMaker - cut out the scenes without reconverting video files")}
+        metaDescription={this.props.t("AVS Video ReMaker Cut out the scenes and remove commercials without reconverting video files")}
        >
         <StyledVideo>
           <ProductPagesWrapper>
@@ -212,6 +214,7 @@ class avsVideoRemakerGiveaway extends React.PureComponent {
                     emailAddressText={this.props.t("Email address")}
                     buttonTextSend={this.props.t("Get Free License")}
                     buttonTextSendId="get-free-license_avs-video-remaker-giveaway"
+                    sendErrorText={this.props.t("formSendError")}
                   />
                   
               </div> 

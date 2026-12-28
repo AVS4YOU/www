@@ -3,23 +3,24 @@ import CookieConsent from "react-cookie-consent";
 import styled from 'styled-components';
 import Link from '../link';
 import { useTranslation } from "react-i18next";
+import tokens from "../../styles/tokens";
 
 const CookieStyle = styled.div`
     a{
-        color: #009FFF;
+        color: ${tokens.blueSky};
         cursor: pointer;
         text-decoration: underline;
-        font-size: 14px;
+        font-size: ${tokens.fontSize14};
     }
     .CookieText{
-        font-family: Open Sans;
-        color: #fff;
-        font-size: 14px;
+        font-family: ${tokens.fontSans};
+        color: ${tokens.textOnDark};
+        font-size: ${tokens.fontSize14};
     }
     .alert-warning{
         align-items: center;
-        background: #32393E;
-        color: white;
+        background: ${tokens.surfaceHeader};
+        color: ${tokens.textOnDark};
         display: flex;
         flex-wrap: nowrap;
         justify-content: center;
@@ -31,8 +32,8 @@ const CookieStyle = styled.div`
         padding: 7px 0;
     }
     .btn-primary{
-        background: #676767;
-        color: #fff;
+        background: ${tokens.controlNeutral};
+        color: ${tokens.textOnDark};
         border: 0px;
         border-radius: 0px;
         box-shadow: none;
@@ -42,19 +43,19 @@ const CookieStyle = styled.div`
     .btnWrapperClasses{
         position: relative;
         margin-right: 16px;
-        color: #fff;
+        color: ${tokens.textOnDark};
     }
     .text-capitalize{
         position: relative;
         padding: 0 16px;
     }
 
-    @media only screen and (max-width: 600px) {
+    @media only screen and (max-width: ${tokens.bpPhoneL}) {
         .CookieText{
-            font-size: 12px;
+            font-size: ${tokens.fontSize12};
         }
         a{
-            font-size: 12px;
+            font-size: ${tokens.fontSize12};
         }
         .btnWrapperClasses{
             position: relative;

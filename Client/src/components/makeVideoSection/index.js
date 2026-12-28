@@ -2,9 +2,10 @@ import React from "react";
 import styled from "styled-components";
 import {SectionTitle} from "../sectionTitle";
 import {MakeVideSectionCarousel} from "../makeVideSectionCarousel";
+import tokens from "../../styles/tokens";
 
 const MakeVideoSectionStyled = styled.section`
-  background: #FFF;
+  background: ${tokens.surfaceWhite};
   padding: 112px 0 54px 0;
   box-sizing: border-box;
   
@@ -13,7 +14,7 @@ const MakeVideoSectionStyled = styled.section`
     max-width: 464px;
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     padding-bottom: 112px;
   }
   
@@ -24,7 +25,7 @@ const MakeVideoSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding-bottom: 60px;
   }
 
@@ -49,7 +50,7 @@ export const MakeVideoSection = () => {
                     desc="Add some flair to the footage with 3D captions, themed stickers, a rich library of effects and transitions."
                     className="make-video-section__header"
                     maxWidth="456px"
-                    color="#000000"
+                    color={tokens.textBlack}
                 />
                 <MakeVideSectionCarousel />
             </MakeVideoSectionContainer>

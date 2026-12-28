@@ -1,9 +1,12 @@
 /Client/node_modules
 /Client/.cache
 /Client/public
+/Client/design-system.html
 /Server/.vs
 /Server/bin
 /Server/obj
+/Server/App_Data/File
+/Server/App_Data/Logs
 
 /Server/[Dd]ebug/
 /Server/[Dd]ebugPublic/
@@ -40,7 +43,6 @@
 *.user
 *.userosscache
 *.sln.docstates
-*.lock
 
 .idea
 

@@ -13,11 +13,11 @@ import products from '../../images/avs-special-offer-autumn/products-full.png'
 import leaf3 from "../../images/avs-special-offer-autumn/leaf3.png";
 import leaf4 from "../../images/avs-special-offer-autumn/leaf4.png";
 import leaf5 from "../../images/avs-special-offer-autumn/leaf5.png";
-import leaf6 from "../../images/avs-special-offer-autumn/leaf6.png";
 import leaf7 from "../../images/avs-special-offer-autumn/leaf7.png";
 import leaf8 from "../../images/avs-special-offer-autumn/leaf8.png";
 import leaf9 from "../../images/avs-special-offer-autumn/leaf9.png";
 import leaf10 from "../../images/avs-special-offer-autumn/leaf10.png";
+import tokens from "../../styles/tokens";
 
 const list = [
     {
@@ -185,7 +185,7 @@ const ProductsLeaf = styled.img`
     }
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     &.leaf10-copy {
       bottom: 190px;
     }
@@ -201,7 +201,7 @@ const ProductsStyled = styled.section`
   position: relative;
 
   * {
-    font-family: "Open Sans", sans-serif;
+    font-family: ${tokens.fontSans};
     box-sizing: border-box;
   }
   
@@ -232,16 +232,16 @@ const ProductsHeadingTitle = styled.h2`
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-align: center;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 46px;
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize46};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   margin: 0;
 `
 
 const ProductsHeadingDescWrapper = styled.span`
-  font-family: 'Montserrat', sans-serif;
+  font-family: ${tokens.fontSans};
   text-align: center;
 
   p {
@@ -252,10 +252,10 @@ const ProductsHeadingDescWrapper = styled.span`
 `
 
 const ProductsHeadingDesc1 = styled.p`
-  color: #32393E;
-  font-size: 28px;
+  color: ${tokens.textSlate};
+  font-size: ${tokens.fontSize28};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 38px;
   margin: 0;
 `
@@ -265,31 +265,31 @@ const ProductsHeadingDesc2 = styled.p`
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-family: Montserrat, sans-serif;
-  font-size: 36px;
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 38px;
   margin-left: 8px;
   margin-right: 8px;
 `
 
 const ProductsHeadingDesc3 = styled.p`
-  color: #32393E;
-  font-family: Montserrat, sans-serif;
-  font-size: 28px;
+  color: ${tokens.textSlate};
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize28};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: 38px;
   text-decoration: line-through;
 `
 
 const ProductsHeadingAbout = styled.p`
-  color: #32393E;
+  color: ${tokens.textSlate};
   text-align: center;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 36px; /* 150% */
   
   max-width: 1282px;
@@ -305,15 +305,15 @@ const ProductsHeadingButtonsWrapper = styled.div`
   
   .buy-now {
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: ${tokens.radiusMd};
     background: #A8240F;
     box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.25);
     padding: 10px 72px;
-    color: #FFF;
+    color: ${tokens.textOnDark};
     text-align: center;
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     font-style: normal;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     line-height: 38px; /* 190% */
     text-transform: uppercase;
 
@@ -324,14 +324,14 @@ const ProductsHeadingButtonsWrapper = styled.div`
 `
 
 const ProductsHeadingButton1 = styled.a`
-  border-radius: 5px;
-  background: #32393E;
+  border-radius: ${tokens.radiusMd};
+  background: ${tokens.surfaceHeader};
   padding: 10px 32px;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 20px;
+  font-size: ${tokens.fontSize20};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 38px; /* 190% */
   text-transform: uppercase;
   text-decoration: none;
@@ -365,7 +365,7 @@ const ProductsItem = styled.li`
     flex-direction: row-reverse;
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     flex-direction: column;
     align-items: flex-start;
     &:nth-child(2n) {
@@ -386,21 +386,21 @@ const ProductsItemBox = styled.div`
 
 const ProductsItemTitle = styled.h3`
   margin: 0;
-  color: #333;
-  font-family: Montserrat, sans-serif;
-  font-size: 28px;
+  color: ${tokens.textInk};
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize28};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 38px;
 `
 
 const ProductsItemDesc = styled.p`
   margin: 0;
-  font-family: Montserrat, sans-serif;
-  color: #444;
-  font-size: 24px;
+  font-family: ${tokens.fontSans};
+  color: ${tokens.textInk};
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: 32px;
 `
 
@@ -414,15 +414,15 @@ const ProductsItemList = styled.ul`
 `
 
 const ProductsItemListItem = styled.li`
-  color: #555;
+  color: ${tokens.textBody};
   font-size: 19px;
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: normal;
   display: flex;
   align-items: center;
   gap: 16px;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
   width: inherit;
 
 
@@ -432,25 +432,25 @@ const ProductsItemListItem = styled.li`
     height: 8px;
     display: block;
     background-color: #A8240F;
-    border-radius: 50%;
+    border-radius: ${tokens.radiusRound};
     flex-shrink: 0;
   }
 `
 
 const ProductsItemLink = styled.a`
   text-decoration: none;
-  border-radius: 5px;
-  background: #32393E;
+  border-radius: ${tokens.radiusMd};
+  background: ${tokens.surfaceHeader};
   padding: 12px 44px;
 
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 18px;
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: 38px; /* 211.111% */
   text-transform: uppercase;
-  font-family: Montserrat, sans-serif;
+  font-family: ${tokens.fontSans};
 
   &:hover {
     text-decoration: none;

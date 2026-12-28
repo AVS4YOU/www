@@ -1,14 +1,28 @@
 {
-  "name": "gatsby-starter-i18next-ssr",
+  "name": "avs4you-www",
   "version": "1.0.2",
-  "description": "Gatsby boilerplate to support server-side i18n page generation with i18next, react-18next and i18next",
-  "main": "index.js",
+  "description": "AVS4YOU marketing website (www.avs4you.com): a Gatsby static site with server-side generated pages for 12 locales",
   "scripts": {
     "develop": "gatsby develop",
     "build": "gatsby build",
+    "check-i18n": "node scripts/check-i18n.js",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook"
   },
+  "engines": {
+    "node": "16.x"
+  },
+  "browserslist": [
+    "chrome >= 49",
+    "edge >= 18",
+    "firefox >= 77",
+    "ie >= 11",
+    "ios_saf >= 11.3",
+    "opera >= 68",
+    "safari >= 13",
+    "samsung >= 11.1",
+    "op_mini all"
+  ],
   "dependencies": {
     "@fontsource/montserrat": "^5.1.0",
     "babel-plugin-styled-components": "^1.10.6",
@@ -64,16 +78,23 @@
     "react": "^16.9.0",
     "react-dom": "^16.14.0"
   },
-  "private": false,
+  "private": true,
   "repository": {
     "type": "git",
-    "url": "git@github.com:guibulator/gatsby-starter-i18next-ssr.git"
+    "url": "git+https://github.com/AVS4YOU/www.git",
+    "directory": "Client"
   },
   "keywords": [
-    "Gatsby",
-    "React",
+    "avs4you",
+    "website",
+    "gatsby",
+    "react",
     "i18n"
   ],
-  "author": "Mathieu Guilbault",
-  "license": "Unlicense"
+  "author": "AVS4YOU (https://www.avs4you.com)",
+  "license": "AGPL-3.0",
+  "homepage": "https://github.com/AVS4YOU/www#readme",
+  "bugs": {
+    "url": "https://github.com/AVS4YOU/www/issues"
+  }
 }

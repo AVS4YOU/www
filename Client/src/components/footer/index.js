@@ -8,16 +8,17 @@ import pinterest from '../../images/common/social/pinterest.svg';
 import Text from '../text';
 import Link from '../link';
 import FooterItem from '../footer-item';
+import tokens from "../../styles/tokens";
 
 const FooterGridContainer = styled.div`
     display: table;
     width: 100%;
-    max-width: 1210px;
+    max-width: ${tokens.containerFooter};
     margin: auto;
     padding: 0px 15px;
     box-sizing: border-box;
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         display: block;
 		padding-top: 30px;
     }
@@ -28,9 +29,9 @@ const StyledFooter = styled.footer`
     clear: both;
     width: 100%;
     display: block;
-    background: #32393E;
-    color: #dbdbdb;
-    font-size: 11px;
+    background: ${tokens.surfaceHeader};
+    color: ${tokens.textOnDarkSoft};
+    font-size: ${tokens.fontSize11};
     height:auto;
 
     .footerLogoLink{
@@ -63,11 +64,11 @@ const StyledFooter = styled.footer`
     .rights{
         text-align: center;
         padding: 20px;
-        color: #8e999f;
-        font-size: 14px;
+        color: ${tokens.textOnDarkMuted};
+        font-size: ${tokens.fontSize14};
 
         &>a{
-            color: #8e999f;
+            color: ${tokens.textOnDarkMuted};
             text-decoration:none;
         }
     }
@@ -76,8 +77,8 @@ const StyledFooter = styled.footer`
         text-align: left;
         text-decoration:none;
         padding-bottom: 12px;
-        font-size: 14px;
-        color:#ffffff;
+        font-size: ${tokens.fontSize14};
+        color:${tokens.textOnDark};
 
         &:hover{
             text-decoration: underline;
@@ -154,7 +155,7 @@ class Footer extends React.Component{
                             <img src={Logo} className="footerLogo" alt="avs4you logo"/>
                         </Link>
                         <div>
-                            <Text fontSize={14} color="#8e999f">{this.props.t("Follow Us:")}</Text>
+                            <Text fontSize={14} color={tokens.textOnDarkMuted}>{this.props.t("Follow Us:")}</Text>
 
                             <a className="footerSocial" href="https://www.facebook.com/people/Avs4you-Software/61567521382681/" id="facebook_footer">
                                 <img src={facebook} className="footerSocialIcon" alt="facebook"/>

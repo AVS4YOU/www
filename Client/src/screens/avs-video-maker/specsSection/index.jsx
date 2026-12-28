@@ -1,7 +1,7 @@
 import React from "react";
 import Carousel from 'react-slick'
 
-import {SliderLeftArrow, SliderRightArrow} from "../../../images/icons";
+import SliderArrow from "../../../components/slider-arrow";
 import {
     SpecsSectionCarouselWrapper,
     SpecsSectionContainer,
@@ -14,30 +14,16 @@ import {
 import {SectionTitle} from "../../../components/sectionTitle";
 import specs from "./specsSection.data";
 
-const Arrow = (props) => {
-    const {dir, ...otherProps} = props;
-
-    if (dir === 'right') {
-        return (
-            <SliderRightArrow {...otherProps} isDisabled={props.className.includes('disabled')}/>
-        )
-    }
-
-    return (
-        <SliderLeftArrow {...otherProps} isDisabled={props.className.includes('disabled')}/>
-    )
-}
-
 export const SpecsSection = ({t}) => {
     const settings = {
         dots: true,
         slidesToShow: 4,
         slidesToScroll: 1,
         nextArrow: (
-            <Arrow dir="right"/>
+            <SliderArrow dir="right"/>
         ),
         prevArrow: (
-            <Arrow dir="left"/>
+            <SliderArrow dir="left"/>
         ),
         responsive: [
             {

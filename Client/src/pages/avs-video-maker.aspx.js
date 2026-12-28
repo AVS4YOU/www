@@ -2,9 +2,9 @@ import React, {useEffect, useState} from "react";
 
 import withI18next from "../components/withI18next";
 import Layout from "../components/layout";
+import ReviewsSection from "../components/reviewsSection";
 import {
     HeroSection,
-    ReviewsSection,
     SpecsSection,
     MakeYourVideoSection,
     PowerSection,
@@ -35,18 +35,20 @@ const AvsVideoMaker = (props) => {
             className="avs-video-maker"
             pageContext={props.pageContext}
             t={props.t}
-            title="AVS Video Editor"
-            metaDescription=""
+            title={props.t("videoMakerMetaTitle")}
+            metaDescription={props.t("videoMakerMetaDescription")}
             metaKeywords=""
             isTinyFooter
             headerIsDisabled={isActive}
         >
-            <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap"
-                  rel="stylesheet"></link>
             <GlobalStyles/>
             <HeroSection t={props.t}/>
             <AvsVideoMakerContainer>
-                <ReviewsSection t={props.t} />
+                <ReviewsSection
+                    t={props.t}
+                    look="card"
+                    title={["Over", "20,000,000", "of satisfied clients!"]}
+                />
                 <PowerSection t={props.t} />
                 <StepsSection t={props.t} />
                 <MakeYourVideoSection t={props.t} />

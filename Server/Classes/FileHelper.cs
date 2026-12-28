@@ -1,8 +1,5 @@
-﻿using avs4youAPI.Interfaces;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Configuration;
-using System.Linq;
 using System.Web;
 
 namespace avs4youAPI.Classes
@@ -12,15 +9,13 @@ namespace avs4youAPI.Classes
 
         public const string SupportRequestFolder = "File";
         public static int MaxFileSize;
-        public static bool UseStorage;
 
         static FileHelper()
         {
             int.TryParse(ConfigurationManager.AppSettings["maxFileSize"] ?? "10485760", out MaxFileSize);
-            bool.TryParse(ConfigurationManager.AppSettings["useDataStorage"] ?? "true", out UseStorage);
         }
 
-        public static string SaveFile(string folder, HttpPostedFile file)
+        public static void SaveFile(string folder, HttpPostedFile file)
         {
             if (file == null)
             {
@@ -32,18 +27,7 @@ namespace avs4youAPI.Classes
                 throw new Exception("File size is incorrect");
             }
 
-            return GetFileManager(folder).SaveFile(file);
-        }
-
-        public static byte[] GetFile(string folder, string fileName)
-        {
-            return GetFileManager(folder).GetFile(fileName);
-        }
-
-        private static IFileManager GetFileManager(string folder)
-        {
-
-            return new LocalFileManager(folder);
+            new LocalFileManager(folder).SaveFile(file);
         }
 
     }

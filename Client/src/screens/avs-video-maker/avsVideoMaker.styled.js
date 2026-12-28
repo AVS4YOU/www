@@ -1,4 +1,5 @@
 import styled, { createGlobalStyle } from "styled-components";
+import tokens from "../../styles/tokens";
 
 export const GlobalStyles = createGlobalStyle`
   .header-wrapper {
@@ -9,7 +10,7 @@ export const GlobalStyles = createGlobalStyle`
     right: 40px !important;
   }
 
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: ${tokens.bp400}) {
     .mobileBlock {
       right: 16px !important;
     }
@@ -29,7 +30,7 @@ export const AvsVideoMakerContainer = styled.div`
   flex-direction: column;
   gap: 32px;
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     padding: 16px;
     gap: 16px;
   }

@@ -1,12 +1,13 @@
 import styled from "styled-components";
 import bg from '../../../images/avs-video-maker/power-section-bg.png'
+import tokens from "../../../styles/tokens";
 
 export const StepsSectionStyled = styled.section`
   background-image: url("${bg}");
   background-size: cover;
   background-position: center;
   padding: 112px 122px 53px 90px;
-  border-radius: 50px;
+  border-radius: ${tokens.radius50};
   
   display: flex;
   flex-direction: column;
@@ -17,33 +18,33 @@ export const StepsSectionStyled = styled.section`
     box-sizing: border-box;
   }
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     padding: 48px 40px;
     gap: 60px;
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     padding: 48px 16px 40px 16px;
     gap: 48px;
   }
 
-  @media screen and (max-width: 600px) {
-    border-radius: 20px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    border-radius: ${tokens.radius20};
   }
 `
 
 export const StepsSectionTitle = styled.h2`
   margin: 0;
-  color: #000;
-  font-family: "Montserrat", sans-serif;
-  font-size: 36px;
+  color: ${tokens.textBlack};
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize36};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
   text-align: center;
   
-  @media screen and (max-width: 650px) {
-    font-size: 24px;
+  @media screen and (max-width: ${tokens.bp650}) {
+    font-size: ${tokens.fontSize24};
   }
 `
 
@@ -54,19 +55,19 @@ export const StepsSectionStepsStyled = styled.div`
   width: 100%;
   gap: 30px;
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     flex-direction: column-reverse;
     gap: 48px;
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     gap: 24px;
   }
   
 `
 
 export const StepsSectionStepsControlWrapper = styled.div`
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     width: 100%;
   }
 `
@@ -88,11 +89,11 @@ export const StepsSectionStepsControl = styled.ol`
     left: 0;
     width: 4px;
     height: 100%;
-    border-radius: 2px;
+    border-radius: ${tokens.radiusSm};
     background-color: #E2E2E2;
   }
   
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     flex-direction: row;
     padding: 0 0 36px 0;
     
@@ -103,7 +104,7 @@ export const StepsSectionStepsControl = styled.ol`
     }
   }
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     padding-bottom: 16px;
     gap: 0;
     justify-content: space-between;
@@ -121,8 +122,8 @@ export const StepsSectionStepsControl = styled.ol`
 `
 
 export const StepsSectionStepsItem = styled.li`
-  font-family: "Montserrat", sans-serif;
-  color: #000;
+  font-family: ${tokens.fontSans};
+  color: ${tokens.textBlack};
 
   display: flex;
   flex-direction: column;
@@ -145,7 +146,7 @@ export const StepsSectionStepsItem = styled.li`
     }
   }
 
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: ${tokens.bp1000}) {
     width: 100%;
     &.active {
       &:before {
@@ -158,13 +159,13 @@ export const StepsSectionStepsItem = styled.li`
     }
   }
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     position: relative;
     z-index: 1;
     width: 64px;
     height: 48px;
     padding: 0 8px;
-    background: #EEEFF0;
+    background: ${tokens.surfaceGreyS};
     
 
     &:before {
@@ -195,61 +196,61 @@ export const StepsSectionStepsItem = styled.li`
 
 export const StepsSectionStepsItemTitle = styled.h3`
   margin: 0;
-  font-size: 24px;
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: normal;
 
   opacity: 0.6;
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: none;
   }
 `
 
 export const StepsSectionStepsItemIndex = styled.span`
   display: none;
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-family: "Open Sans", sans-serif;
-  font-size: 28px;
+  font-family: ${tokens.fontSans};
+  font-size: ${tokens.fontSize28};
   font-style: normal;
   font-weight: 800;
   line-height: normal;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: ${tokens.radiusRound};
   background-color: #5F6060;
   align-items: center;
   justify-content: center;
   
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: flex;
   }
 `
 
 export const StepsSectionStepsItemSubtitle = styled.p`
   margin: 0;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px;
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: none;
   }
 `
 
 export const StepsSectionStepsItemMobileSubtitle = styled.p`
   display: none;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 28px;
   margin: 0;
   text-align: center;
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: ${tokens.bp650}) {
     display: block;
   }
 `
@@ -303,7 +304,7 @@ export const StepsSectionStepsItemCard = styled.div`
     }
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     &:nth-child(1) {
       .elem {
         width: 180px;
@@ -330,7 +331,7 @@ export const StepsSectionStepsItemCard = styled.div`
     }
   }
   
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
     &:nth-child(1) {
       .elem {
         width: 150px;
@@ -362,7 +363,7 @@ export const StepsSectionStepsItemCardImg = styled.video`
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: ${tokens.radius20};
   flex-grow: 1;
 `
 

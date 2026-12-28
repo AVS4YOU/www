@@ -3,11 +3,12 @@ import withI18next from "../components/withI18next";
 import "../styles/youtube-video-editor.less";
 import MenuWrapper from "../components/language-selector";
 import Layout from "../components/layout";
+import HappyUsers from "../components/happy-users";
 import Text from '../components/text';
 import TTP from "../components/cinema-slider-redactor/tps";
-import Star from '../images/main-page/icons/star.svg';
 import Link from '../components/link';
 import videoDiv from '../images/avs-video-editor-tools/video/maker.mp4';
+import tokens from "../styles/tokens";
 
 const date = new Date();
 const currentYear = date.getFullYear();
@@ -36,7 +37,8 @@ render(){
         className="powerful-video-maker" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        metaDescription=""
+        metaDescription={this.props.t("powerfulMakerMetaDescription")}
+        title={this.props.t("powerfulMakerMetaTitle")}
         metaKeywords=""
       > 
             <div className="vel_header_powerful">
@@ -71,27 +73,7 @@ render(){
         </div>
         <div className="vel_stars_powerful" id="video_editor_landing1">
             <div className="vel_narrow">
-                <div className="vel_happy_users">
-                <div class="vel_stars_video">
-            <div className="imgWrapper">
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                    </div>
-                </div>
-                <div className="vel_users">{this.props.t("Over")} <b>{this.props.t("50,000,000")}</b> {this.props.t("Happy Users.")}</div>
-                <div className="vel_button">
-                    <div className="velb_button"><span id="reviewsNumber">{this.props.t("659475")}</span> {this.props.t("Reviews")}</div>
-                </div>
-            </div>
-            <div className="vel_quote">
-                <blockquote>
-                {this.props.t(`I've been using AVS Video Editor for more than 10 years and it is an excellent product in my opinion`)}
-                <div className="quote_user">{this.props.t("William Holmes")}</div>
-                </blockquote>
-            </div>
+                <HappyUsers t={this.props.t} starsClass="vel_stars_video" usersText={this.props.t("Happy Users.")} />
         </div>
     </div>
         <TTP 
@@ -146,11 +128,11 @@ render(){
             <div className="vph_logo"><Link id="home2_powerful-video-maker" to="/"></Link></div>
             <div className="vph_menu vph_menu_footer">
                 <ul>
-                    <li style={{fontSize:"14px"}}><Link id="downloads_powerful-video-maker" to="/downloads.aspx">{this.props.t("Downloads")}</Link></li>
-                    <li style={{fontSize:"14px"}}><Link id="register_powerful-video-maker" to="/register.aspx">{this.props.t("Buy now")}</Link></li>
-                    <li style={{fontSize:"14px"}}><a id="help_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://www.avs4you.com/guides/index.aspx">{this.props.t("Help")}</a></li>
-                    <li style={{fontSize:"14px"}}><a id="support_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://support.avs4you.com/login.aspx">{this.props.t("Support")}</a></li>
-                    <li style={{fontSize:"14px"}}><Link id="contact-us_powerful-video-maker" to="/about-us.aspx#contact-us">{this.props.t("Contact us")}</Link></li>
+                    <li style={{fontSize:tokens.fontSize14}}><Link id="downloads_powerful-video-maker" to="/downloads.aspx">{this.props.t("Downloads")}</Link></li>
+                    <li style={{fontSize:tokens.fontSize14}}><Link id="register_powerful-video-maker" to="/register.aspx">{this.props.t("Buy now")}</Link></li>
+                    <li style={{fontSize:tokens.fontSize14}}><a id="help_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://www.avs4you.com/guides/index.aspx">{this.props.t("Help")}</a></li>
+                    <li style={{fontSize:tokens.fontSize14}}><a id="support_powerful-video-maker" target="_blank" rel="noreferrer noopener" href="https://support.avs4you.com/login.aspx">{this.props.t("Support")}</a></li>
+                    <li style={{fontSize:tokens.fontSize14}}><Link id="contact-us_powerful-video-maker" to="/about-us.aspx#contact-us">{this.props.t("Contact us")}</Link></li>
                 </ul>
                 <div className="vph_copyright"><Link id="rights_powerful-video-maker" to="/">{this.props.t("Ascensio System SIA")}</Link> {currentYear} {this.props.t("All rights reserved")}</div>
             </div>

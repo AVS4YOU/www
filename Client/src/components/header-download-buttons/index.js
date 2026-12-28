@@ -7,6 +7,7 @@ import UAParser from 'ua-parser-js';
 import Cookies from 'universal-cookie';
 import { Link } from "react-scroll";
 import Text from '../text';
+import tokens from "../../styles/tokens";
 
 const StyledHeaderDownloadButtons = styled.div`
 
@@ -25,7 +26,7 @@ const StyledHeaderDownloadButtons = styled.div`
             margin-left:30px;
             display:inline-block;
             cursor:pointer;
-            color: #fff;
+            color: ${tokens.textOnDark};
 
             &:hover{
                 text-decoration: underline;
@@ -54,7 +55,7 @@ const StyledHeaderDownloadButtons = styled.div`
                     width: 4px;
                     position: absolute;
                     height: 7px;
-                    border: solid #F59541;
+                    border: solid ${tokens.orangeCheck};
                     border-width: 0 2px 2px 0;
                     transform: rotate(45deg);
                     left: 1px;
@@ -67,8 +68,8 @@ const StyledHeaderDownloadButtons = styled.div`
                 display: block;
                 width: 12px;
                 height: 12px;
-                border: 1px solid #C2C2C2;
-                border-radius: 1px;
+                border: 1px solid ${tokens.borderControl};
+                border-radius: ${tokens.radiusXs};
                 opacity: 1;
                 z-index: 1;
                 position: absolute;
@@ -77,7 +78,7 @@ const StyledHeaderDownloadButtons = styled.div`
         }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: ${tokens.bp500}) {
         .headerButtonsWrapper{
             .mainButton{
                 display:block;
@@ -159,7 +160,7 @@ class HeaderDownloadButtons extends React.PureComponent {
                         :
                             <div className="mobileFormWrapper">
                                 {this.state.formIsShown ?    
-                                    <FormGetCoupon t={this.props.t} toShowInfoPopup={this.toShowInfoPopup}/>
+                                    <FormGetCoupon t={this.props.t} sendErrorText={this.props.t("formSendError")} toShowInfoPopup={this.toShowInfoPopup}/>
                                 :
 
                                     <Button 
@@ -182,7 +183,7 @@ class HeaderDownloadButtons extends React.PureComponent {
                         <Button className="mainButton"
                             id={this.props.id}
                             href={this.props.mainHref}
-                            color="#fff" 
+                            color={tokens.textOnDark} 
                             padding={this.props.mainPadding && this.props.mainPadding} 
                             backgroundColor={this.props.backgroundColor && this.props.backgroundColor}
                             secondaryText={this.props.secondaryText && this.props.secondaryText} 
@@ -192,7 +193,7 @@ class HeaderDownloadButtons extends React.PureComponent {
                         {this.props.secondaryHref && <Button className="secondaryButton" href={this.props.secondaryHref} textTransform="uppercase" background={false}>{this.props.t("learn more")}</Button>}
                         {this.props.scrollTo && 
                             <Link id={this.props.secondButtonId} to={this.props.scrollTo} spy={true} smooth={true} offset={20} duration={500} className="secondaryButton">
-                                <Text textTransform="uppercase" color="#ffffff">{this.props.t("learn more")}</Text>
+                                <Text textTransform="uppercase" color={tokens.textOnDark}>{this.props.t("learn more")}</Text>
                             </Link>
                         }
                     </div>

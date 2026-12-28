@@ -12,6 +12,7 @@ import Cookies from 'universal-cookie';
 import LinkProducts from '../link';
 import { useTranslation } from 'react-i18next';
 import FreeFlag from '../../components/free-flag';
+import tokens from "../../styles/tokens";
 
 const formSended = new Cookies().get("formSended");
 
@@ -22,13 +23,13 @@ const RowContent = styled.div`
 
     .newText {
         padding: 4px 10px;
-        color: #fff;
-        background-color: #FE9235;
-        font-weight: 700;
+        color: ${tokens.textOnDark};
+        background-color: ${tokens.brandOrange};
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .aiPluginText {
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
     }
 
     .HeaderListItem.mobile, .bgOrange.mobile{
@@ -46,7 +47,7 @@ const RowContent = styled.div`
         display:block;
         overflow: unset !important;
         ${props => !props.disableBG && `
-            border: 1px solid #ECEFF5;
+            border: 1px solid ${tokens.borderCard};
         `}
     }
 
@@ -122,8 +123,8 @@ const RowContent = styled.div`
     .ListItem{
         padding-bottom: 10px;
         position:relative;
-        color:#555555;
-        font-weight: 500;
+        color:${tokens.textBody};
+        font-weight: ${tokens.fontWeightMedium};
 
         &>span{
             display:block;
@@ -133,9 +134,9 @@ const RowContent = styled.div`
 
         &.LinkItem{
             text-decoration:none;
-            color: #1E72D2;
-            font-weight: 500;
-            font-size: 18px;
+            color: ${tokens.brandBlueLink};
+            font-weight: ${tokens.fontWeightMedium};
+            font-size: ${tokens.fontSize18};
 
             &:before{
                 content: none;
@@ -148,8 +149,8 @@ const RowContent = styled.div`
         }
 
         &.footnote{
-            font-size:14px;
-            font-weight:500;
+            font-size:${tokens.fontSize14};
+            font-weight:${tokens.fontWeightMedium};
 
             &:before{
                 content: none;
@@ -165,8 +166,8 @@ const RowContent = styled.div`
                 content: '';
                 width: 5px;
                 height: 5px;
-                border-radius: 5px;
-                background-color: #1E72D2;
+                border-radius: ${tokens.radiusMd};
+                background-color: ${tokens.brandBlueLink};
                 position: absolute;
                 left:0;
                 top: 10px;
@@ -184,8 +185,8 @@ const RowContent = styled.div`
                 content: '';
                 width: 5px;
                 height: 5px;
-                border-radius: 5px;
-                background-color: #1E72D2;
+                border-radius: ${tokens.radiusMd};
+                background-color: ${tokens.brandBlueLink};
                 position: absolute;
                 left:0;
                 top: 10px;
@@ -199,7 +200,7 @@ const RowContent = styled.div`
         margin-top: 32px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: ${tokens.bp768}) {
         .secondBlockWrapper .HeaderListItem{
             display: block;
         }
@@ -209,7 +210,7 @@ const RowContent = styled.div`
         padding-bottom: 20px;
         display: inline-flex;
         align-items: center;
-        font-weight: 700;
+        font-weight: ${tokens.fontWeightBold};
         gap: 24px;
 
         .firstFlagPartWrapper {
@@ -245,19 +246,19 @@ const RowContent = styled.div`
         padding-top: 60px;
 
         .secondaryButton{
-            color:#333333;
+            color:${tokens.textInk};
             display: table-cell;
             padding: 0 25px;
 
             &.mobileSended{
-                background-color: #1373E2;
+                background-color: ${tokens.brandBlue};
                 padding: 9px 35px;
-                border-radius: 5px;
+                border-radius: ${tokens.radiusMd};
                 a{
-                    color: #fff;
+                    color: ${tokens.textOnDark};
                 }
                 p{
-                    color: #fff;
+                    color: ${tokens.textOnDark};
                 }
             }
 
@@ -271,7 +272,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: ${tokens.bp1500}) {
         grid-gap: 65px;
         padding-top: 120px;
 
@@ -280,7 +281,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1300px) {
+    @media (max-width: ${tokens.bp1300}) {
 
         .flexWrapper{
             padding-left: 10px;
@@ -291,7 +292,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         grid-gap: 25px;
 
         &.imgRight{
@@ -309,12 +310,12 @@ const RowContent = styled.div`
         }
 
         .ListItem{
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
         }
 
         .HeaderListItem{
-            font-size: 18px;
-            font-weight: 600;
+            font-size: ${tokens.fontSize18};
+            font-weight: ${tokens.fontWeightSemibold};
         }
 
         .buttonsWrapper{
@@ -338,7 +339,7 @@ const RowContent = styled.div`
         }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: ${tokens.bp800}) {
 
         .HeaderListItem-wrapper {
             display: none;
@@ -361,7 +362,7 @@ const RowContent = styled.div`
         }
 
         .freeTextMobile{
-            font-size: 24px;
+            font-size: ${tokens.fontSize24};
         }
 
         .HeaderListItem{
@@ -369,15 +370,15 @@ const RowContent = styled.div`
 
             &.mobile{
                 display:block;
-                font-weight: 700;
+                font-weight: ${tokens.fontWeightBold};
                 text-align: center;
                 padding-bottom: 0;
-                font-size: 24px;
+                font-size: ${tokens.fontSize24};
 
                 .mobileFreeInfo{
                     font-size: inherit;
                     font-weight: inherit;
-                    color: #FB8A29;
+                    color: ${tokens.orangeDeep};
                     text-transform: uppercase;
                 }
             }
@@ -430,7 +431,7 @@ const HeaderMobile = (props) =>
 {
     const { t } = useTranslation('common');
     return(
-        <Text className="HeaderListItem mobile" as="h3" color="#000000" fontSize={28}>
+        <Text className="HeaderListItem mobile" as="h3" color={tokens.textBlack} fontSize={28}>
             <div className="HeaderListItem-wrapper mobile">
                 {props.newText && <Text className="newText mobile" fontSize={18}>{props.newText}</Text>}
                 {props.aiPluginText && <Text className="aiPluginText mobile" fontSize={18}>{props.aiPluginText}</Text>}
@@ -452,7 +453,7 @@ const TextContent = (props, touchDevice) =>
                         {props.aiPluginText && <Text className="aiPluginText" fontSize={18}>{props.aiPluginText}</Text>}
                     </div>
                 )}
-                <Text className="HeaderListItem" as={props.asType} color="#000000" fontSize={28}>
+                <Text className="HeaderListItem" as={props.asType} color={tokens.textBlack} fontSize={28}>
                     {props.headerText}
                     {props.free && <FreeFlag>{t("Free")}</FreeFlag>}
                 </Text>
@@ -462,7 +463,7 @@ const TextContent = (props, touchDevice) =>
 
                 {props.secondHeaderText && (
                     <div className="secondBlockWrapper">
-                        <Text className="HeaderListItem" as={props.secondAsType || props.asType} color="#000000" fontSize={28}>
+                        <Text className="HeaderListItem" as={props.secondAsType || props.asType} color={tokens.textBlack} fontSize={28}>
                             {props.secondHeaderText}
                         </Text>
                         <div className="secondBlockContent">
@@ -493,7 +494,7 @@ const TextContent = (props, touchDevice) =>
                             {props.buyButtonLink && <Button id={props.buyButtonLinkId} className="mainButton" fontSize={18} padding="13px 44px" href={props.buyButtonLink}>Buy now</Button>}
                             {props.getButtonLink && <Button id={props.getButtonLinkId} className="mainButton" fontSize={18} padding="18px 72px" href={props.getButtonLink}>Get It Now</Button>}
                             {props.translateButtonLink && <Button id={props.translateButtonLinkId} className="mainButton" fontSize={18} padding="9px 35px" href={props.translateButtonLink}>Download now</Button>}
-                            {props.smallButtonLink && <Button id={props.smallButtonLinkId} className="secondaryButton" color="#333333" background={false}><LinkProducts to={props.smallButtonLink}>{t("Learn more")}</LinkProducts></Button>}
+                            {props.smallButtonLink && <Button id={props.smallButtonLinkId} className="secondaryButton" color={tokens.textInk} background={false}><LinkProducts to={props.smallButtonLink}>{t("Learn more")}</LinkProducts></Button>}
                         </div>  
                 }
   

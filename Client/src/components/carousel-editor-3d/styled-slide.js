@@ -1,10 +1,11 @@
 import styled from "styled-components";
+import tokens from "../../styles/tokens";
 
 const StyledSlider = styled.div`
-max-width: 1180px;
+max-width: ${tokens.containerContent};
 margin: 0 auto;
 padding: 122px 0 108px;
-background-color: #fff;
+background-color: ${tokens.surfaceWhite};
 
 .group-button{
     display: -webkit-box;
@@ -31,7 +32,7 @@ background-color: #fff;
 .slick-slider{
     touch-action: none;
     padding-top: 60px;
-    max-width: 1180px;
+    max-width: ${tokens.containerContent};
     .slick-dots{
         bottom: 600px;
         display: -webkit-box;
@@ -48,7 +49,7 @@ background-color: #fff;
         li{
             width: 130px;
             height: 64px;
-            border-radius: 5px;
+            border-radius: ${tokens.radiusMd};
             margin: 0 5px;
         .nFlex{
             display: flex;
@@ -60,7 +61,7 @@ background-color: #fff;
             width: 64px;
             height: 64px;
             background-color: #274490;
-            border-radius: 5px;
+            border-radius: ${tokens.radiusMd};
         }
 
         img{
@@ -70,7 +71,7 @@ background-color: #fff;
         }
 
         .textDots{
-            font-size: 16px;
+            font-size: ${tokens.fontSize16};
             padding-top: 10px;
         }
 
@@ -97,11 +98,11 @@ background-color: #fff;
             max-width: 380px;
             height: 260px;
             .text-slide-t{
-                font-size: 20px;
+                font-size: ${tokens.fontSize20};
                 line-height: 28px;
             }
             .text-slide-head{
-                font-size: 34px;
+                font-size: ${tokens.fontSize34};
                 line-height: 34px;
             }
         }
@@ -126,9 +127,9 @@ background-color: #fff;
             overflow: hidden;
             background-color: #ddd;
             margin: 5px auto;
-            -webkit-border-radius: 20px;
-            -moz-border-radius: 20px;
-            border-radius: 20px;
+            -webkit-border-radius: ${tokens.radius20};
+            -moz-border-radius: ${tokens.radius20};
+            border-radius: ${tokens.radius20};
             bottom: -80px;
         }
 
@@ -149,7 +150,7 @@ background-color: #fff;
                 position: absolute;
                 top: 0;
                 left: 0;
-                border-radius: 4px;
+                border-radius: ${tokens.radiusMd};
             }
         }
 }

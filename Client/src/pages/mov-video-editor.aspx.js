@@ -3,8 +3,8 @@ import withI18next from "../components/withI18next";
 import "../styles/video-editor-maker-tools.less";
 import MenuWrapper from "../components/language-selector";
 import Layout from "../components/layout";
+import HappyUsers from "../components/happy-users";
 import Text from '../components/text';
-import Star from '../images/main-page/icons/star.svg';
 import Link from "../components/link";
 
 const date = new Date();
@@ -33,7 +33,8 @@ render(){
         className="mov-video-editor" 
         pageContext={this.props.pageContext} 
         t={this.props.t}
-        metaDescription=""
+        metaDescription={this.props.t("movEditorMetaDescription")}
+        title={this.props.t("movEditorMetaTitle")}
         metaKeywords=""
       >
         <div className="vel_header">
@@ -65,27 +66,7 @@ render(){
     </div>
     <div className="vel_stars" id="video_editor_landing1">
         <div className="vel_narrow">
-            <div className="vel_happy_users">
-            <div class="vel_stars">
-            <div className="imgWrapper">
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                        <img src={Star} alt="star"/>
-                    </div>
-                </div>
-                <div className="vel_users">{this.props.t("Over")} <b>50,000,000</b> {this.props.t("Happy Users")}</div>
-                <div className="vel_button">
-                    <div className="velb_button"><span id="reviewsNumber">659475</span> {this.props.t("Reviews")}</div>
-                </div>
-            </div>
-            <div className="vel_quote">
-                <blockquote>
-                {this.props.t("I've been using AVS Video Editor for more than 10 years and it is an excellent product in my opinion")}
-                    <div className="quote_user">{this.props.t("William Holmes")}</div>
-                </blockquote>
-            </div>
+            <HappyUsers t={this.props.t} starsClass="vel_stars" usersText={this.props.t("Happy Users")} />
         </div>
     </div>
     <div className="vel_features">

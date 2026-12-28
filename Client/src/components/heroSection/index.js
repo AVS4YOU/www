@@ -5,6 +5,7 @@ import backgroundGradient from '../../images/video-editing/background-gradient.p
 import heroPic from '../../images/video-editing/main-img.png'
 import shadowGradient from '../../images/video-editing/shadow-gradient.png'
 import {Checked } from '../../images/video-editing/icons'
+import tokens from "../../styles/tokens";
 
 const data = [
     'Record video and capture screen',
@@ -48,7 +49,7 @@ const HeroSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 1500px) {
+  @media screen and (max-width: ${tokens.bp1500}) {
     .hero-section__container {
       padding-left: 40px;
       padding-right: 40px;
@@ -56,7 +57,7 @@ const HeroSectionStyled = styled.section`
   }
 
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     
     .hero-section__list {
       grid-template-columns: 1fr;
@@ -68,19 +69,19 @@ const HeroSectionStyled = styled.section`
     }
   }
   
-  @media screen and (max-width: 1200px) {
+  @media screen and (max-width: ${tokens.bpLaptop}) {
     
     .hero-section__title {
-      font-size: 48px;
+      font-size: ${tokens.fontSize48};
     }
 
     .hero-section__desc {
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       max-width: 382px;
     }
   }
   
-  @media screen and (max-width: 1050px) {
+  @media screen and (max-width: ${tokens.bpTablet}) {
     background-size: 1400px 800px;
     background-position: -348px -153px;
     .hero-section__container {
@@ -96,7 +97,7 @@ const HeroSectionStyled = styled.section`
     }
     
     .hero-section__desc {
-      font-weight: 400;
+      font-weight: ${tokens.fontWeightRegular};
     }
 
     .hero-section__left-box {
@@ -106,17 +107,17 @@ const HeroSectionStyled = styled.section`
     .hero-section__gradient {
       height: 100%;
       background-image: none;
-      background-color: rgba(0, 0, 0, 0.40);
+      background-color: ${tokens.overlayHero};
     }
   }
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     .hero-section__pic {
       display: none;
     }
   }
   
-  @media screen and (max-width: 470px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     background-position-x: center;
     background-position-y: top;
     background-size: cover;
@@ -130,21 +131,21 @@ const HeroSectionStyled = styled.section`
     }
     
     .hero-section__title {
-      font-size: 32px;
+      font-size: ${tokens.fontSize32};
     }
 
     .hero-section__desc {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       max-width: 100%;
     }
     
     .hero-section__button {
-      font-size: 16px;
+      font-size: ${tokens.fontSize16};
       padding: 14px 32px;
     }
     
     .hero-section__item-label {
-      font-size: 14px;
+      font-size: ${tokens.fontSize14};
       line-height: normal;
     }
   }
@@ -183,7 +184,7 @@ const HeroSectionList = styled.ul`
   column-gap: 32px;
   row-gap: 16px;
 
-  @media screen and (max-width: 470px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding-left: 15px;
   }
 `
@@ -209,16 +210,16 @@ const HerSectionGradient = styled.span`
 
 const HeroSectionButton = styled.a`
   padding: 24px;
-  border-radius: 3px;
-  background: #157BF2;
-  font-size: 24px;
+  border-radius: ${tokens.radiusSm};
+  background: ${tokens.brandBlueAccent};
+  font-size: ${tokens.fontSize24};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   text-transform: uppercase;
   text-decoration: none;
   border: none;
-  color: #fff;
+  color: ${tokens.textOnDark};
   cursor: pointer;
   width: 506px;
   text-align: center;
@@ -231,16 +232,16 @@ const HeroSectionButton = styled.a`
     opacity: 0.8;
   }
   
-  @media screen and (max-width: 1050px) {
+  @media screen and (max-width: ${tokens.bpTablet}) {
     padding: 20px;
-    font-size: 20px;
+    font-size: ${tokens.fontSize20};
     max-width: 383px;
     width: 100%;
   }
   
-  @media screen and (max-width: 470px) {
+  @media screen and (max-width: ${tokens.bpPhone}) {
     padding: 14px 32px;
-    font-size: 16px;
+    font-size: ${tokens.fontSize16};
   }
 `
 
@@ -257,7 +258,7 @@ export const HeroSection = () => {
                             fontSize={64}
                             fontWeight={600}
                             lineHeight="normal"
-                            color="#fff"
+                            color={tokens.textOnDark}
                             className="hero-section__title"
                         >
                             AVS Video Editor
@@ -266,7 +267,7 @@ export const HeroSection = () => {
                             fontSize={24}
                             fontWeight={600}
                             lineHeight="normal"
-                            color="#fff"
+                            color={tokens.textOnDark}
                             className="hero-section__desc"
                         >
                             Easy Video Software for Windows. Create compelling video content in a few clicks.
@@ -281,7 +282,7 @@ export const HeroSection = () => {
                                         fontSize={16}
                                         lineHeight="24px"
                                         fontWeight={400}
-                                        color="#fff"
+                                        color={tokens.textOnDark}
                                         className="hero-section__item-label"
                                     >
                                         {label}

@@ -1,19 +1,20 @@
 import styled from "styled-components";
 import Text from "../../../components/text";
+import tokens from "../../../styles/tokens";
 
 export const SpecsSectionStyled = styled.div`
   padding: 167px 46px;
-  background-color: #32393E;
+  background-color: ${tokens.surfaceHeader};
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 86px 46px 122px 46px;
   }
 
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding: 86px 46px 78px 46px;
   }
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     padding: 48px 16px 40px 16px;
   }
   
@@ -31,7 +32,7 @@ export const SpecsSectionContainer = styled.div`
   flex-direction: column;
   gap: 48px;
   
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     gap: 24px;
   }
 `
@@ -84,19 +85,19 @@ export const SpecsSectionCarouselWrapper = styled.div`
           content: none;
         }
 
-        background: #9A9997;
+        background: ${tokens.controlDot};
         height: 10px;
         width: 10px;
-        border-radius: 50%;
+        border-radius: ${tokens.radiusRound};
       }
     }
 
     .slick-active button {
-      background: #FE9235;
+      background: ${tokens.brandOrange};
     }
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     .slick-list {
       margin: 0 -16px; // your slide margin
     }
@@ -109,7 +110,7 @@ export const SpecsSectionCarouselWrapper = styled.div`
     }
     
   }
-  @media screen and (max-width: 500px) {
+  @media screen and (max-width: ${tokens.bp500}) {
     .slick-slider {
       margin: 0 32px;
     }
@@ -135,39 +136,39 @@ export const SpecsSectionItem = styled.div`
   height: 290px;
   margin: 0 28px;
   
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: ${tokens.bpDesktop}) {
     margin: 0 16px;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
 
   }
 `
 
 export const SpecsSectionItemTitle = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 700;
+  font-weight: ${tokens.fontWeightBold};
   line-height: 30px;
   margin: 32px 0 16px 0;
 
-  @media screen and (max-width: 600px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    font-size: ${tokens.fontSize14};
     margin: 16px 0 8px 0;
   }
 `
 
 export const SpecsSectionItemDesc = styled(Text)`
-  color: #FFF;
+  color: ${tokens.textOnDark};
   text-align: center;
-  font-size: 16px;
+  font-size: ${tokens.fontSize16};
   font-style: normal;
-  font-weight: 400;
+  font-weight: ${tokens.fontWeightRegular};
   line-height: 24px;
 
-  @media screen and (max-width: 600px) {
-    font-size: 14px;
+  @media screen and (max-width: ${tokens.bpPhoneL}) {
+    font-size: ${tokens.fontSize14};
   }
 `

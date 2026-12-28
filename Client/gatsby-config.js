@@ -8,8 +8,7 @@ module.exports = {
       resolve: `gatsby-plugin-google-fonts`,
       options: {
         fonts: [
-            `Open Sans:200,300,400,400i,500,600,700,800`,
-            `Inter:200,300,400,400i,500,600,700,800`
+            `Open Sans:200,300,400,400i,500,600,700,800`
         ],
       },
     },
@@ -32,7 +31,6 @@ module.exports = {
         configFile: 'robots-txt.config.js'
       }
     },
-    `gatsby-plugin-client-side-redirect`, 
     `gatsby-plugin-sharp`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-react-helmet`,

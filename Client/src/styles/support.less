@@ -1,3 +1,5 @@
+@import (reference) "tokens.less";
+
 .support{
 
     .headerBackgroundImage{
@@ -46,7 +48,7 @@
             padding-top:3px;
 
             .common-info-block__text{
-                font-weight: 600;
+                font-weight: @font-weight-semibold;
             }
 
             &:hover{
@@ -65,7 +67,7 @@
 
              .common-info-block__text {
                 opacity: 1;
-                font-size: 18px;
+                font-size: @font-size-18;
                 max-height: 999em;
             }
         }
@@ -96,8 +98,8 @@
             max-width: 340px;
             padding: 40px;
             padding-top: 120px;
-            background-color: #F9F9F9;
-            border-radius: 10px;
+            background-color: @surface-grey-xs;
+            border-radius: @radius-10;
 
             .common-info-block__link{
                 
@@ -120,13 +122,13 @@
                 }
 
                 .common-info-block__text{
-                    color: #333333;
+                    color: @text-ink;
                 }
 
                 &:hover{
                     text-decoration: underline;
                     .common-info-block__text{
-                        color:#1E72D2;
+                        color:@brand-blue-link;
                     }
                 }
             }
@@ -168,7 +170,7 @@
         }
 
         .body-reseller__button-text{
-            font-size: 18px;
+            font-size: @font-size-18;
             text-transform: uppercase;
         }
 
@@ -179,7 +181,7 @@
     }
 
     .form{
-        background-color: #FFF9F1;
+        background-color: @surface-cream;
 
         &>img{
             display: block;
@@ -189,13 +191,13 @@
     }
 
     .contact-us-text{
-        font-size: 16px;
+        font-size: @font-size-16;
         padding-top:40px;
 
     }
 
     .contact-body{
-        background-color:#ffffff;
+        background-color:@surface-white;
 
         .contact-body__max-width{
             max-width: 1540px;
@@ -231,7 +233,7 @@
     }
 }
 
-@media (max-width: 850px) {
+@media (max-width: @bp-800) {
     .support{ 
 
         .headerBackgroundImage{
@@ -254,7 +256,7 @@
             }
 
             .body-reseller__button-text{
-                font-size: 14px;
+                font-size: @font-size-14;
             }
 
             .common-info-block{
@@ -267,19 +269,19 @@
     }
 }
 
-@media (max-width: 620px) {
+@media (max-width: @bp-phone-l) {
     .support{
         .body-reseller{  
             .read-more-state:checked ~ .common-info-block .read-more-target{
                 .common-info-block__text {
-                    font-size: 14px;
+                    font-size: @font-size-14;
                 }
             }
         }
     }
 }
 
-@media (max-width: 460px) {
+@media (max-width: @bp-phone) {
     .support{ 
 
         .reseller-from-wrapper{
@@ -289,7 +291,7 @@
         .contact-us-text{
             padding-left:15px;
             padding-right:15px;
-            font-size:14px;
+            font-size:@font-size-14;
             text-align: center;
         }
 
@@ -302,7 +304,7 @@
             background-position: calc(100% + 452px);
 
             .header__background-gradient{
-                background: radial-gradient(closest-side at 52% 52%, #000000CC 0%, #131313AB 173%, #54545400 362%) 0% 0% no-repeat padding-box;
+                background: radial-gradient(closest-side at 52% 52%, @overlay-header-from 0%, @overlay-header-via 173%, @overlay-header-to 362%) 0% 0% no-repeat padding-box;
             }
         }
 

@@ -11,14 +11,12 @@ class SpecialOffer extends React.PureComponent {
                 className="special-offer"
                 pageContext={this.props.pageContext}
                 t={this.props.t}
-                title="AVS4YOU Special offer"
-                metaDescription=""
+                title={this.props.t("specialOfferMetaTitle")}
+                metaDescription={this.props.t("specialOfferMetaDescription")}
                 metaKeywords=""
                 isTinyFooter
                 headerIsDisabled
             >
-                <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,400&display=swap"
-                      rel="stylesheet"></link>
                 <HeroSection />
                 <ProductsSection/>
                 <FeaturesSection/>

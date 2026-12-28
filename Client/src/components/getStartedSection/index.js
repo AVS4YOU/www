@@ -1,10 +1,11 @@
 import React from "react";
 import styled from "styled-components";
 import Text from "../text";
+import tokens from "../../styles/tokens";
 
 const GetStartedSectionStyled = styled.div`
   padding: 112px 0;
-  background-color: #157BF2;
+  background-color: ${tokens.brandBlueAccent};
   
   display: flex;
   flex-direction: column;
@@ -17,24 +18,24 @@ const GetStartedSectionStyled = styled.div`
   
   .get-started-section__title {
     margin: 0;
-    font-size: 32px;
+    font-size: ${tokens.fontSize32};
     font-style: normal;
-    font-weight: 700;
+    font-weight: ${tokens.fontWeightBold};
     line-height: normal;
-    color: #fff;
+    color: ${tokens.textOnDark};
     text-align: center;
   }
   
-  @media screen and (max-width: 800px) {
+  @media screen and (max-width: ${tokens.bp800}) {
     padding-top: 80px;
     padding-bottom: 80px;
   }
   
   
-  @media screen and (max-width: 700px) {
+  @media screen and (max-width: ${tokens.bpTabletS}) {
     padding: 80px 20px 64px;
     .get-started-section__title {
-      font-size: 24px;
+      font-size: ${tokens.fontSize24};
     }
   }
   
@@ -47,12 +48,12 @@ const GetStartedSectionStyled = styled.div`
 
 const GetStartedSectionButton = styled.a`
   padding: 16px 32px;
-  border-radius: 3px;
-  background: #FFF;
-  color: #666666;
-  font-size: 18px;
+  border-radius: ${tokens.radiusSm};
+  background: ${tokens.surfaceWhite};
+  color: ${tokens.textMuted};
+  font-size: ${tokens.fontSize18};
   font-style: normal;
-  font-weight: 600;
+  font-weight: ${tokens.fontWeightSemibold};
   line-height: normal;
   border: none;
   text-align: center;

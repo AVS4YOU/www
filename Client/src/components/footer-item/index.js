@@ -1,6 +1,7 @@
 import React from 'react';
 import styled, {css} from 'styled-components';
 import Text from '../text';
+import tokens from "../../styles/tokens";
 
 const closedFooterItem = css`
     height: 0 !important;
@@ -16,7 +17,7 @@ const FooterLinksWrapper = styled.div`
         text-decoration: none;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
 
         visibility: hidden;
         position: relative;
@@ -41,7 +42,7 @@ const StyledFooterItem = styled.div`
         margin-bottom: 25px;
     }
     
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
 
         width: 100%;
         display: block;
@@ -49,7 +50,7 @@ const StyledFooterItem = styled.div`
         .footerHeader{
             margin: 0;
             padding: 20px 0px;
-            border-bottom: 1px solid #898D90;
+            border-bottom: 1px solid ${tokens.borderOnDark};
             cursor: pointer;
 
             &:after{
@@ -103,7 +104,7 @@ class FooterItem extends React.Component{
       
         return(
             <StyledFooterItem footerItemOpen={this.state.footerItemOpen} {...this.props}>
-                <Text onClick={this.toggleFooterItem} className="footerHeader" fontSize={14} fontWeight={600} textTransform="uppercase" color="#fff">{this.props.header}</Text>
+                <Text onClick={this.toggleFooterItem} className="footerHeader" fontSize={14} fontWeight={600} textTransform="uppercase" color={tokens.textOnDark}>{this.props.header}</Text>
                 <FooterLinksWrapper componentIsRendered={this.state.componentIsRendered} footerItemOpen={this.state.footerItemOpen} height={this.state.height} ref={this.myRef}>
                     {this.props.children}
                 </FooterLinksWrapper> 

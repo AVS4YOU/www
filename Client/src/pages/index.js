@@ -29,6 +29,7 @@ import awardPick from '../images/main-page/awards/award-epick.png'
 import awardSoftonic from '../images/main-page/awards/award-softonic.png'
 import awardSoft from '../images/main-page/awards/softonic-award.png'
 import awardSafety from '../images/main-page/awards/award-safety.png'
+import tokens from "../styles/tokens";
 
 const StyledMainContentWrapper = styled.div`
     display:block;
@@ -101,7 +102,7 @@ const StyledMainContentWrapper = styled.div`
         }
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: ${tokens.bp750}) {
 
 
 
@@ -111,7 +112,7 @@ const StyledMainContentWrapper = styled.div`
                 line-height: 35px;
     
                 .selectorText{
-                    font-size: 14px;
+                    font-size: ${tokens.fontSize14};
                     padding-left:0;
                     line-height: 35px;
                 }
@@ -130,7 +131,7 @@ const StyledMainContentWrapper = styled.div`
         }
     }
 
-    @media (max-width: 450px) {
+    @media (max-width: ${tokens.bpPhone}) {
         .top-selector-buttons-wrapper{
             .top-button {
                 .selectorText:before {
@@ -145,7 +146,7 @@ const ContentWrapper = styled.div`
     margin-top: 150px;
     margin-bottom: 100px;
 
-    @media (max-width: 1050px) {
+    @media (max-width: ${tokens.bpTablet}) {
         margin:auto;
     }
 `;
@@ -154,12 +155,12 @@ const MainPageWrapper = styled.div`
 
   .avs4you{
     text-transform: uppercase;
-    color: #F59541;
-    font-weight: 600;
+    color: ${tokens.orangeCheck};
+    font-weight: ${tokens.fontWeightSemibold};
   }
 
   .background-color{
-    background-color:#FFF9F1;
+    background-color:${tokens.surfaceCream};
     padding-bottom: 100px;
   }
 
@@ -190,7 +191,7 @@ const MainPageWrapper = styled.div`
   .headerContentWrapper{
     padding-top: 260px;
     padding-bottom: 320px;
-    max-width: 750px;
+    max-width: ${tokens.containerHeroCopy};
   }
 
   .headerBackground{
@@ -261,7 +262,7 @@ const MainPageWrapper = styled.div`
     display: table;
   }
 
-  @media (max-width: 1500px) {
+  @media (max-width: ${tokens.bp1500}) {
     .headerBackgroundImage{
       right: -20%;
     }
@@ -282,7 +283,7 @@ const MainPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 1050px) {
+  @media (max-width: ${tokens.bpTablet}) {
     .headerBackground {
       background-position: 0 0;
     }
@@ -310,18 +311,18 @@ const MainPageWrapper = styled.div`
     }
 
     .headerText{
-      font-size: 34px;
+      font-size: ${tokens.fontSize34};
       line-height: normal;
       text-align: center;
     }
 
     .headerDescription{
-      font-size: 18px;
+      font-size: ${tokens.fontSize18};
       text-align: center;
     }
 
     .bodyHeader{
-      font-size: 28px;
+      font-size: ${tokens.fontSize28};
     }
 
     .awards-item {
@@ -334,16 +335,16 @@ const MainPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 750px) {
+  @media (max-width: ${tokens.bp750}) {
 
     .bodyHeader{
       padding-top: 50px;
       padding-bottom: 50px;
-      font-weight: 700;
+      font-weight: ${tokens.fontWeightBold};
     }
 
     .awards-text {
-      font-size: 14px !important;
+      font-size: ${tokens.fontSize14} !important;
     }
 
     .list-awards {
@@ -356,18 +357,18 @@ const MainPageWrapper = styled.div`
     }
   }
 
-  @media (max-width: 450px) {
+  @media (max-width: ${tokens.bpPhone}) {
 
     .headerContentWrapper{
       padding-bottom: 100px;
     }
 
     .bodyHeader{
-      font-size: 22px;
+      font-size: ${tokens.fontSize22};
     }
 
     .HeaderListItem.mobile{
-      font-size: 20px;
+      font-size: ${tokens.fontSize20};
     }
 
     .list-awards {
@@ -410,8 +411,8 @@ class mainPage extends React.PureComponent {
         <ImageGQL className="headerBackgroundImage" imageName="main-page-header-image.jpg"/>
           <PageContentWrapper>
             <div id="headerCoupon" className="headerContentWrapper" >
-              <Text color="#ffffff" className="headerText" lineHeight="65px" fontSize={55} fontWeight={600} as="h1"><b className="avs4you">{this.props.t("avs4you")}</b> — {this.props.t("Ultimate multimedia editing family")}</Text>
-              <Text color="#ffffff" className="headerDescription" as="h5" fontSize={24} style={{maxWidth:"700px"}}>{this.props.t("Produce spectacular video, audio content and even more, without any limitations")}</Text>
+              <Text color={tokens.textOnDark} className="headerText" lineHeight="65px" fontSize={55} fontWeight={600} as="h1"><b className="avs4you">{this.props.t("avs4you")}</b> — {this.props.t("Ultimate multimedia editing family")}</Text>
+              <Text color={tokens.textOnDark} className="headerDescription" as="h5" fontSize={24} style={{maxWidth:"700px"}}>{this.props.t("Produce spectacular video, audio content and even more, without any limitations")}</Text>
               <HeaderDownloadButtons
                   id="download-now_main-header"
                 t={this.props.t}
@@ -447,9 +448,9 @@ class mainPage extends React.PureComponent {
                           smallButtonLinkId="learn-more_main-avs-vc"
                           scrollTo="headerCoupon"
                       >
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Convert all key video formats and file sizes")}</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Smart conversion presets")}</Text>
-                          <Text  className="ListItem" color="#555555" fontWeight={500}>{this.props.t("GPU conversion acceleration")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Convert all key video formats and file sizes")}</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Smart conversion presets")}</Text>
+                          <Text  className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("GPU conversion acceleration")}</Text>
                       </ContentRowItem>
 
                       <ContentRowItem 
@@ -463,12 +464,12 @@ class mainPage extends React.PureComponent {
                           smallButtonLinkId="learn-more_main-avs-ve"
                           scrollTo="headerCoupon"    
                       >
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Edit all key video formats")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Cut, trim, join video files")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Apply effects and transitions")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Add audio, comments, subtitles")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Capture PC screen")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Use Chroma key, Slow Motion")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Edit all key video formats")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Cut, trim, join video files")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Apply effects and transitions")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Add audio, comments, subtitles")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Capture PC screen")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Use Chroma key, Slow Motion")}</Text>
                       </ContentRowItem>
 
                       <ContentRowItem 
@@ -482,12 +483,12 @@ class mainPage extends React.PureComponent {
                           smallButtonLinkId="learn-more_main-avs-vr"
                           scrollTo="headerCoupon"   
                       >
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Edit video files without reconversion")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Support of all key video formats")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Cut, trim, join video files")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Transfer video from camcorders and video cameras")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Capture PC screen")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Create DVD and Blu-ray menus and discs")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Edit video files without reconversion")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Support of all key video formats")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Cut, trim, join video files")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Transfer video from camcorders and video cameras")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Capture PC screen")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Create DVD and Blu-ray menus and discs")}</Text>
                       </ContentRowItem>
                       <ContentRowItem 
                           imgLeft={true}
@@ -500,11 +501,11 @@ class mainPage extends React.PureComponent {
                           smallButtonLinkId="learn-more_main-avs-mp"
                           scrollTo="headerCoupon"   
                       >
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Open and watch videos in all popular formats")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Listen to your favourite music")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("View images as a slideshow")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Create personal playlists")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Take snapshots")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Open and watch videos in all popular formats")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Listen to your favourite music")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("View images as a slideshow")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Create personal playlists")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Take snapshots")}</Text>
                       </ContentRowItem>
                   </ContentWrapper>
 
@@ -520,11 +521,11 @@ class mainPage extends React.PureComponent {
                           smallButtonLinkId="learn-more_main-avs-ae"
                           scrollTo="headerCoupon"    
                       >
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Record audio data")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Cut, trim, join and mix audio files")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Improve sound quality")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Remove noise")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Text to Speech")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Record audio data")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Cut, trim, join and mix audio files")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Improve sound quality")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Remove noise")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Text to Speech")}</Text>
                       </ContentRowItem>
 
                       <ContentRowItem 
@@ -538,11 +539,11 @@ class mainPage extends React.PureComponent {
                           smallButtonLinkId="learn-more_main-avs-ac"
                           scrollTo="headerCoupon"   
                       >
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Convert all key audio formats")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Cut, trim, join and mix audio files")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Modify audio file information")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Create audiobooks and ringtones")}</Text>
-                          <Text className="ListItem" color="#555555" fontWeight={500}>{this.props.t("Export audio from video")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Convert all key audio formats")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Cut, trim, join and mix audio files")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Modify audio file information")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Create audiobooks and ringtones")}</Text>
+                          <Text className="ListItem" color={tokens.textBody} fontWeight={500}>{this.props.t("Export audio from video")}</Text>
                       </ContentRowItem>
                   </ContentWrapper>
               </ContentSelector>
@@ -550,25 +551,25 @@ class mainPage extends React.PureComponent {
         </StyledMainContentWrapper>
 
         <div className="block-awards">
-            <Text className="awards-title" fontSize={28} fontWeight={600} color="#000000">{this.props.t("AVS4YOU Awards and Ratings")}</Text>
+            <Text className="awards-title" fontSize={28} fontWeight={600} color={tokens.textBlack}>{this.props.t("AVS4YOU Awards and Ratings")}</Text>
             <div className="list-awards">
-              <div className="awards-item"><div className="award-img"><img src={awardClean}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>Informer Clean Award</Text></div>
-              <div className="awards-item"><div className="award-img"><img src={awardPick}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>Informer Rating: Excellent</Text></div>
-              <div className="awards-item"><div className="award-img"><img src={awardSoftonic}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>Softonic clean award</Text></div>
-              <div className="awards-item"><div className="award-img"><img src={awardSafety}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>Safety Award</Text></div>
-              <div className="awards-item"><div className="award-img-center"><img src={awardSoft}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>Softonic Rating: Very good</Text></div>
-              <div className="awards-item"><div className="award-img"><img src={awardChip}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>chip.de First Impression: Very Good</Text></div>
-              <div className="awards-item"><div className="award-img"><img src={awardGetapp}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>GetApp: Very Good</Text></div>
-              <div className="awards-item"><div className="award-img-center"><img src={awardCapterra}/></div><Text className="awards-text" color="#555555" fontSize={14} fontWeight={400}>Capterra: Very Good</Text></div>
+              <div className="awards-item"><div className="award-img"><img src={awardClean}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>Informer Clean Award</Text></div>
+              <div className="awards-item"><div className="award-img"><img src={awardPick}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>Informer Rating: Excellent</Text></div>
+              <div className="awards-item"><div className="award-img"><img src={awardSoftonic}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>Softonic clean award</Text></div>
+              <div className="awards-item"><div className="award-img"><img src={awardSafety}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>Safety Award</Text></div>
+              <div className="awards-item"><div className="award-img-center"><img src={awardSoft}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>Softonic Rating: Very good</Text></div>
+              <div className="awards-item"><div className="award-img"><img src={awardChip}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>chip.de First Impression: Very Good</Text></div>
+              <div className="awards-item"><div className="award-img"><img src={awardGetapp}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>GetApp: Very Good</Text></div>
+              <div className="awards-item"><div className="award-img-center"><img src={awardCapterra}/></div><Text className="awards-text" color={tokens.textBody} fontSize={14} fontWeight={400}>Capterra: Very Good</Text></div>
             </div>
         </div>  
 
         <div className="background-color">
-          <ReviewScreen t={this.props.t} revHeader={this.props.t("Our customers say")} />
+          <ReviewScreen />
           <Button className="trustButton"
                   id="review-us-on-trustpilot_main"
                     href="https://www.trustpilot.com/review/www.avs4you.com"
-                    color="#fff">
+                    color={tokens.textOnDark}>
                     {this.props.t("Review us on")} <img src={Star} alt="star" style={{filter: "brightness(5)"}}/> Trustpilot
             </Button>
         </div>

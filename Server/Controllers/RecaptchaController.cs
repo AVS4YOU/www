@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using System.Net;
 using System.Web.Configuration;
+using avs4youAPI.Classes;
 
 namespace avs4youAPI.Controllers
 {
@@ -36,14 +37,14 @@ namespace avs4youAPI.Controllers
                     }
                     else if (resObj["error-codes"] != null && resObj["error-codes"].HasValues)
                     {
-                        Console.WriteLine(resp);
+                        ErrorLog.Write("reCAPTCHA", "not accepted: " + string.Join(", ", resObj["error-codes"]));
                         return false;
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex);
+                ErrorLog.Write("reCAPTCHA", ex);
             }
             return false;
         }
