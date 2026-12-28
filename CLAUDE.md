@@ -15,7 +15,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 | Path | What it is |
 |---|---|
 | `Client/` | The site: Gatsby 2 + React 16, built into static files |
-| `Client/src/pages/` | One file per page (59 files); each becomes 12 pages, one per locale |
+| `Client/src/pages/` | One file per page (58 files); each becomes 12 pages, one per locale |
 | `Client/src/components/` | Shared components, one folder each (`index.js`); `layout.js` is the page frame, its parts are `page-head/`, `analytics-scripts/`, `promo-banners/` and `exit-popup/` |
 | `Client/src/containers/`, `Client/src/screens/` | Page parts used by some product pages |
 | `Client/src/locales/<locale>/common.json` | All site texts, one flat JSON file per locale |
@@ -78,9 +78,9 @@ not see a changed `common.json` until it is restarted.
   `MetaDescription` in the block "PAGE META TITLES AND DESCRIPTIONS" at the end of each locale file.
 - **Links between pages** use `src/components/link` (`import Link from "../components/link"`),
   which adds the locale prefix: write `to="/downloads.aspx"`, never `/de/...`.
-- **Styles.** Two systems: LESS files in `src/styles/` imported by the page (28 pages), and
+- **Styles.** Two systems: LESS files in `src/styles/` imported by the page (27 pages), and
   styled-components inside components (and in 18 pages). New page styles go into the page's LESS
-  file, as the 2026 redesigns `downloads.aspx` and `advent-calendar.aspx` do; a component keeps
+  file, as the 2026 redesign `downloads.aspx` does; a component keeps
   the system it already uses. **Values come from the design tokens** in `src/styles/tokens.less`
   (129: colours, fonts, font sizes and weights, breakpoints, widths, radii, shadows, spacing), each
   with a note on its role. In LESS: `@import (reference) "tokens.less";` and `color: @text-body;`.
@@ -106,13 +106,13 @@ not see a changed `common.json` until it is restarted.
 | Product versions, release dates, installer sizes in MB | `Client/static/products-info.js` (its header comment explains the fields; `shortVersion()` gives "26.1") |
 | Installer download URLs and the x64 / x86 / XP choice | `Client/src/components/download-links/index.js` |
 | Pads files (XML for download portals) | `Client/static/pads/`, listed on `padfiles.aspx`; updated with `products-info.js` on a release |
-| Top banner of every page | `Client/src/components/promo-banners/campaigns.js`: `SHOW_ADVENT_BANNER` (on), `SHOW_BLACK_FRIDAY` (off). The banners are `advent-banner.js` and `black-friday-banner.js` in the same folder; the wheel is `src/components/black-friday` |
+| Top banner of every page | `Client/src/components/promo-banners/campaigns.js`: `SHOW_ADVENT_BANNER` (off), `SHOW_BLACK_FRIDAY` (off). The banners are `advent-banner.js` and `black-friday-banner.js` in the same folder; the wheel is `src/components/black-friday` |
 | Halloween side banner | `promo-banners/campaigns.js`: `SHOW_HALLOWEEN_SIDE_BANNER` (off); the component is `src/components/halloween-side-banner` |
 | Store links and coupons | Hard-coded `store.avs4you.com/order/checkout.php?...&COUPON=...` URLs in pages, `promo-banners/campaigns.js` (`halloweenBannerLinks`), `black-friday/prizes.js`, and in locale values (14 store links in `en`, 10 of them with a coupon) |
 | Prices | Locale values, per locale (`register.aspx` shows the key `"$69/00"`, whose `en` value is `$149.00`) |
 | API address and public reCAPTCHA key of the forms | `Client/static/static-data.js` |
 | robots.txt | Generated from `Client/robots-txt.config.js` by `gatsby-plugin-robots-txt` |
-| Fonts | Open Sans, the font of every page: `gatsby-config.js` (weights 200-800). The fonts of the seasonal banners: `BANNER_FONTS` in `promo-banners/campaigns.js`, each loaded only while its `SHOW_` constant is on; with all of them off no second stylesheet is linked. Add a family or weight only when a style rule uses it; a page does not link its own copy (`advent-calendar.aspx` links Bad Script, which only it uses) |
+| Fonts | Open Sans, the font of every page: `gatsby-config.js` (weights 200-800). The fonts of the seasonal banners: `BANNER_FONTS` in `promo-banners/campaigns.js`, each loaded only while its `SHOW_` constant is on; with all of them off no second stylesheet is linked. Add a family or weight only when a style rule uses it; a page does not link its own copy |
 
 Seasonal banners: switch them with a constant like `SHOW_BLACK_FRIDAY`, not with
 `display: none` (a hidden component still renders and its images still ship).

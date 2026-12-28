@@ -7,7 +7,6 @@ const userAgentID = ['Googlebot', 'Yandex', '*'];
 const langID = [defaultLocale, ...availableLocales.map(({ value }) => value).filter(value => value !== defaultLocale).sort()];
 const disFolderId = ['/*?', '/static', '/page-data'];
 const pageID = [
-    '/advent-calendar.aspx',
     '/mov-video-editor.aspx',
     '/powerful-video-maker.aspx',
     '/precise-video-cutting-tools.aspx',
