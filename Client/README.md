@@ -428,7 +428,8 @@ of the site gets a line with the reason. A failed build creates no bucket.
   jobs of the agent may need it. `deploy.sh` uses the Node it finds when its major version is the one
   in `.nvmrc`; otherwise, when nvm is installed for the Jenkins user (`~/.nvm` or `NVM_DIR`), it runs
   `nvm install 24` for this build only, which leaves the default Node of the agent as it is. With
-  neither, the deploy stops before the build with "the build needs Node 24".
+  neither, the deploy stops before the build with "the build needs Node 24". The way chosen for
+  the agent on 28.12.2026 is nvm.
 - **npm** that comes with that Node, and access to `registry.npmjs.org` for `npm ci`. Yarn is not used
   any more.
 - `aws`, `jq` and `curl`, as before. The Jenkins credentials (`aws-s3`,
