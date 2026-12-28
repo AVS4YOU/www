@@ -17,8 +17,10 @@ Neither is changed without an explicit request. Both act on live systems the mom
 - `deploy.sh` builds `Client/` first (`npm ci`, `npm run build`), then creates a new S3 bucket
   named after the site and the time, copies the policy and ACL of the current one, uploads
   `Client/out/`, copies `sitemap.xml` from the old bucket when the build has none, checks that the new bucket
-  answers 200, points the CloudFront origin at it, invalidates `/*`, deletes the old bucket and
-  posts to Telegram.
+  answers 200, points the CloudFront origin at it, waits until the distribution is deployed,
+  invalidates `/*`, waits for the invalidation, deletes the old bucket and posts to Telegram. Keep
+  that order: an invalidation sent before the origin has changed leaves files of the old build in
+  the cache.
 - **A failed build or upload stops the deploy** (`fail` in the script): the build is red in
   Jenkins, Telegram gets the reason, the new bucket (if one was made) is deleted, and the site
   stays on the old bucket. The steps after the upload check (CloudFront, deleting the old bucket)

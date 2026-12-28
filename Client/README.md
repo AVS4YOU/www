@@ -415,8 +415,9 @@ Jenkins (`.jenkins/Jenkinsfile`, `.jenkins/deploy.sh`) deploys every push to `te
 
 1. builds the site in `Client/`: `npm ci`, then `npm run build`, on the Node version of `Client/.nvmrc`;
 2. creates a new S3 bucket with the policy and ACL of the current one and uploads `Client/out/` to it;
-3. checks that the new bucket answers, points CloudFront at it, clears the CloudFront cache and deletes
-   the old bucket.
+3. checks that the new bucket answers, points CloudFront at it, waits until CloudFront has taken the
+   change, clears the CloudFront cache, waits for that too, and deletes the old bucket. The two waits
+   add several minutes; without them the cache keeps files of the old build.
 
 When the build, the upload or the check of the new bucket fails, the deploy stops, Jenkins shows the build
 as failed, and the site keeps running from the old bucket; for a failed build or upload the Telegram chat

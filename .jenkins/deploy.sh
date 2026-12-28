@@ -240,9 +240,30 @@ modify_cloud_front() {
     --distribution-config=file://cf_config.json \
     --id ${CLOUD_FRONT_ID} \
     --if-match ${etag} > /dev/null
-  aws cloudfront create-invalidation \
+
+  # The new origin reaches the edge servers in a few minutes. An invalidation
+  # sent before that lets them take files from the old bucket again and keep
+  # them: the site then mixes two builds (images answered 404 on 28.12.2026).
+  echo "=== wait for the new origin ==="
+  if ! aws cloudfront wait distribution-deployed --id ${CLOUD_FRONT_ID}; then
+    echo "WARNING: could not wait for the distribution; the cache may keep files of the old build"
+  fi
+
+  local invalidation_id
+  invalidation_id=$(aws cloudfront create-invalidation \
     --distribution-id ${CLOUD_FRONT_ID} \
-    --paths "/*"
+    --paths "/*" \
+    --query "Invalidation.Id" \
+    --output text)
+  echo "Invalidation ${invalidation_id}"
+
+  # The old bucket is deleted next, so the cache must be empty by then.
+  echo "=== wait for the invalidation ==="
+  if ! aws cloudfront wait invalidation-completed \
+    --distribution-id ${CLOUD_FRONT_ID} \
+    --id "${invalidation_id}"; then
+    echo "WARNING: could not wait for the invalidation ${invalidation_id}"
+  fi
 }
 
 delete_bucket() {
