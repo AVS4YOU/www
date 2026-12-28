@@ -4,6 +4,7 @@
 ### Removed
 * Advent Calendar banner on top of all pages is hidden (`SHOW_ADVENT_BANNER = false` in `promo-banners/campaigns.js`); the code stays for the next Advent
 * `advent-calendar.aspx` is removed in all 12 languages, also from `robots.txt`; the gift files in `static/advent-calendar-2026/` still open by their addresses
+* `upgrade-now.aspx` is removed in all 12 languages; its texts, styles and pictures stay, so the page can be brought back from git history
 
 ## 1.0.129 (25.12.2026)
 ### New

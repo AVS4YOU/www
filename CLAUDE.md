@@ -15,7 +15,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 | Path | What it is |
 |---|---|
 | `Client/` | The site: Gatsby 2 + React 16, built into static files |
-| `Client/src/pages/` | One file per page (58 files); each becomes 12 pages, one per locale |
+| `Client/src/pages/` | One file per page (57 files); each becomes 12 pages, one per locale |
 | `Client/src/components/` | Shared components, one folder each (`index.js`); `layout.js` is the page frame, its parts are `page-head/`, `analytics-scripts/`, `promo-banners/` and `exit-popup/` |
 | `Client/src/containers/`, `Client/src/screens/` | Page parts used by some product pages |
 | `Client/src/locales/<locale>/common.json` | All site texts, one flat JSON file per locale |
@@ -78,8 +78,8 @@ not see a changed `common.json` until it is restarted.
   `MetaDescription` in the block "PAGE META TITLES AND DESCRIPTIONS" at the end of each locale file.
 - **Links between pages** use `src/components/link` (`import Link from "../components/link"`),
   which adds the locale prefix: write `to="/downloads.aspx"`, never `/de/...`.
-- **Styles.** Two systems: LESS files in `src/styles/` imported by the page (27 pages), and
-  styled-components inside components (and in 18 pages). New page styles go into the page's LESS
+- **Styles.** Two systems: LESS files in `src/styles/` imported by the page (26 pages), and
+  styled-components inside components (and in 17 pages). New page styles go into the page's LESS
   file, as the 2026 redesign `downloads.aspx` does; a component keeps
   the system it already uses. **Values come from the design tokens** in `src/styles/tokens.less`
   (129: colours, fonts, font sizes and weights, breakpoints, widths, radii, shadows, spacing), each
