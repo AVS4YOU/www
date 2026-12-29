@@ -188,7 +188,9 @@
 
     @media (max-width: 1700px) {
         :global(.headerBackgroundImage) {
-            background-image: url("../images/avs-video-editor-landing/bg-landing-ve-tablet.svg");
+            background-image: url("../images/avs-video-editor-landing/bg-landing-ve-tablet.webp");
+            // The file has twice as many pixels, for sharp screens
+            background-size: 648px 777px;
         }
 
         :global(#IDheaderContentWrapper) {
@@ -314,7 +316,7 @@
         }
 
         :global(.headerBackgroundImage) {
-            background-image: url("../images/avs-video-editor-landing/bg-landing-ve-mobile.svg");
+            background-image: url("../images/avs-video-editor-landing/bg-landing-ve-mobile.webp");
             width: 100vw;
             background-size: contain;
             height: 1100px;

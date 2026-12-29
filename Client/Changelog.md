@@ -4,6 +4,7 @@
 ### New
 * All pages load lighter: the HTML of a page is about 50 KB on average, and the texts of a language are downloaded once for all pages
 * All pages: the pictures are WebP and weigh much less: the pictures in the HTML of an English page took 1.5 MB on average, now 0.3 MB (`avs-video-screen-recorder.aspx`: 8 MB, now 0.8 MB). They must look the same as before; small coloured details of the program screenshots are the first place to look
+* `video-editor.aspx`: the header background of windows narrower than 1700px weighs about 25 KB instead of 8 MB; it must look the same
 * Home page, product, download, offer, installed-* and other pages: the header backgrounds and program screenshots appear at once, without the half-second fade-in, and the screenshots that have a heading of their own have it as `alt` text
 
 ### Fixes
