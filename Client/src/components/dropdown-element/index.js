@@ -11,6 +11,7 @@ const StyledDropdownElement = styled.div`
     width: auto;
     margin-bottom: 20px;
     display:block;
+    position: relative;
     text-decoration: none;
 
     &:hover span {
@@ -20,6 +21,16 @@ const StyledDropdownElement = styled.div`
 
     &>a{
         text-decoration: none;
+    }
+
+    /* the whole row opens the link, not only its text */
+    &>a:after{
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
     }
 
     @media (max-width: ${tokens.bpTablet}) {
