@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.130 (29.12.2026)
+### Fixes
+* Top menu of the site: a click anywhere on a highlighted item opens its link, not only a click on its text (the items of the drop-down menus and of the language list; "Download" and "Buy now" on windows wider than 1050px)
+
+### Removed
+* Advent Calendar banner on top of all pages is hidden (`SHOW_ADVENT_BANNER = false` in `promo-banners/campaigns.js`); the code stays for the next Advent
+* `advent-calendar.aspx` is removed in all 12 languages, also from `robots.txt`; the gift files in `static/advent-calendar-2026/` still open by their addresses
+* `upgrade-now.aspx` is removed in all 12 languages; its texts, styles and pictures stay, so the page can be brought back from git history
+
 ## 1.0.129 (25.12.2026)
 ### New
 * `sitemap.xml` is a sitemap index made when the site is built: `sitemap-pages.xml` (every page in all 12 languages with its language alternates, without the 404 pages and the pages that `robots.txt` disallows; 624 URLs today) and `sitemap-guides.xml` (564 `/guides/` addresses, a list kept by hand in `static/sitemap-guides.xml`)

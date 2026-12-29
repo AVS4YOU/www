@@ -25,7 +25,7 @@ paths:
 
 ## Required shape
 
-Copy the shape of a recent page (`downloads.aspx.js`, `advent-calendar.aspx.js`), not of an old
+Copy the shape of a recent page (`downloads.aspx.js`), not of an old
 one:
 
 ```js
@@ -54,7 +54,7 @@ export default withI18next({ ns: "common" })(PageComponent);
 - **`title` and `metaDescription` are never empty on a new page**, and an existing page you edit
   gets them if it lacks them (29 pages pass `metaDescription=""` today and 3 of them also
   `title=""`, so their HTML has no meta description or an empty `<title>`). Both go through `t()` with keys in all 12 locales, like
-  `downloads.aspx` and `advent-calendar.aspx`; a literal English title shows English on `/de/`.
+  `downloads.aspx`; a literal English title shows English on `/de/`.
   `metaKeywords` may stay `""`.
 - Only the Layout props that exist (see `CLAUDE.md`); `plNewsIsDisabled` for landing pages that
   must not show the seasonal banners, `installerAutoSelectIsDisabled` only where the visitor picks

@@ -40,7 +40,12 @@ const MediaMobileStyle = css`
     transition: .2s linear;
     margin: auto;
     margin-bottom: 16px;
-    
+
+    /* the item is not positioned here, so the link would cover the whole menu */
+    .menuItemLink:after{
+        content: none;
+    }
+
     .arrowStyle{
         padding-left:20px;
 
@@ -127,6 +132,16 @@ const StyledMenuItem = styled.div`
     .menuItemLink{
         text-decoration:none;
         padding: 20px 0;
+    }
+
+    /* the whole highlighted item opens the link, not only its text */
+    .menuItemLink:after{
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
     }
 
     .arrowStyle{
