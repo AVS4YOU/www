@@ -39,7 +39,7 @@ render(){
         metaKeywords=""
       >
         <div id="headerContentWrapper" className="header">
-            <ImageGQL className="headerBackgroundImage" imageName="education_header.jpg" style={{position: "absolute"}}/>
+            <ImageGQL className="headerBackgroundImage" imageName="education_header.webp" style={{position: "absolute"}}/>
             <div className="header__background-gradient">
                 <div className="header__body">
                     <Text as="h1" className="header__heading">{this.props.t("AVS4YOU for Education")}</Text>
@@ -115,7 +115,7 @@ render(){
               <div className="education__content-wrapper">
                 <ContentRowItem
                   imgLeft={true}
-                  imageName="create-classroom-projects.jpg"
+                  imageName="create-classroom-projects.webp"
                   headerText={this.props.t("Create classroom video projects and presentations")}
                   free={false}
                 >
@@ -124,7 +124,7 @@ render(){
 
                 <ContentRowItem 
                     imgLeft={false}
-                    imageName="make-big-saving.jpg"
+                    imageName="make-big-saving.webp"
                     headerText={this.props.t("Make a big saving on the software")}
                     free={false}   
                 >

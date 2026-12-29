@@ -23,7 +23,7 @@ Rules for specific areas load from `.claude/rules/` when you touch their files: 
 | `Client/src/styles/*.scss` | The global styles, one file per page or group of pages, plus `common.scss`; their list and order: `style-files.js` |
 | `*.module.scss` next to a component or page | The styles of that component or page |
 | `Client/src/styles/tokens.scss` | The design tokens: the one place for shared colours, sizes and breakpoints; `tokens.js` is generated from it |
-| `Client/src/images/` | Images imported by the code (bundled by webpack) or shown by `ImageGQL` (resized by sharp) |
+| `Client/src/images/` | Images imported by the code (bundled by webpack) or shown by `ImageGQL`; WebP, SVG, and a few PNG and JPG that WebP does not make smaller |
 | `Client/static/` | Copied to the site root as is: downloads, gift files, pads files, `products-info.js`, `static-data.js` |
 | `Client/stories/`, `Client/.storybook/` | Storybook: the shared components, the design tokens, the icons (`Client/README.md`, "Storybook") |
 | `Client/scripts/check-i18n.js` | The translation check and its baseline `i18n-baseline.json` |
@@ -43,7 +43,7 @@ the only lock file, never use Yarn. How the build works: `Client/README.md`.
 ```sh
 npm ci                            # not `npm install` unless asked: it can rewrite package-lock.json
 npm run dev                       # http://localhost:3100/
-npm run build                     # into Client/out/ (about 1 min, 630 MB); fails on a capital letter in a path
+npm run build                     # into Client/out/ (about 1 min, 308 MB); fails on a capital letter in a path
 npm run serve                     # http://localhost:3101/ , serves out/ the way the hosting does
 npm run storybook                 # http://localhost:6006/
 node scripts/check-i18n.js        # translation check, no install needed (= npm run check-i18n)
@@ -98,10 +98,10 @@ change in `src/styles/` and after adding a page: those lists are written once, a
   `menu-wrapper`, the `breakpoint` of a slick carousel) must equal the token the CSS of the same
   block uses. `src/styles/tokens.js` is generated: after changing `tokens.scss` run
   `node scripts/design-tokens.js` and commit both files.
-- **Images.** `import pic from "../images/<page>/pic.png"` and `<img src={pic} alt="..." />`
-  (about 500 imports; `pic` is the address of the file), or `<ImageGQL imageName="pic.png" />`
-  (`src/components/image-gql`, about 60 uses), which shows a resized copy from `src/images`, found **by file
-  name alone**. Details:
+- **Images.** `import pic from "../images/<page>/pic.webp"` and `<img src={pic} alt="..." />`
+  (about 500 imports; `pic` is the address of the file), or `<ImageGQL imageName="pic.webp" />`
+  (`src/components/image-gql`, about 60 uses), which shows the picture of `src/images` found **by file
+  name alone**. A new PNG or JPG is first turned into WebP: `npm run webp -- <file>`. Details:
   `.claude/rules/images-and-static.md`.
 - **Navigation** is in `src/components/header/index.js` and `src/components/footer/index.js`;
   the other places a new page may need are in `.claude/rules/pages.md`.

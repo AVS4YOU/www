@@ -1,19 +1,19 @@
 import React from "react";
 
 import Link from '../../components/link';
-import leaves1 from '../../images/avs-special-offer-autumn/leaves1.png'
-import leaves2 from '../../images/avs-special-offer-autumn/leaves2.png'
-import products from '../../images/avs-special-offer-autumn/products.png'
-import title from '../../images/avs-special-offer-autumn/grab70.png'
-import desc from '../../images/avs-special-offer-autumn/on-avs4you.png'
-import desc2 from '../../images/avs-special-offer-autumn/multimedia-suite.png'
-import leaf3 from "../../images/avs-special-offer-autumn/leaf3.png";
-import leaf4 from "../../images/avs-special-offer-autumn/leaf4.png";
-import leaf5 from "../../images/avs-special-offer-autumn/leaf5.png";
-import leaf7 from "../../images/avs-special-offer-autumn/leaf7.png";
-import leaf8 from "../../images/avs-special-offer-autumn/leaf8.png";
-import leaf9 from "../../images/avs-special-offer-autumn/leaf9.png";
-import leaf10 from "../../images/avs-special-offer-autumn/leaf10.png";
+import leaves1 from '../../images/avs-special-offer-autumn/leaves1.webp'
+import leaves2 from '../../images/avs-special-offer-autumn/leaves2.webp'
+import products from '../../images/avs-special-offer-autumn/products.webp'
+import title from '../../images/avs-special-offer-autumn/grab70.webp'
+import desc from '../../images/avs-special-offer-autumn/on-avs4you.webp'
+import desc2 from '../../images/avs-special-offer-autumn/multimedia-suite.webp'
+import leaf3 from "../../images/avs-special-offer-autumn/leaf3.webp";
+import leaf4 from "../../images/avs-special-offer-autumn/leaf4.webp";
+import leaf5 from "../../images/avs-special-offer-autumn/leaf5.webp";
+import leaf7 from "../../images/avs-special-offer-autumn/leaf7.webp";
+import leaf8 from "../../images/avs-special-offer-autumn/leaf8.webp";
+import leaf9 from "../../images/avs-special-offer-autumn/leaf9.webp";
+import leaf10 from "../../images/avs-special-offer-autumn/leaf10.webp";
 import styles from "./heroSection.module.scss";
 
 export const HeroSection = () => {

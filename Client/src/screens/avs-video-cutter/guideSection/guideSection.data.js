@@ -1,11 +1,11 @@
-import img1 from '../../../images/avs-video-cutter/guide-section1.png'
-import img12x from '../../../images/avs-video-cutter/guide-section1@2x.png'
+import img1 from '../../../images/avs-video-cutter/guide-section1.webp'
+import img12x from '../../../images/avs-video-cutter/guide-section1@2x.webp'
 
-import img2 from '../../../images/avs-video-cutter/guide-section2.png'
-import img22x from '../../../images/avs-video-cutter/guide-section2@2x.png'
+import img2 from '../../../images/avs-video-cutter/guide-section2.webp'
+import img22x from '../../../images/avs-video-cutter/guide-section2@2x.webp'
 
-import img3 from '../../../images/avs-video-cutter/guide-section3.png'
-import img32x from '../../../images/avs-video-cutter/guide-section3@2x.png'
+import img3 from '../../../images/avs-video-cutter/guide-section3.webp'
+import img32x from '../../../images/avs-video-cutter/guide-section3@2x.webp'
 
 const steps = [
     {

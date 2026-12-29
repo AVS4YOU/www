@@ -37,8 +37,8 @@ export const ProductHeader = ({ t, flag, title, description, descriptionAs = "h5
           />
         </div>
       </PageContentWrapper>
-      <ImageGQL className="headerImage" imageName={image} style={imageStyle} alt="header-image"/>
-      <ImageGQL className="headerImage mobile" imageName={image} style={mobileImageStyle} alt="header-image-mobile"/>
+      <ImageGQL className="headerImage" imageName={image} style={imageStyle}/>
+      <ImageGQL className="headerImage mobile" imageName={image} style={mobileImageStyle}/>
     </div>
     <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain"/>
   </>

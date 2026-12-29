@@ -45,4 +45,4 @@ In `bundle.js`: `AVS4YOU.ContentSelector`, inside `AVS4YOU.Site`, which gives th
 
 ## Where it is
 
-On 3 pages: `education.aspx`, `index`, `upgrade-now.aspx`.
+On 2 pages: `education.aspx`, `index`.

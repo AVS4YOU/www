@@ -34,7 +34,7 @@ class padFiles extends React.PureComponent {
                     metaKeywords={this.props.t("")}
             >
                 <div className="header">
-                    <ImageGQL className="headerBackgroundImage" imageName="pad_files_image.png"
+                    <ImageGQL className="headerBackgroundImage" imageName="pad_files_image.webp"
                               style={{position: "absolute"}}/>
                     <div className="header__background-gradient">
                         <div className="header__body header__body_bg">

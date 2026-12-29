@@ -43,8 +43,8 @@ class avsFreeDocumentConverter extends React.PureComponent {
                         flag={<Text as="span" className="flagBackground header">{this.props.t("Free")}<div></div></Text>}
                         title={this.props.t("AVS Document Converter")}
                         description={this.props.t("Free PDF, DOCX, DOC, TXT, ODT, ePub, MOBI document converter Convert PDF to Word documents and image files for free")}
-                        backgroundImage="aquamarine_background_main.jpg"
-                        image="document_converter_header.png"
+                        backgroundImage="aquamarine_background_main-jpg.webp"
+                        image="document_converter_header.webp"
                         downloadHref="https://downloads.avs4you.com/distributives/AVSDocumentConverter.exe"
                         downloadId="download-now1_avs-free-document-converter"
                         windows="Windows 11/10/8/7/Vista/XP"
@@ -55,7 +55,7 @@ class avsFreeDocumentConverter extends React.PureComponent {
                         <ContentRowItem
                             id="overview"
                             imgLeft={true}
-                            imageName="document_converter_slider2.png"
+                            imageName="document_converter_slider2.webp"
                             headerText={this.props.t("Convert various document formats")}
                         >
                             <Text
@@ -67,7 +67,7 @@ class avsFreeDocumentConverter extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={false}
-                            imageName="document_converter_slider3.png"
+                            imageName="document_converter_slider3.webp"
                             headerText={this.props.t("Protect your documents")}
                         >
                             <Text
@@ -80,7 +80,7 @@ class avsFreeDocumentConverter extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={true}
-                            imageName="document_converter_slider4.png"
+                            imageName="document_converter_slider4.webp"
                             headerText={this.props.t("Zip your files")}
                         >
                             <Text
@@ -91,7 +91,7 @@ class avsFreeDocumentConverter extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={false}
-                            imageName="document_converter_slider5.png"
+                            imageName="document_converter_slider5.webp"
                             headerText={this.props.t("Use Command Line Mode")}
                         >
                             <Text className="ListItem">{this.props.t("Convert documents in bulk")}</Text>
@@ -107,9 +107,8 @@ class avsFreeDocumentConverter extends React.PureComponent {
                     </div>
                     <Text id="screenshotsCarousel" className="carouselHeader" as="h2">AVS Document Converter</Text>
                     <ScreenshotsCarousel
-                        imageNames={["document_converter_slider1.png", "document_converter_slider2.png", "document_converter_slider3.png", "document_converter_slider4.png", "document_converter_slider5.png"]}
-                        imageNamesPopup={["document_converter_slider1_2x.png", "document_converter_slider2_2x.png", "document_converter_slider3_2x.png", "document_converter_slider4_2x.png", "document_converter_slider5_2x.png"]}
-                        altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4", "slideCarousel5"]}
+                        imageNames={["document_converter_slider1.webp", "document_converter_slider2.webp", "document_converter_slider3.webp", "document_converter_slider4.webp", "document_converter_slider5.webp"]}
+                        imageNamesPopup={["document_converter_slider1_2x.webp", "document_converter_slider2_2x.webp", "document_converter_slider3_2x.webp", "document_converter_slider4_2x.webp", "document_converter_slider5_2x.webp"]}
 
                     />
                     <PageContentWrapper>

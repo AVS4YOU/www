@@ -8,7 +8,7 @@ import ScrollUpButton from '../components/scroll-up-button';
 import HeaderRowItem from '../components/header-row-item';
 import Button from '../components/button';
 import { BecomeAnExpert, KeyFeatures, VideoEditorFeatures, videoEditorDownloadHref } from '../components/video-editor-blocks';
-import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
+import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.webp';
 import tokens from "../styles/tokens";
 import styles from "./video-editing-software.module.scss";
 
@@ -32,7 +32,7 @@ const AvsVideoEditorSoftware = ({ t, pageContext }) => (
               style={{paddingLeft:"77px"}}
               className="flexWrapper"
               imgLeft={false}
-              imageName="header-back-image-avs.png"
+              imageName="header-back-image-avs.webp"
             >
               <div className="tableWrapperHeader">
                 <Text align="left" className="headerDescription" as="h5" color={tokens.textSlate} fontSize={28} fontWeight={700}>AVS Video Editor</Text>

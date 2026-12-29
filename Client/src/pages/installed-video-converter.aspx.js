@@ -16,7 +16,7 @@ const installedVideoConverter = ({ t, pageContext }) => (
           t={t}
           name="video-converter"
           hrefUnlim={hrefUnlim}
-          backgroundImage="installed-video-converter-header.jpg"
+          backgroundImage="installed-video-converter-header.webp"
           logoLinkId="main_installed-video-converter"
           heading={t("Thank you for installing AVS Video Converter")}
           program={t("AVS video converter")}

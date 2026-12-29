@@ -150,7 +150,7 @@
     }
 
     .knowledgeIcon{
-        background-image: url(../images/installed-video-editor/knowledge.png);
+        background-image: url(../images/installed-video-editor/knowledge.webp);
         background-repeat: no-repeat;
         display: flex;
         align-items: center;
@@ -164,7 +164,7 @@
     }
 
     .tipsIcon{
-        background-image: url(../images/installed-video-editor/tips-tricks.png);
+        background-image: url(../images/installed-video-editor/tips-tricks.webp);
         background-repeat: no-repeat;
         align-items: center;
         height: 44px;
@@ -178,7 +178,7 @@
     }
 
     .questionIcon{
-        background-image: url(../images/installed-video-editor/question.png);
+        background-image: url(../images/installed-video-editor/question.webp);
         background-repeat: no-repeat;
         align-items: center;
         height: 40px;
@@ -1048,12 +1048,12 @@
                 margin: auto;
                 padding: 0 30px;
 
-                @include offer-benefit(save-price, "save_price.png");
-                @include offer-benefit(prof-tools, "prof_tools.png");
-                @include offer-benefit(free-upgrades, "free_upgrades.png");
-                @include offer-benefit(tech-support, "tech_support.png");
-                @include offer-benefit(secure-software, "secure_software.png");
-                @include offer-benefit(money-back-guarant, "money_back_guarant.png");
+                @include offer-benefit(save-price, "save_price.webp");
+                @include offer-benefit(prof-tools, "prof_tools.webp");
+                @include offer-benefit(free-upgrades, "free_upgrades.webp");
+                @include offer-benefit(tech-support, "tech_support.webp");
+                @include offer-benefit(secure-software, "secure_software.webp");
+                @include offer-benefit(money-back-guarant, "money_back_guarant.webp");
             }
         }
     }

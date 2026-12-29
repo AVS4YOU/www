@@ -8,7 +8,7 @@ import { defaultReviews } from './reviews';
 import Text from '../text';
 import PageContentWrapper from '../page-content-wrapper';
 import Star from '../../images/main-page/icons/star.svg';
-import RevPeople from '../../images/main-page/icons/reviews-people.png'
+import RevPeople from '../../images/main-page/icons/reviews-people.webp'
 import { useTranslation } from "react-i18next";
 import tokens from "../../styles/tokens";
 import styles from "./review-screen.module.scss";

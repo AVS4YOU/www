@@ -20,8 +20,8 @@ export default {
   ),
 };
 
-export const PictureOnTheRight = { args: { imageName: "header-back-image-avs.png" } };
+export const PictureOnTheRight = { args: { imageName: "header-back-image-avs.webp" } };
 
-export const PictureOnTheLeft = { args: { imageName: "ve.png", imgLeft: true } };
+export const PictureOnTheLeft = { args: { imageName: "ve.webp", imgLeft: true } };
 
 export const Phone = { ...PictureOnTheLeft, ...onPhone };

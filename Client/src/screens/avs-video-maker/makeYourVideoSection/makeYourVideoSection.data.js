@@ -9,23 +9,23 @@ import {
     FeaturesVideoStabilization
 } from '../../../images/icons'
 
-import img1x1 from '../../../images/avs-video-maker/make-video-slide1.png'
-import img1x2 from '../../../images/avs-video-maker/make-video-slide1@2x.png'
+import img1x1 from '../../../images/avs-video-maker/make-video-slide1.webp'
+import img1x2 from '../../../images/avs-video-maker/make-video-slide1@2x.webp'
 
-import img2x1 from '../../../images/avs-video-maker/make-video-slide2.png'
-import img2x2 from '../../../images/avs-video-maker/make-video-slide2@2x.png'
+import img2x1 from '../../../images/avs-video-maker/make-video-slide2.webp'
+import img2x2 from '../../../images/avs-video-maker/make-video-slide2@2x.webp'
 
-import img3x1 from '../../../images/avs-video-maker/make-video-slide3.png'
-import img3x2 from '../../../images/avs-video-maker/make-video-slide3@2x.png'
+import img3x1 from '../../../images/avs-video-maker/make-video-slide3.webp'
+import img3x2 from '../../../images/avs-video-maker/make-video-slide3@2x.webp'
 
-import img4x1 from '../../../images/avs-video-maker/make-video-slide4.png'
-import img4x2 from '../../../images/avs-video-maker/make-video-slide4@2x.png'
+import img4x1 from '../../../images/avs-video-maker/make-video-slide4.webp'
+import img4x2 from '../../../images/avs-video-maker/make-video-slide4@2x.webp'
 
-import img5x1 from '../../../images/avs-video-maker/make-video-slide5.png'
-import img5x2 from '../../../images/avs-video-maker/make-video-slide5@2x.png'
+import img5x1 from '../../../images/avs-video-maker/make-video-slide5.webp'
+import img5x2 from '../../../images/avs-video-maker/make-video-slide5@2x.webp'
 
-import img6x1 from '../../../images/avs-video-maker/make-video-slide6.png'
-import img6x2 from '../../../images/avs-video-maker/make-video-slide6@2x.png'
+import img6x1 from '../../../images/avs-video-maker/make-video-slide6.webp'
+import img6x2 from '../../../images/avs-video-maker/make-video-slide6@2x.webp'
 
 const features = [
     {

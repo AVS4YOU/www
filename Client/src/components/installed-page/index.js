@@ -65,7 +65,7 @@ const InstalledLogo = ({ id }) => (
 
 // The first screen: thanks, the offer and its price. Without `logoLinkId` the logo is not a link.
 export const InstalledHeader = ({ t, name, hrefUnlim, backgroundImage, logoLinkId, logoId, isLogoFirst, heading, program, subtitle, subtitleAs = "h3", subtitleStyle, isBuyLinkSmall }) => {
-  const picture = <ImageGQL className="installedSuper" imageName="installed-video-editor-super.png" style={{margin: "auto"}}/>;
+  const picture = <ImageGQL className="installedSuper" imageName="installed-video-editor-super.webp" style={{margin: "auto"}}/>;
 
   return (
     <div className="header">

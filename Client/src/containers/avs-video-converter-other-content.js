@@ -18,23 +18,23 @@ import {VideoConverter, shortVersion} from '../../static/products-info';
 import ScrollUpButton from '../components/scroll-up-button';
 import { ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 
-import awardChip from '../images/main-page/awards/award-chip.png'
-import awardSoft from '../images/main-page/awards/softonic-award.png'
+import awardChip from '../images/main-page/awards/award-chip.webp'
+import awardSoft from '../images/main-page/awards/softonic-award.webp'
 import awardSoftChecker from '../images/avs-video-editor/award-softchecker.svg'
-import awardCritical from '../images/avs-free-video-converter/award-criticalfiles.png'
-import awardDownload from '../images/avs-free-video-converter/award-download3000.png'
-import awardFilebuzz from '../images/avs-free-video-converter/award-filebuzz.png'
-import awardFilecluster from '../images/avs-free-video-converter/award-filecluster.png'
-import awardTops from '../images/avs-free-video-converter/award-topshareware.png'
-import awardTucows from '../images/avs-free-video-converter/award-tucows.png'
-import awardFDM from '../images/avs-free-video-converter/award-fdm-video-converter.png'
+import awardCritical from '../images/avs-free-video-converter/award-criticalfiles.webp'
+import awardDownload from '../images/avs-free-video-converter/award-download3000.webp'
+import awardFilebuzz from '../images/avs-free-video-converter/award-filebuzz.webp'
+import awardFilecluster from '../images/avs-free-video-converter/award-filecluster.webp'
+import awardTops from '../images/avs-free-video-converter/award-topshareware.webp'
+import awardTucows from '../images/avs-free-video-converter/award-tucows.webp'
+import awardFDM from '../images/avs-free-video-converter/award-fdm-video-converter.webp'
 import tokens from "../styles/tokens";
 import styles from "./avs-video-converter-other-content.module.scss";
 
 export const AvsVideoConverterOtherContent = (props) => (
-    <ProductPagesWrapper imageName="blue_background_main.jpg">
+    <ProductPagesWrapper imageName="blue_background_main-jpg.webp">
         <div className="headerBackground">
-            <ImageGQL className="headerBackgroundImage" imageName="blue_background_main.png"
+            <ImageGQL className="headerBackgroundImage" imageName="blue_background_main.webp"
                       style={{position: "absolute"}}/>
             <PageContentWrapper>
                 <div id="headerContentWrapper" className="headerContentWrapper">
@@ -61,9 +61,9 @@ export const AvsVideoConverterOtherContent = (props) => (
                 </div>
             </PageContentWrapper>
             <ImageGQL className="headerImage" imageName={props.t("video converter en avs video converter png")}
-                      style={{maxWidth: "1564px"}} alt="header-image"/>
+                      style={{maxWidth: "1564px"}}/>
             <ImageGQL className="headerImage mobile" imageName={props.t("video converter en avs video converter png")}
-                      style={{maxWidth: "366px"}} alt="header-image-mobile"/>
+                      style={{maxWidth: "366px"}}/>
         </div>
         <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain"/>
         <ScrollLinks t={props.t} page="avs-free-video-converter"/>
@@ -278,7 +278,6 @@ export const AvsVideoConverterOtherContent = (props) => (
             maxWidthPopup={734}
             imageNames={[props.t("video converter slider1 jpg"), props.t("video converter slider2 jpg"), props.t("video converter slider3 jpg"), props.t("video converter slider4 jpg"), props.t("video converter slider5 jpg")]}
             imageNamesPopup={[props.t("video converter slider1 jpg"), props.t("video converter slider2 jpg"), props.t("video converter slider3 jpg"), props.t("video converter slider4 jpg"), props.t("video converter slider5 jpg")]}
-            altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4", "slideCarousel5"]}
 
         />
         <PageContentWrapper>

@@ -18,14 +18,14 @@ import videoHeaderMP from '../images/avs-video-editor/avs_video_editor_page.mp4'
 import AiPluginsBlock from '../components/ai-plugins-block';
 import { ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 
-import awardCapterra from '../images/main-page/awards/award-capterra.png'
-import awardGetapp from '../images/main-page/awards/award-getapp.png'
-import awardNetzwelt from '../images/avs-video-editor/award-netzwelt.jpg'
-import awardPick from '../images/main-page/awards/award-epick.png'
+import awardCapterra from '../images/main-page/awards/award-capterra.webp'
+import awardGetapp from '../images/main-page/awards/award-getapp.webp'
+import awardNetzwelt from '../images/avs-video-editor/award-netzwelt.webp'
+import awardPick from '../images/main-page/awards/award-epick.webp'
 import awardSoftChecker from '../images/avs-video-editor/award-softchecker.svg'
-import awardRating from '../images/avs-video-editor/award-rating.png'
-import awardFDM from '../images/avs-video-editor/award-fdm-video-editor.png'
-import awardGetApp from '../images/avs-video-editor/award-getapp.png'
+import awardRating from '../images/avs-video-editor/award-rating.webp'
+import awardFDM from '../images/avs-video-editor/award-fdm-video-editor.webp'
+import awardGetApp from '../images/avs-video-editor/award-getapp.webp'
 
 import tokens from "../styles/tokens";
 import styles from "./avs-video-editor-other-content.module.scss";
@@ -78,7 +78,7 @@ export const AvsVideoEditorOtherContent = (props) => (
           { title: props.t("ai_save_online_title"), text: props.t("ai_ve_save_online_text") },
         ]}
         note={props.t("ai_save_online_note")}
-        imageName="ai_plugins_video_editor.png"
+        imageName="ai_plugins_video_editor.webp"
         marketplaceText={props.t("ai_ve_marketplace")}
         marketplaceId="plugins-marketplace_avs-video-editor"
     />
@@ -221,7 +221,6 @@ export const AvsVideoEditorOtherContent = (props) => (
   <ScreenshotsCarousel
     imageNames={[props.t("video editor slider1 jpg"), props.t("video editor slider2 jpg"), props.t("video editor slider3 jpg"), props.t("video editor slider4 jpg"), props.t("video editor slider5 jpg"), props.t("video editor slider6 jpg")]}
     imageNamesPopup={[props.t("video editor slider1 jpg"), props.t("video editor slider2 jpg"), props.t("video editor slider3 jpg"), props.t("video editor slider4 jpg"), props.t("video editor slider5 jpg"), props.t("video editor slider6 jpg")]}
-    altText={["slideCarousel1", "slideCarousel2", "slideCarousel3"]}
   />
   <PageContentWrapper>
     <DownloadInfo

@@ -1,6 +1,6 @@
 import React from "react";
 import { Star} from "../../images/video-editing/icons";
-import users from '../../images/video-editing/users.png'
+import users from '../../images/video-editing/users.webp'
 import Text from "../text";
 import {TrustSectionCarousel} from "../trustSectionCarousel";
 import { SHOW_GARTNER_REVIEWS } from "../gartner-snippet";

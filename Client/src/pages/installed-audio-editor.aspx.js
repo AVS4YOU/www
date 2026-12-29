@@ -19,7 +19,7 @@ const installedAudioEditor = ({ t, pageContext }) => (
           t={t}
           name="audio-editor"
           hrefUnlim={hrefUnlim}
-          backgroundImage="installed-audio-converter-header.jpg"
+          backgroundImage="installed-audio-converter-header.webp"
           logoLinkId="home_installed-audio-editor"
           logoId="main_installed-audio-editor"
           heading={t("Thank you for installing AVS Audio Editor")}

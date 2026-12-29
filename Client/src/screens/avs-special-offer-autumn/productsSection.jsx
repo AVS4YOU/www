@@ -2,16 +2,16 @@ import React, {useEffect, useState} from "react";
 
 import Link from '../../components/link';
 
-import product1 from '../../images/avs-special-offer/video-editor-special-offer.png'
-import product2 from '../../images/avs-special-offer/audio-editor-special-offer.png'
-import product3 from '../../images/avs-special-offer/video-converter-special-offer.png'
-import product4 from '../../images/avs-special-offer/audio-converter-special-offer.png'
-import product5 from '../../images/avs-special-offer/remaker-special-offer.png'
-import products from '../../images/avs-special-offer-autumn/products-full.png'
+import product1 from '../../images/avs-special-offer/video-editor-special-offer.webp'
+import product2 from '../../images/avs-special-offer/audio-editor-special-offer.webp'
+import product3 from '../../images/avs-special-offer/video-converter-special-offer.webp'
+import product4 from '../../images/avs-special-offer/audio-converter-special-offer.webp'
+import product5 from '../../images/avs-special-offer/remaker-special-offer.webp'
+import products from '../../images/avs-special-offer-autumn/products-full.webp'
 
-import leaf3 from "../../images/avs-special-offer-autumn/leaf3.png";
-import leaf9 from "../../images/avs-special-offer-autumn/leaf9.png";
-import leaf10 from "../../images/avs-special-offer-autumn/leaf10.png";
+import leaf3 from "../../images/avs-special-offer-autumn/leaf3.webp";
+import leaf9 from "../../images/avs-special-offer-autumn/leaf9.webp";
+import leaf10 from "../../images/avs-special-offer-autumn/leaf10.webp";
 import styles from "./productsSection.module.scss";
 
 const list = [

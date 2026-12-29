@@ -15,6 +15,6 @@ export const Screenshot = {
 
 export const ScreenshotOnPhone = { ...Screenshot, ...onPhone };
 
-export const Header = { args: { imageName: "blue_background_main.png" }, parameters: { layout: "fullscreen" } };
+export const Header = { args: { imageName: "blue_background_main.webp" }, parameters: { layout: "fullscreen" } };
 
-export const Transparent = { args: { imageName: "register-available-carts.png", style: { maxWidth: "500px" } } };
+export const Transparent = { args: { imageName: "register-available-carts.webp", style: { maxWidth: "500px" } } };

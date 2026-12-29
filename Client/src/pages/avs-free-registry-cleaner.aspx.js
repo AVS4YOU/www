@@ -42,8 +42,8 @@ class avsFreeRegistryCleaner extends React.PureComponent {
                     flag={<Text as="span" className="flagBackground header">{this.props.t("Free")}<div></div></Text>}
                     title={this.props.t("Free AVS Registry Cleaner")}
                     description={this.props.t("Make your PC operate clean and fast with Free AVS Registry Cleaner")}
-                    backgroundImage="aquamarine_background_main.jpg"
-                    image="registry_cleaner_header.png"
+                    backgroundImage="aquamarine_background_main-jpg.webp"
+                    image="registry_cleaner_header.webp"
                     downloadHref="https://downloads.avs4you.com/distributives/AVSRegistryCleaner.exe"
                     downloadId="download-now1_avs-free-registry-cleaner"
                     windows="Windows 11/10/8/7/Vista/XP"
@@ -54,7 +54,7 @@ class avsFreeRegistryCleaner extends React.PureComponent {
                     <ContentRowItem
                         id="overview"
                         imgLeft={true}
-                        imageName="registry_cleaner_slide2.png"
+                        imageName="registry_cleaner_slide2.webp"
                         headerText={this.props.t("Clean and fix windows registry")}
                     >
                         <Text
@@ -65,7 +65,7 @@ class avsFreeRegistryCleaner extends React.PureComponent {
 
                     <ContentRowItem
                         imgLeft={false}
-                        imageName="registry_cleaner_slide3.png"
+                        imageName="registry_cleaner_slide3.webp"
                         headerText={this.props.t("Secure your PC")}
                     >
                         <Text className="ListItem">{this.props.t("Backup the files for maximum safety")}</Text>
@@ -76,7 +76,7 @@ class avsFreeRegistryCleaner extends React.PureComponent {
 
                     <ContentRowItem
                         imgLeft={true}
-                        imageName="registry_cleaner_slide4.png"
+                        imageName="registry_cleaner_slide4.webp"
                         headerText={this.props.t("Strong program compatibility")}
                     >
                         <Text
@@ -93,9 +93,8 @@ class avsFreeRegistryCleaner extends React.PureComponent {
                 <Text id="screenshotsCarousel" className="carouselHeader"
                       as="h2">{this.props.t("Free AVS Registry Cleaner")}</Text>
                 <ScreenshotsCarousel
-                    imageNames={["registry_cleaner_slide1.png", "registry_cleaner_slide2.png", "registry_cleaner_slide3.png", "registry_cleaner_slide4.png"]}
-                    imageNamesPopup={["registry_cleaner_slide1.png", "registry_cleaner_slide2.png", "registry_cleaner_slide3.png", "registry_cleaner_slide4.png"]}
-                    altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4"]}
+                    imageNames={["registry_cleaner_slide1.webp", "registry_cleaner_slide2.webp", "registry_cleaner_slide3.webp", "registry_cleaner_slide4.webp"]}
+                    imageNamesPopup={["registry_cleaner_slide1.webp", "registry_cleaner_slide2.webp", "registry_cleaner_slide3.webp", "registry_cleaner_slide4.webp"]}
 
                 />
                 <PageContentWrapper>

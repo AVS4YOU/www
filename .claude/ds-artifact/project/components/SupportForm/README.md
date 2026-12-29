@@ -33,6 +33,7 @@ In `bundle.js`: `AVS4YOU.SupportForm`, inside `AVS4YOU.Site`, which gives the te
 
 | Property | Type | Default | Note |
 |---|---|---|---|
+| `t` |  |  |  |
 | `formButtonId` |  |  |  |
 
 ## Tokens

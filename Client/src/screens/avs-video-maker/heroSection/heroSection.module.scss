@@ -43,12 +43,12 @@
     border-radius: $radius-50;
     overflow: hidden;
     position: relative;
-    background-image: url("../../../images/avs-video-maker/hero-bg.png");
+    background-image: url("../../../images/avs-video-maker/hero-bg.webp");
     background-repeat: no-repeat;
     background-size: cover;
 
     @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-        background-image: url("../../../images/avs-video-maker/hero-bg@2x.png");
+        background-image: url("../../../images/avs-video-maker/hero-bg@2x.webp");
     }
 
     @media screen and (max-width: $bp-800) {

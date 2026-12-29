@@ -14,16 +14,16 @@ import frameTransitions from "../../images/avs-video-editor-final/cinema-slider/
 import frameVideoOderlay from "../../images/avs-video-editor-final/cinema-slider/frame/video-overlay.svg";
 import frameVideoStabilization from "../../images/avs-video-editor-final/cinema-slider/frame/video-stabilization.svg";
 
-import ChromaKey from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/chroma-key.png";
-import ColourCorrection from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/colour-cor.png";
-import FreezeFrame from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/freeze-frame.png";
-import PlaybackSpeed from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/playback-speed.png";
-import SpecialEffects from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/spec-effects.png";
-import TextGraphics from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/text-and-graph.png";
-import Transformation from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/transformation.png";
-import Transitions from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/transitions.png";
-import VideoOderlay from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-overlay.png";
-import VideoStabilization from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-stab.png";
+import ChromaKey from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/chroma-key.webp";
+import ColourCorrection from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/colour-cor.webp";
+import FreezeFrame from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/freeze-frame.webp";
+import PlaybackSpeed from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/playback-speed.webp";
+import SpecialEffects from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/spec-effects.webp";
+import TextGraphics from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/text-and-graph.webp";
+import Transformation from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/transformation.webp";
+import Transitions from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/transitions-png.webp";
+import VideoOderlay from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-overlay.webp";
+import VideoStabilization from "../../images/avs-video-editor-final/cinema-slider/cinema-slider/video-stab.webp";
 import tokens from "../../styles/tokens";
 import styles from "./cinema-slider.module.scss";
 

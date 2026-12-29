@@ -70,7 +70,6 @@ const Screenshots = ({ t }) => {
       descriptionImage={[t("Make your home videos"), t("Easily convert videos"), t("Edit video files"), t("Enhance your audio"), t("Convert your audio")]}
       imageNames={images}
       imageNamesPopup={images}
-      altText={["slideCarousel1", "slideCarousel2", "slideCarousel3"]}
     />
   );
 };
@@ -190,7 +189,7 @@ class RegisterPage extends React.PureComponent {
             </div>
           </div>
           <div className="availableCarts">
-            <ImageGQL imageName="register-available-carts.png"/>
+            <ImageGQL imageName="register-available-carts.webp"/>
           </div>
           <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain" />
         </div>

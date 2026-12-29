@@ -1,5 +1,5 @@
-// Some files of the site are CommonJS, because Node reads them before the build (src/locale-list.js,
-// lib/picture-sizes.js and others). Webpack takes them as they are; the dev server of Vite gives a file to the
+// Some files of the site are CommonJS, because Node reads them before the build (src/locale-list.js
+// and others). Webpack takes them as they are; the dev server of Vite gives a file to the
 // browser as an ES module, where "module" and "require" do not exist. This plugin wraps them.
 import { createRequire } from "node:module";
 import path from "node:path";

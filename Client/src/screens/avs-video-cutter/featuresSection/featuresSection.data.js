@@ -1,14 +1,14 @@
-import slide1 from '../../../images/avs-video-cutter/features-section1.png'
-import slide12x from '../../../images/avs-video-cutter/features-section1@2x.png'
+import slide1 from '../../../images/avs-video-cutter/features-section1.webp'
+import slide12x from '../../../images/avs-video-cutter/features-section1@2x.webp'
 
-import slide2 from '../../../images/avs-video-cutter/features-section2.png'
-import slide22x from '../../../images/avs-video-cutter/features-section2@2x.png'
+import slide2 from '../../../images/avs-video-cutter/features-section2.webp'
+import slide22x from '../../../images/avs-video-cutter/features-section2@2x.webp'
 
-import slide3 from '../../../images/avs-video-cutter/features-section3.png'
-import slide32x from '../../../images/avs-video-cutter/features-section3@2x.png'
+import slide3 from '../../../images/avs-video-cutter/features-section3.webp'
+import slide32x from '../../../images/avs-video-cutter/features-section3@2x.webp'
 
-import slide4 from '../../../images/avs-video-cutter/features-section4.png'
-import slide42x from '../../../images/avs-video-cutter/features-section4@2x.png'
+import slide4 from '../../../images/avs-video-cutter/features-section4.webp'
+import slide42x from '../../../images/avs-video-cutter/features-section4@2x.webp'
 
 const features = [
     {

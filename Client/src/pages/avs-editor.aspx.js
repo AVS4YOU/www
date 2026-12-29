@@ -19,13 +19,13 @@ import { ScrollLinks, DownloadInfo, ProductDownloadButton, TechnicalSpecificatio
 import NextLink from 'next/link';
 import Logo from '../images/common/logo.svg';
 
-import awardCapterra from '../images/main-page/awards/award-capterra.png'
-import awardGetapp from '../images/main-page/awards/award-getapp.png'
-import awardPick from '../images/main-page/awards/award-epick.png'
+import awardCapterra from '../images/main-page/awards/award-capterra.webp'
+import awardGetapp from '../images/main-page/awards/award-getapp.webp'
+import awardPick from '../images/main-page/awards/award-epick.webp'
 import awardSoftChecker from '../images/avs-video-editor/award-softchecker.svg'
-import awardRating from '../images/avs-video-editor/award-rating.png'
-import awardFDM from '../images/avs-video-editor/award-fdm-video-editor.png'
-import awardGetApp from '../images/avs-video-editor/award-getapp.png'
+import awardRating from '../images/avs-video-editor/award-rating.webp'
+import awardFDM from '../images/avs-video-editor/award-fdm-video-editor.webp'
+import awardGetApp from '../images/avs-video-editor/award-getapp.webp'
 
 import RightArrow from '../images/common/icons/slider_arrow_right.svg';
 import tokens from "../styles/tokens";
@@ -62,7 +62,7 @@ render(){
       >
            <ProductPagesWrapper>
               <div className="headerBackground">
-            <ImageGQL className="headerBackgroundImage" imageName="blue_background_main.jpg" style={{position: "absolute"}}/>
+            <ImageGQL className="headerBackgroundImage" imageName="blue_background_main-jpg.webp" style={{position: "absolute"}}/>
             <PageContentWrapper>
             <div className="avs-logo">
           <NextLink className="headerLogo" href="/" prefetch={false}>
@@ -86,8 +86,8 @@ render(){
               </div> 
             </PageContentWrapper>
             
-            <ImageGQL className="headerImage" imageName={this.props.t("en avs video editor main png")} style={{maxWidth: "1564px"}} alt="header-image"/>
-            <ImageGQL className="headerImage mobile" imageName={this.props.t("en avs video editor main png")} style={{maxWidth: "1564px"}} alt="header-image-mobile"/>
+            <ImageGQL className="headerImage" imageName={this.props.t("en avs video editor main png")} style={{maxWidth: "1564px"}}/>
+            <ImageGQL className="headerImage mobile" imageName={this.props.t("en avs video editor main png")} style={{maxWidth: "1564px"}}/>
           </div>
 
             <ScrollUpButton className="ScrollTopWrapper" ButtonClassName="ScrollTopMain" />
@@ -227,7 +227,6 @@ render(){
             <ScreenshotsCarousel
               imageNames={[this.props.t("video editor slider1 jpg"), this.props.t("video editor slider2 jpg"), this.props.t("video editor slider3 jpg"), this.props.t("video editor slider4 jpg"), this.props.t("video editor slider5 jpg"), this.props.t("video editor slider6 jpg")]}
               imageNamesPopup={[this.props.t("video editor slider1 jpg"), this.props.t("video editor slider2 jpg"), this.props.t("video editor slider3 jpg"), this.props.t("video editor slider4 jpg"), this.props.t("video editor slider5 jpg"), this.props.t("video editor slider6 jpg")]}
-              altText={["slideCarousel1", "slideCarousel2", "slideCarousel3"]}
             />
             <PageContentWrapper>
               <DownloadInfo

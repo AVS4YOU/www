@@ -20,7 +20,7 @@ const installedPack = ({ t, pageContext }) => (
     {(hrefUnlim) => (
       <>
         <div className="header">
-          <ImageGQL className="headerBackgroundImage" imageName="installed-pack-header.jpg" style={{position: "absolute", height: "665px"}}/>
+          <ImageGQL className="headerBackgroundImage" imageName="installed-pack-header.webp" style={{position: "absolute", height: "665px"}}/>
             <div className="header__body">
             <div className="avs-logo">
           <NextLink className="headerLogo" href="/" prefetch={false} id="main_installed-pack">

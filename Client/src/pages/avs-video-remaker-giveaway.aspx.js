@@ -58,7 +58,7 @@ class avsVideoRemakerGiveaway extends React.PureComponent {
                     <Text className="headerText" color="#181C47" fontSize={54} fontWeight={900}>AVS Video ReMaker</Text>
                     <Text className="headerTextLine" color="#181C47" fontSize={54} fontWeight={900}>Giveaway</Text>
                 </div>
-              <ImageGQL className="bgImageGiveaway" imageName="background-giveaway.png"/>
+              <ImageGQL className="bgImageGiveaway" imageName="background-giveaway.webp"/>
                 </div>
             </div>
           </ProductPagesWrapper>

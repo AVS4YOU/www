@@ -9,11 +9,11 @@ import Button from '../components/button';
 
 import ContentRowItem from '../components/content-row-item';
 
-import secureIcon from '../images/avs-special-offer/secure-icon.png'
-import supportIcon from '../images/avs-special-offer/support-icon.png'
-import customersIcon from '../images/avs-special-offer/customers-icon.png'
-import marketIcon from '../images/avs-special-offer/market-icon.png'
-import updatesIcon from '../images/avs-special-offer/updates-icon.png'
+import secureIcon from '../images/avs-special-offer/secure-icon.webp'
+import supportIcon from '../images/avs-special-offer/support-icon.webp'
+import customersIcon from '../images/avs-special-offer/customers-icon.webp'
+import marketIcon from '../images/avs-special-offer/market-icon.webp'
+import updatesIcon from '../images/avs-special-offer/updates-icon.webp'
 import tokens from "../styles/tokens";
 import styles from "./avs-special-offer.module.scss";
 
@@ -102,7 +102,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"video-editor-special-offer.png"}
+                          imageName={"video-editor-special-offer.webp"}
                           headerText={this.props.t("AVS Video Editor")}
                           blueButtonLink="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
                           blueButtonLinkId="download-ve_avs-special-offer"
@@ -118,7 +118,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={false}
-                          imageName={"audio-editor-special-offer.png"}
+                          imageName={"audio-editor-special-offer.webp"}
                           headerText={this.props.t("AVS Audio Editor")}
                           blueButtonLink="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"
                           blueButtonLinkId="download-ae_avs-special-offer"
@@ -134,7 +134,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"video-converter-special-offer.png"}
+                          imageName={"video-converter-special-offer.webp"}
                           headerText={this.props.t("AVS Video Converter")}
                           blueButtonLink="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
                           blueButtonLinkId="download-vc_avs-special-offer"
@@ -150,7 +150,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={false}
-                          imageName={"audio-converter-special-offer.png"}
+                          imageName={"audio-converter-special-offer.webp"}
                           headerText={this.props.t("AVS Audio Converter")}
                           blueButtonLink="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe"
                           blueButtonLinkId="download-ac_avs-special-offer"
@@ -166,7 +166,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"remaker-special-offer.png"}
+                          imageName={"remaker-special-offer.webp"}
                           headerText={this.props.t("AVS Video ReMaker")}
                           blueButtonLink="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe"
                           blueButtonLinkId="download-vr_avs-special-offer"

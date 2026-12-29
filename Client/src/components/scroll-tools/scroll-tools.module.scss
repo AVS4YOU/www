@@ -61,27 +61,27 @@
         background-position: 50%;
 
         &:global(.videoEditor) {
-            background-image: url("../../images/installed-pack/video-editor-slide.jpg");
+            background-image: url("../../images/installed-pack/video-editor-slide.webp");
             z-index: 5;
         }
 
         &:global(.videoConverter) {
-            background-image: url("../../images/installed-pack/video-converter-slide.jpg");
+            background-image: url("../../images/installed-pack/video-converter-slide.webp");
             z-index: 4;
         }
 
         &:global(.videoRemaker) {
-            background-image: url("../../images/installed-pack/video-remaker-slide.jpg");
+            background-image: url("../../images/installed-pack/video-remaker-slide.webp");
             z-index: 3;
         }
 
         &:global(.audioConverter) {
-            background-image: url("../../images/installed-pack/audio-converter-slide.jpg");
+            background-image: url("../../images/installed-pack/audio-converter-slide.webp");
             z-index: 2;
         }
 
         &:global(.audioEditor) {
-            background-image: url("../../images/installed-pack/audio-editor-slide.jpg");
+            background-image: url("../../images/installed-pack/audio-editor-slide.webp");
             z-index: 1;
         }
 

@@ -5,7 +5,6 @@ import path from "node:path";
 import { CLIENT, requireOfSite } from "./paths.mjs";
 
 const sharp = requireOfSite("sharp");
-const { copyPath, copyWidths } = requireOfSite("./lib/picture-sizes");
 
 // The widest cards are 1280 px, and a picture seldom fills one
 const WIDEST = 960;
@@ -53,13 +52,12 @@ export const toDataUri = (content, name) => {
   return made.get(key);
 };
 
-// ImageGQL finds a picture by its name in src/images; its copies in .cache/pictures are made by scripts/build-pictures.js
+// ImageGQL finds a picture by its name in the list that scripts/build-pictures.js writes: an import of each file, and
+// then name: [import, width, height]
 export const imageGqlPictures = () => {
-  const table = /export default (\{[\s\S]*\});/.exec(fs.readFileSync(path.join(CLIENT, "generated/pictures.js"), "utf8"))[1];
-  return JSON.parse(table.replace(/,\s*\}$/, "}"));
+  const list = fs.readFileSync(path.join(CLIENT, "generated/pictures.js"), "utf8");
+  const files = Object.fromEntries([...list.matchAll(/^import (p\d+) from "([^"]+)";$/gm)].map(([, id, file]) => [id, path.join(CLIENT, "generated", file)]));
+  return Object.fromEntries([...list.matchAll(/^  "([^"]+)": \[(p\d+), (\d+), (\d+)\],$/gm)].map(([, name, id, width, height]) => [name, { file: files[id], width: Number(width), height: Number(height) }]));
 };
 
-export const imageGqlCopy = (name, [hash, width]) => {
-  const size = copyWidths(width).filter(one => one <= WIDEST).at(-1) ?? Math.min(...copyWidths(width));
-  return fs.readFileSync(path.join(CLIENT, ".cache", copyPath(name, hash, size)));
-};
+export const imageGqlFile = ({ file }) => fs.readFileSync(file);

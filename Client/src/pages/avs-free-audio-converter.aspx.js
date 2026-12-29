@@ -13,8 +13,8 @@ import ProductPagesWrapper from '../components/product-pages-wrapper';
 import { ProductHeader, ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 import {AudioConverter, shortVersion} from '../../static/products-info';
 
-import AvatarJohn from '../images/avs-audio-converter/john.png';
-import AvatarJacky from '../images/avs-audio-converter/jacky.png';
+import AvatarJohn from '../images/avs-audio-converter/john.webp';
+import AvatarJacky from '../images/avs-audio-converter/jacky.webp';
 
 // languages that have the AI plugins block copy
 const aiLang = ['en', 'de', 'es', 'fr', 'it', 'jp'];
@@ -70,7 +70,7 @@ render(){
               title={this.props.t("AVS Audio Converter")}
               description={this.props.t("Convert audio between popular formats Apply effects, customize output parameters, use batch mode")}
               descriptionAs="h2"
-              backgroundImage="pink_background_main.jpg"
+              backgroundImage="pink_background_main.webp"
               image={this.props.t("audio converter header png")}
               downloadHref="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe"
               downloadId="download-now1_avs-free-audio-converter"
@@ -96,7 +96,7 @@ render(){
                   newText={this.props.t("New")}
                   title={this.props.t("ai_ac_title")}
                   intro={this.props.t("ai_ac_text")}
-                  imageName="ai_plugins_audio_converter.jpg"
+                  imageName="ai_plugins_audio_converter.webp"
                   marketplaceText={this.props.t("ai_marketplace")}
                   marketplaceId="plugins-marketplace_avs-free-audio-converter"
                 />
@@ -136,7 +136,6 @@ render(){
           <ScreenshotsCarousel 
             imageNames={[this.props.t("audio converter slider1 jpg"), this.props.t("audio converter slider2 jpg"), this.props.t("audio converter slider3 jpg"), this.props.t("audio converter bath jpg") ]}
             imageNamesPopup={[this.props.t("audio converter slider1 jpg"), this.props.t("audio converter slider2 jpg"), this.props.t("audio converter slider3 jpg"), this.props.t("audio converter bath jpg")]}
-            altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4"]}
             
           />
           <PageContentWrapper>

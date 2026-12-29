@@ -23,7 +23,7 @@ render(){
         metaKeywords=""
       >
         <div className="header">
-            <ImageGQL className="headerBackgroundImage" imageName="moneyback_main_back.png" style={{position: "absolute"}}/>
+            <ImageGQL className="headerBackgroundImage" imageName="moneyback_main_back.webp" style={{position: "absolute"}}/>
             <div className="header__background-gradient">
               <div className="header__body">
                 <div className="header__body-wrapper">

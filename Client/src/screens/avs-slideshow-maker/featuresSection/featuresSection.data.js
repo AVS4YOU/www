@@ -8,20 +8,20 @@ import {
     FeaturesEffectsFilters
 } from '../../../images/icons'
 
-import img1x1 from '../../../images/avs-slideshow-maker/features-slide1.png'
-import img1x2 from '../../../images/avs-slideshow-maker/features-slide1@2x.png'
+import img1x1 from '../../../images/avs-slideshow-maker/features-slide1.webp'
+import img1x2 from '../../../images/avs-slideshow-maker/features-slide1@2x.webp'
 
-import img2x1 from '../../../images/avs-slideshow-maker/features-slide2.png'
-import img2x2 from '../../../images/avs-slideshow-maker/features-slide2@2x.png'
+import img2x1 from '../../../images/avs-slideshow-maker/features-slide2.webp'
+import img2x2 from '../../../images/avs-slideshow-maker/features-slide2@2x.webp'
 
-import img3x1 from '../../../images/avs-slideshow-maker/features-slide3.png'
-import img3x2 from '../../../images/avs-slideshow-maker/features-slide3@2x.png'
+import img3x1 from '../../../images/avs-slideshow-maker/features-slide3.webp'
+import img3x2 from '../../../images/avs-slideshow-maker/features-slide3@2x.webp'
 
-import img4x1 from '../../../images/avs-slideshow-maker/features-slide4.png'
-import img4x2 from '../../../images/avs-slideshow-maker/features-slide4@2x.png'
+import img4x1 from '../../../images/avs-slideshow-maker/features-slide4.webp'
+import img4x2 from '../../../images/avs-slideshow-maker/features-slide4@2x.webp'
 
-import img5x1 from '../../../images/avs-slideshow-maker/features-slide5.png'
-import img5x2 from '../../../images/avs-slideshow-maker/features-slide5@2x.png'
+import img5x1 from '../../../images/avs-slideshow-maker/features-slide5.webp'
+import img5x2 from '../../../images/avs-slideshow-maker/features-slide5@2x.webp'
 
 const features = [
     {

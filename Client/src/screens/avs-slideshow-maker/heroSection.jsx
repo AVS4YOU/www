@@ -1,15 +1,15 @@
 import React from "react";
 
-import imgMain from '../../images/avs-slideshow-maker/section-img.png'
-import imgMain2x from '../../images/avs-slideshow-maker/section-img@2x.png'
-import img1 from '../../images/avs-slideshow-maker/section-img1.png'
-import img12x from '../../images/avs-slideshow-maker/section-img1@2x.png'
-import img2 from '../../images/avs-slideshow-maker/section-img2.png'
-import img22x from '../../images/avs-slideshow-maker/section-img2@2x.png'
-import img3 from '../../images/avs-slideshow-maker/section-img3.png'
-import img32x from '../../images/avs-slideshow-maker/section-img3@2x.png'
-import img4 from '../../images/avs-slideshow-maker/section-img4.png'
-import img42x from '../../images/avs-slideshow-maker/section-img4@2x.png'
+import imgMain from '../../images/avs-slideshow-maker/section-img.webp'
+import imgMain2x from '../../images/avs-slideshow-maker/section-img@2x.webp'
+import img1 from '../../images/avs-slideshow-maker/section-img1.webp'
+import img12x from '../../images/avs-slideshow-maker/section-img1@2x.webp'
+import img2 from '../../images/avs-slideshow-maker/section-img2.webp'
+import img22x from '../../images/avs-slideshow-maker/section-img2@2x.webp'
+import img3 from '../../images/avs-slideshow-maker/section-img3.webp'
+import img32x from '../../images/avs-slideshow-maker/section-img3@2x.webp'
+import img4 from '../../images/avs-slideshow-maker/section-img4.webp'
+import img42x from '../../images/avs-slideshow-maker/section-img4@2x.webp'
 import styles from "./heroSection.module.scss";
 
 export const HeroSection = ({t}) => {

@@ -2,7 +2,7 @@
 
 The design system of avs4you.com, the home of the AVS4YOU software family (video, audio and image tools for Windows): colours, the type scale, spacing, radii, shadows, the components the site is built from, and how a page is composed. Use it to build or review a page of the site.
 
-**Status: version 2.** 51 colours and 78 other tokens, 76 components and pages with 254 live examples, three drawings, a brand book, a page guide, a Figma comparison, 116 logos, icons and pictures. The components are the real ones: the previews run the code of the site. See **Not synced yet** for what is not here.
+**Status: version 2.** 51 colours and 78 other tokens, 76 components and pages with 254 live examples, three drawings, a brand book, a page guide, a Figma comparison, 122 logos, icons and pictures. The components are the real ones: the previews run the code of the site. See **Not synced yet** for what is not here.
 
 ## How to use this system
 

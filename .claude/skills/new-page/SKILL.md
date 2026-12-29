@@ -86,7 +86,7 @@ and open those pages to check (`grep -rln "components/<name>" Client/src`).
   `src/components/product-page-blocks`: a change there reaches 12 pages. Texts in 12 locales
   next to the page's keys (`dwn_` keys for `downloads.aspx`), styles in the SCSS file the page already has.
 - **A program on `downloads.aspx`** (`5efebac0`): an entry in `VIDEO_PRODUCTS`, `AUDIO_PRODUCTS` or
-  `IMAGE_PRODUCTS` (id, name, installer file name, box picture `src/images/download/box-*.png`,
+  `IMAGE_PRODUCTS` (id, name, installer file name, box picture `src/images/download/box-*.webp`,
   `products-info` object, badge); the installer table is built from the same lists. A new
   category ("Image software" in `5efebac0`) also needs a new list, its `renderSection` call, a
   `dwn-table__group` row, the section title key, a section icon

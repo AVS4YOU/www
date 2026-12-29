@@ -19,7 +19,7 @@ const installedAudioConverter = ({ t, pageContext }) => (
           t={t}
           name="audio-converter"
           hrefUnlim={hrefUnlim}
-          backgroundImage="installed-audio-converter-header.jpg"
+          backgroundImage="installed-audio-converter-header.webp"
           heading={t("Thank you for installing AVS Audio Converter")}
           program={t("AVS audio converter")}
           subtitle={<>{t("Save 70 on the full version and")}<br/>{t("get access to extra features")}</>}

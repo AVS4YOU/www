@@ -23,7 +23,7 @@ render(){
         metaKeywords=""
       >
         <div className="header">
-          <ImageGQL className="headerBackgroundImage" imageName="support-header.jpg" style={{position: "absolute"}}/>
+          <ImageGQL className="headerBackgroundImage" imageName="support-header.webp" style={{position: "absolute"}}/>
           <div className="header__background-gradient">
             <div className="header__body">
               <Text as="h1" className="header__heading">{this.props.t("Support")}</Text>

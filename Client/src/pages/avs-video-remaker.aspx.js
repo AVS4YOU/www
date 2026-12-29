@@ -11,9 +11,9 @@ import ProductPagesWrapper from '../components/product-pages-wrapper';
 import { ProductHeader, ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 import {VideoReMaker, shortVersion} from '../../static/products-info';
 
-import AvatarRobin from '../images/avs-video-remaker/robin_kidderminster.png';
-import AvatarMichael from '../images/avs-video-remaker/michael_bryant.png';
-import AvatarArthur from '../images/avs-video-remaker/arthur_rees.png';
+import AvatarRobin from '../images/avs-video-remaker/robin_kidderminster.webp';
+import AvatarMichael from '../images/avs-video-remaker/michael_bryant.webp';
+import AvatarArthur from '../images/avs-video-remaker/arthur_rees.webp';
 
 const lang = ['de','en','es','fr','it','jp']
 
@@ -49,7 +49,7 @@ render(){
               t={this.props.t}
               title={this.props.t("AVS Video ReMaker")}
               description={this.props.t("Mighty production software for capturing and editing videos, and creating DVD and Blu-ray content")}
-              backgroundImage="blue_background_main.jpg"
+              backgroundImage="blue_background_main-jpg.webp"
               image={this.props.t("video remaker en header png")}
               downloadHref="https://downloads.avs4you.com/distributives/AVSVideoReMaker_x64.exe"
               downloadId="downloiad-now1_avs-video-remaker"
@@ -116,7 +116,6 @@ render(){
           <ScreenshotsCarousel 
             imageNames={[this.props.t("video remaker edit video files min jpg"), this.props.t("video remaker record video min jpg"), this.props.t("video remaker disc menu min jpg"), this.props.t("video remaker slider1 min jpg")]}
             imageNamesPopup={[this.props.t("video remaker edit video files min jpg"), this.props.t("video remaker record video min jpg"), this.props.t("video remaker disc menu min jpg"), this.props.t("video remaker slider1 min jpg")]}
-            altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4"]}
             
           />
           <PageContentWrapper>

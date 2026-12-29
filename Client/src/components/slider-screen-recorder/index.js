@@ -4,10 +4,10 @@ import Slider from "react-slick";
 import Text from '../text';
 
 /* */
-import Crop from "../../images/editor-screen-recorder/crop_pic.png";
-import Rotate from "../../images/editor-screen-recorder/rotare_pic.png";
-import SplitJoin from "../../images/editor-screen-recorder/split_and_join_pic.png";
-import Trim from "../../images/editor-screen-recorder/trim_pic.png";
+import Crop from "../../images/editor-screen-recorder/crop_pic.webp";
+import Rotate from "../../images/editor-screen-recorder/rotare_pic.webp";
+import SplitJoin from "../../images/editor-screen-recorder/split_and_join_pic.webp";
+import Trim from "../../images/editor-screen-recorder/trim_pic.webp";
 import TrimBtn from "../../images/editor-screen-recorder/svg/trim_pic.svg";
 import CropBtn from "../../images/editor-screen-recorder/svg/crop_pic.svg";
 import RotateBtn from "../../images/editor-screen-recorder/svg/rotate_pic.svg";
@@ -16,26 +16,26 @@ import SplitBtn from "../../images/editor-screen-recorder/svg/split_pic.svg";
 /* */
 import AudioOverlayPic from "../../images/editor-screen-recorder/svg/audio-overlay-pic.svg";
 import VideoOverlayPic from "../../images/editor-screen-recorder/svg/video-overlay-pic.svg";
-import AudioOverlay from "../../images/editor-screen-recorder/audio-overlay-sl.png";
-import VideoOverlay from "../../images/editor-screen-recorder/video-overlay-sl.png";
+import AudioOverlay from "../../images/editor-screen-recorder/audio-overlay-sl.webp";
+import VideoOverlay from "../../images/editor-screen-recorder/video-overlay-sl.webp";
 
 /* */
 import ColorCorPic from "../../images/editor-screen-recorder/svg/color_corr_pic.svg";
 import SpeedCtrlPic from "../../images/editor-screen-recorder/svg/speed_ctrl_pic.svg";
 import StabPic from "../../images/editor-screen-recorder/svg/stab_pic.svg";
 import SpecEffectsPic from "../../images/editor-screen-recorder/svg/spec_effect_pic.svg";
-import ColorCor from "../../images/editor-screen-recorder/color_correction.png";
-import SpeedCtrl from "../../images/editor-screen-recorder/speed_cntl.png";
-import Stab from "../../images/editor-screen-recorder/stabilization_req.png";
-import SpecEffects from "../../images/editor-screen-recorder/spec_effects_req.png";
+import ColorCor from "../../images/editor-screen-recorder/color_correction.webp";
+import SpeedCtrl from "../../images/editor-screen-recorder/speed_cntl.webp";
+import Stab from "../../images/editor-screen-recorder/stabilization_req.webp";
+import SpecEffects from "../../images/editor-screen-recorder/spec_effects_req.webp";
 
 /* */
-import PanZoom from "../../images/editor-screen-recorder/pan_and_zoom.png";
-import PictInPict from "../../images/editor-screen-recorder/picture_in_picture.png";
-import Chromakey from "../../images/editor-screen-recorder/chromakey_req.png";
-import AnimCaptions from "../../images/editor-screen-recorder/animated_captions.png";
-import TiltShift from "../../images/editor-screen-recorder/tilt_shift.png";
-import SlowMotion from "../../images/editor-screen-recorder/slow_motion.png";
+import PanZoom from "../../images/editor-screen-recorder/pan_and_zoom.webp";
+import PictInPict from "../../images/editor-screen-recorder/picture_in_picture.webp";
+import Chromakey from "../../images/editor-screen-recorder/chromakey_req.webp";
+import AnimCaptions from "../../images/editor-screen-recorder/animated_captions.webp";
+import TiltShift from "../../images/editor-screen-recorder/tilt_shift.webp";
+import SlowMotion from "../../images/editor-screen-recorder/slow_motion.webp";
 import PanZoomPic from "../../images/editor-screen-recorder/svg/pan_zoom_pic.svg";
 import PictInPictPic from "../../images/editor-screen-recorder/svg/pict_in_pict.svg";
 import ChromakeyPic from "../../images/avs-video-editor-final/cinema-slider/frame/chroma-key.svg";

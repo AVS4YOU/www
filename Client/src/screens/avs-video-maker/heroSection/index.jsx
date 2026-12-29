@@ -4,7 +4,7 @@ import Link from 'next/link'
 import logo from '../../../images/common/logo.svg'
 
 import video2 from '../../../images/avs-video-maker/hero2.mp4'
-import poster2 from '../../../images/avs-video-maker/hero2.png'
+import poster2 from '../../../images/avs-video-maker/hero2.webp'
 import styles from "./heroSection.module.scss";
 
 export const HeroSection = ({t}) => {

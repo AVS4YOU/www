@@ -11,7 +11,7 @@
     }
 
     .avs-logo{
-        background-image: url(../images/installed-pack/logo-gray.png);
+        background-image: url(../images/installed-pack/logo-gray.webp);
         display: block;
         position: absolute;
         top: 14px;
@@ -51,7 +51,7 @@
         margin: 40px auto 0;
         padding: 10px 20px;
         color: $text-on-dark;
-        background: url(../images/installed-pack/button.png) no-repeat;
+        background: url(../images/installed-pack/button.webp) no-repeat;
         background-color: transparent;
         background-position: 50% 0;
         max-width: 215px;
@@ -122,7 +122,7 @@
     }
 
         .landing-one-offer-block-cross{
-        background: url(../images/installed-pack/cross.png) no-repeat;
+        background: url(../images/installed-pack/cross.webp) no-repeat;
         margin-top: -337px;
         margin-left: 5px;
         width: 300px;
@@ -233,13 +233,13 @@
     }
 
     @include installed-benefits {
-        @include benefits-card(unlimited, "installed-video-editor/card-1.png");
-        @include benefits-card(correct, "installed-video-converter/card-2.png");
-        @include benefits-card(cut, "installed-video-converter/card-3.png");
-        @include benefits-card(export, "installed-video-converter/card-4.png");
-        @include benefits-card(free, "installed-video-editor/card-2.png");
-        @include benefits-card(noWatermark, "installed-video-editor/card-3.png");
-        @include benefits-card(support, "installed-video-editor/card-4.png");
+        @include benefits-card(unlimited, "installed-video-editor/card-1.webp");
+        @include benefits-card(correct, "installed-video-converter/card-2.webp");
+        @include benefits-card(cut, "installed-video-converter/card-3.webp");
+        @include benefits-card(export, "installed-video-converter/card-4.webp");
+        @include benefits-card(free, "installed-video-editor/card-2.webp");
+        @include benefits-card(noWatermark, "installed-video-editor/card-3.webp");
+        @include benefits-card(support, "installed-video-editor/card-4.webp");
     }
 
     @include installed-company;

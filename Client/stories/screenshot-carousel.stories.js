@@ -9,13 +9,12 @@ export default {
   parameters: { layout: "fullscreen" },
 };
 
-const altText = ["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4", "slideCarousel5"];
 
 export const ProgramPage = {
   args: { maxWidth: 734, maxWidthPopup: 734 },
   render: (args, { t }) => {
     const images = [t("video converter slider1 jpg"), t("video converter slider2 jpg"), t("video converter slider3 jpg"), t("video converter slider4 jpg"), t("video converter slider5 jpg")];
-    return <ScreenshotsCarousel {...args} imageNames={images} imageNamesPopup={images} altText={altText} />;
+    return <ScreenshotsCarousel {...args} imageNames={images} imageNamesPopup={images} />;
   },
 };
 
@@ -29,7 +28,6 @@ export const WithTitles = {
         descriptionImage={[t("Make your home videos"), t("Easily convert videos"), t("Edit video files"), t("Enhance your audio"), t("Convert your audio")]}
         imageNames={images}
         imageNamesPopup={images}
-        altText={altText}
       />
     );
   },

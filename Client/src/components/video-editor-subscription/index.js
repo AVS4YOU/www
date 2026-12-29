@@ -29,7 +29,7 @@ const VideoEditorSubscription = ({ t, pageContext, name, title, metaDescription,
           <HeaderRowItem
             className="flexWrapper"
             imgLeft={true}
-            imageName="ve.png"
+            imageName="ve.webp"
           >
             <div className="tableWrapperHeader35">
               <Text className="headerDescription" as="h5" color={tokens.textSlate} fontSize={45} fontWeight={700}>AVS Video Editor</Text>

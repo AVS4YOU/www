@@ -55,7 +55,6 @@ class ScreenshotsCarousel extends Component {
     const descriptionImage = this.props.descriptionImage;
     const imageNames =  this.props.imageNames;
     const imageNamesPopup = this.props.imageNamesPopup;
-    const altText = this.props.altText;
 
     const carouselImages = imageNames.length > 0 && 
         imageNames.map((imageName, i) => {
@@ -63,14 +62,14 @@ class ScreenshotsCarousel extends Component {
             <div key={"CarouselItem_"+i} onClick={this.toggleCarousel} aria-hidden="true">
                 {titleImage.length > 0 && <Text className="title-image">{titleImage[i]}</Text>}
                 {descriptionImage.length > 0 && <Text className="description-image">{descriptionImage[i]}</Text>}
-                <ImageGQL className="carouselImage visible" imageName={imageName} alt={altText[i]}/>
+                <ImageGQL className="carouselImage visible" imageName={imageName}/>
             </div>
             )
         });
 
     const PopupCarouselImages = imageNamesPopup.length > 0 && 
         imageNamesPopup.map((imageName, i) => {
-            return(<div key={"popupCarouselItem_"+i}><ImageGQL className="carouselImage popup" imageName={imageName} alt={altText[i]}/></div>)
+            return(<div key={"popupCarouselItem_"+i}><ImageGQL className="carouselImage popup" imageName={imageName}/></div>)
         });
 
     return (
