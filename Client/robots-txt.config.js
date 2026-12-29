@@ -9,7 +9,6 @@ const langID = [defaultLocale, ...availableLocales.map(({ value }) => value).fil
 // '/_next/static' stays open: a search engine needs the scripts, styles and pictures to draw a page.
 const disFolderId = ['/*?', '/_next/data'];
 const pageID = [
-    '/advent-calendar.aspx',
     '/mov-video-editor.aspx',
     '/powerful-video-maker.aspx',
     '/precise-video-cutting-tools.aspx',

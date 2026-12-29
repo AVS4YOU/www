@@ -84,7 +84,7 @@ class ExitPopup extends React.PureComponent {
 
     render() {
         return (
-            this.state.showBanner  && !(this.props.pageName === 'advent-calendar.aspx') &&
+            this.state.showBanner &&
                 <div className={styles.overlay} onClick={this.onClosePopup}>
                     <div className={styles.popup} id="banner_popup" onClick={(event) => event.stopPropagation()}>
                         <div className={styles.content}>

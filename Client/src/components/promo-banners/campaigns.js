@@ -1,8 +1,9 @@
 // Seasonal campaigns: every banner switch and the data of the banners.
 // The banners are rendered by layout.js. Switch one here, never with display: none.
 
-// Advent Calendar 2026 banner on top of every page.
-export const SHOW_ADVENT_BANNER = true;
+// Advent Calendar banner on top of every page. Hidden until the next Advent:
+// before setting it to true, bring back the page it opens, src/pages/advent-calendar.aspx.js (removed in December 2026).
+export const SHOW_ADVENT_BANNER = false;
 // Black Friday "Wheel of Luck" banner and wheel. Hidden until the next Black Friday:
 // set to true (and SHOW_ADVENT_BANNER to false) to bring them back.
 export const SHOW_BLACK_FRIDAY = false;

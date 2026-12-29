@@ -94,7 +94,7 @@ and the like are marked), failed requests. For the last two only what is new in 
 
 A view that crashes, hangs or gets no page has a limit of 60 s; it is reported as "not opened" with the
 reason, counts as a difference, and the run goes on. While the browser works, stderr gets a line for
-every finished view. All 59 pages in one locale at both widths take about 4 minutes, 3 minutes with
+every finished view. All 57 pages in one locale at both widths take about 4 minutes, 3 minutes with
 `--browsers 6`. The address that does not exist is left to level 1: a hosting may answer it with
 an XML error, which is no page to measure.
 

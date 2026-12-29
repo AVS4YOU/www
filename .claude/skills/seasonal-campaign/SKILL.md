@@ -26,7 +26,7 @@ sizes) and `translations.md`.
 | Top banner "Advent Calendar" | `promo-banners/advent-banner.js`, links to `/advent-calendar.aspx` | `beginningBannerSpanText1`-`4`, `adventBannerButton` | `SHOW_ADVENT_BANNER` |
 | Top banner "Black Friday Wheel of Luck" and the wheel | `promo-banners/black-friday-banner.js`; `src/components/black-friday/` (`prizes.js`: prizes, coupons, store links; `index.js`: `RESULT_COOKIE = "bfWheel2026"`) | `Black Friday`, `Wheel of Luck`, `bfBannerText`, `Spin the wheel`, `bf*` | `SHOW_BLACK_FRIDAY`; the wheel opens only from this banner, on desktop |
 | Halloween side banner | `src/components/halloween-side-banner/`, links `halloweenBannerLinks` in `promo-banners/campaigns.js` (coupon `Treat26`) | `halloweenSide*` | `SHOW_HALLOWEEN_SIDE_BANNER` (off); when it is `false` the banner is not rendered |
-| Advent Calendar page | `src/pages/advent-calendar.aspx.js` (`YEAR`, `FILES`, `PRODUCT`, `STORE_LOCALE`, the list of days), `src/components/calendar-item/` | `advent26*` | the page; days open by date, `?preview=1` opens all |
+| Advent Calendar page (removed in December 2026 after the campaign; take it from git history for the next one) | `src/pages/advent-calendar.aspx.js` (`YEAR`, `FILES`, `PRODUCT`, `STORE_LOCALE`, the list of days), `src/components/calendar-item/` | `advent26*` | the page; days open by date, `?preview=1` opens all |
 | Summer sale page | landing page `summer-sale.aspx.js` (its banner in `layout.js` was removed in December 2026) | | no banner |
 
 The top banner shows one campaign at a time: `render()` of `layout.js` checks `SHOW_ADVENT_BANNER`, then

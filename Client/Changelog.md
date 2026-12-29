@@ -1,17 +1,22 @@
 # Changelog
 
-## 1.0.130 (28.12.2026)
+## 1.0.130 (29.12.2026)
 ### New
 * All pages load lighter: the HTML of a page is about 50 KB on average, and the texts of a language are downloaded once for all pages
+
 ### Fixes
-* `advent-calendar.aspx`: the X button of the share window opens a post on x.com (before: twitter.com); screen readers call the two share buttons "Share on X" and "Share on Facebook"
+* Top menu of the site: a click anywhere on a highlighted item opens its link, not only a click on its text (the items of the drop-down menus and of the language list; "Download" and "Buy now" on windows wider than 1050px)
 * `avs-video-editor-unlimited.aspx`, `avs-video-editor-year.aspx`, `avs-video-maker.aspx` (phones), `video-editing.aspx`, `video-editing-software.aspx`: the carousels stand in the right place also when the page is opened by its address or reloaded; before, the slides were shifted to the side
 * Home page, `avs-special-offer.aspx`, `avs-special-offer-halloween.aspx`, `special-offer.aspx`, `partners.aspx`, `moneyback.aspx`, `padfiles.aspx`: buttons no longer stand inside a second, empty link; they look the same and lead to the same addresses
 * `robots.txt`: the lines `/static` and `/page-data` are replaced by `/_next/data`: the first two folders do not exist any more
-* `upgrade-now.aspx`, `installed-audio-converter.aspx` (FR): the line "Use multi-thread conversion" says so ("Utiliser la conversion multithread") instead of "Convertir des fichiers audio"
+* `installed-audio-converter.aspx` (FR): the line "Use multi-thread conversion" says so ("Utiliser la conversion multithread") instead of "Convertir des fichiers audio"
 * `avs-special-offer.aspx` (DE): the banner says "Multimedia Suite" instead of a sentence about multitrack audio projects
 * The Trustpilot button in ZH no longer names Trustpilot twice: the home page and the product pages
+
 ### Removed
+* Advent Calendar banner on top of all pages is hidden (`SHOW_ADVENT_BANNER = false` in `promo-banners/campaigns.js`); the code stays for the next Advent
+* `advent-calendar.aspx` is removed in all 12 languages, also from `robots.txt`; the gift files in `static/advent-calendar-2026/` still open by their addresses
+* `upgrade-now.aspx` is removed in all 12 languages; its texts, styles and pictures stay, so the page can be brought back from git history
 * `pads/en/Paths.docx`, `pads/icons/Thumbs.db`, `pads/screenshots/Thumbs.db`: working files that were on the site by mistake
 
 ## 1.0.129 (25.12.2026)
