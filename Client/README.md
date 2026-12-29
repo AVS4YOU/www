@@ -24,12 +24,10 @@ npm run serve     # http://localhost:3101/ , serves out/ the way S3 + CloudFront
 change in a SCSS or CSS file, and after giving `ImageGQL` a new picture name: those lists are written once,
 at the start.
 
-The first build takes about a minute on a 24-core machine, because it makes the smaller copies of the
-pictures; the next ones take about 30 seconds, because the copies are kept in `.cache/`. Keep that folder
-between builds on a build machine; it can be deleted at any time.
+A build takes about 40 seconds on a 24-core machine.
 
-`out/` has about 4,200 files, 630 MB: 252 MB of pictures, video and sound that the code imports, 180 MB of
-`ImageGQL` pictures, 140 MB from `static/`, 50 MB of HTML, 3 MB of texts.
+`out/` has about 3,000 files, 324 MB: 148 MB of pictures, video and sound that the code uses, 140 MB from
+`static/`, 30 MB of HTML, 3 MB of texts.
 
 **After the old Gatsby build.** If `Client/` still has the folder `public/` of that build, `npm run dev` and
 `npm run build` stop with a message: delete `public/`, `.cache/` and `node_modules/` and run `npm ci`.
@@ -43,7 +41,7 @@ Nothing in this table is in git; `npm run generate` writes it before every `dev`
 | `pages/*.js`, `pages/[locale]/*.js` | `scripts/build-routes.js` | The routes, two small files for every file of `src/pages`. Only `_app.js` and `_document.js` are written by hand |
 | `public` | `scripts/link-static.js` | A link (on Windows a junction) to `static/`: Next takes the files of the site root only from a folder of that name |
 | `generated/site.css` | `scripts/build-css.js` | All styles of the site in one file, in the order of `src/styles/style-files.js`. A style file that is missing in that list stops the build |
-| `generated/pictures.js`, `.cache/pictures/` | `scripts/build-pictures.js` | The hash and size of every picture that `ImageGQL` can ask for by name, and its smaller copies |
+| `generated/pictures.js` | `scripts/build-pictures.js` | The address, width and height of every picture that `ImageGQL` can ask for by name |
 
 After the export `npm run build` runs `scripts/finish-export.js` (names, the 404 pages),
 `scripts/build-sitemaps.js` and `scripts/check-lower-case.js`.
@@ -60,11 +58,11 @@ about routes. A new page appears by itself, a deleted one disappears.
 once and keeps for all pages. It is loaded before the scripts of Next, and `pages/_app.js` gives the texts to
 the page. A click that leads to another locale without a reload loads its texts first (`lib/texts.js`).
 
-**Pictures.** `import pic from "../images/x.png"` gives the address of the file. `ImageGQL` finds a picture by
-its file name and shows a copy that fits the screen: 480, 960, 1920, 2880 or 3840 px, none wider than the
-source, or the source's own width; quality 90. The rules are in `lib/picture-sizes.js`. After a change in how
-a copy is made, raise `SETTINGS` in `scripts/build-pictures.js`. A name without a picture shows nothing and is
-reported by the build.
+**Pictures.** `import pic from "../images/x.webp"` gives the address of the file. `ImageGQL` finds a picture by
+its file name, which may come from the texts of a locale, and shows that same file. A name without a picture
+shows nothing and is reported by the build. The build does not compress or resize anything: a PNG or JPG is
+turned into WebP before it is added, with `npm run webp -- src/images/<page>/pic.png` (`scripts/to-webp.js`:
+quality 80 or without losses, whichever is smaller; the PNG or JPG is removed, or stays when it is smaller).
 
 **Styles.** Pages have global styles in `src/styles/`, components have a style module next to them ("Component
 styles" below). The global SCSS and CSS files are listed in `src/styles/style-files.js`; a page or component does not
@@ -394,8 +392,7 @@ that is merely named like a long-lived branch gets no such treatment.
 
 Hosted `ubuntu-24.04` runners, Node and the npm download cache from `actions/setup-node`.
 The cache is keyed by `Client/package-lock.json` and, because the workflow runs only on pull
-requests, is shared only between the runs of one pull request. `.cache/` is not kept, so every
-run makes the smaller copies of the pictures again. The job stops after 30 minutes. The Summary
+requests, is shared only between the runs of one pull request. The job stops after 30 minutes. The Summary
 page of every run lists the real times and sizes.
 
 ### Once, by people with admin rights on GitHub

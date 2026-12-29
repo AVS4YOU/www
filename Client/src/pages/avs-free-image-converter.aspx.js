@@ -39,13 +39,13 @@ class avsFreeImageConverter extends React.PureComponent {
                 metaDescription={this.props.t("Convert image files to JPEG, JPG, PNG, CR2, PDF for free with Free AVS Image Converter Resize photos,rotate, adjust color and contrast, apply photo effects")}
                 metaKeywords={this.props.t("Free image converter, picture converter, avs image converter, avs photo converter, image converter, image size converter, image converter download, batch image converter, image converter to png, image converter to pdf, image conversion software, image conversion tool, image converting, convert picture format, convert picture to pdf, convert picture to text, convert picture to jpg, convert image, convert image to pdf, convert image to jpeg, convert image to png, convert image size, convert photo, change image size, image size reducer, image resize")}
             >
-                <ProductPagesWrapper imageName="purple_background_main.jpg">
+                <ProductPagesWrapper imageName="purple_background_main-jpg.webp">
                     <ProductHeader
                         t={this.props.t}
                         flag={<FreeFlag>{this.props.t("Free")}</FreeFlag>}
                         title={this.props.t("Free AVS Image Converter")}
                         description={this.props.t("Compress resize and convert images to JPEG and other key formats")}
-                        backgroundImage="purple_background_main.png"
+                        backgroundImage="purple_background_main.webp"
                         image={this.props.t("image converter header png")}
                         imageStyle={{maxWidth: "1564px", maxHeight: "473px"}}
                         downloadHref="https://downloads.avs4you.com/distributives/AVSImageConverter_x64.exe"
@@ -142,7 +142,6 @@ class avsFreeImageConverter extends React.PureComponent {
                     <ScreenshotsCarousel
                         imageNames={[this.props.t("image converter slide 1"), this.props.t("image converter slide 2"), this.props.t("image converter slide 3"), this.props.t("image converter slide 4")]}
                         imageNamesPopup={[this.props.t("image converter slide 1"), this.props.t("image converter slide 2"), this.props.t("image converter slide 3"), this.props.t("image converter slide 4")]}
-                        altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4", "slideCarousel5"]}
 
                     />
                     <PageContentWrapper>

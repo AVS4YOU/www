@@ -77,7 +77,7 @@ class Download extends React.PureComponent {
     return (
       <div className="dwn-card" key={product.id}>
         <div className="dwn-card__media">
-          <ImageGQL className="dwn-card__image" imageName={`${product.image}.png`} />
+          <ImageGQL className="dwn-card__image" imageName={`${product.image}.webp`} />
           {product.badge &&
             <div className="dwn-card__badge-slot">
               {this.renderBadge(product.badge, "dwn-badge")}
@@ -156,7 +156,7 @@ class Download extends React.PureComponent {
         metaKeywords=""
       >
         <div id="headerContentWrapper" className="dwn-hero">
-          <ImageGQL className="dwn-hero__background" imageName="download-hero.jpg" style={{position: "absolute"}} />
+          <ImageGQL className="dwn-hero__background" imageName="download-hero.webp" style={{position: "absolute"}} />
           <div className="dwn-hero__overlay"></div>
           <div className="dwn-hero__content">
             <h1 className="dwn-hero__title">{t("dwn_hero_title")}</h1>

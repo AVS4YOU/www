@@ -3,9 +3,9 @@ import classNames from "classnames";
 
 import Carousel from 'react-slick'
 
-import Image2 from '../../images/video-editing/pic1.1.png'
-import Image1 from '../../images/video-editing/pic1.2.png'
-import Image3 from '../../images/video-editing/pic1.3.png'
+import Image2 from '../../images/video-editing/pic1.1.webp'
+import Image1 from '../../images/video-editing/pic1.2.webp'
+import Image3 from '../../images/video-editing/pic1.3.webp'
 import {ChevronLeftDisabled, ChevronRight} from "../../images/video-editing/icons";
 import styles from "./creatorsSectionCarousel.module.scss";
 

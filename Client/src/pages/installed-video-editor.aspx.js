@@ -16,7 +16,7 @@ const installedVideoEditor = ({ t, pageContext }) => (
           t={t}
           name="video-editor"
           hrefUnlim={hrefUnlim}
-          backgroundImage="installed-video-editor-header.jpg"
+          backgroundImage="installed-video-editor-header.webp"
           logoLinkId="main_installed-video-editor"
           heading={t("Thank you for installing AVS Video Editor")}
           program={t("AVS video editor")}

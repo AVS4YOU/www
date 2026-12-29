@@ -11,7 +11,7 @@ import styles from "./affiliates-content.module.scss";
 export const AffiliatesPage = (props) => (
   <ProductPagesWrapper>
         <div className="header">
-            <ImageGQL className="headerBackgroundImage" imageName="affiliates-header.jpg" style={{position: "absolute"}}/>
+            <ImageGQL className="headerBackgroundImage" imageName="affiliates-header.webp" style={{position: "absolute"}}/>
             <div className="header__background-gradient">
               <div className="header__body">
                 <div className="header__body-wrapper">

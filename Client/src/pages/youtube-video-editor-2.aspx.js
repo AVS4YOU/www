@@ -70,7 +70,7 @@ class avsYoutubeVideoEditor extends React.PureComponent {
     </div>
     <div className="lfb_txt_div"><a id="download2_youtube-video-editor-2" className="lfb_download_btn lfb_tm_btn" href="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe">Download</a></div>
   </div>
-  <div className="lfb_head_img"><ImageGQL imageName="main_picture-youtube.png" alt="Professional-looking clips or vlogs" /></div>
+  <div className="lfb_head_img"><ImageGQL imageName="main_picture-youtube.webp" alt="Professional-looking clips or vlogs" /></div>
 </div>
                     </div>
                     <div id="mainbody">

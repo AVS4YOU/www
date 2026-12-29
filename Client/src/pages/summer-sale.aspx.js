@@ -7,7 +7,7 @@ import Button from '../components/button';
 
 import ContentRowItem from '../components/content-row-item';
 
-import summerYear from '../images/summer-sale/2025.png';
+import summerYear from '../images/summer-sale/2025.webp';
 import tokens from "../styles/tokens";
 import styles from "./summer-sale.module.scss";
 
@@ -61,7 +61,7 @@ render(){
                       <ContentRowItem
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"avs_video_editor_summer.png"}
+                          imageName={"avs_video_editor_summer.webp"}
                           headerText={this.props.t("AVS Video Editor")}
                           getButtonLink="https://store.avs4you.com/order/checkout.php?PRODS=4602803&QTY=1&CART=1&CARD=2&&DESIGN_TYPE=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=VE30Sun&CLEAN_CART=ALL"
                           getButtonLinkId="get-it-now-ve_summer-sale"
@@ -84,7 +84,7 @@ render(){
                       <ContentRowItem
                           disableBG={true}
                           imgLeft={false}
-                          imageName={"avs_audio_editor_video_editor.png"}
+                          imageName={"avs_audio_editor_video_editor.webp"}
                           headerText={this.props.t("AVS Audio Editor + AVS Video Editor")}
                           buyButtonLink="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&DESIGN_TYPE=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=AVEditors30&CLEAN_CART=ALL"
                           buyButtonLinkId="buy-ae-ve_summer-sale"
@@ -106,7 +106,7 @@ render(){
                       <ContentRowItem
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"avs_video_converter_video_editor.png"}
+                          imageName={"avs_video_converter_video_editor.webp"}
                           headerText={this.props.t("AVS Video Converter + AVS Video Editor")}
                           buyButtonLink="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&DESIGN_TYPE=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=V25Suite&CLEAN_CART=ALL"
                           buyButtonLinkId="buy-vc-ve_summer-sale"
@@ -128,7 +128,7 @@ render(){
                       <ContentRowItem
                           disableBG={true}
                           imgLeft={false}
-                          imageName={"avs_audio_converter_audio_editor.png"}
+                          imageName={"avs_audio_converter_audio_editor.webp"}
                           headerText={this.props.t("AVS Audio Converter + AVS Audio Editor")}
                           buyButtonLink="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&DESIGN_TYPE=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=30ASuite&CLEAN_CART=ALL"
                           buyButtonLinkId="buy-ac-ae_summer-sale"
@@ -150,7 +150,7 @@ render(){
                       <ContentRowItem
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"avs_audio_converter_video_converter.png"}
+                          imageName={"avs_audio_converter_video_converter.webp"}
                           headerText={this.props.t("AVS Audio Converter + AVS Video Converter")}
                           buyButtonLink="https://store.avs4you.com/order/checkout.php?PRODS=604132&QTY=1&CART=1&CARD=2&DESIGN_TYPE=2&SHORT_FORM=1&ORDERSTYLE=nLW0m5S5iLk=&COUPON=Conv25SuiT&CLEAN_CART=ALL"
                           buyButtonLinkId="buy-ac-vc_summer-sale"

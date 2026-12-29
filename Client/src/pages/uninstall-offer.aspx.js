@@ -118,7 +118,7 @@ render(){
             </Text>
 
             <div className="uninstall-you-can-container">
-          <div className="youCan"> <ImageGQL className="youCanBackgroundImage" imageName="screens.png" style={{position: "absolute"}}/> 
+          <div className="youCan"> <ImageGQL className="youCanBackgroundImage" imageName="screens.webp" style={{position: "absolute"}}/> 
                 <li><span>{this.props.t("Make stunning videos, slideshows, video projects and presentations")}</span></li>
                 <li><span>{this.props.t("Convert, compress video and audio files without quality loss")}</span></li>
                 <li><span>{this.props.t("Capture screen, transfer video from cameras")}</span></li>

@@ -12,9 +12,9 @@ import ProductPagesWrapper from '../components/product-pages-wrapper';
 import { ProductHeader, ScrollLinks, TrustpilotButton, DownloadInfo, ProductDownloadButton, TechnicalSpecification } from "../components/product-page-blocks";
 import {AudioEditor, shortVersion} from '../../static/products-info';
 
-import AvatarDavid from '../images/avs-audio-editor/david.png';
-import AvatarFrank from '../images/avs-audio-editor/frank.png';
-import AvatarJohn from '../images/avs-audio-editor/john.png';
+import AvatarDavid from '../images/avs-audio-editor/david.webp';
+import AvatarFrank from '../images/avs-audio-editor/frank.webp';
+import AvatarJohn from '../images/avs-audio-editor/john.webp';
 
 const lang = ['de', 'es', 'fr', 'it', 'jp']
 
@@ -73,7 +73,7 @@ class avsAudioEditor extends React.PureComponent {
                         t={this.props.t}
                         title={this.props.t("AVS Audio Editor")}
                         description={this.props.t("Create outstanding tracks for any purpose with our easy audio editing app for Windows")}
-                        backgroundImage="pink_background_main.jpg"
+                        backgroundImage="pink_background_main.webp"
                         image={this.props.t("audio editor en header png")}
                         downloadHref="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"
                         downloadId="download-now1_avs-audio-editor"
@@ -164,7 +164,6 @@ class avsAudioEditor extends React.PureComponent {
                     <ScreenshotsCarousel
                         imageNames={[this.props.t("audio editor slider1 jpg"), this.props.t("audio editor slider2 jpg"), this.props.t("audio editor slider3 jpg"), this.props.t("audio editor slider4 jpg"), this.props.t("audio editor slider5 jpg"), this.props.t("audio editor slider6 jpg")]}
                         imageNamesPopup={[this.props.t("audio editor slider1 jpg"), this.props.t("audio editor slider2 jpg"), this.props.t("audio editor slider3 jpg"), this.props.t("audio editor slider4 jpg"), this.props.t("audio editor slider5 jpg"), this.props.t("audio editor slider6 jpg")]}
-                        altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4", "slideCarousel5", "slideCarousel6"]}
 
                     />
                     <PageContentWrapper>

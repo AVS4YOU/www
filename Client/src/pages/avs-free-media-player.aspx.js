@@ -38,13 +38,13 @@ class avsFreeMediaPlayer extends React.PureComponent {
                 metaDescription={this.props.t("Open all popular video and audio formats with AVS Free Media player Download AVS Free Media Player from the official site All key media formats supported")}
                 metaKeywords={this.props.t("Free media player, avs4you video player,Video player software, media player, audio player, video player")}
             >
-                <ProductPagesWrapper imageName="purple_background_main.jpg">
+                <ProductPagesWrapper imageName="purple_background_main-jpg.webp">
                     <ProductHeader
                         t={this.props.t}
                         flag={<FreeFlag>{this.props.t("Free")}</FreeFlag>}
                         title={this.props.t("AVS Media Player")}
                         description={this.props.t("Watch video, play audio and view your pictures with Free AVS Media Player")}
-                        backgroundImage="purple_background_main.png"
+                        backgroundImage="purple_background_main.webp"
                         image={this.props.t("media player header png")}
                         downloadHref="https://downloads.avs4you.com/distributives/AVSMediaPlayer_x64.exe"
                         downloadId="download-now1_avs-free-media-player"
@@ -105,7 +105,6 @@ class avsFreeMediaPlayer extends React.PureComponent {
                     <ScreenshotsCarousel
                         imageNames={[this.props.t("media player slide1 jpg"), this.props.t("media player slide2 jpg"), this.props.t("media player slide3 jpg"), this.props.t("media player slide4 jpg"), this.props.t("media player slide5 jpg")]}
                         imageNamesPopup={[this.props.t("media player slide1 jpg"), this.props.t("media player slide2 jpg"), this.props.t("media player slide3 jpg"), this.props.t("media player slide4 jpg"), this.props.t("media player slide5 jpg")]}
-                        altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4", "slideCarousel5"]}
 
                     />
                     <PageContentWrapper>

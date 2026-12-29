@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import Link from "../link";
-import banner from "../../images/banner.png";
+import banner from "../../images/banner.webp";
 import { XClose } from "../../images/icons/xClose";
 import styles from "./exit-popup.module.scss";
 

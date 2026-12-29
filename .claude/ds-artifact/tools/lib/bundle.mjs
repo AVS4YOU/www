@@ -6,7 +6,7 @@ import commonJsSources from "../../../../Client/.storybook/commonjs-sources.mjs"
 import siteData from "../../../../Client/.storybook/site-data.mjs";
 import standIns from "../../../../Client/.storybook/stand-ins.mjs";
 import { CLIENT, HERE, importOfSite, posix, requireOfSite } from "./paths.mjs";
-import { imageGqlCopy, imageGqlPictures, toDataUri } from "./pictures.mjs";
+import { imageGqlFile, imageGqlPictures, toDataUri } from "./pictures.mjs";
 
 const { build } = await importOfSite("vite");
 const postcss = requireOfSite("postcss");
@@ -17,7 +17,7 @@ const PICTURES = "/__pictures/";
 // 2 MB, which the page loads before bundle.js
 export const PICTURES_GLOBAL = "AVS4YOU_PICTURES";
 const LIBRARY_LIMIT = 1.9e6;
-const IMAGE_GQL_ADDRESS = `"/_next/static/" + encodeURI(copyPath(name, hash, size))`;
+const IMAGE_GQL_ADDRESS = "const [src, width, height] = picture;";
 
 // A preview runs in a frame that may have no cookies and no storage: reading them there is an error. Each preview gets
 // its own, in memory; so two stories also cannot leave anything to each other or to the browser.
@@ -110,7 +110,7 @@ const plugin = (modules, used) => ({
     }
     if (!posix(id).endsWith("/src/components/image-gql/index.js")) return null;
     if (!code.includes(IMAGE_GQL_ADDRESS)) throw new Error("lib/bundle.mjs: image-gql makes the address of a picture in another way now");
-    return { code: code.replace(IMAGE_GQL_ADDRESS, "window.AVS4YOU_PICTURES[name]"), map: null };
+    return { code: code.replace(IMAGE_GQL_ADDRESS, "const [width, height] = picture;\n  const src = window.AVS4YOU_PICTURES[imageName];"), map: null };
   },
 });
 
@@ -158,7 +158,7 @@ export async function makeBundle(cards) {
   for (const locale of Object.values(texts)) {
     for (const [key, value] of Object.entries(locale)) if (value in sizes && !names.has(value) && quoted(code, key)) names.add(value);
   }
-  const pictures = Object.fromEntries(await Promise.all([...names].sort().map(async name => [name, await toDataUri(imageGqlCopy(name, sizes[name]), name)])));
+  const pictures = Object.fromEntries(await Promise.all([...names].sort().map(async name => [name, await toDataUri(imageGqlFile(sizes[name]), name)])));
 
   // Pictures of the style sheet, each once
   const sheet = postcss.parse(css);
@@ -203,7 +203,7 @@ export async function makeBundle(cards) {
   code = code.replace(/(["'`])\/__pictures\/([\w-]+\.\w+)\1/g, (all, quote, name) => `window.${PICTURES_GLOBAL}[${JSON.stringify(name)}]`);
   if (code.includes(PICTURES)) throw new Error("lib/bundle.mjs: an address of a picture is inside another string");
 
-  const known = Object.fromEntries([...names].map(name => [name, sizes[name]]));
+  const known = Object.fromEntries([...names].map(name => [name, [sizes[name].width, sizes[name].height]]));
   const start = `${MEMORY}\nwindow.__DS_TEXTS__=${JSON.stringify(texts)};window.__DS_PICTURE_SIZES__=${JSON.stringify(known)};`;
   const safe = `${start}\n${code}`.replace(/<\/script/gi, "<\\/script").replaceAll("<!--", "<\\!--");
   const libraries = [""];

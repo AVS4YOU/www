@@ -1,7 +1,7 @@
 @use "../../styles/tokens" as *;
 
 .section {
-    background-image: url("../../images/video-editing/background-gradient.png");
+    background-image: url("../../images/video-editing/background-gradient.webp");
     background-size: cover;
     background-repeat: no-repeat;
     position: relative;
@@ -135,7 +135,7 @@
 }
 
 .pic {
-    background-image: url("../../images/video-editing/main-img.png");
+    background-image: url("../../images/video-editing/main-img.webp");
     position: absolute;
     height: 100%;
     width: 875px;
@@ -179,7 +179,7 @@
 }
 
 .gradient {
-    background-image: url("../../images/video-editing/shadow-gradient.png");
+    background-image: url("../../images/video-editing/shadow-gradient.webp");
     background-repeat: no-repeat;
     background-size: cover;
     width: 100%;

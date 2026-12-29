@@ -14,10 +14,10 @@ import  Actimg2 from "../../images/avs-video-editor-final/cinema-slider/crop-act
 import  Actimg3  from "../../images/avs-video-editor-final/cinema-slider/split-active.svg";
 import  Actimg4  from "../../images/avs-video-editor-final/cinema-slider/join-active.svg";
 
-import GroupTrim from "../../images/avs-video-editing-software/group-trim.png";
-import GroupCroup from "../../images/avs-video-editing-software/group-croup.png";
-import GroupSplit from "../../images/avs-video-editing-software/group-split.png";
-import GroupJoin from "../../images/avs-video-editing-software/group-join.png";
+import GroupTrim from "../../images/avs-video-editing-software/group-trim.webp";
+import GroupCroup from "../../images/avs-video-editing-software/group-croup.webp";
+import GroupSplit from "../../images/avs-video-editing-software/group-split.webp";
+import GroupJoin from "../../images/avs-video-editing-software/group-join.webp";
 import tokens from "../../styles/tokens";
 import styles from "./cinema-slider-redactor.module.scss";
 

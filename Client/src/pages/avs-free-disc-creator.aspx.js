@@ -37,14 +37,14 @@ class avsFreeDiscCreator extends React.PureComponent {
                 metaDescription={this.props.t("Copy DVD with AVS Free Disc Creator software Write DVD CD Blu-ray data discs Download free DVD Blu-ray burning software")}
                 metaKeywords={this.props.t("copy dvd, Free Disc Creator, blu-ray")}
             >
-                <ProductPagesWrapper imageName="aquamarine_background_main.jpg">
+                <ProductPagesWrapper imageName="aquamarine_background_main-jpg.webp">
                     <ProductHeader
                         t={this.props.t}
                         flag={<Text as="span" className="flagBackground header">{this.props.t("Free")}<div></div></Text>}
                         title={this.props.t("Free AVS Disc Creator")}
                         description={this.props.t("Burn audio, video, images easily with Free AVS Disc Creator")}
-                        backgroundImage="aquamarine_background_main.png"
-                        image="disc_creator_header.png"
+                        backgroundImage="aquamarine_background_main.webp"
+                        image="disc_creator_header.webp"
                         downloadHref="https://downloads.avs4you.com/distributives/AVSDiscCreator.exe"
                         downloadId="download-now1_avs-free-disc-creator"
                         windows="Windows 11/10/8/7/Vista/XP"
@@ -55,7 +55,7 @@ class avsFreeDiscCreator extends React.PureComponent {
                         <ContentRowItem
                             id="overview"
                             imgLeft={true}
-                            imageName="disc_creator_slide1.png"
+                            imageName="disc_creator_slide1.webp"
                             headerText={this.props.t("Burn video discs")}
                         >
                             <Text
@@ -69,7 +69,7 @@ class avsFreeDiscCreator extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={false}
-                            imageName="disc_creator_slide2.png"
+                            imageName="disc_creator_slide2.webp"
                             headerText={this.props.t("Burn audio and data discs")}
                         >
                             <Text
@@ -82,7 +82,7 @@ class avsFreeDiscCreator extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={true}
-                            imageName="disc_creator_slide3.png"
+                            imageName="disc_creator_slide3.webp"
                             headerText={this.props.t("Make ISO image")}
                         >
                             <Text
@@ -95,7 +95,7 @@ class avsFreeDiscCreator extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={false}
-                            imageName="disc_creator_slide4.png"
+                            imageName="disc_creator_slide4.webp"
                             headerText={this.props.t("Create boot discs")}
                         >
                             <Text
@@ -112,9 +112,8 @@ class avsFreeDiscCreator extends React.PureComponent {
                     <Text id="screenshotsCarousel" className="carouselHeader"
                           as="h2">{this.props.t("Free AVS Disc Creator")}</Text>
                     <ScreenshotsCarousel
-                        imageNames={["disc_creator_slide1.png", "disc_creator_slide2.png", "disc_creator_slide3.png", "disc_creator_slide4.png"]}
-                        imageNamesPopup={["disc_creator_slide1_2x.png", "disc_creator_slide2_2x.png", "disc_creator_slide3_2x.png", "disc_creator_slide4_2x.png"]}
-                        altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4"]}
+                        imageNames={["disc_creator_slide1.webp", "disc_creator_slide2.webp", "disc_creator_slide3.webp", "disc_creator_slide4.webp"]}
+                        imageNamesPopup={["disc_creator_slide1_2x.webp", "disc_creator_slide2_2x.webp", "disc_creator_slide3_2x.webp", "disc_creator_slide4_2x.webp"]}
 
                     />
                     <PageContentWrapper>

@@ -3,7 +3,7 @@ import React from "react";
 import ReviewsCarousel from "../../components/reviewsCarousel";
 import { SHOW_GARTNER_REVIEWS } from "../../components/gartner-snippet";
 import {Star} from "../../images/video-editing/icons";
-import users from "../../images/video-editing/users.png";
+import users from "../../images/video-editing/users.webp";
 import styles from "./reviewsSection.module.scss";
 
 export const ReviewsSection = ({t}) => {

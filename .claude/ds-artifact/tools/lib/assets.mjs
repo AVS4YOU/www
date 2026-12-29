@@ -11,7 +11,7 @@ const GROUPS = [
   // The published name of a logo says its colour
   { name: "Logos", tile: "l", folders: ["common/"], files: /^logo(-black)?\.svg$/, rename: { "logo.svg": "avs4you-logo-white.svg", "logo-black.svg": "avs4you-logo-black.svg" } },
   { name: "Icons", tile: "m", folders: ["common/icons/", "main-page/icons/"], files: /\.svg$/ },
-  { name: "Awards", tile: "m", folders: ["main-page/awards/"], files: /\.png$/ },
+  { name: "Awards", tile: "m", folders: ["main-page/awards/"], files: /\.(png|webp)$/ },
   { name: "Flags", tile: "s", folders: ["common/languages/"], files: /\.svg$/ },
   { name: "Social", tile: "s", folders: ["common/social/"], files: /\.svg$/ },
 ];

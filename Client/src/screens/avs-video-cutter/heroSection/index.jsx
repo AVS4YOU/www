@@ -1,7 +1,7 @@
 import React from "react";
 
-import mainPic from '../../../images/avs-video-cutter/hero-section-main.png'
-import mainPic2x from '../../../images/avs-video-cutter/hero-section-main@2x.png'
+import mainPic from '../../../images/avs-video-cutter/hero-section-main.webp'
+import mainPic2x from '../../../images/avs-video-cutter/hero-section-main@2x.webp'
 import Link from "../../../components/link";
 import {Checked} from "../../../images/video-editing/icons";
 import feats from "./heroSection.data";

@@ -1,7 +1,7 @@
 @use "tokens" as *;
 
 .headerBackgroundImageVES{
-    background-image: url(../images/avs-video-editor-final/background-image-final.jpg);
+    background-image: url(../images/avs-video-editor-final/background-image-final.webp);
     width: 100%;
     z-index: -1;
     height: 100%;
@@ -10,7 +10,7 @@
 }
 
 .fonImage{
-   // background-image: url(../images/avs-video-editor-final/fon-image.png);
+   // background-image: url(../images/avs-video-editor-final/fon-image.webp);
     position: absolute;
     top: -120px;
     right:0;
@@ -97,16 +97,16 @@
     }
     
     .rimage_1 {
-        background-image: url(../images/avs-video-editor-tools/mov-video-editor/1.jpg);
+        background-image: url(../images/avs-video-editor-tools/mov-video-editor/1-jpg.webp);
     }
     .rimage_2 {
-        background-image: url(../images/avs-video-editor-tools/mov-video-editor/2.jpg);
+        background-image: url(../images/avs-video-editor-tools/mov-video-editor/2-jpg.webp);
     }
     .rimage_3 {
-        background-image: url(../images/avs-video-editor-tools/mov-video-editor/3.jpg);
+        background-image: url(../images/avs-video-editor-tools/mov-video-editor/3-jpg.webp);
     }
     .rimage_4 {
-        background-image: url(../images/avs-video-editor-tools/mov-video-editor/4.jpg);
+        background-image: url(../images/avs-video-editor-tools/mov-video-editor/4-jpg.webp);
     }
     .rimage_5 {
         background-image: url(../images/avs-video-editor-tools/mov-video-editor/5.jpg);
@@ -162,7 +162,7 @@
         display: block;
         width: 75px;
         height: 43px;
-        background-image: url(../images/avs-video-editor-tools/video-editor/logo.png);
+        background-image: url(../images/avs-video-editor-tools/video-editor/logo.webp);
         background-repeat: no-repeat;
         background-position: 0 0;
         background-size: cover;
@@ -243,7 +243,7 @@
         }
         .vel_top_buttons .button.download {
         padding: 18px 65px 18px 55px;
-        background-image: url(../images/avs-video-editor-tools/mov-video-editor/button-win.png);
+        background-image: url(../images/avs-video-editor-tools/mov-video-editor/button-win.webp);
         background-position-y: 50%;
         background-position-x: calc(100% - 36px);
         background-repeat: no-repeat;
@@ -281,7 +281,7 @@
         }
         .maker_vel_features {
             min-height: 780px;
-            background-image: url(../images/avs-video-editor-tools/video-editor/back2.jpg);
+            background-image: url(../images/avs-video-editor-tools/video-editor/back2.webp);
             background-position: 50% 100%;
             background-repeat: no-repeat;
             background-size: 100% auto;
@@ -505,7 +505,7 @@
     height: 35px;
     display: inline-block;
     background-repeat: no-repeat;
-    background-image: url(../images/avs-video-editor-tools/social.png);
+    background-image: url(../images/avs-video-editor-tools/social.webp);
     margin: 5px;
     }
     .lfnsb-yt-footer {

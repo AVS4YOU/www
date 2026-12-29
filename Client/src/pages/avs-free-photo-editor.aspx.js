@@ -43,8 +43,8 @@ class avsFreePhotoEditor extends React.PureComponent {
                         flag={<Text as="span" className="flagBackground header">{this.props.t("Free")}<div></div></Text>}
                         title={this.props.t("Free AVS Photo Editor")}
                         description={this.props.t("Make your photos look stylish with Free AVS Photo Editor")}
-                        backgroundImage="purple_background_main.jpg"
-                        image="photo_editor_header.png"
+                        backgroundImage="purple_background_main-jpg.webp"
+                        image="photo_editor_header.webp"
                         downloadHref="https://downloads.avs4you.com/distributives/AVSPhotoEditor.exe"
                         downloadId="download-now1_avs-free-photo-editor"
                         windows="Windows 11/10/8/7/Vista/XP"
@@ -55,7 +55,7 @@ class avsFreePhotoEditor extends React.PureComponent {
                         <ContentRowItem
                             id="overview"
                             imgLeft={true}
-                            imageName="photo_editor_slide2.png"
+                            imageName="photo_editor_slide2.webp"
                             headerText={this.props.t("Edit and improve photos like a pro")}
                         >
                             <Text
@@ -70,7 +70,7 @@ class avsFreePhotoEditor extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={false}
-                            imageName="photo_editor_slide3.png"
+                            imageName="photo_editor_slide3.webp"
                             headerText={this.props.t("Apply an array of effects")}
                         >
                             <Text
@@ -83,7 +83,7 @@ class avsFreePhotoEditor extends React.PureComponent {
 
                         <ContentRowItem
                             imgLeft={true}
-                            imageName="photo_editor_slide4.png"
+                            imageName="photo_editor_slide4.webp"
                             headerText={this.props.t("Work with various formats")}
                         >
                             <Text
@@ -105,9 +105,8 @@ class avsFreePhotoEditor extends React.PureComponent {
                     <Text id="screenshotsCarousel" className="carouselHeader"
                           as="h2">{this.props.t("Free AVS Photo Editor")}</Text>
                     <ScreenshotsCarousel
-                        imageNames={["photo_editor_slide1.png", "photo_editor_slide2.png", "photo_editor_slide3.png", "photo_editor_slide4.png"]}
-                        imageNamesPopup={["photo_editor_slide1.png", "photo_editor_slide2_2x.png", "photo_editor_slide3_2x.png", "photo_editor_slide4_2x.png"]}
-                        altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4"]}
+                        imageNames={["photo_editor_slide1.webp", "photo_editor_slide2.webp", "photo_editor_slide3.webp", "photo_editor_slide4.webp"]}
+                        imageNamesPopup={["photo_editor_slide1.webp", "photo_editor_slide2_2x.webp", "photo_editor_slide3_2x.webp", "photo_editor_slide4_2x.webp"]}
 
                     />
                     <PageContentWrapper>

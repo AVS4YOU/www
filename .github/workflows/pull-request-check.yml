@@ -215,7 +215,6 @@ jobs:
             echo "| npm run build | ${BUILD_SECONDS:-?} s |"
             echo "| HTML files in out/ | $(find out -name '*.html' -type f 2>/dev/null | wc -l) |"
             echo "| out/ | $(du -sm out 2>/dev/null | cut -f1) MB |"
-            echo "| .cache/ | $(du -sm .cache 2>/dev/null | cut -f1) MB |"
             echo "| node_modules/ | $(du -sm node_modules 2>/dev/null | cut -f1) MB |"
             echo "| free disk on / | $(df -m --output=avail / | tail -n 1 | tr -d ' ') MB |"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -19,7 +19,7 @@ const installedVideoRemaker = ({ t, pageContext }) => (
           t={t}
           name="video-remaker"
           hrefUnlim={hrefUnlim}
-          backgroundImage="installed-video-editor-header.jpg"
+          backgroundImage="installed-video-editor-header.webp"
           logoLinkId="home_installed-video-remaker"
           isLogoFirst
           heading={t("Thank you for installing AVS Video ReMaker")}

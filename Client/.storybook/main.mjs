@@ -56,9 +56,8 @@ const jsxInJs = {
 export default {
   framework: "@storybook/nextjs-vite",
   stories: ["../stories/**/*.stories.js"],
-  // The copies of the pictures that ImageGQL asks for, at the address the site has them. Storybook adds public/ by
-  // itself, at "/": it is a link to static/, 140 MB of downloads that no story needs
-  staticDirs: dirs => [...dirs.filter(({ to }) => to !== "/"), { from: "../.cache/pictures", to: "/_next/static/pictures" }],
+  // Storybook adds public/ by itself, at "/": it is a link to static/, 140 MB of downloads that no story needs
+  staticDirs: dirs => [...dirs.filter(({ to }) => to !== "/")],
   core: { disableTelemetry: true },
   previewHead: head => [`<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`, head, fontLink(), bannerFontsLink()].filter(Boolean).join("\n"),
   viteFinal: config => {

@@ -1,7 +1,6 @@
 // The site is a static export: files for S3. How it is built: README.md
 const path = require("path");
 const { execSync } = require("child_process");
-const PicturesPlugin = require("./lib/pictures-plugin");
 
 // The site lowercases the path of a request before it looks the file up in S3, where names are
 // case-sensitive, so a file with a capital letter in its path never opens. Every picture, font or
@@ -36,8 +35,7 @@ module.exports = {
     prerenderEarlyExit: false,
   },
 
-  webpack(config, { isServer }) {
-    if (!isServer) config.plugins.push(new PicturesPlugin(__dirname));
+  webpack(config) {
 
     config.module.generator = { ...config.module.generator, asset: { filename: lowerCaseMediaName } };
 

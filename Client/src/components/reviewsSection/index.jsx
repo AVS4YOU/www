@@ -6,7 +6,7 @@ import classNames from "classnames";
 import ReviewsCarousel from "../reviewsCarousel";
 import { SHOW_GARTNER_REVIEWS } from "../gartner-snippet";
 import {Star} from "../../images/video-editing/icons";
-import users from "../../images/video-editing/users.png";
+import users from "../../images/video-editing/users.webp";
 import styles from "./reviewsSection.module.scss";
 
 const carouselSettings = {

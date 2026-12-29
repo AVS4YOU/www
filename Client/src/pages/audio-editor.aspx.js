@@ -11,10 +11,10 @@ import ImgAllKey from "../images/avs-audio-editor-3d/all_key_3d.svg";
 import ImgRec from "../images/avs-audio-editor-3d/sound_rec_3d.svg";
 import ImgMixes from "../images/avs-audio-editor-3d/mixes_3d.svg";
 import ImgTxt from "../images/avs-audio-editor-3d/text_to_speach_3d.svg";
-import CUT_3d from "../images/avs-audio-editor-3d/cut-3d.png";
-import TRIM_3d from "../images/avs-audio-editor-3d/trim-3d.png";
-import SPLIT_3d from "../images/avs-audio-editor-3d/split-3d.png";
-import MERGE_3d from "../images/avs-audio-editor-3d/merge-3d.png";
+import CUT_3d from "../images/avs-audio-editor-3d/cut-3d.webp";
+import TRIM_3d from "../images/avs-audio-editor-3d/trim-3d.webp";
+import SPLIT_3d from "../images/avs-audio-editor-3d/split-3d.webp";
+import MERGE_3d from "../images/avs-audio-editor-3d/merge-3d.webp";
 
 import Carousel from "../components/carousel-editor-3d/index";
 import tokens from "../styles/tokens";
@@ -71,7 +71,7 @@ class avsAudioEditor extends React.PureComponent {
         <div className={styles.audio}>
           <ProductPagesWrapper>
             <div className="headerBackground">
-              <ImageGQL className="headerBackgroundImage" imageName="main_image_audio_3d.png" style={{ position: "absolute" }} />
+              <ImageGQL className="headerBackgroundImage" imageName="main_image_audio_3d.webp" style={{ position: "absolute" }} />
               <PageContentWrapper>
                 <div id="IDheaderContentWrapper" className="headerContentWrapper" >
                   <Text color="#64AAFD" align="left" className="headerText" id="IdheaderText" lineHeight="45px" fontSize={34} fontWeight={700} as="h1">{this.props.t("AVS Audio Editor")}</Text>

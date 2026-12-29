@@ -15,14 +15,14 @@ import {VideoConverter, shortVersion} from '../../static/products-info';
 import tokens from "../styles/tokens";
 
 export const AvsVideoConverterCommonContent = (props) => (
-  <ProductPagesWrapper imageName="blue_background_main.jpg">
+  <ProductPagesWrapper imageName="blue_background_main-jpg.webp">
   <ProductHeader
       t={props.t}
       flag={<FreeFlag>{props.t("Free")}</FreeFlag>}
       title={props.t("AVS Video Converter")}
       description={props.t("Convert to from video formats MP4, DVD, AVI, WMV,MOV, MPEG4, VOB, FLV, MKV, MTS, 2K QHD, 4K UHD and DCI 4K etc fast and easily")}
       descriptionAs={props.t("h22")}
-      backgroundImage="blue_background_main.png"
+      backgroundImage="blue_background_main.webp"
       image={props.t("video converter en avs video converter png")}
       mobileImageStyle={{maxWidth: "366px"}}
       downloadHref="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
@@ -127,7 +127,6 @@ export const AvsVideoConverterCommonContent = (props) => (
     maxWidthPopup={734}
     imageNames={[props.t("video converter slider1 jpg"), props.t("video converter slider2 jpg"), props.t("video converter slider3 jpg"), props.t("video converter slider4 jpg"), props.t("video converter slider5 jpg")]}
     imageNamesPopup={[props.t("video converter slider1 jpg"), props.t("video converter slider2 jpg"), props.t("video converter slider3 jpg"), props.t("video converter slider4 jpg"), props.t("video converter slider5 jpg")]}
-    altText={["slideCarousel1", "slideCarousel2", "slideCarousel3", "slideCarousel4", "slideCarousel5"]}
     
   />
   <PageContentWrapper>

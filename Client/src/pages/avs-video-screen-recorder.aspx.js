@@ -5,12 +5,12 @@ import Layout from "../components/layout";
 import PageContentWrapper from "../components/page-content-wrapper";
 import ProductPagesWrapper from '../components/product-pages-wrapper';
 import ScrollUpButton from '../components/scroll-up-button';
-import HeaderRowImage from '../images/avs-video-editing-software/header-back-image-avs.png';
+import HeaderRowImage from '../images/avs-video-editing-software/header-back-image-avs.webp';
 import Sliders from '../components/slider-screen-recorder';
 import Button from '../components/button';
 
-import BackGroundImage from '../images/avs-video-editor-final/fon-image.png';
-import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.jpg';
+import BackGroundImage from '../images/avs-video-editor-final/fon-image.webp';
+import HeaderBackgroundImage from '../images/avs-video-editor-final/background-image-final.webp';
 
 import Devices from '../images/avs-video-editor-final/cinema-slider/cards-frame/frame8.svg';
 import tokens from "../styles/tokens";

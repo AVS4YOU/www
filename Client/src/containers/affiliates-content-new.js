@@ -9,7 +9,7 @@ import styles from "./affiliates-content-new.module.scss";
 export const AffiliatesNew = (props) => (
   <div className="affiliates-new">
         <div className="header">
-            <ImageGQL className="headerBackgroundImage" imageName="affiliates-header-new.png" style={{position: "absolute"}}/>
+            <ImageGQL className="headerBackgroundImage" imageName="affiliates-header-new.webp" style={{position: "absolute"}}/>
             <div className="header__background-gradient">
               <div className="header__body">
                 <div className="header__body-wrapper">

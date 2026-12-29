@@ -1,26 +1,26 @@
-import img11x from '../../../images/avs-video-editor-imovie/features-section1.png'
-import img12x from '../../../images/avs-video-editor-imovie/features-section1@2x.png'
+import img11x from '../../../images/avs-video-editor-imovie/features-section1.webp'
+import img12x from '../../../images/avs-video-editor-imovie/features-section1@2x.webp'
 
-import img21x from '../../../images/avs-video-editor-imovie/features-section2.png'
-import img22x from '../../../images/avs-video-editor-imovie/features-section2@2x.png'
+import img21x from '../../../images/avs-video-editor-imovie/features-section2.webp'
+import img22x from '../../../images/avs-video-editor-imovie/features-section2@2x.webp'
 
-import img31x from '../../../images/avs-video-editor-imovie/features-section3.png'
-import img32x from '../../../images/avs-video-editor-imovie/features-section3@2x.png'
+import img31x from '../../../images/avs-video-editor-imovie/features-section3.webp'
+import img32x from '../../../images/avs-video-editor-imovie/features-section3@2x.webp'
 
-import img41x from '../../../images/avs-video-editor-imovie/features-section4.png'
-import img42x from '../../../images/avs-video-editor-imovie/features-section4@2x.png'
+import img41x from '../../../images/avs-video-editor-imovie/features-section4.webp'
+import img42x from '../../../images/avs-video-editor-imovie/features-section4@2x.webp'
 
-import img51x from '../../../images/avs-video-editor-imovie/features-section5.png'
-import img52x from '../../../images/avs-video-editor-imovie/features-section5@2x.png'
+import img51x from '../../../images/avs-video-editor-imovie/features-section5.webp'
+import img52x from '../../../images/avs-video-editor-imovie/features-section5@2x.webp'
 
-import img61x from '../../../images/avs-video-editor-imovie/features-section6.png'
-import img62x from '../../../images/avs-video-editor-imovie/features-section6@2x.png'
+import img61x from '../../../images/avs-video-editor-imovie/features-section6.webp'
+import img62x from '../../../images/avs-video-editor-imovie/features-section6@2x.webp'
 
-import img71x from '../../../images/avs-video-editor-imovie/features-section7.png'
-import img72x from '../../../images/avs-video-editor-imovie/features-section7@2x.png'
+import img71x from '../../../images/avs-video-editor-imovie/features-section7.webp'
+import img72x from '../../../images/avs-video-editor-imovie/features-section7@2x.webp'
 
-import img81x from '../../../images/avs-video-editor-imovie/features-section8.png'
-import img82x from '../../../images/avs-video-editor-imovie/features-section8@2x.png'
+import img81x from '../../../images/avs-video-editor-imovie/features-section8.webp'
+import img82x from '../../../images/avs-video-editor-imovie/features-section8@2x.webp'
 
 const features = [
     {

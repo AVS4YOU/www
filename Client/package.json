@@ -9,6 +9,7 @@
     "build": "npm run generate && next build --webpack && node scripts/finish-export.js && node scripts/build-sitemaps.js && npm run check-output",
     "check-output": "node scripts/check-lower-case.js",
     "serve": "node scripts/serve.js 3101",
+    "webp": "node scripts/to-webp.js",
     "check-i18n": "node scripts/check-i18n.js",
     "storybook": "npm run storybook-prepare && storybook dev -p 6006 --no-open",
     "storybook-build": "npm run storybook-prepare && storybook build",

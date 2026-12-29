@@ -3,29 +3,29 @@
 
 .installed-audio-converter-page{
     @include installed-program(
-        $screenshot: "installed-audio-converter/audio-converter-screenshot.png",
-        $program-1: "installed-video-editor/video_converter.png",
-        $program-2: "installed-video-converter/video-editor.png",
-        $program-3: "installed-video-editor/audio-editor.png",
-        $program-4: "installed-video-editor/video-remaker.png",
+        $screenshot: "installed-audio-converter/audio-converter-screenshot.webp",
+        $program-1: "installed-video-editor/video_converter.webp",
+        $program-2: "installed-video-converter/video-editor.webp",
+        $program-3: "installed-video-editor/audio-editor.webp",
+        $program-4: "installed-video-editor/video-remaker.webp",
         $header-height: 800px,
         $price-gap: 20px,
         $company-padding: 80px 30px 0
     ) {
-        @include benefits-card(unlimited, "installed-video-editor/card-1.png");
-        @include benefits-card(use, "installed-audio-converter/audio-card-4.png");
-        @include benefits-card(cut, "installed-video-converter/card-2.png");
-        @include benefits-card(support, "installed-video-editor/card-4.png");
-        @include benefits-card(free, "installed-video-editor/card-2.png");
-        @include benefits-card(noWatermark, "installed-video-editor/card-3.png");
-        @include benefits-card(create, "installed-audio-converter/audio-card-5.png");
+        @include benefits-card(unlimited, "installed-video-editor/card-1.webp");
+        @include benefits-card(use, "installed-audio-converter/audio-card-4.webp");
+        @include benefits-card(cut, "installed-video-converter/card-2.webp");
+        @include benefits-card(support, "installed-video-editor/card-4.webp");
+        @include benefits-card(free, "installed-video-editor/card-2.webp");
+        @include benefits-card(noWatermark, "installed-video-editor/card-3.webp");
+        @include benefits-card(create, "installed-audio-converter/audio-card-5.webp");
     }
 
     .benefitsCarousel{
         margin: auto;
     }
 
-    @include installed-program-other("installed-audio-converter/installed-audio-convetrer-back.png", 780px, -30px);
+    @include installed-program-other("installed-audio-converter/installed-audio-convetrer-back.webp", 780px, -30px);
 
     .header_other {
         margin-top: -1px;

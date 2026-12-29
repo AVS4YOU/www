@@ -1,13 +1,13 @@
 // The written reviews that several pages show (review-screen). "text" is a locale key. Reviews that
 // only one page shows stay in that page, in the same form.
-import AvatarChenWang from '../../images/common/review-carousel/chen_wang.png';
-import AvatarAndyStephens from '../../images/common/review-carousel/quote_2.png';
-import AvatarWilliamHolmes from '../../images/common/review-carousel/quote_1.png';
-import AvatarLinda from '../../images/avs-video-editor/linda_k.png';
-import AvatarMarc from '../../images/avs-video-editor/marc_n.png';
-import AvatarGayle from '../../images/avs-free-video-converter/gayle_hibbert.png';
-import AvatarTerrance from '../../images/avs-free-video-converter/terrance_jenkins.png';
-import AvatarLawrence from '../../images/avs-free-video-converter/lawrence_thompson.png';
+import AvatarChenWang from '../../images/common/review-carousel/chen_wang.webp';
+import AvatarAndyStephens from '../../images/common/review-carousel/quote_2.webp';
+import AvatarWilliamHolmes from '../../images/common/review-carousel/quote_1.webp';
+import AvatarLinda from '../../images/avs-video-editor/linda_k.webp';
+import AvatarMarc from '../../images/avs-video-editor/marc_n.webp';
+import AvatarGayle from '../../images/avs-free-video-converter/gayle_hibbert.webp';
+import AvatarTerrance from '../../images/avs-free-video-converter/terrance_jenkins.webp';
+import AvatarLawrence from '../../images/avs-free-video-converter/lawrence_thompson.webp';
 
 const chenWang = {
   name: "Chen Wang",

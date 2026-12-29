@@ -21,7 +21,7 @@ import tokens from "../styles/tokens";
               t={props.t}
               title={props.t("AVS Video Editor")}
               description={props.t("Trim, cut, split, merge, rotate, mix videos 300+ innovative effects, transitions, overlays")}
-              backgroundImage="blue_background_main.jpg"
+              backgroundImage="blue_background_main-jpg.webp"
               image={props.t("en avs video editor main png")}
               downloadHref="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
               downloadId="download-now1_avs-video-editor"
@@ -126,7 +126,6 @@ import tokens from "../styles/tokens";
           <ScreenshotsCarousel
             imageNames={[props.t("video editor slider1 jpg"), props.t("video editor slider2 jpg"), props.t("video editor slider3 jpg"), props.t("video editor slider4 jpg"), props.t("video editor slider5 jpg"), props.t("video editor slider6 jpg")]}
             imageNamesPopup={[props.t("video editor slider1 jpg"), props.t("video editor slider2 jpg"), props.t("video editor slider3 jpg"), props.t("video editor slider4 jpg"), props.t("video editor slider5 jpg"), props.t("video editor slider6 jpg")]}
-            altText={["slideCarousel1", "slideCarousel2", "slideCarousel3"]}
           />
           <PageContentWrapper>
             <DownloadInfo

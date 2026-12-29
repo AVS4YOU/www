@@ -2,7 +2,7 @@
 
 .video {
     :global(.avs-logo) {
-        background-image: url("../images/installed-pack/logo-gray.png");
+        background-image: url("../images/installed-pack/logo-gray.webp");
         display: block;
         position: absolute;
         top: 14px;
@@ -23,7 +23,7 @@
     }
 
     :global(.headerBackgroundImage) {
-        background-image: url("../images/avs-video-editor-landing/background-ve-landing.png");
+        background-image: url("../images/avs-video-editor-landing/background-ve-landing.webp");
         width: 100vw;
         height: 100%;
         background-repeat: no-repeat;
@@ -132,7 +132,7 @@
         background-position: 50%;
         background-size: contain;
         background-repeat: no-repeat;
-        background-image: url("../images/main-page/awards/award-capterra.png");
+        background-image: url("../images/main-page/awards/award-capterra.webp");
     }
 
     :global(.item-2) {
@@ -150,7 +150,7 @@
         background-position: 50%;
         background-size: contain;
         background-repeat: no-repeat;
-        background-image: url("../images/main-page/awards/award-getapp.png");
+        background-image: url("../images/main-page/awards/award-getapp.webp");
     }
 
     :global(.item-4) {
@@ -159,7 +159,7 @@
         background-position: 50%;
         background-size: contain;
         background-repeat: no-repeat;
-        background-image: url("../images/main-page/awards/award-epick.png");
+        background-image: url("../images/main-page/awards/award-epick.webp");
     }
 
     :global(.item-5) {
@@ -168,7 +168,7 @@
         background-position: 50%;
         background-size: contain;
         background-repeat: no-repeat;
-        background-image: url("../images/avs-video-editor/award-rating.png");
+        background-image: url("../images/avs-video-editor/award-rating.webp");
     }
 
     :global(.imgWrapper) {

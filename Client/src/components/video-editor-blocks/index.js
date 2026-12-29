@@ -8,7 +8,7 @@ import { getDownloadLinks } from '../download-links';
 import {GroupCard} from '../content-card/card-index';
 import tokens from "../../styles/tokens";
 
-import BackGroundImage from '../../images/avs-video-editor-final/fon-image.png';
+import BackGroundImage from '../../images/avs-video-editor-final/fon-image.webp';
 
 import FormatsIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame1.svg';
 import CaptureIcon from '../../images/avs-video-editor-final/cinema-slider/cards-frame/frame2.svg';

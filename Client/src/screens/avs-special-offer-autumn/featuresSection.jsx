@@ -1,13 +1,13 @@
 import React from "react";
 
-import icon1 from '../../images/avs-special-offer/secure-icon.png'
-import icon2 from '../../images/avs-special-offer/support-icon.png'
-import icon3 from '../../images/avs-special-offer/updates-icon.png'
-import icon4 from '../../images/avs-special-offer/market-icon.png'
-import icon5 from '../../images/avs-special-offer/customers-icon.png'
-import line from '../../images/avs-special-offer/line-why-choose-block.png'
-import lineMD from '../../images/avs-special-offer/line-why-choose-block@768px.png'
-import lineSM from '../../images/avs-special-offer/line-why-choose-block@375px.png'
+import icon1 from '../../images/avs-special-offer/secure-icon.webp'
+import icon2 from '../../images/avs-special-offer/support-icon.webp'
+import icon3 from '../../images/avs-special-offer/updates-icon.webp'
+import icon4 from '../../images/avs-special-offer/market-icon.webp'
+import icon5 from '../../images/avs-special-offer/customers-icon.webp'
+import line from '../../images/avs-special-offer/line-why-choose-block.webp'
+import lineMD from '../../images/avs-special-offer/line-why-choose-block@768px.webp'
+import lineSM from '../../images/avs-special-offer/line-why-choose-block@375px.webp'
 import styles from "./featuresSection.module.scss";
 
 const list = [

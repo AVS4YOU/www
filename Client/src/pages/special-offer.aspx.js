@@ -11,11 +11,11 @@ import NextLink from 'next/link';
 
 import ContentRowItem from '../components/content-row-item';
 
-import secureIcon from '../images/avs-special-offer/secure-icon.png'
-import supportIcon from '../images/avs-special-offer/support-icon.png'
-import customersIcon from '../images/avs-special-offer/customers-icon.png'
-import marketIcon from '../images/avs-special-offer/market-icon.png'
-import updatesIcon from '../images/avs-special-offer/updates-icon.png'
+import secureIcon from '../images/avs-special-offer/secure-icon.webp'
+import supportIcon from '../images/avs-special-offer/support-icon.webp'
+import customersIcon from '../images/avs-special-offer/customers-icon.webp'
+import marketIcon from '../images/avs-special-offer/market-icon.webp'
+import updatesIcon from '../images/avs-special-offer/updates-icon.webp'
 import tokens from "../styles/tokens";
 import styles from "./special-offer.module.scss";
 
@@ -92,13 +92,13 @@ render(){
                       <Link id="buy-now2_special-offer" to="/register.aspx" target="_blank" rel="noreferrer noopener" className="style-button"> buy now </Link>
               </Button>
             </div>
-            <ImageGQL className="full-pack" imageName="pack-special-offer.png"/>
+            <ImageGQL className="full-pack" imageName="pack-special-offer.webp"/>
           </div>
           <PageContentWrapper>
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"video-editor-special-offer.png"}
+                          imageName={"video-editor-special-offer.webp"}
                           headerText={this.props.t("AVS Video Editor")}
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSVideoEditor_x64.exe"
                           translateButtonLinkId="download-now-ve_special-offer"
@@ -114,7 +114,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={false}
-                          imageName={"audio-editor-special-offer.png"}
+                          imageName={"audio-editor-special-offer.webp"}
                           headerText={this.props.t("AVS Audio Editor")}
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSAudioEditor_x64.exe"
                           translateButtonLinkId="download-now-ae_special-offer"
@@ -130,7 +130,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={true}
-                          imageName={"video-converter-special-offer.png"}
+                          imageName={"video-converter-special-offer.webp"}
                           headerText={this.props.t("AVS Video Converter")}
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSVideoConverter_x64.exe"
                           translateButtonLinkId="download-now-vc_special-offer"
@@ -146,7 +146,7 @@ render(){
                       <ContentRowItem 
                           disableBG={true}
                           imgLeft={false}
-                          imageName={"audio-converter-special-offer.png"}
+                          imageName={"audio-converter-special-offer.webp"}
                           headerText={this.props.t("AVS Audio Converter")}
                           translateButtonLink="https://downloads.avs4you.com/distributives/AVSAudioConverter_x64.exe"
                           translateButtonLinkId="download-now-ac_special-offer"

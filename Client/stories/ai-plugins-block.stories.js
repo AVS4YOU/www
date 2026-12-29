@@ -50,7 +50,7 @@ export const Wide = {
         { title: t("ai_save_online_title"), text: t("ai_ve_save_online_text") },
       ]}
       note={t("ai_save_online_note")}
-      imageName="ai_plugins_video_editor.png"
+      imageName="ai_plugins_video_editor.webp"
       marketplaceText={t("ai_ve_marketplace")}
     />
   ),
@@ -61,6 +61,6 @@ export const WideOnPhone = { ...Wide, ...onPhone };
 // AVS Audio Converter: one plugin, without a list of features
 export const OnePlugin = {
   render: (args, { t }) => (
-    <AiPluginsBlock newText={t("New")} title={t("ai_ac_title")} intro={t("ai_ac_text")} imageName="ai_plugins_audio_converter.jpg" marketplaceText={t("ai_marketplace")} />
+    <AiPluginsBlock newText={t("New")} title={t("ai_ac_title")} intro={t("ai_ac_text")} imageName="ai_plugins_audio_converter.webp" marketplaceText={t("ai_marketplace")} />
   ),
 };

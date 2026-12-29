@@ -13,14 +13,14 @@ import Star from '../images/main-page/icons/star.svg';
 import ContentRowItem from '../components/content-row-item';
 import ContentSelector from '../components/content-selector';
 
-import awardClean from '../images/main-page/awards/award-clean.png'
-import awardCapterra from '../images/main-page/awards/award-capterra.png'
-import awardChip from '../images/main-page/awards/award-chip.png'
-import awardGetapp from '../images/main-page/awards/award-getapp.png'
-import awardPick from '../images/main-page/awards/award-epick.png'
-import awardSoftonic from '../images/main-page/awards/award-softonic.png'
-import awardSoft from '../images/main-page/awards/softonic-award.png'
-import awardSafety from '../images/main-page/awards/award-safety.png'
+import awardClean from '../images/main-page/awards/award-clean.webp'
+import awardCapterra from '../images/main-page/awards/award-capterra.webp'
+import awardChip from '../images/main-page/awards/award-chip.webp'
+import awardGetapp from '../images/main-page/awards/award-getapp.webp'
+import awardPick from '../images/main-page/awards/award-epick.webp'
+import awardSoftonic from '../images/main-page/awards/award-softonic.webp'
+import awardSoft from '../images/main-page/awards/softonic-award.webp'
+import awardSafety from '../images/main-page/awards/award-safety.webp'
 import tokens from "../styles/tokens";
 import styles from "./index.module.scss";
 
@@ -51,7 +51,7 @@ class mainPage extends React.PureComponent {
 
      <div className={styles.mainPageWrapper}>
      <div className="headerBackground">
-        <ImageGQL className="headerBackgroundImage" imageName="main-page-header-image.jpg"/>
+        <ImageGQL className="headerBackgroundImage" imageName="main-page-header-image.webp"/>
           <PageContentWrapper>
             <div id="headerCoupon" className="headerContentWrapper" >
               <Text color={tokens.textOnDark} className="headerText" lineHeight="65px" fontSize={55} fontWeight={600} as="h1"><b className="avs4you">{this.props.t("avs4you")}</b> — {this.props.t("Ultimate multimedia editing family")}</Text>

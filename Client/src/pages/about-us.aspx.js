@@ -33,7 +33,7 @@ class aboutUs extends React.PureComponent {
                 metaKeywords={this.props.t("")}
             >
                 <div className="header">
-                    <ImageGQL className="headerBackgroundImage" imageName="about-us-header.jpg"
+                    <ImageGQL className="headerBackgroundImage" imageName="about-us-header.webp"
                               style={{position: "absolute"}}/>
                 </div>
                 <div className="body-company">
