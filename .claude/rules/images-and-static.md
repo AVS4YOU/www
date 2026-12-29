@@ -39,8 +39,8 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
   import and `hero.png` on disk works on Windows and fails on the Linux build server.
 - **Unique within `src/images` for anything used by `ImageGQL`**: it finds the picture by
   the file name without the folder, and takes the first match. The name must stand in the code or in
-  a locale file as a whole string (`"pic.webp"`): the build collects the names from there. 43 file names
-  already occur in more than one folder (`video-editor.webp`, ...); none of those is requested
+  a locale file as a whole string (`"pic.webp"`): the build collects the names from there. 32 file names
+  already occur in more than one folder (`award-getapp.webp`, ...); none of those is requested
   through `ImageGQL` today. Before adding a file for `ImageGQL`, check the name:
   `find Client/src/images -iname "<name>"`.
 
@@ -54,7 +54,7 @@ A new folder for a season or a year gets the year in its name (`halloween-2026`,
 
 ## Size
 
-- `src/images` is 176 MB and `static` 140 MB; every file is uploaded to S3 on every deploy, and an
+- `src/images` is 159 MB and `static` 140 MB; every file is uploaded to S3 on every deploy, and an
   imported picture is downloaded by every visitor of the page. **Turn a PNG or JPG into WebP before adding
   it**: `npm run webp -- src/images/<page>/pic.png` in `Client/` (`scripts/to-webp.js`; it removes the PNG,
   or keeps it when WebP is not smaller). A drawing or an icon stays SVG. No picture wider than twice its

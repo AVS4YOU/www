@@ -43,7 +43,7 @@ the only lock file, never use Yarn. How the build works: `Client/README.md`.
 ```sh
 npm ci                            # not `npm install` unless asked: it can rewrite package-lock.json
 npm run dev                       # http://localhost:3100/
-npm run build                     # into Client/out/ (about 1 min, 324 MB); fails on a capital letter in a path
+npm run build                     # into Client/out/ (about 1 min, 308 MB); fails on a capital letter in a path
 npm run serve                     # http://localhost:3101/ , serves out/ the way the hosting does
 npm run storybook                 # http://localhost:6006/
 node scripts/check-i18n.js        # translation check, no install needed (= npm run check-i18n)

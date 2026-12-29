@@ -26,7 +26,7 @@ at the start.
 
 A build takes about 40 seconds on a 24-core machine.
 
-`out/` has about 3,000 files, 324 MB: 148 MB of pictures, video and sound that the code uses, 140 MB from
+`out/` has about 3,000 files, 308 MB: 132 MB of pictures, video and sound that the code uses, 140 MB from
 `static/`, 30 MB of HTML, 3 MB of texts.
 
 **After the old Gatsby build.** If `Client/` still has the folder `public/` of that build, `npm run dev` and
