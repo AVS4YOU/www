@@ -930,7 +930,8 @@
         font-size: $font-size-14;
     }
 
-    .common-info-block:before {
+    // only this page: the file reaches every page, and the same blocks are on other pages
+    .affiliates .common-info-block:before {
         height: 50px !important;
     }
     
