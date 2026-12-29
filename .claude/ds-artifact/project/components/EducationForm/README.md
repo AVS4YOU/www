@@ -34,9 +34,7 @@ In `bundle.js`: `AVS4YOU.EducationForm`, inside `AVS4YOU.Site`, which gives the 
 | `formComment` |  |  |  |
 | `formButtonId` |  |  |  |
 | `formButton` |  |  |  |
-| `formAgreeTermsWrapper` |  |  |  |
 | `id` |  |  |  |
-| `formAgreeLink` |  |  |  |
 
 ## Tokens
 

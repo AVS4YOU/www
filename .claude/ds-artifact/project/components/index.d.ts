@@ -50,6 +50,7 @@ export interface ImageGQLProps {
   imageName?: any;
   className?: any;
   style?: any;
+  alt?: any;
 }
 export const ImageGQL: React.ComponentType<ImageGQLProps>;
 
@@ -180,9 +181,7 @@ export interface EducationFormProps {
   formComment?: any;
   formButtonId?: any;
   formButton?: any;
-  formAgreeTermsWrapper?: any;
   id?: any;
-  formAgreeLink?: any;
 }
 export const EducationForm: React.ComponentType<EducationFormProps>;
 
@@ -235,6 +234,7 @@ export const PartnersForm: React.ComponentType<PartnersFormProps>;
 
 /** src/components/form-support */
 export interface SupportFormProps {
+  t?: any;
   formButtonId?: any;
 }
 export const SupportForm: React.ComponentType<SupportFormProps>;
@@ -754,7 +754,6 @@ export interface ScreenshotCarouselProps {
   descriptionImage?: any[];
   imageNames?: any;
   imageNamesPopup?: any;
-  altText?: any;
   maxWidth?: any;
   id?: any;
   maxWidthPopup?: any;

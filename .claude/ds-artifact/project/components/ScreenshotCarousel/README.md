@@ -27,7 +27,6 @@ In `bundle.js`: `AVS4YOU.ScreenshotCarousel`, inside `AVS4YOU.Site`, which gives
 | `descriptionImage` | `array` | `[]` |  |
 | `imageNames` |  |  |  |
 | `imageNamesPopup` |  |  |  |
-| `altText` |  |  |  |
 | `maxWidth` |  |  |  |
 | `id` |  |  |  |
 | `maxWidthPopup` |  |  |  |

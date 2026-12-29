@@ -24,4 +24,4 @@ In `bundle.js`: `AVS4YOU.LastDay`, inside `AVS4YOU.Site`, which gives the texts 
 
 ## Where it is
 
-On 4 pages: `register-ac.aspx`, `register-vc.aspx`, `register.aspx`, `upgrade-now.aspx`.
+On 3 pages: `register-ac.aspx`, `register-vc.aspx`, `register.aspx`.

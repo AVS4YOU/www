@@ -26,7 +26,8 @@ In `bundle.js`: `AVS4YOU.ImageGQL`, inside `AVS4YOU.Site`, which gives the texts
 | `imageName` |  |  |  |
 | `className` |  |  |  |
 | `style` |  |  |  |
+| `alt` |  |  |  |
 
 ## Where it is
 
-On 44 pages: `about-us.aspx`, `affiliates.aspx`, `audio-editor.aspx`, `avs-audio-editor.aspx`, `avs-editor.aspx`, `avs-free-audio-converter.aspx`, `avs-free-disc-creator.aspx`, `avs-free-document-converter.aspx`, `avs-free-image-converter.aspx`, `avs-free-media-player.aspx`, `avs-free-photo-editor.aspx`, `avs-free-registry-cleaner.aspx` and 32 more.
+On 43 pages: `about-us.aspx`, `affiliates.aspx`, `audio-editor.aspx`, `avs-audio-editor.aspx`, `avs-editor.aspx`, `avs-free-audio-converter.aspx`, `avs-free-disc-creator.aspx`, `avs-free-document-converter.aspx`, `avs-free-image-converter.aspx`, `avs-free-media-player.aspx`, `avs-free-photo-editor.aspx`, `avs-free-registry-cleaner.aspx` and 31 more.
