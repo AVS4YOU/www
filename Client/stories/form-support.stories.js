@@ -5,8 +5,7 @@ import { formStates } from "./form-states";
 export default {
   title: "Forms/Support form",
   component: Form,
-  // The texts of this form are in English in every language
-  render: (args, { t }) => <Form formButtonId="submit_support" sendErrorText={t("formSendError")} />,
+  render: (args, { t }) => <Form t={t} formButtonId="submit_support" sendErrorText={t("formSendError")} />,
 };
 
 export const Empty = formStates.Empty;
